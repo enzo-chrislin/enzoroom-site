@@ -47,4 +47,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+
+  <!-- 旗艦產品專頁：Yealink MeetingBar A50 -->
+  <url>
+    <loc>https://enzoroom.com/product-yealink-a50</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

@@ -4,6 +4,62 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>產品介紹 — 代理品牌專區 | enzoroom 恩左科技</title>
+    <meta name="description" content="恩左科技（enzoroom）官方授權代理 13 大全球頂尖視訊會議、專業聲學與商用顯示品牌：Yealink、Poly / HP、Cisco、Logitech、Jabra、AVer 圓展、EPOS、VTech、Samsung、LG、EPSON、ViewSonic 與 BenQ。" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://enzoroom.com/products" />
+    <!-- Open Graph & Twitter -->
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="enzoroom 恩左科技" />
+    <meta property="og:title" content="產品介紹 — 13 大國際代理品牌專區 | enzoroom 恩左科技" />
+    <meta property="og:description" content="嚴選全球 13 大視訊會議、專業聲學與商用顯示品牌，提供企業會議室一站式規劃、授權採購與原廠保固支援。" />
+    <meta property="og:url" content="https://enzoroom.com/products" />
+    <meta property="og:image" content="https://enzoroom.com/assets/products/yealink-a50-hero.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="產品介紹 — 13 大國際代理品牌專區 | enzoroom 恩左科技" />
+    <meta name="twitter:description" content="Yealink、Poly、Cisco、Logitech、Jabra、AVer、EPOS、Samsung、LG、EPSON、ViewSonic、BenQ 官方授權整合。" />
+    <meta name="twitter:image" content="https://enzoroom.com/assets/products/yealink-a50-hero.webp" />
+    <!-- Structured Data (CollectionPage + ItemList + BreadcrumbList) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CollectionPage",
+          "name": "產品介紹 — 代理品牌專區",
+          "url": "https://enzoroom.com/products",
+          "inLanguage": "zh-Hant"
+        },
+        {
+          "@type": "ItemList",
+          "name": "恩左科技 13 大官方代理品牌",
+          "numberOfItems": 13,
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Yealink", "url": "https://enzoroom.com/product-yealink-a50" },
+            { "@type": "ListItem", "position": 2, "name": "Poly / HP" },
+            { "@type": "ListItem", "position": 3, "name": "Cisco" },
+            { "@type": "ListItem", "position": 4, "name": "Logitech" },
+            { "@type": "ListItem", "position": 5, "name": "Jabra" },
+            { "@type": "ListItem", "position": 6, "name": "AVer 圓展" },
+            { "@type": "ListItem", "position": 7, "name": "EPOS" },
+            { "@type": "ListItem", "position": 8, "name": "VTech" },
+            { "@type": "ListItem", "position": 9, "name": "Samsung" },
+            { "@type": "ListItem", "position": 10, "name": "LG" },
+            { "@type": "ListItem", "position": 11, "name": "EPSON" },
+            { "@type": "ListItem", "position": 12, "name": "ViewSonic" },
+            { "@type": "ListItem", "position": 13, "name": "BenQ" }
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "首頁", "item": "https://enzoroom.com/" },
+            { "@type": "ListItem", "position": 2, "name": "產品介紹", "item": "https://enzoroom.com/products" }
+          ]
+        }
+      ]
+    }
+    </script>
     <!-- 引入 Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- 引入 Google Fonts: Inter, Plus Jakarta Sans & Noto Sans TC -->
@@ -400,11 +456,16 @@
                 shortDesc: '會議視訊與音訊全系列、IP Phone',
                 fullDesc: '全球領先的企業通訊與協作解決方案供應商，提供通過 Microsoft Teams 與 Zoom 雙認證的一體化視訊機種、分體式會議系統與高音質 IP 話機，部署簡便且穩定可靠。',
                 products: [
+                    { name: 'MeetingBar A50 旗艦三鏡頭 50MP AI 視訊一體機', url: 'product-yealink-a50.html' },
                     'MeetingBar A10 / A20 / A30 / A40 一體化視訊機種',
                     'MVC 系列 Microsoft Teams Rooms 會議系統',
                     'SmartVision 60 360° 全景智慧攝影機',
                     'T4 / T5 系列企業級商務 IP Phone'
                 ],
+                featuredLink: {
+                    label: 'MeetingBar A50 獨立介紹頁',
+                    url: 'product-yealink-a50.html'
+                },
                 spaces: ['專注艙 (1–2 人)', 'Huddle Room (2–4 人)', '中型協作室 (6–12 人)', '大型董事會 (12+ 人)'],
                 svg: `<svg class="brand-logo-svg h-7 w-auto" viewBox="0 0 150 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M8 7L17 17.5V25H13.5V18.2L5 7H8.8L15.3 15.2L21.5 7H25L17 17.5" fill="currentColor"/>
@@ -730,9 +791,18 @@
                                 <span class="w-1.5 h-1.5 rounded-full bg-enzo-border group-hover:bg-enzo-amber transition-colors"></span>
                             </div>
                             <h3 class="text-[18px] font-medium text-enzo-dark mb-2 tracking-tight">${brand.name}</h3>
-                            <p class="text-[13.5px] text-enzo-slate font-light leading-[1.7] mb-6">
+                            <p class="text-[13.5px] text-enzo-slate font-light leading-[1.7] ${brand.featuredLink ? 'mb-3.5' : 'mb-6'}">
                                 ${brand.shortDesc}
                             </p>
+                            ${brand.featuredLink ? `
+                            <div class="mb-5">
+                                <a href="${brand.featuredLink.url}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-medium bg-enzo-bg border border-enzo-border text-enzo-dark hover:border-enzo-amber hover:text-enzo-amber transition-colors">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-enzo-amber"></span>
+                                    <span>${brand.featuredLink.label}</span>
+                                    <span>&rarr;</span>
+                                </a>
+                            </div>
+                            ` : ''}
                         </div>
 
                         <!-- 互動按鈕 -->
@@ -793,12 +863,27 @@
             document.getElementById('modal-description').textContent = brand.fullDesc;
 
             const productsList = document.getElementById('modal-products');
-            productsList.innerHTML = brand.products.map(item => `
-                <li class="flex items-start text-[13.5px] text-enzo-dark font-light bg-white px-3.5 py-2.5 rounded-lg border border-enzo-border/60">
-                    <span class="w-1.5 h-1.5 rounded-full bg-enzo-amber mt-2 mr-2.5 flex-shrink-0"></span>
-                    <span>${item}</span>
-                </li>
-            `).join('');
+            productsList.innerHTML = brand.products.map(item => {
+                if (typeof item === 'object' && item.url) {
+                    return `
+                        <li class="sm:col-span-2">
+                            <a href="${item.url}" class="group/item flex items-center justify-between gap-3 text-[13.5px] text-enzo-dark font-medium bg-white px-3.5 py-2.5 rounded-lg border border-enzo-amber/60 hover:border-enzo-dark transition-colors">
+                                <span class="flex items-start">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-enzo-amber mt-2 mr-2.5 flex-shrink-0"></span>
+                                    <span>${item.name}</span>
+                                </span>
+                                <span class="text-[12px] text-enzo-amber whitespace-nowrap group-hover/item:translate-x-0.5 transition-transform">獨立專頁 &rarr;</span>
+                            </a>
+                        </li>
+                    `;
+                }
+                return `
+                    <li class="flex items-start text-[13.5px] text-enzo-dark font-light bg-white px-3.5 py-2.5 rounded-lg border border-enzo-border/60">
+                        <span class="w-1.5 h-1.5 rounded-full bg-enzo-amber mt-2 mr-2.5 flex-shrink-0"></span>
+                        <span>${item}</span>
+                    </li>
+                `;
+            }).join('');
 
             const spacesList = document.getElementById('modal-spaces');
             spacesList.innerHTML = brand.spaces.map(space => `
