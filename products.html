@@ -44,14 +44,22 @@
             -moz-osx-font-smoothing: grayscale;
         }
 
-        /* 品牌 SVG Logo 於預設狀態為消光炭黑，Hover 時優雅顯現品牌原色 */
-        .brand-logo-svg {
-            color: #1C1C1E;
-            transition: color 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.35s ease;
+        /* 品牌官方 Logo 徽章：維持真實品牌原色，Hover 時微幅放大 */
+        .brand-logo-pill {
+            background-color: #FFFFFF;
+            border: 1px solid rgba(229, 229, 231, 0.85);
+            box-shadow: 0 2px 10px rgba(28, 28, 30, 0.03);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
         }
-        .brand-card:hover .brand-logo-svg {
-            color: var(--brand-color, #1C1C1E);
-            transform: scale(1.03);
+        .brand-logo-img {
+            transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .brand-card:hover .brand-logo-pill {
+            border-color: rgba(184, 138, 90, 0.45);
+            box-shadow: 0 8px 20px -6px rgba(28, 28, 30, 0.08);
+        }
+        .brand-card:hover .brand-logo-img {
+            transform: scale(1.04);
         }
 
         /* 卡片平滑顯現動畫 */
@@ -265,7 +273,7 @@
             <!-- 頂部關閉與 Logo 展示區 -->
             <div class="bg-enzo-bg px-6 sm:px-10 py-8 border-b border-enzo-border flex items-start justify-between">
                 <div>
-                    <div id="modal-logo-container" class="h-10 flex items-center mb-3"></div>
+                    <div id="modal-logo-container" class="min-h-[44px] flex items-center mb-3"></div>
                     <div class="flex items-center space-x-3">
                         <h3 id="modal-brand-name" class="text-xl font-medium text-enzo-dark"></h3>
                         <span id="modal-category-badge" class="text-[11px] tracking-wider px-2.5 py-0.5 rounded-full bg-white border border-enzo-border text-enzo-slate"></span>
@@ -387,6 +395,8 @@
                 category: 'video',
                 categoryLabel: '視訊會議與協作',
                 brandColor: '#00A870',
+                logo: 'assets/brands/yealink.png',
+                logoClass: 'max-h-7 max-w-[126px]',
                 shortDesc: '會議視訊與音訊全系列、IP Phone',
                 fullDesc: '全球領先的企業通訊與協作解決方案供應商，提供通過 Microsoft Teams 與 Zoom 雙認證的一體化視訊機種、分體式會議系統與高音質 IP 話機，部署簡便且穩定可靠。',
                 products: [
@@ -408,6 +418,8 @@
                 category: 'video',
                 categoryLabel: '視訊會議與協作',
                 brandColor: '#0096D6',
+                logo: 'assets/brands/poly.svg',
+                logoClass: 'max-h-8 max-w-[122px]',
                 shortDesc: '企業級視訊會議系統、專業耳機與語音設備',
                 fullDesc: '結合 Poly 數十年專業聲學底蘊與 HP 運算實力，透過獨家 NoiseBlockAI 與 Acoustic Fence 技術，為混合辦公企業打造零干擾的高清視訊與純淨語音體驗。',
                 products: [
@@ -431,6 +443,8 @@
                 category: 'video',
                 categoryLabel: '視訊會議與協作',
                 brandColor: '#049FD9',
+                logo: 'assets/brands/cisco.svg',
+                logoClass: 'max-h-9 max-w-[116px]',
                 shortDesc: '旗艦級視訊會議端點與網路協作系統',
                 fullDesc: '企業級網路與安全協作的標竿品牌。Cisco RoomOS 視訊端點具備極致的資安防護、工業設計美學與 AI 音影像運算能力，無縫整合 Webex、Teams 與 Zoom。',
                 products: [
@@ -459,6 +473,8 @@
                 category: 'video',
                 categoryLabel: '視訊會議與協作',
                 brandColor: '#00B8FC',
+                logo: 'assets/brands/logitech.svg',
+                logoClass: 'max-h-7 max-w-[124px]',
                 shortDesc: '視訊協作設備、會議攝影機與桌面配件',
                 fullDesc: '以北歐般簡約直覺的工業設計聞名，Logitech 視訊協作生態系讓每一間會議室都能輕鬆實現一鍵入會、智慧取景與極簡佈線，完美融入現代開放式辦公空間。',
                 products: [
@@ -478,6 +494,8 @@
                 category: 'video',
                 categoryLabel: '視訊會議與協作',
                 brandColor: '#FFCE00',
+                logo: 'assets/brands/jabra.svg',
+                logoClass: 'max-h-8 max-w-[124px]',
                 shortDesc: '智慧全景視訊條、專業抗噪耳機與揚聲器',
                 fullDesc: '源自丹麥的聲學與視訊創新品牌。以獨特的 180° 零死角全景拼接攝影技術著稱，即使在極窄的空間內，也能讓每一位與會者完整清晰地入鏡。',
                 products: [
@@ -497,6 +515,8 @@
                 category: 'video',
                 categoryLabel: '視訊會議與協作',
                 brandColor: '#D9261C',
+                logo: 'assets/brands/aver.png',
+                logoClass: 'max-h-7 max-w-[122px]',
                 shortDesc: 'AI 自動追蹤攝影機、視訊會議與實物投影機',
                 fullDesc: '台灣之光、享譽全球的視訊與教育科技品牌。AVer 圓展具備極致精準的 AI 聲音追蹤與人臉偵測技術，廣泛應用於大型演講廳、遠距教學與高階企業會議室。',
                 products: [
@@ -519,6 +539,8 @@
                 category: 'audio',
                 categoryLabel: '專業音訊與通訊',
                 brandColor: '#1E5BFF',
+                logo: 'assets/brands/epos.svg',
+                logoClass: 'max-h-7 max-w-[120px]',
                 shortDesc: '高階商務耳機與會議全向麥克風',
                 fullDesc: '承襲歐洲頂級聲學實驗室血統，專注於透過「大腦音訊科技（BrainAdapt™）」減少長時間會議的聽覺疲勞，提供極致清晰、自然通透的通話品質。',
                 products: [
@@ -538,6 +560,8 @@
                 category: 'audio',
                 categoryLabel: '專業音訊與通訊',
                 brandColor: '#0066B3',
+                logo: 'assets/brands/vtech.svg',
+                logoClass: 'max-h-7 max-w-[122px]',
                 shortDesc: '商務會議電話與通訊設備',
                 fullDesc: '全球領先的商務通訊設備製造商，以高性價比、穩定耐用與清晰的無線擴展會議電話系統著稱，滿足各類型企業會議室與飯店場域的通訊需求。',
                 products: [
@@ -558,6 +582,8 @@
                 category: 'display',
                 categoryLabel: '商用顯示與投影',
                 brandColor: '#1428A0',
+                logo: 'assets/brands/samsung.svg',
+                logoClass: 'max-h-6 max-w-[132px]',
                 shortDesc: '商用顯示器、超大型 LED 牆與數位看板',
                 fullDesc: '全球商用顯示技術領導者。以極窄邊框、抗眩光塗層與纖薄機身設計，讓大型顯示器與 MicroLED 電視牆宛如牆面上的現代藝術畫作，提升企業空間質感。',
                 products: [
@@ -577,6 +603,8 @@
                 category: 'display',
                 categoryLabel: '商用顯示與投影',
                 brandColor: '#A50034',
+                logo: 'assets/brands/lg.svg',
+                logoClass: 'max-h-8 max-w-[116px]',
                 shortDesc: '商用顯示器、OLED 透明螢幕與企業顯示方案',
                 fullDesc: '以獨步全球的 OLED 顯示面板與超寬比例（21:9）商用螢幕聞名，專為 Microsoft Teams Front Row 等次世代混合會議排版量身打造，展現極致未來感。',
                 products: [
@@ -599,6 +627,8 @@
                 category: 'display',
                 categoryLabel: '商用顯示與投影',
                 brandColor: '#003399',
+                logo: 'assets/brands/epson.svg',
+                logoClass: 'max-h-7 max-w-[124px]',
                 shortDesc: '高亮度雷射工程投影機、3LCD 商務投影',
                 fullDesc: '採用獨家 3LCD 投影技術，提供極致真實的彩色亮度與細膩畫質。雷射光源具備免維護、長壽命與超短焦設計，是大型演講廳與明亮會議室的首選。',
                 products: [
@@ -618,6 +648,8 @@
                 category: 'display',
                 categoryLabel: '商用顯示與投影',
                 brandColor: '#9E1B32',
+                logo: 'assets/brands/viewsonic.svg',
+                logoClass: 'max-h-6 max-w-[136px]',
                 shortDesc: '商用/教育投影機、大型互動電子白板',
                 fullDesc: '深耕視覺科技領域，旗下 ViewBoard 互動電子白板結合 myViewBoard 雲端協作軟體，讓企業腦力激盪與團隊簡報變得直覺生動、無縫銜接。',
                 products: [
@@ -637,6 +669,8 @@
                 category: 'display',
                 categoryLabel: '商用顯示與投影',
                 brandColor: '#4F2D7F',
+                logo: 'assets/brands/benq.svg',
+                logoClass: 'max-h-7 max-w-[120px]',
                 shortDesc: '企業級互動電子白板、護眼顯示器與無線簡報系統',
                 fullDesc: '結合抗菌護眼面板技術與獨家 InstaShow 無線投影系統，免安裝軟體即可一鍵分享 4K 畫面，大幅消除會議室桌面線材，提升跨裝置協作效率。',
                 products: [
@@ -674,8 +708,16 @@
 
                 card.innerHTML = `
                     <!-- Logo 展示區 -->
-                    <div class="px-6 pt-10 pb-8 bg-enzo-bg/50 border-b border-enzo-border/50 flex items-center justify-center min-h-[124px] group-hover:bg-white transition-colors duration-300">
-                        ${brand.svg}
+                    <div class="px-6 py-7 bg-enzo-bg/50 border-b border-enzo-border/50 flex items-center justify-center min-h-[116px] group-hover:bg-white transition-colors duration-300">
+                        <div class="brand-logo-pill inline-flex items-center justify-center w-40 h-14 px-4 py-2.5 rounded-xl">
+                            <img
+                                src="${brand.logo}"
+                                alt="${brand.name} 官方 Logo"
+                                loading="lazy"
+                                onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','<span class=&quot;text-sm font-semibold text-enzo-dark&quot;>${brand.name}</span>')"
+                                class="brand-logo-img ${brand.logoClass || 'max-h-8 max-w-[128px]'} w-auto h-auto object-contain"
+                            />
+                        </div>
                     </div>
 
                     <!-- 文字簡介區 -->
@@ -736,11 +778,15 @@
             if (!brand) return;
 
             const logoContainer = document.getElementById('modal-logo-container');
-            logoContainer.innerHTML = brand.svg;
-            const svgEl = logoContainer.querySelector('svg');
-            if (svgEl) {
-                svgEl.style.color = brand.brandColor;
-            }
+            logoContainer.innerHTML = `
+                <div class="brand-logo-pill inline-flex items-center justify-center h-11 px-4 py-2 rounded-xl">
+                    <img
+                        src="${brand.logo}"
+                        alt="${brand.name} 官方 Logo"
+                        class="brand-logo-img max-h-7 max-w-[128px] w-auto h-auto object-contain"
+                    />
+                </div>
+            `;
 
             document.getElementById('modal-brand-name').textContent = brand.name;
             document.getElementById('modal-category-badge').textContent = brand.categoryLabel;

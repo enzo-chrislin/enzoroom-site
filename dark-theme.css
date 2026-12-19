@@ -310,6 +310,17 @@ html[data-theme="dark"] div.bg-matte-charcoal.text-white {
 }
 
 /* Brand & Client Logos on Dark Mode */
+html[data-theme="dark"] .brand-logo-pill {
+  background-color: #F2F2EE !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28) !important;
+}
+
+html[data-theme="dark"] .brand-card:hover .brand-logo-pill {
+  background-color: #FFFFFF !important;
+  border-color: var(--dark-accent) !important;
+}
+
 html[data-theme="dark"] .brand-logo-svg {
   color: #E8E8EE !important;
 }
@@ -370,6 +381,6 @@ html[data-theme="dark"] footer.bg-enzo-dark {
 }
 
 /* Subtle Glare Reduction on Large Photos in Night Mode */
-html[data-theme="dark"] main img:not([alt*="QR Code"]):not(.client-logo-card img) {
+html[data-theme="dark"] main img:not([alt*="QR Code"]):not(.client-logo-card img):not(.brand-logo-img) {
   filter: brightness(0.93) contrast(1.03);
 }
