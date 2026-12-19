@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>月份工作電子白板 — 每日工作事項看板</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #F6F6F4;
+      --card: #FFFFFF;
+      --border: #E2E2E6;
+      --foreground: #1C1C1E;
+      --muted-foreground: #6E6E73;
+      --placeholder: #9A9AA0;
+      --primary: #1C1C1E;
+      --primary-foreground: #FFFFFF;
+      --secondary: #EFEFED;
+      --chart-1: #2563EB;
+      --chart-2: #0D9488;
+      --chart-3: #D97706;
+      --chart-4: #7C3AED;
+      --success: #16A34A;
+      --warning: #D97706;
+      --error: #DC2626;
+    }
+    html[data-theme="dark"] {
+      --background: #121214;
+      --card: #1C1C1F;
+      --border: #2E2E33;
+      --foreground: #F4F4F5;
+      --muted-foreground: #A1A1AA;
+      --placeholder: #71717A;
+      --primary: #E4B27D;
+      --primary-foreground: #141416;
+      --secondary: #27272B;
+      --chart-1: #60A5FA;
+      --chart-2: #2DD4BF;
+      --chart-3: #FBBF24;
+      --chart-4: #A78BFA;
+      --success: #4ADE80;
+      --warning: #FBBF24;
+      --error: #F87171;
+    }
+    body {
+      font-family: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+    }
+    .whiteboard-grid-bg {
+      background-image: radial-gradient(color-mix(in srgb, var(--border) 70%, transparent) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .day-cell {
+      transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+    }
+    .day-cell.drag-over {
+      border-color: var(--primary) !important;
+      background-color: color-mix(in srgb, var(--primary) 10%, var(--card)) !important;
+      box-shadow: inset 0 0 0 1.5px var(--primary);
+    }
+    .task-pill {
+      transition: transform 120ms ease, opacity 120ms ease;
+    }
+    .task-pill:active {
+      transform: scale(0.98);
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; color: #111111 !important; }
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem('work_whiteboard_theme');
+        if (saved === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="antialiased m-0 p-0 min-h-screen">
+  <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
+
+    <!-- Top Whiteboard Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="17" rx="2.5"></rect>
+              <path d="M16 2v4M8 2v4M3 10h18"></path>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-lg font-semibold tracking-tight truncate">月份工作電子白板</h1>
+            <p class="text-xs text-[var(--muted-foreground)] truncate">點擊任一日期新增事項，可拖曳卡片直接改期，資料自動儲存於本機瀏覽器</p>
+          </div>
+        </div>
+
+        <!-- Month Switcher & Theme Toggle -->
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <button id="btn-prev" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-medium cursor-pointer" title="上個月">&lsaquo; 上月</button>
+          <div id="month-label" class="min-w-[116px] text-center text-sm sm:text-base font-semibold tabular-nums px-2"></div>
+          <button id="btn-next" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-medium cursor-pointer" title="下個月">下月 &rsaquo;</button>
+          <button id="btn-today" type="button" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium cursor-pointer hover:opacity-90">今天</button>
+          <button id="btn-theme" type="button" class="no-print px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-medium cursor-pointer" title="切換淺色／深色主題">深色</button>
+        </div>
+      </div>
+
+      <!-- Stats & Controls Row -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--border)] no-print">
+        <div class="flex flex-wrap items-center gap-3 text-xs">
+          <div class="flex items-center gap-2">
+            <span class="text-[var(--muted-foreground)]">本月進度</span>
+            <div class="w-24 sm:w-32 h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
+              <div id="progress-bar" class="h-full rounded-full transition-all duration-300" style="width:0%; background-color: var(--success);"></div>
+            </div>
+            <span id="stats-text" class="font-medium tabular-nums">0 / 0 完成</span>
+          </div>
+          <div class="flex items-center gap-1 rounded-lg border border-[var(--border)] p-0.5 bg-[var(--background)]">
+            <button type="button" data-view="grid" class="view-btn px-2.5 py-1 rounded-md text-xs font-medium cursor-pointer">月曆白板</button>
+            <button type="button" data-view="list" class="view-btn px-2.5 py-1 rounded-md text-xs font-medium cursor-pointer">每日清單</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <div class="relative flex-1 sm:flex-initial sm:w-48">
+            <input id="search-input" type="text" placeholder="搜尋工作事項..." class="w-full pl-3 pr-7 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+            <button id="clear-search" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">&times;</button>
+          </div>
+          <select id="filter-category" class="px-2.5 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer">
+            <option value="all">全部分類</option>
+            <option value="meeting">客戶會議</option>
+            <option value="project">專案推進</option>
+            <option value="onsite">現場勘查／安裝</option>
+            <option value="admin">行政／報價</option>
+            <option value="urgent">緊急優先</option>
+          </select>
+          <select id="filter-status" class="px-2.5 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer">
+            <option value="all">全部狀態</option>
+            <option value="todo">未完成</option>
+            <option value="done">已完成</option>
+          </select>
+          <button id="btn-export" type="button" class="px-2.5 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] cursor-pointer">匯出備份</button>
+          <label class="px-2.5 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] cursor-pointer">
+            匯入
+            <input id="input-import" type="file" accept="application/json" class="hidden" />
+          </label>
+          <button id="btn-print" type="button" class="hidden sm:inline-flex px-2.5 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] cursor-pointer">列印</button>
+        </div>
+      </div>
+
+      <!-- Category Legend -->
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[var(--muted-foreground)]">
+        <span class="font-medium text-[var(--foreground)]">色標說明：</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--chart-1);"></span>客戶會議</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--chart-2);"></span>專案推進</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--chart-3);"></span>現場勘查／安裝</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--chart-4);"></span>行政／報價</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--error);"></span>緊急優先</span>
+      </div>
+    </header>
+
+    <!-- Monthly Pinned Memo Strip -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-sm">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full" style="background: var(--warning);"></span>
+          <h2 class="text-xs font-semibold tracking-wide">本月重點目標與自由便條（自動依月份分開儲存）</h2>
+        </div>
+        <span id="memo-saved-badge" class="text-xs text-[var(--muted-foreground)]"></span>
+      </div>
+      <textarea id="monthly-memo" rows="2" placeholder="在這裡隨手記錄本月的重點目標、追蹤清單或待提醒事項..." class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)] resize-y"></textarea>
+    </section>
+
+    <!-- Main Whiteboard Calendar Grid -->
+    <section id="grid-container" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 sm:p-4 whiteboard-grid-bg overflow-x-auto shadow-sm">
+      <div class="min-w-[680px]">
+        <div class="grid grid-cols-7 gap-2 mb-2 text-center text-xs font-semibold text-[var(--muted-foreground)]">
+          <div class="py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">週一 Mon</div>
+          <div class="py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">週二 Tue</div>
+          <div class="py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">週三 Wed</div>
+          <div class="py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">週四 Thu</div>
+          <div class="py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">週五 Fri</div>
+          <div class="py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]" style="color: var(--chart-1);">週六 Sat</div>
+          <div class="py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]" style="color: var(--error);">週日 Sun</div>
+        </div>
+        <div id="calendar-grid" class="grid grid-cols-7 gap-2"></div>
+      </div>
+    </section>
+
+    <!-- List View -->
+    <section id="list-container" class="hidden space-y-2.5"></section>
+
+  </div>
+
+  <!-- Day Detail Modal -->
+  <div id="day-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6" style="background: rgba(0,0,0,0.45);">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-[var(--border)] flex items-center justify-between gap-3">
+        <div>
+          <p class="text-xs text-[var(--muted-foreground)]">每日工作白板</p>
+          <h3 id="modal-date-title" class="text-base font-semibold"></h3>
+        </div>
+        <button id="modal-close" type="button" class="w-8 h-8 rounded-lg border border-[var(--border)] flex items-center justify-center text-sm hover:bg-[var(--secondary)] cursor-pointer">&times;</button>
+      </div>
+
+      <form id="task-form" class="p-5 border-b border-[var(--border)] space-y-3 bg-[var(--background)]">
+        <input id="editing-task-id" type="hidden" value="" />
+        <div class="space-y-1.5">
+          <label for="task-title" class="block text-xs font-medium">工作事項內容</label>
+          <input id="task-title" type="text" required placeholder="例如：10:00 客戶會議室場勘、提交報價單..." class="w-full px-3 py-2 text-sm rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="space-y-1">
+            <label for="task-time" class="block text-xs text-[var(--muted-foreground)]">時間（選填）</label>
+            <input id="task-time" type="time" class="w-full px-3 py-1.5 text-xs rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]" />
+          </div>
+          <div class="space-y-1">
+            <label for="task-category" class="block text-xs text-[var(--muted-foreground)]">分類色標</label>
+            <select id="task-category" class="w-full px-3 py-1.5 text-xs rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">
+              <option value="meeting">客戶會議</option>
+              <option value="project">專案推進</option>
+              <option value="onsite">現場勘查／安裝</option>
+              <option value="admin">行政／報價</option>
+              <option value="urgent">緊急優先</option>
+            </select>
+          </div>
+        </div>
+        <div class="space-y-1">
+          <label for="task-note" class="block text-xs text-[var(--muted-foreground)]">補充備註（選填）</label>
+          <textarea id="task-note" rows="2" placeholder="聯絡人、地點、交辦細節..." class="w-full px-3 py-1.5 text-xs rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]"></textarea>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button id="btn-cancel-edit" type="button" class="hidden px-3 py-1.5 text-xs rounded-lg border border-[var(--border)] hover:bg-[var(--secondary)] cursor-pointer">取消編輯</button>
+          <button id="btn-submit-task" type="submit" class="px-4 py-2 text-xs font-medium rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">+ 新增工作事項</button>
+        </div>
+      </form>
+
+      <div class="p-5 overflow-y-auto space-y-2.5 flex-1">
+        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+          <span>當日事項清單</span>
+          <span id="modal-day-count" class="tabular-nums"></span>
+        </div>
+        <div id="modal-task-list" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'enzoroom_monthly_whiteboard_v1';
+      const CATEGORIES = {
+        meeting: { label: '客戶會議', color: 'var(--chart-1)' },
+        project: { label: '專案推進', color: 'var(--chart-2)' },
+        onsite:  { label: '現場勘查／安裝', color: 'var(--chart-3)' },
+        admin:   { label: '行政／報價', color: 'var(--chart-4)' },
+        urgent:  { label: '緊急優先', color: 'var(--error)' }
+      };
+      const WEEKDAYS_ZH = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
+
+      const today = new Date();
+      let currentYear = today.getFullYear();
+      let currentMonth = today.getMonth();
+      let currentView = window.innerWidth < 640 ? 'list' : 'grid';
+      let selectedDateKey = null;
+      let draggedTask = null;
+
+      function pad(n) { return String(n).padStart(2, '0'); }
+      function dateKey(y, m, d) { return `${y}-${pad(m + 1)}-${pad(d)}`; }
+      function monthKey(y, m) { return `${y}-${pad(m + 1)}`; }
+      const todayKey = dateKey(today.getFullYear(), today.getMonth(), today.getDate());
+
+      // Theme Toggle
+      const themeBtn = document.getElementById('btn-theme');
+      function syncThemeLabel() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        themeBtn.textContent = isDark ? '淺色' : '深色';
+      }
+      themeBtn.addEventListener('click', () => {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          document.documentElement.removeAttribute('data-theme');
+          try { localStorage.setItem('work_whiteboard_theme', 'light'); } catch (e) {}
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          try { localStorage.setItem('work_whiteboard_theme', 'dark'); } catch (e) {}
+        }
+        syncThemeLabel();
+      });
+      syncThemeLabel();
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            return { tasks: parsed.tasks || {}, memos: parsed.memos || {} };
+          }
+        } catch (e) {}
+        return { tasks: {}, memos: {} };
+      }
+
+      let state = loadState();
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, c => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[c]));
+      }
+
+      function getFilteredTasks(dKey) {
+        const list = (state.tasks[dKey] || []).slice().sort((a, b) => {
+          if (a.done !== b.done) return a.done ? 1 : -1;
+          return (a.time || '99:99').localeCompare(b.time || '99:99');
+        });
+        const q = document.getElementById('search-input').value.trim().toLowerCase();
+        const cat = document.getElementById('filter-category').value;
+        const st = document.getElementById('filter-status').value;
+        return list.filter(t => {
+          if (cat !== 'all' && t.category !== cat) return false;
+          if (st === 'todo' && t.done) return false;
+          if (st === 'done' && !t.done) return false;
+          if (q && !(t.title.toLowerCase().includes(q) || (t.note || '').toLowerCase().includes(q))) return false;
+          return true;
+        });
+      }
+
+      function updateViewButtons() {
+        document.querySelectorAll('.view-btn').forEach(btn => {
+          const active = btn.dataset.view === currentView;
+          btn.style.backgroundColor = active ? 'var(--primary)' : 'transparent';
+          btn.style.color = active ? 'var(--primary-foreground)' : 'var(--muted-foreground)';
+        });
+        document.getElementById('grid-container').classList.toggle('hidden', currentView !== 'grid');
+        document.getElementById('list-container').classList.toggle('hidden', currentView !== 'list');
+      }
+
+      function render() {
+        document.getElementById('month-label').textContent = `${currentYear} 年 ${currentMonth + 1} 月`;
+        const mKey = monthKey(currentYear, currentMonth);
+        document.getElementById('monthly-memo').value = state.memos[mKey] || '';
+
+        const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+        let totalMonthTasks = 0;
+        let doneMonthTasks = 0;
+        for (let d = 1; d <= daysInMonth; d++) {
+          const arr = state.tasks[dateKey(currentYear, currentMonth, d)] || [];
+          totalMonthTasks += arr.length;
+          doneMonthTasks += arr.filter(t => t.done).length;
+        }
+        const pct = totalMonthTasks ? Math.round((doneMonthTasks / totalMonthTasks) * 100) : 0;
+        document.getElementById('progress-bar').style.width = `${pct}%`;
+        document.getElementById('stats-text').textContent = `${doneMonthTasks} / ${totalMonthTasks} 完成 (${pct}%)`;
+
+        renderGrid(daysInMonth);
+        renderList(daysInMonth);
+        updateViewButtons();
+        if (selectedDateKey) renderModalList();
+      }
+
+      function renderGrid(daysInMonth) {
+        const grid = document.getElementById('calendar-grid');
+        grid.innerHTML = '';
+        const firstDayJs = new Date(currentYear, currentMonth, 1).getDay();
+        const leadingBlanks = (firstDayJs + 6) % 7;
+
+        for (let i = 0; i < leadingBlanks; i++) {
+          const blank = document.createElement('div');
+          blank.className = 'min-h-[122px] rounded-xl border border-dashed border-[var(--border)] opacity-35';
+          grid.appendChild(blank);
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dKey = dateKey(currentYear, currentMonth, d);
+          const isToday = dKey === todayKey;
+          const tasks = getFilteredTasks(dKey);
+          const allCount = (state.tasks[dKey] || []).length;
+          const jsDay = new Date(currentYear, currentMonth, d).getDay();
+          const isWeekend = jsDay === 0 || jsDay === 6;
+
+          const cell = document.createElement('div');
+          cell.className = 'day-cell min-h-[126px] rounded-xl border p-2 flex flex-col gap-1.5 bg-[var(--background)] cursor-pointer hover:border-[var(--primary)]';
+          cell.style.borderColor = isToday ? 'var(--primary)' : 'var(--border)';
+          if (isToday) cell.style.boxShadow = 'inset 0 0 0 1px var(--primary)';
+          cell.dataset.date = dKey;
+
+          cell.addEventListener('dragover', e => { e.preventDefault(); cell.classList.add('drag-over'); });
+          cell.addEventListener('dragleave', () => cell.classList.remove('drag-over'));
+          cell.addEventListener('drop', e => {
+            e.preventDefault();
+            cell.classList.remove('drag-over');
+            if (!draggedTask || draggedTask.fromDate === dKey) return;
+            moveTask(draggedTask.fromDate, dKey, draggedTask.id);
+            draggedTask = null;
+          });
+
+          const header = document.createElement('div');
+          header.className = 'flex items-center justify-between gap-1';
+          const numBadge = document.createElement('span');
+          numBadge.className = 'inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-semibold tabular-nums';
+          if (isToday) {
+            numBadge.style.backgroundColor = 'var(--primary)';
+            numBadge.style.color = 'var(--primary-foreground)';
+          } else if (isWeekend) {
+            numBadge.style.color = jsDay === 0 ? 'var(--error)' : 'var(--chart-1)';
+          }
+          numBadge.textContent = d;
+
+          const addBtn = document.createElement('button');
+          addBtn.type = 'button';
+          addBtn.className = 'no-print w-5 h-5 rounded-md text-xs text-[var(--muted-foreground)] hover:bg-[var(--secondary)] hover:text-[var(--foreground)] flex items-center justify-center cursor-pointer';
+          addBtn.title = '新增事項';
+          addBtn.textContent = '+';
+          addBtn.addEventListener('click', e => { e.stopPropagation(); openDayModal(dKey, true); });
+
+          header.appendChild(numBadge);
+          if (allCount > 0) {
+            const countWrap = document.createElement('div');
+            countWrap.className = 'flex items-center gap-1';
+            const badge = document.createElement('span');
+            badge.className = 'text-xs text-[var(--muted-foreground)] tabular-nums';
+            badge.textContent = `${allCount}`;
+            countWrap.appendChild(badge);
+            countWrap.appendChild(addBtn);
+            header.appendChild(countWrap);
+          } else {
+            header.appendChild(addBtn);
+          }
+          cell.appendChild(header);
+
+          const listEl = document.createElement('div');
+          listEl.className = 'space-y-1 flex-1';
+          const maxVisible = 3;
+          tasks.slice(0, maxVisible).forEach(t => {
+            const cat = CATEGORIES[t.category] || CATEGORIES.project;
+            const pill = document.createElement('div');
+            pill.draggable = true;
+            pill.className = 'task-pill group flex items-center gap-1.5 px-1.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs cursor-grab';
+            pill.style.borderLeftWidth = '3px';
+            pill.style.borderLeftColor = cat.color;
+            if (t.done) pill.style.opacity = '0.55';
+
+            pill.addEventListener('dragstart', e => { draggedTask = { fromDate: dKey, id: t.id }; e.dataTransfer.effectAllowed = 'move'; });
+            pill.addEventListener('click', e => { e.stopPropagation(); openDayModal(dKey, false); });
+
+            const chk = document.createElement('input');
+            chk.type = 'checkbox';
+            chk.checked = !!t.done;
+            chk.className = 'cursor-pointer shrink-0';
+            chk.addEventListener('click', e => { e.stopPropagation(); toggleTask(dKey, t.id); });
+
+            const txt = document.createElement('span');
+            txt.className = 'truncate flex-1' + (t.done ? ' line-through text-[var(--muted-foreground)]' : '');
+            txt.textContent = (t.time ? t.time + ' ' : '') + t.title;
+            txt.title = txt.textContent + (t.note ? '\n' + t.note : '');
+
+            pill.appendChild(chk);
+            pill.appendChild(txt);
+            listEl.appendChild(pill);
+          });
+
+          if (tasks.length > maxVisible) {
+            const more = document.createElement('div');
+            more.className = 'text-xs text-[var(--muted-foreground)] pl-1 font-medium';
+            more.textContent = `+ 還有 ${tasks.length - maxVisible} 項`;
+            listEl.appendChild(more);
+          }
+
+          cell.appendChild(listEl);
+          cell.addEventListener('click', () => openDayModal(dKey, false));
+          grid.appendChild(cell);
+        }
+      }
+
+      function renderList(daysInMonth) {
+        const container = document.getElementById('list-container');
+        container.innerHTML = '';
+        const hasFilter = document.getElementById('search-input').value.trim() !== '' ||
+                          document.getElementById('filter-category').value !== 'all' ||
+                          document.getElementById('filter-status').value !== 'all';
+
+        let shownDays = 0;
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dKey = dateKey(currentYear, currentMonth, d);
+          const tasks = getFilteredTasks(dKey);
+          const isToday = dKey === todayKey;
+          if (hasFilter && tasks.length === 0) continue;
+          shownDays++;
+
+          const jsDay = new Date(currentYear, currentMonth, d).getDay();
+          const card = document.createElement('div');
+          card.className = 'bg-[var(--card)] border rounded-2xl p-3.5 space-y-2.5';
+          card.style.borderColor = isToday ? 'var(--primary)' : 'var(--border)';
+
+          const top = document.createElement('div');
+          top.className = 'flex items-center justify-between gap-2';
+          top.innerHTML = `
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-semibold tabular-nums">${currentMonth + 1}/${d} (${WEEKDAYS_ZH[jsDay]})</span>
+              ${isToday ? '<span class="px-2 py-0.5 rounded-full text-xs font-medium" style="background:var(--primary);color:var(--primary-foreground);">今天</span>' : ''}
+            </div>
+            <button type="button" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-medium cursor-pointer">+ 新增</button>
+          `;
+          top.querySelector('button').addEventListener('click', () => openDayModal(dKey, true));
+          card.appendChild(top);
+
+          if (tasks.length === 0) {
+            const empty = document.createElement('p');
+            empty.className = 'text-xs text-[var(--muted-foreground)]';
+            empty.textContent = '尚無排程事項';
+            card.appendChild(empty);
+          } else {
+            const list = document.createElement('div');
+            list.className = 'space-y-1.5';
+            tasks.forEach(t => {
+              const cat = CATEGORIES[t.category] || CATEGORIES.project;
+              const row = document.createElement('div');
+              row.className = 'flex items-start justify-between gap-2 p-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)]';
+              row.style.borderLeftWidth = '3px';
+              row.style.borderLeftColor = cat.color;
+              row.innerHTML = `
+                <div class="flex items-start gap-2.5 min-w-0 flex-1">
+                  <input type="checkbox" ${t.done ? 'checked' : ''} class="mt-0.5 cursor-pointer shrink-0" />
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      ${t.time ? `<span class="text-xs font-mono text-[var(--muted-foreground)]">${escapeHtml(t.time)}</span>` : ''}
+                      <span class="text-xs sm:text-sm font-medium ${t.done ? 'line-through text-[var(--muted-foreground)]' : ''}">${escapeHtml(t.title)}</span>
+                      <span class="px-1.5 py-0.5 rounded text-xs" style="background: color-mix(in srgb, ${cat.color} 15%, transparent); color: ${cat.color};">${cat.label}</span>
+                    </div>
+                    ${t.note ? `<p class="text-xs text-[var(--muted-foreground)] mt-1 whitespace-pre-wrap">${escapeHtml(t.note)}</p>` : ''}
+                  </div>
+                </div>
+                <button type="button" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] px-1.5 py-0.5 cursor-pointer shrink-0">管理</button>
+              `;
+              row.querySelector('input').addEventListener('change', () => toggleTask(dKey, t.id));
+              row.querySelector('button').addEventListener('click', () => openDayModal(dKey, false));
+              list.appendChild(row);
+            });
+            card.appendChild(list);
+          }
+          container.appendChild(card);
+        }
+
+        if (shownDays === 0) {
+          container.innerHTML = '<div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-8 text-center text-sm text-[var(--muted-foreground)]">本月沒有符合目前篩選條件的工作事項。</div>';
+        }
+      }
+
+      function openDayModal(dKey, focusInput) {
+        selectedDateKey = dKey;
+        const [y, m, d] = dKey.split('-').map(Number);
+        const jsDay = new Date(y, m - 1, d).getDay();
+        document.getElementById('modal-date-title').textContent = `${y} 年 ${m} 月 ${d} 日（${WEEKDAYS_ZH[jsDay]}）`;
+        resetForm();
+        renderModalList();
+        document.getElementById('day-modal').classList.remove('hidden');
+        if (focusInput) setTimeout(() => document.getElementById('task-title').focus(), 40);
+      }
+
+      function closeDayModal() {
+        selectedDateKey = null;
+        document.getElementById('day-modal').classList.add('hidden');
+        resetForm();
+      }
+
+      function resetForm() {
+        document.getElementById('editing-task-id').value = '';
+        document.getElementById('task-title').value = '';
+        document.getElementById('task-time').value = '';
+        document.getElementById('task-category').value = 'project';
+        document.getElementById('task-note').value = '';
+        document.getElementById('btn-submit-task').textContent = '+ 新增工作事項';
+        document.getElementById('btn-cancel-edit').classList.add('hidden');
+      }
+
+      function renderModalList() {
+        const listEl = document.getElementById('modal-task-list');
+        const arr = (state.tasks[selectedDateKey] || []).slice().sort((a, b) => {
+          if (a.done !== b.done) return a.done ? 1 : -1;
+          return (a.time || '99:99').localeCompare(b.time || '99:99');
+        });
+        document.getElementById('modal-day-count').textContent = `共 ${arr.length} 項`;
+        listEl.innerHTML = '';
+
+        if (arr.length === 0) {
+          listEl.innerHTML = '<p class="text-xs text-[var(--muted-foreground)] text-center py-6 border border-dashed border-[var(--border)] rounded-xl">這一天目前還沒有記錄，請從上方新增工作事項。</p>';
+          return;
+        }
+
+        arr.forEach(t => {
+          const cat = CATEGORIES[t.category] || CATEGORIES.project;
+          const item = document.createElement('div');
+          item.className = 'p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] flex items-start justify-between gap-3';
+          item.style.borderLeftWidth = '3.5px';
+          item.style.borderLeftColor = cat.color;
+          item.innerHTML = `
+            <div class="flex items-start gap-2.5 min-w-0 flex-1">
+              <input type="checkbox" ${t.done ? 'checked' : ''} class="mt-1 cursor-pointer shrink-0" />
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${t.time ? `<span class="text-xs font-mono px-1.5 py-0.5 rounded bg-[var(--secondary)]">${escapeHtml(t.time)}</span>` : ''}
+                  <span class="text-sm font-medium ${t.done ? 'line-through text-[var(--muted-foreground)]' : ''}">${escapeHtml(t.title)}</span>
+                  <span class="text-xs px-1.5 py-0.5 rounded" style="background: color-mix(in srgb, ${cat.color} 15%, transparent); color: ${cat.color};">${cat.label}</span>
+                </div>
+                ${t.note ? `<p class="text-xs text-[var(--muted-foreground)] mt-1 whitespace-pre-wrap">${escapeHtml(t.note)}</p>` : ''}
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" class="btn-edit px-2 py-1 text-xs rounded-lg border border-[var(--border)] hover:bg-[var(--secondary)] cursor-pointer">編輯</button>
+              <button type="button" class="btn-del px-2 py-1 text-xs rounded-lg border border-[var(--border)] hover:bg-[var(--secondary)] cursor-pointer" style="color:var(--error);">刪除</button>
+            </div>
+          `;
+          item.querySelector('input').addEventListener('change', () => toggleTask(selectedDateKey, t.id));
+          item.querySelector('.btn-edit').addEventListener('click', () => {
+            document.getElementById('editing-task-id').value = t.id;
+            document.getElementById('task-title').value = t.title;
+            document.getElementById('task-time').value = t.time || '';
+            document.getElementById('task-category').value = t.category || 'project';
+            document.getElementById('task-note').value = t.note || '';
+            document.getElementById('btn-submit-task').textContent = '儲存修改';
+            document.getElementById('btn-cancel-edit').classList.remove('hidden');
+            document.getElementById('task-title').focus();
+          });
+          item.querySelector('.btn-del').addEventListener('click', () => deleteTask(selectedDateKey, t.id));
+          listEl.appendChild(item);
+        });
+      }
+
+      function toggleTask(dKey, id) {
+        const arr = state.tasks[dKey] || [];
+        const t = arr.find(x => x.id === id);
+        if (t) { t.done = !t.done; saveState(); render(); }
+      }
+
+      function deleteTask(dKey, id) {
+        state.tasks[dKey] = (state.tasks[dKey] || []).filter(x => x.id !== id);
+        if (state.tasks[dKey].length === 0) delete state.tasks[dKey];
+        saveState();
+        render();
+      }
+
+      function moveTask(fromDate, toDate, id) {
+        const fromArr = state.tasks[fromDate] || [];
+        const idx = fromArr.findIndex(x => x.id === id);
+        if (idx === -1) return;
+        const [task] = fromArr.splice(idx, 1);
+        if (fromArr.length === 0) delete state.tasks[fromDate];
+        if (!state.tasks[toDate]) state.tasks[toDate] = [];
+        state.tasks[toDate].push(task);
+        saveState();
+        render();
+      }
+
+      document.getElementById('task-form').addEventListener('submit', e => {
+        e.preventDefault();
+        if (!selectedDateKey) return;
+        const title = document.getElementById('task-title').value.trim();
+        if (!title) return;
+        const time = document.getElementById('task-time').value;
+        const category = document.getElementById('task-category').value;
+        const note = document.getElementById('task-note').value.trim();
+        const editId = document.getElementById('editing-task-id').value;
+
+        if (!state.tasks[selectedDateKey]) state.tasks[selectedDateKey] = [];
+        if (editId) {
+          const target = state.tasks[selectedDateKey].find(x => x.id === editId);
+          if (target) { target.title = title; target.time = time; target.category = category; target.note = note; }
+        } else {
+          state.tasks[selectedDateKey].push({
+            id: 't_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+            title, time, category, note, done: false
+          });
+        }
+        saveState();
+        resetForm();
+        render();
+      });
+
+      document.getElementById('btn-cancel-edit').addEventListener('click', resetForm);
+      document.getElementById('modal-close').addEventListener('click', closeDayModal);
+      document.getElementById('day-modal').addEventListener('click', e => { if (e.target.id === 'day-modal') closeDayModal(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && selectedDateKey) closeDayModal(); });
+
+      document.getElementById('btn-prev').addEventListener('click', () => {
+        currentMonth--; if (currentMonth < 0) { currentMonth = 11; currentYear--; } render();
+      });
+      document.getElementById('btn-next').addEventListener('click', () => {
+        currentMonth++; if (currentMonth > 11) { currentMonth = 0; currentYear++; } render();
+      });
+      document.getElementById('btn-today').addEventListener('click', () => {
+        currentYear = today.getFullYear(); currentMonth = today.getMonth(); render();
+      });
+
+      document.querySelectorAll('.view-btn').forEach(btn => {
+        btn.addEventListener('click', () => { currentView = btn.dataset.view; updateViewButtons(); });
+      });
+
+      const searchInput = document.getElementById('search-input');
+      const clearSearch = document.getElementById('clear-search');
+      searchInput.addEventListener('input', () => { clearSearch.classList.toggle('hidden', !searchInput.value); render(); });
+      clearSearch.addEventListener('click', () => { searchInput.value = ''; clearSearch.classList.add('hidden'); render(); });
+      document.getElementById('filter-category').addEventListener('change', render);
+      document.getElementById('filter-status').addEventListener('change', render);
+
+      let memoTimer = null;
+      document.getElementById('monthly-memo').addEventListener('input', e => {
+        const mKey = monthKey(currentYear, currentMonth);
+        state.memos[mKey] = e.target.value;
+        document.getElementById('memo-saved-badge').textContent = '儲存中...';
+        clearTimeout(memoTimer);
+        memoTimer = setTimeout(() => {
+          saveState();
+          document.getElementById('memo-saved-badge').textContent = '已自動儲存';
+        }, 350);
+      });
+
+      document.getElementById('btn-export').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `work-whiteboard-${monthKey(currentYear, currentMonth)}.json`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
+      document.getElementById('input-import').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const imported = JSON.parse(reader.result);
+            if (imported && typeof imported === 'object') {
+              state = { tasks: imported.tasks || {}, memos: imported.memos || {} };
+              saveState();
+              render();
+            }
+          } catch (err) {
+            alert('匯入失敗：檔案格式不是有效的 JSON 備份檔。');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+      document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+      render();
+    })();
+  </script>
+</body>
+</html>
