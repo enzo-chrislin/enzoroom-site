@@ -783,6 +783,19 @@
 
                 card.innerHTML = `
                     <!-- Logo 展示區 -->
+                    ${brand.hubLink ? `
+                    <a href="${brand.hubLink.url}" title="前往 ${brand.name} 品牌專館" aria-label="前往 ${brand.name} 品牌專館" class="px-6 py-7 bg-enzo-bg/50 border-b border-enzo-border/50 flex items-center justify-center min-h-[116px] group-hover:bg-white transition-colors duration-300 cursor-pointer">
+                        <div class="brand-logo-pill inline-flex items-center justify-center w-40 h-14 px-4 py-2.5 rounded-xl">
+                            <img
+                                src="${brand.logo}"
+                                alt="${brand.name} 官方 Logo"
+                                loading="lazy"
+                                onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','<span class=&quot;text-sm font-semibold text-enzo-dark&quot;>${brand.name}</span>')"
+                                class="brand-logo-img ${brand.logoClass || 'max-h-8 max-w-[128px]'} w-auto h-auto object-contain"
+                            />
+                        </div>
+                    </a>
+                    ` : `
                     <div class="px-6 py-7 bg-enzo-bg/50 border-b border-enzo-border/50 flex items-center justify-center min-h-[116px] group-hover:bg-white transition-colors duration-300">
                         <div class="brand-logo-pill inline-flex items-center justify-center w-40 h-14 px-4 py-2.5 rounded-xl">
                             <img
@@ -794,6 +807,7 @@
                             />
                         </div>
                     </div>
+                    `}
 
                     <!-- 文字簡介區 -->
                     <div class="p-6 flex-grow flex flex-col justify-between">
@@ -804,7 +818,9 @@
                                 </span>
                                 <span class="w-1.5 h-1.5 rounded-full bg-enzo-border group-hover:bg-enzo-amber transition-colors"></span>
                             </div>
-                            <h3 class="text-[18px] font-medium text-enzo-dark mb-2 tracking-tight">${brand.name}</h3>
+                            <h3 class="text-[18px] font-medium text-enzo-dark mb-2 tracking-tight">
+                                ${brand.hubLink ? `<a href="${brand.hubLink.url}" class="hover:text-enzo-amber transition-colors">${brand.name}</a>` : brand.name}
+                            </h3>
                             <p class="text-[13.5px] text-enzo-slate font-light leading-[1.7] ${brand.hubLink ? 'mb-4' : 'mb-6'}">
                                 ${brand.shortDesc}
                             </p>
@@ -862,7 +878,7 @@
             if (!brand) return;
 
             const logoContainer = document.getElementById('modal-logo-container');
-            logoContainer.innerHTML = `
+            const modalLogoPill = `
                 <div class="brand-logo-pill inline-flex items-center justify-center h-11 px-4 py-2 rounded-xl">
                     <img
                         src="${brand.logo}"
@@ -871,6 +887,9 @@
                     />
                 </div>
             `;
+            logoContainer.innerHTML = brand.hubLink
+                ? `<a href="${brand.hubLink.url}" title="前往 ${brand.name} 品牌專館" class="inline-block hover:opacity-90 transition-opacity">${modalLogoPill}</a>`
+                : modalLogoPill;
 
             document.getElementById('modal-brand-name').textContent = brand.name;
             document.getElementById('modal-category-badge').textContent = brand.categoryLabel;
