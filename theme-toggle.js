@@ -51,13 +51,13 @@
     const isDark = theme === 'dark';
     document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
       const isCompact = btn.getAttribute('data-theme-toggle') === 'mobile';
-      btn.setAttribute('aria-label', isDark ? '切換為白天模式' : '切換為夜晚模式');
-      btn.setAttribute('title', isDark ? '切換為白天模式' : '切換為夜晚模式');
+      btn.setAttribute('aria-label', isDark ? '切換為白天模式' : '切換為護眼模式');
+      btn.setAttribute('title', isDark ? '切換為白天模式' : '切換為護眼模式');
       btn.setAttribute('aria-pressed', String(isDark));
       if (isCompact) {
-        btn.innerHTML = (isDark ? SUN_ICON : MOON_ICON) + '<span>' + (isDark ? '白天' : '夜晚') + '</span>';
+        btn.innerHTML = (isDark ? SUN_ICON : MOON_ICON) + '<span>' + (isDark ? '白天' : '護眼') + '</span>';
       } else {
-        btn.innerHTML = (isDark ? SUN_ICON : MOON_ICON) + '<span>' + (isDark ? '白天模式' : '夜晚模式') + '</span>';
+        btn.innerHTML = (isDark ? SUN_ICON : MOON_ICON) + '<span>' + (isDark ? '白天模式' : '護眼模式') + '</span>';
       }
     });
   }
