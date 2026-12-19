@@ -35,7 +35,7 @@
           "name": "恩左科技 13 大官方代理品牌",
           "numberOfItems": 13,
           "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Yealink", "url": "https://enzoroom.com/product-yealink-a50" },
+            { "@type": "ListItem", "position": 1, "name": "Yealink", "url": "https://enzoroom.com/yealink" },
             { "@type": "ListItem", "position": 2, "name": "Poly / HP" },
             { "@type": "ListItem", "position": 3, "name": "Cisco" },
             { "@type": "ListItem", "position": 4, "name": "Logitech" },
@@ -476,40 +476,10 @@
                     'SmartVision 60 360° 全景智慧攝影機',
                     'T4 / T5 系列企業級商務 IP Phone'
                 ],
-                modelGroups: [
-                    {
-                        title: 'MeetingBar A 系列',
-                        items: [
-                            { label: 'A10', url: 'product-yealink-a10.html' },
-                            { label: 'A20', url: 'product-yealink-a20.html' },
-                            { label: 'A25', url: 'product-yealink-a25.html' },
-                            { label: 'A30', url: 'product-yealink-a30.html' },
-                            { label: 'A40', url: 'product-yealink-a40.html' },
-                            { label: 'A50', url: 'product-yealink-a50.html' }
-                        ]
-                    },
-                    {
-                        title: 'MVC Windows MTR',
-                        items: [
-                            { label: 'S40', url: 'product-yealink-mvc-s40.html' },
-                            { label: 'S50', url: 'product-yealink-mvc-s50.html' },
-                            { label: 'S80', url: 'product-yealink-mvc-s80.html' },
-                            { label: 'S90', url: 'product-yealink-mvc-s90.html' },
-                            { label: 'S98', url: 'product-yealink-mvc-s98.html' },
-                            { label: 'MVC860', url: 'product-yealink-mvc860.html' }
-                        ]
-                    },
-                    {
-                        title: 'MeetingBoard & 桌面協作',
-                        items: [
-                            { label: 'MB 65', url: 'product-yealink-meetingboard-65.html' },
-                            { label: 'MB 86', url: 'product-yealink-meetingboard-86.html' },
-                            { label: 'Pro 65', url: 'product-yealink-meetingboard-pro-65.html' },
-                            { label: 'Pro 86', url: 'product-yealink-meetingboard-pro-86.html' },
-                            { label: 'DeskVision A24', url: 'product-yealink-deskvision-a24.html' }
-                        ]
-                    }
-                ],
+                hubLink: {
+                    label: '進入 Yealink 品牌專館 (17 款搜尋總覽)',
+                    url: 'yealink.html'
+                },
                 spaces: ['專注艙 (1–2 人)', 'Huddle Room (2–4 人)', '中型協作室 (6–12 人)', '大型董事會 (12+ 人)'],
                 svg: `<svg class="brand-logo-svg h-7 w-auto" viewBox="0 0 150 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M8 7L17 17.5V25H13.5V18.2L5 7H8.8L15.3 15.2L21.5 7H25L17 17.5" fill="currentColor"/>
@@ -835,23 +805,16 @@
                                 <span class="w-1.5 h-1.5 rounded-full bg-enzo-border group-hover:bg-enzo-amber transition-colors"></span>
                             </div>
                             <h3 class="text-[18px] font-medium text-enzo-dark mb-2 tracking-tight">${brand.name}</h3>
-                            <p class="text-[13.5px] text-enzo-slate font-light leading-[1.7] ${brand.modelGroups ? 'mb-3.5' : 'mb-6'}">
+                            <p class="text-[13.5px] text-enzo-slate font-light leading-[1.7] ${brand.hubLink ? 'mb-4' : 'mb-6'}">
                                 ${brand.shortDesc}
                             </p>
-                            ${brand.modelGroups ? `
-                            <div class="mb-5 space-y-2.5">
-                                ${brand.modelGroups.map(g => `
-                                    <div>
-                                        <p class="text-[11px] text-enzo-slate mb-1">${g.title}：</p>
-                                        <div class="flex flex-wrap gap-1.5">
-                                            ${g.items.map(m => `
-                                                <a href="${m.url}" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-enzo-bg border border-enzo-border text-enzo-dark hover:border-enzo-amber hover:text-enzo-amber transition-colors">
-                                                    ${m.label}
-                                                </a>
-                                            `).join('')}
-                                        </div>
-                                    </div>
-                                `).join('')}
+                            ${brand.hubLink ? `
+                            <div class="mb-5">
+                                <a href="${brand.hubLink.url}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[12px] font-medium bg-enzo-bg border border-enzo-amber/60 text-enzo-dark hover:bg-enzo-dark hover:text-white hover:border-enzo-dark transition-colors">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-enzo-amber"></span>
+                                    <span>${brand.hubLink.label}</span>
+                                    <span>&rarr;</span>
+                                </a>
                             </div>
                             ` : ''}
                         </div>
