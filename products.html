@@ -462,17 +462,53 @@
                     { name: 'MeetingBar A30 中型雙鏡頭光學 PTZ 一體機', url: 'product-yealink-a30.html' },
                     { name: 'MeetingBar A40 雙 48MP 無縫拼接一體機', url: 'product-yealink-a40.html' },
                     { name: 'MeetingBar A50 旗艦三鏡頭 50MP AI 一體機', url: 'product-yealink-a50.html' },
-                    'MVC 系列 Microsoft Teams Rooms 會議系統',
+                    { name: 'MVC S40 中小型雙 48MP Windows MTR', url: 'product-yealink-mvc-s40.html' },
+                    { name: 'MVC S50 中大型 3×50MP Windows MTR', url: 'product-yealink-mvc-s50.html' },
+                    { name: 'MVC S80 大型四鏡頭 20× 光學 MTR', url: 'product-yealink-mvc-s80.html' },
+                    { name: 'MVC S90 超大型雙 UVC86＋AVHub MTR', url: 'product-yealink-mvc-s90.html' },
+                    { name: 'MVC S98 頂級 ProAV 3×SV80 MTR', url: 'product-yealink-mvc-s98.html' },
+                    { name: 'MVC860 中大型 UVC86 12× 光學 MTR', url: 'product-yealink-mvc860.html' },
+                    { name: 'MeetingBoard 65 吋 4K 視訊白板一體機', url: 'product-yealink-meetingboard-65.html' },
+                    { name: 'MeetingBoard 86 吋 4K 視訊白板一體機', url: 'product-yealink-meetingboard-86.html' },
+                    { name: 'MeetingBoard Pro 65 吋 150MP 三鏡頭白板', url: 'product-yealink-meetingboard-pro-65.html' },
+                    { name: 'MeetingBoard Pro 86 吋 150MP 三鏡頭白板', url: 'product-yealink-meetingboard-pro-86.html' },
+                    { name: 'DeskVision A24 23.8 吋桌面協作終端', url: 'product-yealink-deskvision-a24.html' },
                     'SmartVision 60 360° 全景智慧攝影機',
                     'T4 / T5 系列企業級商務 IP Phone'
                 ],
-                modelLinks: [
-                    { label: 'A10', url: 'product-yealink-a10.html' },
-                    { label: 'A20', url: 'product-yealink-a20.html' },
-                    { label: 'A25', url: 'product-yealink-a25.html' },
-                    { label: 'A30', url: 'product-yealink-a30.html' },
-                    { label: 'A40', url: 'product-yealink-a40.html' },
-                    { label: 'A50', url: 'product-yealink-a50.html' }
+                modelGroups: [
+                    {
+                        title: 'MeetingBar A 系列',
+                        items: [
+                            { label: 'A10', url: 'product-yealink-a10.html' },
+                            { label: 'A20', url: 'product-yealink-a20.html' },
+                            { label: 'A25', url: 'product-yealink-a25.html' },
+                            { label: 'A30', url: 'product-yealink-a30.html' },
+                            { label: 'A40', url: 'product-yealink-a40.html' },
+                            { label: 'A50', url: 'product-yealink-a50.html' }
+                        ]
+                    },
+                    {
+                        title: 'MVC Windows MTR',
+                        items: [
+                            { label: 'S40', url: 'product-yealink-mvc-s40.html' },
+                            { label: 'S50', url: 'product-yealink-mvc-s50.html' },
+                            { label: 'S80', url: 'product-yealink-mvc-s80.html' },
+                            { label: 'S90', url: 'product-yealink-mvc-s90.html' },
+                            { label: 'S98', url: 'product-yealink-mvc-s98.html' },
+                            { label: 'MVC860', url: 'product-yealink-mvc860.html' }
+                        ]
+                    },
+                    {
+                        title: 'MeetingBoard & 桌面協作',
+                        items: [
+                            { label: 'MB 65', url: 'product-yealink-meetingboard-65.html' },
+                            { label: 'MB 86', url: 'product-yealink-meetingboard-86.html' },
+                            { label: 'Pro 65', url: 'product-yealink-meetingboard-pro-65.html' },
+                            { label: 'Pro 86', url: 'product-yealink-meetingboard-pro-86.html' },
+                            { label: 'DeskVision A24', url: 'product-yealink-deskvision-a24.html' }
+                        ]
+                    }
                 ],
                 spaces: ['專注艙 (1–2 人)', 'Huddle Room (2–4 人)', '中型協作室 (6–12 人)', '大型董事會 (12+ 人)'],
                 svg: `<svg class="brand-logo-svg h-7 w-auto" viewBox="0 0 150 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -799,19 +835,23 @@
                                 <span class="w-1.5 h-1.5 rounded-full bg-enzo-border group-hover:bg-enzo-amber transition-colors"></span>
                             </div>
                             <h3 class="text-[18px] font-medium text-enzo-dark mb-2 tracking-tight">${brand.name}</h3>
-                            <p class="text-[13.5px] text-enzo-slate font-light leading-[1.7] ${brand.modelLinks ? 'mb-3.5' : 'mb-6'}">
+                            <p class="text-[13.5px] text-enzo-slate font-light leading-[1.7] ${brand.modelGroups ? 'mb-3.5' : 'mb-6'}">
                                 ${brand.shortDesc}
                             </p>
-                            ${brand.modelLinks ? `
-                            <div class="mb-5">
-                                <p class="text-[11px] text-enzo-slate mb-1.5">MeetingBar 獨立專頁：</p>
-                                <div class="flex flex-wrap gap-1.5">
-                                    ${brand.modelLinks.map(m => `
-                                        <a href="${m.url}" class="inline-flex items-center px-2.5 py-1 rounded-full text-[11.5px] font-medium bg-enzo-bg border border-enzo-border text-enzo-dark hover:border-enzo-amber hover:text-enzo-amber transition-colors">
-                                            ${m.label} &rarr;
-                                        </a>
-                                    `).join('')}
-                                </div>
+                            ${brand.modelGroups ? `
+                            <div class="mb-5 space-y-2.5">
+                                ${brand.modelGroups.map(g => `
+                                    <div>
+                                        <p class="text-[11px] text-enzo-slate mb-1">${g.title}：</p>
+                                        <div class="flex flex-wrap gap-1.5">
+                                            ${g.items.map(m => `
+                                                <a href="${m.url}" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-enzo-bg border border-enzo-border text-enzo-dark hover:border-enzo-amber hover:text-enzo-amber transition-colors">
+                                                    ${m.label}
+                                                </a>
+                                            `).join('')}
+                                        </div>
+                                    </div>
+                                `).join('')}
                             </div>
                             ` : ''}
                         </div>
