@@ -233,6 +233,7 @@ html[data-theme="dark"] button.bg-enzo-dark,
 html[data-theme="dark"] .filter-btn.active,
 html[data-theme="dark"] .filter-tab.active,
 html[data-theme="dark"] .case-filter.active,
+html[data-theme="dark"] .res-filter.active,
 html[data-theme="dark"] .service-pill.bg-matte-charcoal {
   background-color: var(--dark-accent) !important;
   color: #121214 !important;
@@ -251,6 +252,7 @@ html[data-theme="dark"] button.bg-enzo-dark:hover {
 html[data-theme="dark"] .filter-btn:not(.active),
 html[data-theme="dark"] .filter-tab:not(.active),
 html[data-theme="dark"] .case-filter:not(.active),
+html[data-theme="dark"] .res-filter:not(.active),
 html[data-theme="dark"] .service-pill:not(.bg-matte-charcoal) {
   background-color: var(--dark-surface) !important;
   color: var(--dark-text-secondary) !important;
@@ -260,6 +262,7 @@ html[data-theme="dark"] .service-pill:not(.bg-matte-charcoal) {
 html[data-theme="dark"] .filter-btn:not(.active):hover,
 html[data-theme="dark"] .filter-tab:not(.active):hover,
 html[data-theme="dark"] .case-filter:not(.active):hover,
+html[data-theme="dark"] .res-filter:not(.active):hover,
 html[data-theme="dark"] .service-pill:not(.bg-matte-charcoal):hover {
   border-color: var(--dark-accent) !important;
   color: var(--dark-text-primary) !important;
