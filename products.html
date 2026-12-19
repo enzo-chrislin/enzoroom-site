@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>產品介紹 — 代理品牌專區 | enzoroom 恩左科技</title>
+    <!-- 引入 Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Inter, Plus Jakarta Sans & Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind 自訂設計 Token -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        enzo: {
+                            white: '#FFFFFF',
+                            bg: '#F6F6F4',
+                            dark: '#1C1C1E',
+                            slate: '#6E6E73',
+                            silver: '#C7C7CC',
+                            border: '#E5E5E7',
+                            amber: '#B88A5A',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Inter"', '"Plus Jakarta Sans"', '"Noto Sans TC"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 北歐極簡自訂微調 */
+        body {
+            background-color: #F6F6F4;
+            color: #1C1C1E;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* 品牌 SVG Logo 於預設狀態為消光炭黑，Hover 時優雅顯現品牌原色 */
+        .brand-logo-svg {
+            color: #1C1C1E;
+            transition: color 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.35s ease;
+        }
+        .brand-card:hover .brand-logo-svg {
+            color: var(--brand-color, #1C1C1E);
+            transform: scale(1.03);
+        }
+
+        /* 卡片平滑顯現動畫 */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-card {
+            animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* 隱藏原生捲軸但保留捲動功能（供行動版分類標籤列使用） */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* 彈窗過渡效果 */
+        .modal-backdrop {
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body class="font-sans selection:bg-enzo-dark selection:text-white flex flex-col min-h-screen">
+
+    <!-- ==================== 頂部導覽列 (Header) ==================== -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-enzo-border/70 transition-all">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
+            <!-- 左側 enzoroom 北歐極簡 SVG Logo (交疊 oo 雙圓光學鏡頭) -->
+            <a href="index.html" class="flex items-center group focus:outline-none" aria-label="enzoroom 首頁">
+                <svg class="h-7 w-auto text-enzo-dark" viewBox="0 0 182 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <text x="0" y="23.5" font-family="Inter, Plus Jakarta Sans, sans-serif" font-weight="300" font-size="25" letter-spacing="0.06em" fill="currentColor">enz</text>
+                    <!-- o -->
+                    <circle cx="57.5" cy="17.5" r="6.8" stroke="currentColor" stroke-width="1.6"/>
+                    <text x="70.5" y="23.5" font-family="Inter, Plus Jakarta Sans, sans-serif" font-weight="300" font-size="25" letter-spacing="0.06em" fill="currentColor">r</text>
+                    <!-- 交疊雙圓光學鏡頭 oo -->
+                    <circle cx="94" cy="17.5" r="6.8" stroke="currentColor" stroke-width="1.6"/>
+                    <circle cx="104.5" cy="17.5" r="6.8" stroke="currentColor" stroke-width="1.6"/>
+                    <circle cx="99.25" cy="17.5" r="1.4" fill="#B88A5A"/>
+                    <text x="117" y="23.5" font-family="Inter, Plus Jakarta Sans, sans-serif" font-weight="300" font-size="25" letter-spacing="0.06em" fill="currentColor">m</text>
+                </svg>
+            </a>
+
+            <!-- 桌機版導覽選單 -->
+            <nav class="hidden md:flex items-center space-x-8 lg:space-x-10 text-[14px] font-normal tracking-wide">
+                <!-- 解決方案 Dropdown (6 Items) -->
+                <div class="relative group py-2">
+                    <button type="button" class="inline-flex items-center gap-1 text-enzo-slate hover:text-enzo-dark transition-colors focus:outline-none">
+                        <span>解決方案</span>
+                        <svg class="w-3.5 h-3.5 text-enzo-slate transition-transform duration-200 group-hover:rotate-180 group-hover:text-enzo-dark" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+
+                    <!-- Dropdown Menu -->
+                    <div class="absolute left-0 top-full pt-2 w-60 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 z-50">
+                        <div class="bg-white/95 backdrop-blur-md border border-enzo-border rounded-2xl shadow-[0_18px_40px_-12px_rgba(28,28,30,0.12)] py-2 overflow-hidden">
+                            <a href="index.html#solutions" class="block px-5 py-3 text-sm text-enzo-slate hover:text-enzo-dark hover:bg-enzo-bg transition-colors">視訊會議規劃設計</a>
+                            <a href="index.html#solutions" class="block px-5 py-3 text-sm text-enzo-slate hover:text-enzo-dark hover:bg-enzo-bg transition-colors">MTR視訊會議解決方案</a>
+                            <a href="index.html#solutions" class="block px-5 py-3 text-sm text-enzo-slate hover:text-enzo-dark hover:bg-enzo-bg transition-colors">商用顯示器投影機</a>
+                            <a href="index.html#solutions" class="block px-5 py-3 text-sm text-enzo-slate hover:text-enzo-dark hover:bg-enzo-bg transition-colors">LED電視牆</a>
+                            <a href="index.html#solutions" class="block px-5 py-3 text-sm text-enzo-slate hover:text-enzo-dark hover:bg-enzo-bg transition-colors">無線網路規劃</a>
+                            <a href="index.html#solutions" class="block px-5 py-3 text-sm text-enzo-slate hover:text-enzo-dark hover:bg-enzo-bg transition-colors">IPPBX解決方案</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 產品介紹（作用中 Active 狀態） -->
+                <a href="products.html" class="text-enzo-dark font-medium relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1.5px] after:bg-enzo-amber">產品介紹</a>
+                <a href="index.html#showcase" class="text-enzo-slate hover:text-enzo-dark transition-colors">成功案例</a>
+                <a href="index.html#about" class="text-enzo-slate hover:text-enzo-dark transition-colors">關於我們</a>
+                <a href="index.html#support" class="text-enzo-slate hover:text-enzo-dark transition-colors">技術支援</a>
+                <a href="index.html#contact" class="px-5 py-2.5 bg-enzo-dark text-white text-[13px] tracking-wider rounded-full hover:bg-enzo-amber transition-colors duration-300">預約諮詢</a>
+            </nav>
+
+            <!-- 手機版漢堡按鈕 -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 -mr-2 text-enzo-dark focus:outline-none" aria-label="開啟選單">
+                <svg id="icon-menu" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+                </svg>
+                <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- 手機版下拉選單 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-enzo-border px-6 py-6 space-y-5 shadow-sm">
+            <!-- Mobile Solutions Accordion (6 Items) -->
+            <div>
+                <button id="mobile-solutions-btn" type="button" class="w-full flex items-center justify-between text-base text-enzo-slate hover:text-enzo-dark transition-colors" aria-expanded="false">
+                    <span>解決方案</span>
+                    <svg id="mobile-solutions-arrow" class="w-4 h-4 text-enzo-slate transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+                <div id="mobile-solutions-menu" class="hidden flex-col pl-4 mt-2.5 space-y-2.5 border-l border-enzo-border text-[14px]">
+                    <a href="index.html#solutions" class="block py-1 text-enzo-slate hover:text-enzo-dark transition-colors">視訊會議規劃設計</a>
+                    <a href="index.html#solutions" class="block py-1 text-enzo-slate hover:text-enzo-dark transition-colors">MTR視訊會議解決方案</a>
+                    <a href="index.html#solutions" class="block py-1 text-enzo-slate hover:text-enzo-dark transition-colors">商用顯示器投影機</a>
+                    <a href="index.html#solutions" class="block py-1 text-enzo-slate hover:text-enzo-dark transition-colors">LED電視牆</a>
+                    <a href="index.html#solutions" class="block py-1 text-enzo-slate hover:text-enzo-dark transition-colors">無線網路規劃</a>
+                    <a href="index.html#solutions" class="block py-1 text-enzo-slate hover:text-enzo-dark transition-colors">IPPBX解決方案</a>
+                </div>
+            </div>
+
+            <a href="products.html" class="block text-base text-enzo-dark font-medium flex items-center justify-between">
+                產品介紹
+                <span class="w-1.5 h-1.5 rounded-full bg-enzo-amber"></span>
+            </a>
+            <a href="index.html#showcase" class="block text-base text-enzo-slate hover:text-enzo-dark">成功案例</a>
+            <a href="index.html#about" class="block text-base text-enzo-slate hover:text-enzo-dark">關於我們</a>
+            <a href="index.html#support" class="block text-base text-enzo-slate hover:text-enzo-dark">技術支援</a>
+            <div class="pt-2">
+                <a href="index.html#contact" class="block w-full text-center py-3 bg-enzo-dark text-white text-sm tracking-wider rounded-full">預約諮詢</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 主要內容區 (Main Content) ==================== -->
+    <main class="flex-grow">
+
+        <!-- 頁面主標題區 (Hero Header) -->
+        <section class="bg-white border-b border-enzo-border/60 pt-16 pb-14 sm:pt-24 sm:pb-20">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+                <div class="max-w-3xl">
+                    <div class="inline-flex items-center space-x-2.5 text-[11px] uppercase tracking-[0.2em] text-enzo-amber font-medium mb-5">
+                        <span class="w-6 h-[1px] bg-enzo-amber"></span>
+                        <span>Authorized Brands &bull; 代理品牌專區</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-medium text-enzo-dark leading-[1.3] tracking-tight mb-6">
+                        嚴選全球頂尖工藝，<br class="hidden sm:inline">每一件產品都是空間的風景。
+                    </h1>
+                    <p class="text-[15px] sm:text-base text-enzo-slate font-light leading-[1.8] max-w-2xl">
+                        恩左科技（enzoroom）嚴格挑選並整合全球 13 大領先的視訊會議、專業聲學與商用顯示品牌。從小型專注艙到跨國企業董事會，我們將頂級硬體工藝靜謐地融入當代建築語彙之中。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 分類篩選列 (Filter Tabs) -->
+        <section class="sticky top-20 z-30 bg-enzo-bg/95 backdrop-blur-md border-b border-enzo-border/70">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+                <div class="flex items-center space-x-2 sm:space-x-3 py-4 overflow-x-auto no-scrollbar" role="tablist" aria-label="代理品牌分類">
+                    <button data-filter="all" class="filter-tab active whitespace-nowrap px-5 py-2 rounded-full text-[13px] font-medium tracking-wide transition-all duration-300 bg-enzo-dark text-white border border-enzo-dark">
+                        全部品牌 <span class="ml-1 opacity-75 text-[12px]">(13)</span>
+                    </button>
+                    <button data-filter="video" class="filter-tab whitespace-nowrap px-5 py-2 rounded-full text-[13px] font-normal tracking-wide transition-all duration-300 bg-white text-enzo-slate border border-enzo-border hover:border-enzo-dark hover:text-enzo-dark">
+                        視訊會議與協作 <span class="ml-1 opacity-60 text-[12px]">(6)</span>
+                    </button>
+                    <button data-filter="audio" class="filter-tab whitespace-nowrap px-5 py-2 rounded-full text-[13px] font-normal tracking-wide transition-all duration-300 bg-white text-enzo-slate border border-enzo-border hover:border-enzo-dark hover:text-enzo-dark">
+                        專業音訊與通訊 <span class="ml-1 opacity-60 text-[12px]">(2)</span>
+                    </button>
+                    <button data-filter="display" class="filter-tab whitespace-nowrap px-5 py-2 rounded-full text-[13px] font-normal tracking-wide transition-all duration-300 bg-white text-enzo-slate border border-enzo-border hover:border-enzo-dark hover:text-enzo-dark">
+                        商用顯示與投影 <span class="ml-1 opacity-60 text-[12px]">(5)</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 代理品牌網格 (Brand Cards Grid) -->
+        <section class="py-12 sm:py-16 lg:py-20">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+                <!-- 響應式：桌機 3-4 欄 (xl:4 欄 / lg:3 欄)、平板 2 欄 (sm:2 欄)、手機 1 欄 -->
+                <div id="brands-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-7">
+                    <!-- 卡片內容由下方 JavaScript 動態渲染，確保資料結構整潔易維護 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 底部空間規劃引導區 (Bottom CTA) -->
+        <section class="bg-white border-t border-enzo-border/70 py-20 sm:py-24">
+            <div class="max-w-4xl mx-auto px-5 sm:px-8 text-center">
+                <p class="text-[11px] uppercase tracking-[0.2em] text-enzo-amber font-medium mb-4">Tailored Integration</p>
+                <h2 class="text-2xl sm:text-3xl font-medium text-enzo-dark tracking-tight mb-5">
+                    不確定哪個品牌最適合您的會議空間？
+                </h2>
+                <p class="text-[15px] text-enzo-slate font-light leading-[1.8] mb-9 max-w-xl mx-auto">
+                    告訴我們您的空間人數、裝潢材質與使用情境（Teams / Zoom / Google Meet），enzoroom 聲光顧問將為您提供跨品牌的最佳整合建議。
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="index.html#contact" class="w-full sm:w-auto px-8 py-3.5 bg-enzo-dark text-white text-[13px] tracking-wider rounded-full hover:bg-enzo-amber transition-colors duration-300">
+                        預約空間顧問規劃
+                    </a>
+                    <a href="index.html#solutions" class="w-full sm:w-auto px-8 py-3.5 bg-transparent text-enzo-dark border border-enzo-silver text-[13px] tracking-wider rounded-full hover:border-enzo-dark transition-colors duration-300">
+                        探索解決方案
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== 品牌詳細介紹彈窗 (Brand Detail Modal) ==================== -->
+    <div id="brand-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-brand-name">
+        <!-- 半透明模糊背景 -->
+        <div id="modal-backdrop" class="absolute inset-0 bg-enzo-dark/40 modal-backdrop transition-opacity"></div>
+        
+        <!-- 彈窗主體 -->
+        <div class="relative z-10 bg-white w-full max-w-2xl rounded-2xl border border-enzo-border shadow-2xl overflow-hidden animate-card max-h-[90vh] flex flex-col">
+            <!-- 頂部關閉與 Logo 展示區 -->
+            <div class="bg-enzo-bg px-6 sm:px-10 py-8 border-b border-enzo-border flex items-start justify-between">
+                <div>
+                    <div id="modal-logo-container" class="h-10 flex items-center mb-3"></div>
+                    <div class="flex items-center space-x-3">
+                        <h3 id="modal-brand-name" class="text-xl font-medium text-enzo-dark"></h3>
+                        <span id="modal-category-badge" class="text-[11px] tracking-wider px-2.5 py-0.5 rounded-full bg-white border border-enzo-border text-enzo-slate"></span>
+                    </div>
+                </div>
+                <button id="modal-close-btn" class="p-2 -mr-2 -mt-2 text-enzo-slate hover:text-enzo-dark transition-colors rounded-full hover:bg-white/70" aria-label="關閉視窗">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- 內容捲動區 -->
+            <div class="px-6 sm:px-10 py-7 overflow-y-auto space-y-7">
+                <div>
+                    <h4 class="text-[11px] uppercase tracking-[0.18em] text-enzo-amber font-medium mb-2">品牌簡介</h4>
+                    <p id="modal-description" class="text-[14.5px] text-enzo-slate leading-[1.8] font-light"></p>
+                </div>
+
+                <!-- 主打產品線 -->
+                <div>
+                    <h4 class="text-[11px] uppercase tracking-[0.18em] text-enzo-dark font-medium mb-3">主打產品系列</h4>
+                    <ul id="modal-products" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></ul>
+                </div>
+
+                <!-- 適用空間建議 -->
+                <div class="bg-enzo-bg rounded-xl p-5 border border-enzo-border/70">
+                    <h4 class="text-[11px] uppercase tracking-[0.18em] text-enzo-dark font-medium mb-2">適用空間建議</h4>
+                    <div id="modal-spaces" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+
+            <!-- 底部操作按鈕 -->
+            <div class="px-6 sm:px-10 py-5 bg-white border-t border-enzo-border flex flex-col sm:flex-row items-center justify-between gap-3">
+                <span class="text-[12px] text-enzo-slate font-light">恩左科技官方授權代理 &bull; 專業整合與保固支援</span>
+                <a id="modal-cta-link" href="index.html#contact" class="w-full sm:w-auto text-center px-6 py-2.5 bg-enzo-dark text-white text-[13px] tracking-wider rounded-full hover:bg-enzo-amber transition-colors duration-300">
+                    預約此品牌規劃
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 深色頁尾 (Footer) ==================== -->
+    <footer class="bg-enzo-dark text-white pt-16 pb-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 pb-14 border-b border-white/10">
+                <!-- 欄位 1：品牌識別 -->
+                <div class="space-y-5">
+                    <a href="index.html" class="inline-block" aria-label="enzoroom 首頁">
+                        <svg class="h-6 w-auto text-white" viewBox="0 0 182 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <text x="0" y="23.5" font-family="Inter, Plus Jakarta Sans, sans-serif" font-weight="300" font-size="25" letter-spacing="0.06em" fill="currentColor">enz</text>
+                            <circle cx="57.5" cy="17.5" r="6.8" stroke="currentColor" stroke-width="1.6"/>
+                            <text x="70.5" y="23.5" font-family="Inter, Plus Jakarta Sans, sans-serif" font-weight="300" font-size="25" letter-spacing="0.06em" fill="currentColor">r</text>
+                            <circle cx="94" cy="17.5" r="6.8" stroke="currentColor" stroke-width="1.6"/>
+                            <circle cx="104.5" cy="17.5" r="6.8" stroke="currentColor" stroke-width="1.6"/>
+                            <circle cx="99.25" cy="17.5" r="1.4" fill="#B88A5A"/>
+                            <text x="117" y="23.5" font-family="Inter, Plus Jakarta Sans, sans-serif" font-weight="300" font-size="25" letter-spacing="0.06em" fill="currentColor">m</text>
+                        </svg>
+                    </a>
+                    <p class="text-[13px] text-white/60 leading-[1.8] font-light">
+                        視訊會議與空間聲學系統整合專家。<br>
+                        科技隱身空間，讓對話回歸純粹。
+                    </p>
+                </div>
+
+                <!-- 欄位 2：快速連結 -->
+                <div>
+                    <h4 class="text-[12px] uppercase tracking-[0.18em] text-enzo-amber font-medium mb-5">導覽連結</h4>
+                    <ul class="space-y-3 text-[13.5px] text-white/70 font-light">
+                        <li><a href="index.html#solutions" class="hover:text-white transition-colors">解決方案</a></li>
+                        <li><a href="products.html" class="text-white font-normal">產品介紹（代理品牌）</a></li>
+                        <li><a href="index.html#showcase" class="hover:text-white transition-colors">成功案例</a></li>
+                        <li><a href="index.html#about" class="hover:text-white transition-colors">關於我們</a></li>
+                        <li><a href="index.html#support" class="hover:text-white transition-colors">技術支援</a></li>
+                    </ul>
+                </div>
+
+                <!-- 欄位 3：聯絡資訊 -->
+                <div>
+                    <h4 class="text-[12px] uppercase tracking-[0.18em] text-enzo-amber font-medium mb-5">聯絡我們</h4>
+                    <ul class="space-y-3 text-[13.5px] text-white/70 font-light">
+                        <li>
+                            <a href="mailto:sales@enzo.com.tw" class="hover:text-white transition-colors">sales@enzo.com.tw</a>
+                        </li>
+                        <li class="pt-1">
+                            <a href="index.html#contact" class="inline-flex items-center text-white border-b border-white/30 pb-0.5 hover:border-enzo-amber hover:text-enzo-amber transition-colors">
+                                預約展示空間體驗 &rarr;
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 欄位 4：服務據點 -->
+                <div>
+                    <h4 class="text-[12px] uppercase tracking-[0.18em] text-enzo-amber font-medium mb-5">服務據點</h4>
+                    <ul class="space-y-2.5 text-[13.5px] text-white/70 font-light">
+                        <li>台北總部 &bull; 展示中心（採預約制）</li>
+                        <li>台中辦事處 &bull; 中區工程支援</li>
+                        <li>高雄辦事處 &bull; 南區工程支援</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-[12px] text-white/40 font-light gap-4">
+                <p>&copy; 2027 enzoroom. All rights reserved.</p>
+                <p>恩左科技有限公司 &bull; Enzo Technology Co., Ltd.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== JavaScript 資料與互動邏輯 ==================== -->
+    <script>
+        // 13 個恩左科技官方代理品牌資料與客製化極簡向量 SVG Logo
+        const brandsData = [
+            {
+                id: 'yealink',
+                name: 'Yealink',
+                category: 'video',
+                categoryLabel: '視訊會議與協作',
+                brandColor: '#00A870',
+                shortDesc: '會議視訊與音訊全系列、IP Phone',
+                fullDesc: '全球領先的企業通訊與協作解決方案供應商，提供通過 Microsoft Teams 與 Zoom 雙認證的一體化視訊條、分體式會議系統與高音質 IP 話機，部署簡便且穩定可靠。',
+                products: [
+                    'MeetingBar A10 / A20 / A30 / A40 一體化視訊條',
+                    'MVC 系列 Microsoft Teams Rooms 會議系統',
+                    'SmartVision 60 360° 全景智慧攝影機',
+                    'T4 / T5 系列企業級商務 IP Phone'
+                ],
+                spaces: ['專注艙 (1–2 人)', 'Huddle Room (2–4 人)', '中型協作室 (6–12 人)', '大型董事會 (12+ 人)'],
+                svg: `<svg class="brand-logo-svg h-7 w-auto" viewBox="0 0 150 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8 7L17 17.5V25H13.5V18.2L5 7H8.8L15.3 15.2L21.5 7H25L17 17.5" fill="currentColor"/>
+                        <circle cx="24" cy="9.5" r="2.2" fill="currentColor"/>
+                        <text x="30" y="23" font-family="Inter, sans-serif" font-weight="600" font-size="21" letter-spacing="-0.02em" fill="currentColor">Yealink</text>
+                      </svg>`
+            },
+            {
+                id: 'poly',
+                name: 'Poly / HP',
+                category: 'video',
+                categoryLabel: '視訊會議與協作',
+                brandColor: '#0096D6',
+                shortDesc: '企業級視訊會議系統、專業耳機與語音設備',
+                fullDesc: '結合 Poly 數十年專業聲學底蘊與 HP 運算實力，透過獨家 NoiseBlockAI 與 Acoustic Fence 技術，為混合辦公企業打造零干擾的高清視訊與純淨語音體驗。',
+                products: [
+                    'Poly Studio X32 / X52 / X72 一體化視訊系統',
+                    'Poly Studio V52 / V72 USB 智慧視訊條',
+                    'Poly DirectorAI 智慧導播追蹤攝影機',
+                    'Voyager Free 60 / Focus 2 商務降噪耳機'
+                ],
+                spaces: ['Huddle Room (2–4 人)', '中型會議室 (6–12 人)', '高階董事會 (12–20 人)'],
+                svg: `<svg class="brand-logo-svg h-7 w-auto" viewBox="0 0 155 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="4" y="8" width="16" height="16" rx="8" stroke="currentColor" stroke-width="2.2"/>
+                        <circle cx="12" cy="16" r="3.2" fill="currentColor"/>
+                        <text x="27" y="23" font-family="Inter, sans-serif" font-weight="600" font-size="21" letter-spacing="-0.02em" fill="currentColor">poly</text>
+                        <line x1="78" y1="9" x2="73" y2="25" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+                        <text x="86" y="23" font-family="Inter, sans-serif" font-weight="500" font-size="18" letter-spacing="0.02em" fill="currentColor">HP</text>
+                      </svg>`
+            },
+            {
+                id: 'cisco',
+                name: 'Cisco',
+                category: 'video',
+                categoryLabel: '視訊會議與協作',
+                brandColor: '#049FD9',
+                shortDesc: '旗艦級視訊會議端點與網路協作系統',
+                fullDesc: '企業級網路與安全協作的標竿品牌。Cisco RoomOS 視訊端點具備極致的資安防護、工業設計美學與 AI 音影像運算能力，無縫整合 Webex、Teams 與 Zoom。',
+                products: [
+                    'Room Bar / Room Bar Pro 一體化視訊條',
+                    'Room Kit EQ / EQX 旗艦級大型會議系統',
+                    'Board Pro 55" / 75" 互動協作白板',
+                    'Desk Pro 個人高階視訊協作終端'
+                ],
+                spaces: ['高階主管室', '中型協作室 (6–12 人)', '跨國企業董事會', '多功能演講廳'],
+                svg: `<svg class="brand-logo-svg h-8 w-auto" viewBox="0 0 120 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="33" y="8" width="2.2" height="5" rx="1.1" fill="currentColor"/>
+                        <rect x="39" y="5" width="2.2" height="8" rx="1.1" fill="currentColor"/>
+                        <rect x="45" y="2" width="2.2" height="11" rx="1.1" fill="currentColor"/>
+                        <rect x="51" y="6" width="2.2" height="7" rx="1.1" fill="currentColor"/>
+                        <rect x="57" y="8" width="2.2" height="5" rx="1.1" fill="currentColor"/>
+                        <rect x="63" y="6" width="2.2" height="7" rx="1.1" fill="currentColor"/>
+                        <rect x="69" y="2" width="2.2" height="11" rx="1.1" fill="currentColor"/>
+                        <rect x="75" y="5" width="2.2" height="8" rx="1.1" fill="currentColor"/>
+                        <rect x="81" y="8" width="2.2" height="5" rx="1.1" fill="currentColor"/>
+                        <text x="60" y="30" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="14" letter-spacing="0.2em" fill="currentColor">CISCO</text>
+                      </svg>`
+            },
+            {
+                id: 'logitech',
+                name: 'Logitech',
+                category: 'video',
+                categoryLabel: '視訊會議與協作',
+                brandColor: '#00B8FC',
+                shortDesc: '視訊協作設備、會議攝影機與桌面配件',
+                fullDesc: '以北歐般簡約直覺的工業設計聞名，Logitech 視訊協作生態系讓每一間會議室都能輕鬆實現一鍵入會、智慧取景與極簡佈線，完美融入現代開放式辦公空間。',
+                products: [
+                    'Rally Bar / Rally Bar Mini / Rally Bar Huddle',
+                    'Sight 桌面 315° 智慧全景輔助鏡頭',
+                    'Tap / Tap Scheduler 觸控中控與預約面板',
+                    'Rally Mic Pod 模組化延伸麥克風'
+                ],
+                spaces: ['專注艙 (1–2 人)', 'Huddle Room (2–4 人)', '中型協作室 (6–12 人)', '大型會議室'],
+                svg: `<svg class="brand-logo-svg h-7 w-auto" viewBox="0 0 138 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <text x="12" y="23" font-family="Inter, Plus Jakarta Sans, sans-serif" font-weight="600" font-size="22" letter-spacing="0.01em" fill="currentColor">logitech</text>
+                      </svg>`
+            },
+            {
+                id: 'jabra',
+                name: 'Jabra',
+                category: 'video',
+                categoryLabel: '視訊會議與協作',
+                brandColor: '#FFCE00',
+                shortDesc: '智慧全景視訊條、專業抗噪耳機與揚聲器',
+                fullDesc: '源自丹麥的聲學與視訊創新品牌。以獨特的 180° 零死角全景拼接攝影技術著稱，即使在極窄的空間內，也能讓每一位與會者完整清晰地入鏡。',
+                products: [
+                    'PanaCast 50 / PanaCast 50 VBS 180° 全景視訊條',
+                    'PanaCast 20 個人 4K AI 智慧攝影機',
+                    'Speak2 75 / 55 全雙工便攜式會議揚聲器',
+                    'Evolve2 65 Flex / 85 專業商務降噪耳機'
+                ],
+                spaces: ['個人辦公空間', '小型專注室 (2–4 人)', '寬型協作會議室 (6–10 人)'],
+                svg: `<svg class="brand-logo-svg h-7 w-auto" viewBox="0 0 128 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <text x="64" y="23" text-anchor="middle" font-family="Inter, Plus Jakarta Sans, sans-serif" font-weight="700" font-size="22" letter-spacing="0.06em" fill="currentColor">Jabra</text>
+                      </svg>`
+            },
+            {
+                id: 'aver',
+                name: 'AVer 圓展',
+                category: 'video',
+                categoryLabel: '視訊會議與協作',
+                brandColor: '#D9261C',
+                shortDesc: 'AI 自動追蹤攝影機、視訊會議與實物投影機',
+                fullDesc: '台灣之光、享譽全球的視訊與教育科技品牌。AVer 圓展具備極致精準的 AI 聲音追蹤與人臉偵測技術，廣泛應用於大型演講廳、遠距教學與高階企業會議室。',
+                products: [
+                    'CAM550 / CAM570 雙鏡頭智慧追蹤攝影機',
+                    'VB342 Pro / VB350 一體化視訊會議 Soundbar',
+                    'TR315 / TR335 專業級 AI 自動追蹤 PTZ 攝影機',
+                    'F50+ / M11-8M 互動式實物攝影機'
+                ],
+                spaces: ['中型協作室 (6–12 人)', '大型董事會 (12–20 人)', '多功能演講廳 / 階梯教室'],
+                svg: `<svg class="brand-logo-svg h-7 w-auto" viewBox="0 0 155 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 24L20.5 8H24.5L33 24H28.8L26.8 20H18.2L16.2 24H12ZM19.8 17H25.2L22.5 11.6L19.8 17Z" fill="currentColor"/>
+                        <text x="37" y="23" font-family="Inter, sans-serif" font-weight="600" font-size="21" letter-spacing="-0.02em" fill="currentColor">Ver</text>
+                        <line x1="80" y1="9" x2="80" y2="23" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+                        <text x="89" y="21.5" font-family="Noto Sans TC, sans-serif" font-weight="500" font-size="14" letter-spacing="0.12em" fill="currentColor">圓展</text>
+                      </svg>`
+            },
+            {
+                id: 'epos',
+                name: 'EPOS',
+                category: 'audio',
+                categoryLabel: '專業音訊與通訊',
+                brandColor: '#1E5BFF',
+                shortDesc: '高階商務耳機與會議全向麥克風',
+                fullDesc: '承襲歐洲頂級聲學實驗室血統，專注於透過「大腦音訊科技（BrainAdapt™）」減少長時間會議的聽覺疲勞，提供極致清晰、自然通透的通話品質。',
+                products: [
+                    'EXPAND 40 / 80 系列全向會議麥克風揚聲器',
+                    'EXPAND Vision 1M / 5 視訊協作設備',
+                    'ADAPT 660 / 360 頂級主動降噪商務耳機',
+                    'IMPACT 1000 系列辦公室雙耳無線耳機'
+                ],
+                spaces: ['個人專注辦公', 'Huddle Room (2–4 人)', '開放式協作空間'],
+                svg: `<svg class="brand-logo-svg h-7 w-auto" viewBox="0 0 130 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <text x="65" y="23" text-anchor="middle" font-family="Inter, Plus Jakarta Sans, sans-serif" font-weight="500" font-size="22" letter-spacing="0.22em" fill="currentColor">EPOS</text>
+                      </svg>`
+            },
+            {
+                id: 'vtech',
+                name: 'VTech',
+                category: 'audio',
+                categoryLabel: '專業音訊與通訊',
+                brandColor: '#0066B3',
+                shortDesc: '商務會議電話與通訊設備',
+                fullDesc: '全球領先的商務通訊設備製造商，以高性價比、穩定耐用與清晰的無線擴展會議電話系統著稱，滿足各類型企業會議室與飯店場域的通訊需求。',
+                products: [
+                    'VCS754 / VCS850 ErisStation 無線麥克風會議電話',
+                    'VCS704 類比式商務會議電話系統',
+                    'ErisTerminal SIP 企業級桌上話機系列'
+                ],
+                spaces: ['中型會議室 (6–12 人)', '長型會議桌空間', '商務飯店與行政中心'],
+                svg: `<svg class="brand-logo-svg h-7 w-auto" viewBox="0 0 130 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="24" cy="16" r="8" stroke="currentColor" stroke-width="2"/>
+                        <path d="M20.5 13.5L24 20L27.5 13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <text x="39" y="22.5" font-family="Inter, sans-serif" font-weight="600" font-size="20" letter-spacing="0.02em" fill="currentColor">vtech</text>
+                      </svg>`
+            },
+            {
+                id: 'samsung',
+                name: 'Samsung',
+                category: 'display',
+                categoryLabel: '商用顯示與投影',
+                brandColor: '#1428A0',
+                shortDesc: '商用顯示器、超大型 LED 牆與數位看板',
+                fullDesc: '全球商用顯示技術領導者。以極窄邊框、抗眩光塗層與纖薄機身設計，讓大型顯示器與 MicroLED 電視牆宛如牆面上的現代藝術畫作，提升企業空間質感。',
+                products: [
+                    'QBC / QMC / QHC 4K 超纖薄防眩光商用顯示器',
+                    'The Wall All-in-One 110" / 146" MicroLED 牆',
+                    'Samsung Flip Pro 互動式電子白板',
+                    '極窄邊框商用電視牆拼接螢幕'
+                ],
+                spaces: ['企業接待大廳', '大型董事會 (12–20+ 人)', '品牌形象展廳', '中型會議室'],
+                svg: `<svg class="brand-logo-svg h-7 w-auto" viewBox="0 0 150 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <text x="75" y="22.5" text-anchor="middle" font-family="Inter, Plus Jakarta Sans, sans-serif" font-weight="700" font-size="18.5" letter-spacing="0.14em" fill="currentColor">SAMSUNG</text>
+                      </svg>`
+            },
+            {
+                id: 'lg',
+                name: 'LG',
+                category: 'display',
+                categoryLabel: '商用顯示與投影',
+                brandColor: '#A50034',
+                shortDesc: '商用顯示器、OLED 透明螢幕與企業顯示方案',
+                fullDesc: '以獨步全球的 OLED 顯示面板與超寬比例（21:9）商用螢幕聞名，專為 Microsoft Teams Front Row 等次世代混合會議排版量身打造，展現極致未來感。',
+                products: [
+                    '105" 21:9 超寬比例商用顯示器 (105WP5A)',
+                    'UL3J / UH5J 4K 商用數位看板系列',
+                    'LG OLED Transparent 透明顯示螢幕',
+                    'CreateBoard 互動式觸控顯示器'
+                ],
+                spaces: ['Front Row 混合會議室', '企業旗艦展廳', '現代建築大廳', '董事會'],
+                svg: `<svg class="brand-logo-svg h-7 w-auto" viewBox="0 0 100 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="32" cy="16" r="10" stroke="currentColor" stroke-width="1.8"/>
+                        <path d="M32 10V17H36" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                        <circle cx="28" cy="12" r="1.3" fill="currentColor"/>
+                        <text x="51" y="23" font-family="Inter, sans-serif" font-weight="700" font-size="21" letter-spacing="0.02em" fill="currentColor">LG</text>
+                      </svg>`
+            },
+            {
+                id: 'epson',
+                name: 'EPSON',
+                category: 'display',
+                categoryLabel: '商用顯示與投影',
+                brandColor: '#003399',
+                shortDesc: '高亮度雷射工程投影機、3LCD 商務投影',
+                fullDesc: '採用獨家 3LCD 投影技術，提供極致真實的彩色亮度與細膩畫質。雷射光源具備免維護、長壽命與超短焦設計，是大型演講廳與明亮會議室的首選。',
+                products: [
+                    'EB-PU 系列高亮度雷射工程投影機',
+                    'EB-810E 超短焦 160 吋大畫面雷射投影機',
+                    'EB-1485Fi 互動式超短焦雷射投影機',
+                    'EB-L 系列商務高階雷射投影機'
+                ],
+                spaces: ['大型演講廳 / 階梯教室', '明亮開放式會議室', '企業培訓中心'],
+                svg: `<svg class="brand-logo-svg h-7 w-auto" viewBox="0 0 132 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <text x="66" y="23" text-anchor="middle" font-family="Inter, Plus Jakarta Sans, sans-serif" font-weight="700" font-size="21" letter-spacing="0.12em" fill="currentColor">EPSON</text>
+                      </svg>`
+            },
+            {
+                id: 'viewsonic',
+                name: 'ViewSonic',
+                category: 'display',
+                categoryLabel: '商用顯示與投影',
+                brandColor: '#9E1B32',
+                shortDesc: '商用/教育投影機、大型互動電子白板',
+                fullDesc: '深耕視覺科技領域，旗下 ViewBoard 互動電子白板結合 myViewBoard 雲端協作軟體，讓企業腦力激盪與團隊簡報變得直覺生動、無縫銜接。',
+                products: [
+                    'ViewBoard IFP52 / IFP53 系列 4K 互動電子白板',
+                    'LS740HD / LS740W 高亮度無燈泡雷射投影機',
+                    'LDC135-151 摺疊式一體化 LED 顯示屏',
+                    '商用高解析度護眼顯示器'
+                ],
+                spaces: ['腦力激盪協作室', '企業教育訓練室', '大型多功能會議廳'],
+                svg: `<svg class="brand-logo-svg h-7 w-auto" viewBox="0 0 150 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <text x="75" y="22.5" text-anchor="middle" font-family="Inter, Plus Jakarta Sans, sans-serif" font-weight="600" font-size="19.5" letter-spacing="0.01em" fill="currentColor">ViewSonic</text>
+                      </svg>`
+            },
+            {
+                id: 'benq',
+                name: 'BenQ',
+                category: 'display',
+                categoryLabel: '商用顯示與投影',
+                brandColor: '#4F2D7F',
+                shortDesc: '企業級互動電子白板、護眼顯示器與無線簡報系統',
+                fullDesc: '結合抗菌護眼面板技術與獨家 InstaShow 無線投影系統，免安裝軟體即可一鍵分享 4K 畫面，大幅消除會議室桌面線材，提升跨裝置協作效率。',
+                products: [
+                    'InstaShow WDC10 / WDC20 / S WDC30 無線簡報系統',
+                    'RP / RM 系列企業級互動電子白板',
+                    'LH / LU 系列雷射高亮度商務投影機',
+                    'SL 系列色彩精準商用數位看板'
+                ],
+                spaces: ['Huddle Room (2–4 人)', '中型協作會議室 (6–12 人)', '企業培訓中心'],
+                svg: `<svg class="brand-logo-svg h-7 w-auto" viewBox="0 0 120 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <text x="60" y="23" text-anchor="middle" font-family="Inter, Plus Jakarta Sans, sans-serif" font-weight="700" font-size="22" letter-spacing="0.06em" fill="currentColor">BenQ</text>
+                      </svg>`
+            }
+        ];
+
+        // DOM 元素參照
+        const brandsGrid = document.getElementById('brands-grid');
+        const filterTabs = document.querySelectorAll('.filter-tab');
+        const brandModal = document.getElementById('brand-modal');
+        const modalBackdrop = document.getElementById('modal-backdrop');
+        const modalCloseBtn = document.getElementById('modal-close-btn');
+
+        // 渲染品牌卡片
+        function renderBrands(filter = 'all') {
+            brandsGrid.innerHTML = '';
+            const filtered = filter === 'all' 
+                ? brandsData 
+                : brandsData.filter(brand => brand.category === filter);
+
+            filtered.forEach((brand, index) => {
+                const card = document.createElement('article');
+                card.className = 'brand-card group bg-white rounded-2xl border border-enzo-border/80 hover:border-enzo-dark/40 transition-all duration-300 flex flex-col justify-between overflow-hidden animate-card hover:shadow-lg hover:shadow-black/[0.03]';
+                card.style.animationDelay = `${index * 0.035}s`;
+                card.style.setProperty('--brand-color', brand.brandColor);
+
+                card.innerHTML = `
+                    <!-- Logo 展示區 -->
+                    <div class="px-6 pt-10 pb-8 bg-enzo-bg/50 border-b border-enzo-border/50 flex items-center justify-center min-h-[124px] group-hover:bg-white transition-colors duration-300">
+                        ${brand.svg}
+                    </div>
+
+                    <!-- 文字簡介區 -->
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="text-[11px] tracking-wider px-2.5 py-0.5 rounded-full bg-enzo-bg text-enzo-slate font-normal">
+                                    ${brand.categoryLabel}
+                                </span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-enzo-border group-hover:bg-enzo-amber transition-colors"></span>
+                            </div>
+                            <h3 class="text-[18px] font-medium text-enzo-dark mb-2 tracking-tight">${brand.name}</h3>
+                            <p class="text-[13.5px] text-enzo-slate font-light leading-[1.7] mb-6">
+                                ${brand.shortDesc}
+                            </p>
+                        </div>
+
+                        <!-- 互動按鈕 -->
+                        <div class="pt-4 border-t border-enzo-border/60 flex items-center justify-between">
+                            <button 
+                                onclick="openBrandModal('${brand.id}')" 
+                                class="inline-flex items-center text-[13px] font-medium text-enzo-dark hover:text-enzo-amber transition-colors focus:outline-none">
+                                查看重點產品
+                                <svg class="w-3.5 h-3.5 ml-1.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                                </svg>
+                            </button>
+                            <a href="index.html#contact" class="text-[12px] text-enzo-slate hover:text-enzo-dark transition-colors">
+                                諮詢
+                            </a>
+                        </div>
+                    </div>
+                `;
+                brandsGrid.appendChild(card);
+            });
+        }
+
+        // 切換分類篩選標籤
+        filterTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // 更新按鈕樣式
+                filterTabs.forEach(t => {
+                    t.classList.remove('active', 'bg-enzo-dark', 'text-white', 'border-enzo-dark', 'font-medium');
+                    t.classList.add('bg-white', 'text-enzo-slate', 'border-enzo-border', 'font-normal');
+                });
+                tab.classList.remove('bg-white', 'text-enzo-slate', 'border-enzo-border', 'font-normal');
+                tab.classList.add('active', 'bg-enzo-dark', 'text-white', 'border-enzo-dark', 'font-medium');
+
+                // 執行篩選
+                const filterValue = tab.getAttribute('data-filter');
+                renderBrands(filterValue);
+            });
+        });
+
+        // 開啟品牌詳細介紹彈窗 (Modal)
+        function openBrandModal(brandId) {
+            const brand = brandsData.find(b => b.id === brandId);
+            if (!brand) return;
+
+            const logoContainer = document.getElementById('modal-logo-container');
+            logoContainer.innerHTML = brand.svg;
+            const svgEl = logoContainer.querySelector('svg');
+            if (svgEl) {
+                svgEl.style.color = brand.brandColor;
+            }
+
+            document.getElementById('modal-brand-name').textContent = brand.name;
+            document.getElementById('modal-category-badge').textContent = brand.categoryLabel;
+            document.getElementById('modal-description').textContent = brand.fullDesc;
+
+            const productsList = document.getElementById('modal-products');
+            productsList.innerHTML = brand.products.map(item => `
+                <li class="flex items-start text-[13.5px] text-enzo-dark font-light bg-white px-3.5 py-2.5 rounded-lg border border-enzo-border/60">
+                    <span class="w-1.5 h-1.5 rounded-full bg-enzo-amber mt-2 mr-2.5 flex-shrink-0"></span>
+                    <span>${item}</span>
+                </li>
+            `).join('');
+
+            const spacesList = document.getElementById('modal-spaces');
+            spacesList.innerHTML = brand.spaces.map(space => `
+                <span class="text-[12px] text-enzo-slate bg-white border border-enzo-border px-3 py-1 rounded-full">
+                    ${space}
+                </span>
+            `).join('');
+
+            document.getElementById('modal-cta-link').href = `index.html#contact`;
+
+            brandModal.classList.remove('hidden');
+            brandModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // 關閉彈窗
+        function closeBrandModal() {
+            brandModal.classList.add('hidden');
+            brandModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        modalCloseBtn.addEventListener('click', closeBrandModal);
+        modalBackdrop.addEventListener('click', closeBrandModal);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !brandModal.classList.contains('hidden')) {
+                closeBrandModal();
+            }
+        });
+
+        // 手機版漢堡選單切換
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconMenu = document.getElementById('icon-menu');
+        const iconClose = document.getElementById('icon-close');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            iconMenu.classList.toggle('hidden');
+            iconClose.classList.toggle('hidden');
+        });
+
+        // 手機版解決方案折疊選單切換
+        const mobileSolutionsBtn = document.getElementById('mobile-solutions-btn');
+        const mobileSolutionsMenu = document.getElementById('mobile-solutions-menu');
+        const mobileSolutionsArrow = document.getElementById('mobile-solutions-arrow');
+
+        if (mobileSolutionsBtn && mobileSolutionsMenu) {
+            mobileSolutionsBtn.addEventListener('click', () => {
+                const isHidden = mobileSolutionsMenu.classList.contains('hidden');
+                mobileSolutionsMenu.classList.toggle('hidden');
+                mobileSolutionsMenu.classList.toggle('flex', isHidden);
+                mobileSolutionsArrow.classList.toggle('rotate-180', isHidden);
+                mobileSolutionsBtn.setAttribute('aria-expanded', String(isHidden));
+            });
+        }
+
+        // 初始化渲染全部品牌
+        renderBrands('all');
+    </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"969a483a2443461490f0384a2c2da74a","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

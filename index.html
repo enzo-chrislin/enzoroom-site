@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>enzoroom — 科技隱身空間，讓對話回歸純粹</title>
+  <meta name="description" content="enzoroom 專注於視訊會議與空間聲學系統整合，為現代企業打造兼具工業美學與極致效能的協作場域。" />
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'arch-gray': '#F6F6F4',
+            'matte-charcoal': '#1C1C1E',
+            'slate-warm': '#6E6E73',
+            'aluminum': '#C7C7CC',
+            'amber-glow': '#B88A5A',
+          },
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          letterSpacing: {
+            'logo': '0.18em',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #1C1C1E;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Smooth reveal for modals */
+    .modal-backdrop {
+      transition: opacity 0.25s ease;
+    }
+    .modal-panel {
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    /* Active tab underline animation */
+    .tab-btn {
+      position: relative;
+      transition: color 0.2s ease;
+    }
+    .tab-btn::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 1.5px;
+      background-color: #1C1C1E;
+      transform: scaleX(0);
+      transition: transform 0.25s ease;
+    }
+    .tab-btn.active {
+      color: #1C1C1E;
+    }
+    .tab-btn.active::after {
+      transform: scaleX(1);
+    }
+    /* Active product filter pill */
+    .filter-btn.active {
+      background-color: #1C1C1E;
+      color: #FFFFFF;
+      border-color: #1C1C1E;
+    }
+  </style>
+</head>
+<body class="bg-white text-matte-charcoal font-sans overflow-x-hidden">
+
+  <!-- ==================== HEADER ==================== -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-40 bg-white/85 backdrop-blur-md border-b border-aluminum/40 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
+      <!-- Nordic Minimalist Inline SVG Wordmark Logo (Interlocking 'oo') -->
+      <a href="#hero" class="flex items-center group" aria-label="enzoroom 首頁">
+        <svg viewBox="0 0 218 42" class="h-7 md:h-8 w-auto text-matte-charcoal transition-opacity group-hover:opacity-75" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="enzoroom">
+          <!-- e -->
+          <path d="M23.5 22.2H6.5C6.8 26.8 10.4 30.2 15.2 30.2C18.3 30.2 20.8 28.9 22.3 26.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M6.5 22.2C6.5 16.5 10.2 12.6 15.2 12.6C20.2 12.6 23.5 16.3 23.5 22.2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <!-- n -->
+          <path d="M35.5 30V13.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M35.5 18.8C36.8 15.1 39.8 12.6 43.8 12.6C48.8 12.6 51.8 16 51.8 21.4V30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <!-- z -->
+          <path d="M64 13.2H79.5L64 30H80" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- o -->
+          <circle cx="101.2" cy="21.4" r="8.8" stroke="currentColor" stroke-width="2"/>
+          <!-- r -->
+          <path d="M122.2 30V13.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M122.2 19.5C123.3 15.4 126.2 12.8 130.5 12.8H132" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <!-- interlocking oo (optical lens symbol) -->
+          <circle cx="147.8" cy="21.4" r="8.8" stroke="currentColor" stroke-width="2"/>
+          <circle cx="160.2" cy="21.4" r="8.8" stroke="currentColor" stroke-width="2"/>
+          <!-- m -->
+          <path d="M181.5 30V13.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M181.5 18.4C182.6 14.9 185.2 12.6 188.8 12.6C192.6 12.6 195.2 15 196.2 18.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M196.2 30V18.4C197.3 14.9 199.9 12.6 203.6 12.6C207.8 12.6 210.5 15.6 210.5 20.6V30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center space-x-8 text-sm text-slate-warm">
+        <!-- 解決方案 Dropdown (6 Items) -->
+        <div class="relative group py-2">
+          <button type="button" class="inline-flex items-center gap-1 hover:text-matte-charcoal transition-colors focus:outline-none">
+            <span>解決方案</span>
+            <svg class="w-3.5 h-3.5 text-slate-warm transition-transform duration-200 group-hover:rotate-180 group-hover:text-matte-charcoal" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <!-- Dropdown Menu -->
+          <div class="absolute left-0 top-full pt-2 w-60 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 z-50">
+            <div class="bg-white/95 backdrop-blur-md border border-aluminum/50 rounded-2xl shadow-[0_18px_40px_-12px_rgba(28,28,30,0.12)] py-2 overflow-hidden">
+              <a href="#solutions" data-goto-tab="vc" class="solution-nav-link block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray transition-colors">
+                視訊會議規劃設計
+              </a>
+              <a href="#solutions" data-goto-tab="mtr" class="solution-nav-link block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray transition-colors">
+                MTR視訊會議解決方案
+              </a>
+              <a href="#solutions" data-goto-tab="display" class="solution-nav-link block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray transition-colors">
+                商用顯示器投影機
+              </a>
+              <a href="#solutions" data-goto-tab="led" class="solution-nav-link block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray transition-colors">
+                LED電視牆
+              </a>
+              <a href="#solutions" data-goto-tab="wifi" class="solution-nav-link block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray transition-colors">
+                無線網路規劃
+              </a>
+              <a href="#solutions" data-goto-tab="ippbx" class="solution-nav-link block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray transition-colors">
+                IPPBX解決方案
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="products.html" class="hover:text-matte-charcoal transition-colors">產品介紹</a>
+        <a href="#showcase" class="hover:text-matte-charcoal transition-colors">成功案例</a>
+        <a href="#about" class="hover:text-matte-charcoal transition-colors">關於我們</a>
+        <a href="#support" class="hover:text-matte-charcoal transition-colors">技術支援</a>
+        <a href="#contact" class="ml-2 px-5 py-2.5 bg-matte-charcoal text-white rounded-full text-xs font-medium tracking-wide hover:bg-neutral-800 transition-colors">
+          預約諮詢
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg text-matte-charcoal hover:bg-arch-gray transition-colors" aria-label="開啟選單" aria-expanded="false">
+        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Panel -->
+    <div id="mobile-menu" class="lg:hidden hidden bg-white border-b border-aluminum/40 px-6 pb-6 pt-2">
+      <nav class="flex flex-col space-y-4 text-sm text-slate-warm">
+        <!-- Mobile Solutions Accordion (6 Items) -->
+        <div>
+          <button id="mobile-solutions-btn" type="button" class="w-full flex items-center justify-between py-1.5 hover:text-matte-charcoal transition-colors" aria-expanded="false">
+            <span>解決方案</span>
+            <svg id="mobile-solutions-arrow" class="w-4 h-4 text-slate-warm transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="mobile-solutions-menu" class="hidden flex-col pl-4 mt-1 space-y-2.5 border-l border-aluminum/50 text-[13px]">
+            <a href="#solutions" data-goto-tab="vc" class="mobile-link solution-nav-link block py-1 hover:text-matte-charcoal transition-colors">視訊會議規劃設計</a>
+            <a href="#solutions" data-goto-tab="mtr" class="mobile-link solution-nav-link block py-1 hover:text-matte-charcoal transition-colors">MTR視訊會議解決方案</a>
+            <a href="#solutions" data-goto-tab="display" class="mobile-link solution-nav-link block py-1 hover:text-matte-charcoal transition-colors">商用顯示器投影機</a>
+            <a href="#solutions" data-goto-tab="led" class="mobile-link solution-nav-link block py-1 hover:text-matte-charcoal transition-colors">LED電視牆</a>
+            <a href="#solutions" data-goto-tab="wifi" class="mobile-link solution-nav-link block py-1 hover:text-matte-charcoal transition-colors">無線網路規劃</a>
+            <a href="#solutions" data-goto-tab="ippbx" class="mobile-link solution-nav-link block py-1 hover:text-matte-charcoal transition-colors">IPPBX解決方案</a>
+          </div>
+        </div>
+
+        <a href="products.html" class="mobile-link py-1.5 hover:text-matte-charcoal transition-colors">產品介紹</a>
+        <a href="#showcase" class="mobile-link py-1.5 hover:text-matte-charcoal transition-colors">成功案例</a>
+        <a href="#about" class="mobile-link py-1.5 hover:text-matte-charcoal transition-colors">關於我們</a>
+        <a href="#support" class="mobile-link py-1.5 hover:text-matte-charcoal transition-colors">技術支援</a>
+        <a href="#contact" class="mobile-link inline-flex justify-center items-center mt-2 px-5 py-3 bg-matte-charcoal text-white rounded-full text-sm font-medium hover:bg-neutral-800 transition-colors">
+          預約諮詢
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="hero" class="pt-20 min-h-[92vh] flex items-center bg-arch-gray relative overflow-hidden">
+      <div class="max-w-7xl mx-auto w-full px-6 md:px-10 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <!-- Text Content -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center space-x-2.5 text-xs tracking-widest uppercase text-slate-warm">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-glow"></span>
+            <span>Intelligent Spaces, Quietly Engineered.</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-matte-charcoal leading-[1.25]">
+            科技隱身空間，<br />讓對話回歸純粹。
+          </h1>
+          <p class="text-sm sm:text-base text-slate-warm max-w-xl leading-relaxed">
+            enzoroom 專注於視訊會議與空間聲學系統整合。我們摒棄繁雜的線材與冰冷的工程感，將精密的視聽科技自然融入當代建築，為企業打造兼具工業美學與極致效能的協作場域。
+          </p>
+          <div class="pt-4 flex flex-wrap gap-4">
+            <a href="#solutions" class="px-7 py-3.5 bg-matte-charcoal text-white text-sm font-medium rounded-full hover:bg-neutral-800 transition-colors">
+              探索解決方案
+            </a>
+            <a href="#contact" class="px-7 py-3.5 bg-transparent text-matte-charcoal border border-matte-charcoal/30 text-sm font-medium rounded-full hover:border-matte-charcoal transition-colors">
+              預約顧問規劃
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Visual -->
+        <div class="lg:col-span-6">
+          <div class="relative rounded-2xl overflow-hidden shadow-[0_24px_60px_-20px_rgba(28,28,30,0.12)] aspect-[4/3] bg-neutral-200">
+            <img
+              src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=85"
+              onerror="this.src='https://placehold.co/1200x900/F6F6F4/1C1C1E?text=enzoroom+Space'"
+              alt="極簡現代企業會議空間"
+              class="w-full h-full object-cover"
+            />
+            <div class="absolute bottom-5 left-5 right-5 bg-white/85 backdrop-blur-md rounded-xl p-4 flex items-center justify-between border border-white/60">
+              <div>
+                <p class="text-[11px] uppercase tracking-widest text-slate-warm">Signature Philosophy</p>
+                <p class="text-sm font-medium text-matte-charcoal mt-0.5">零外露線材 × 建築級聲學整合</p>
+              </div>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-glow shrink-0"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BRAND PILLARS ==================== -->
+    <section class="py-20 md:py-28 bg-white border-b border-aluminum/30">
+      <div class="max-w-7xl mx-auto px-6 md:px-10">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-10">
+          <!-- Pillar 01 -->
+          <div class="space-y-4">
+            <span class="text-xs font-medium tracking-widest text-amber-glow">01</span>
+            <h2 class="text-lg font-medium text-matte-charcoal">隱形整合 <span class="text-slate-warm font-light text-sm ml-1">Invisible Tech</span></h2>
+            <p class="text-sm text-slate-warm leading-relaxed">
+              去除外露線材與冗餘設備，讓科技退居幕後，還原俐落、安靜的空間秩序。
+            </p>
+          </div>
+          <!-- Pillar 02 -->
+          <div class="space-y-4">
+            <span class="text-xs font-medium tracking-widest text-amber-glow">02</span>
+            <h2 class="text-lg font-medium text-matte-charcoal">純淨聲學 <span class="text-slate-warm font-light text-sm ml-1">Pure Acoustics</span></h2>
+            <p class="text-sm text-slate-warm leading-relaxed">
+              精準計算空間殘響與收音範圍，消除環境干擾，讓每一次跨國對話都像置身同室。
+            </p>
+          </div>
+          <!-- Pillar 03 -->
+          <div class="space-y-4">
+            <span class="text-xs font-medium tracking-widest text-amber-glow">03</span>
+            <h2 class="text-lg font-medium text-matte-charcoal">直覺操控 <span class="text-slate-warm font-light text-sm ml-1">Effortless Control</span></h2>
+            <p class="text-sm text-slate-warm leading-relaxed">
+              化繁為簡的一鍵啟動介面，不必閱讀說明書，走進會議室即可流暢開場。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SOLUTIONS (6 TABS) ==================== -->
+    <section id="solutions" class="py-24 md:py-32 bg-white">
+      <div class="max-w-7xl mx-auto px-6 md:px-10">
+        <div class="max-w-2xl space-y-3 mb-12">
+          <p class="text-xs uppercase tracking-widest text-slate-warm">Solutions</p>
+          <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal">
+            為每一種尺度的空間，定義理想的協作節奏。
+          </h2>
+          <p class="text-sm text-slate-warm">
+            空間的尺度不同，對對話品質的追求始終如一。
+          </p>
+        </div>
+
+        <!-- Tabs (6 Core Solutions) -->
+        <div class="flex flex-wrap gap-6 md:gap-8 border-b border-aluminum/60 mb-12" role="tablist" aria-label="解決方案選擇">
+          <button type="button" class="tab-btn active pb-3 text-sm font-medium text-slate-warm" data-tab="vc">
+            視訊會議規劃設計
+          </button>
+          <button type="button" class="tab-btn pb-3 text-sm font-medium text-slate-warm" data-tab="mtr">
+            MTR視訊會議解決方案
+          </button>
+          <button type="button" class="tab-btn pb-3 text-sm font-medium text-slate-warm" data-tab="display">
+            商用顯示器投影機
+          </button>
+          <button type="button" class="tab-btn pb-3 text-sm font-medium text-slate-warm" data-tab="led">
+            LED電視牆
+          </button>
+          <button type="button" class="tab-btn pb-3 text-sm font-medium text-slate-warm" data-tab="wifi">
+            無線網路規劃
+          </button>
+          <button type="button" class="tab-btn pb-3 text-sm font-medium text-slate-warm" data-tab="ippbx">
+            IPPBX解決方案
+          </button>
+        </div>
+
+        <!-- Tab Content Container -->
+        <div id="solution-content" class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <!-- Dynamically populated by JS -->
+        </div>
+
+        <!-- Process Timeline -->
+        <div class="mt-20 pt-12 border-t border-aluminum/40">
+          <p class="text-xs uppercase tracking-widest text-slate-warm mb-8">Our Process — 導入流程</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="space-y-2">
+              <span class="text-xs font-medium text-amber-glow">01</span>
+              <h3 class="text-sm font-medium text-matte-charcoal">空間評估與聲學模擬</h3>
+              <p class="text-xs text-slate-warm">圖面會勘與環境殘響分析，確保設計前期零盲點。</p>
+            </div>
+            <div class="space-y-2">
+              <span class="text-xs font-medium text-amber-glow">02</span>
+              <h3 class="text-sm font-medium text-matte-charcoal">美學整合與系統設計</h3>
+              <p class="text-xs text-slate-warm">與建築師及設計師對接，規劃隱藏式走線與設備配置。</p>
+            </div>
+            <div class="space-y-2">
+              <span class="text-xs font-medium text-amber-glow">03</span>
+              <h3 class="text-sm font-medium text-matte-charcoal">精密施工與調校</h3>
+              <p class="text-xs text-slate-warm">嚴謹的安裝工藝與現場收音、畫面色彩細部調校。</p>
+            </div>
+            <div class="space-y-2">
+              <span class="text-xs font-medium text-amber-glow">04</span>
+              <h3 class="text-sm font-medium text-matte-charcoal">長效維運與顧問支援</h3>
+              <p class="text-xs text-slate-warm">即時技術支援、教育訓練與未來系統擴充諮詢。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PRODUCTS (FILTERABLE) ==================== -->
+    <section id="products" class="py-24 md:py-32 bg-arch-gray">
+      <div class="max-w-7xl mx-auto px-6 md:px-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div class="max-w-2xl space-y-3">
+            <p class="text-xs uppercase tracking-widest text-slate-warm">Products</p>
+            <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal">
+              嚴選全球頂尖工藝，每一件產品都是空間的風景。
+            </h2>
+            <p class="text-sm text-slate-warm">
+              從消光鋁合金機身到極簡幾何線條，每一項納入 enzoroom 的設備，都經過嚴格的效能與美學驗證。
+            </p>
+          </div>
+
+          <!-- Category Filters -->
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="filter-btn active px-4 py-2 text-xs rounded-full border border-aluminum text-slate-warm transition-colors" data-filter="all">全部</button>
+            <button type="button" class="filter-btn px-4 py-2 text-xs rounded-full border border-aluminum text-slate-warm transition-colors" data-filter="video">光學視訊</button>
+            <button type="button" class="filter-btn px-4 py-2 text-xs rounded-full border border-aluminum text-slate-warm transition-colors" data-filter="audio">純淨音訊</button>
+            <button type="button" class="filter-btn px-4 py-2 text-xs rounded-full border border-aluminum text-slate-warm transition-colors" data-filter="control">空間中控</button>
+            <button type="button" class="filter-btn px-4 py-2 text-xs rounded-full border border-aluminum text-slate-warm transition-colors" data-filter="display">顯示協作</button>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Dynamically populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SHOWCASE (CASE STUDIES) ==================== -->
+    <section id="showcase" class="py-24 md:py-32 bg-white">
+      <div class="max-w-7xl mx-auto px-6 md:px-10">
+        <div class="max-w-2xl space-y-3 mb-16">
+          <p class="text-xs uppercase tracking-widest text-slate-warm">Showcase</p>
+          <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal">
+            與遠見卓識的企業同行，見證空間的蛻變。
+          </h2>
+          <p class="text-sm text-slate-warm">
+            每一間會議室，都是一場工程技術與室內設計的對話。
+          </p>
+        </div>
+
+        <div class="space-y-20">
+          <!-- Case 1 -->
+          <article class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7">
+              <div class="rounded-2xl overflow-hidden aspect-[16/10] bg-arch-gray">
+                <img
+                  src="https://images.unsplash.com/photo-1517502884422-41eaead166d4?auto=format&fit=crop&w=1200&q=80"
+                  onerror="this.src='https://placehold.co/1200x750/F6F6F4/1C1C1E?text=Case+Study+01'"
+                  alt="金融總部高階董事會議室"
+                  class="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-700"
+                />
+              </div>
+            </div>
+            <div class="lg:col-span-5 space-y-4">
+              <p class="text-xs tracking-widest uppercase text-amber-glow">金融控股總部 ｜ 28 坪董事會</p>
+              <h3 class="text-xl font-medium text-matte-charcoal">在石材與木質語彙中，實現零外露線材的全球決策中心</h3>
+              <p class="text-sm text-slate-warm leading-relaxed">
+                透過天花板嵌入式陣列麥克風與隱藏式升降顯示系統，完整保留建築師的極簡天花設計，同時達成 360 度清晰無回音的跨國視訊連線。
+              </p>
+              <a href="#contact" class="inline-flex items-center text-sm font-medium text-matte-charcoal hover:text-amber-glow transition-colors pt-2">
+                諮詢類似空間配置 <span class="ml-2">→</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Case 2 -->
+          <article class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-5 space-y-4 order-2 lg:order-1">
+              <p class="text-xs tracking-widest uppercase text-amber-glow">建築設計事務所 ｜ 12 坪協作室</p>
+              <h3 class="text-xl font-medium text-matte-charcoal">清水模與自然採光下的無線美學簡報體驗</h3>
+              <p class="text-sm text-slate-warm leading-relaxed">
+                免除雜亂的轉接線與遙控器，設計團隊與業主只需一鍵即可無線投影高解析圖面，並透過自動取景鏡頭自然進行遠端提案。
+              </p>
+              <a href="#contact" class="inline-flex items-center text-sm font-medium text-matte-charcoal hover:text-amber-glow transition-colors pt-2">
+                諮詢類似空間配置 <span class="ml-2">→</span>
+              </a>
+            </div>
+            <div class="lg:col-span-7 order-1 lg:order-2">
+              <div class="rounded-2xl overflow-hidden aspect-[16/10] bg-arch-gray">
+                <img
+                  src="https://images.unsplash.com/photo-1497215842964-222b430dc094?auto=format&fit=crop&w=1200&q=80"
+                  onerror="this.src='https://placehold.co/1200x750/F6F6F4/1C1C1E?text=Case+Study+02'"
+                  alt="設計事務所開放協作會議室"
+                  class="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-700"
+                />
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT & SUPPORT ==================== -->
+    <section id="about" class="py-24 md:py-32 bg-arch-gray">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
+        <div class="lg:col-span-6 space-y-6">
+          <p class="text-xs uppercase tracking-widest text-slate-warm">About enzoroom</p>
+          <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal leading-snug">
+            重新定義人、空間與科技的對話方式。
+          </h2>
+          <p class="text-sm text-slate-warm leading-relaxed">
+            傳統的視訊會議整合，往往意味著雜亂的線材、複雜的遙控器與冰冷的硬體感。<strong>enzoroom</strong> 相信，好的科技應該像光線與空氣一樣自然存在——它不該喧賓奪主，而是安靜地支撐每一次重要的眼神交會與思想碰撞。
+          </p>
+          <p class="text-sm text-slate-warm leading-relaxed">
+            我們是一群兼具<strong>聲學工程思維</strong>與<strong>空間美學敏感度</strong>的整合顧問。從前期的圖面會勘、聲學模擬，到與建築師、室內設計師的緊密協作，再到精密的安裝與長效維運，致力於將每一間會議室打造成激發團隊靈感、展現企業品味的理想場域。
+          </p>
+        </div>
+
+        <div id="support" class="lg:col-span-6 bg-white rounded-2xl p-8 md:p-10 shadow-[0_12px_40px_-15px_rgba(28,28,30,0.05)] space-y-6">
+          <div class="space-y-1">
+            <p class="text-xs uppercase tracking-widest text-amber-glow">Support & Resources</p>
+            <h3 class="text-lg font-medium text-matte-charcoal">技術支援與設計師資源</h3>
+          </div>
+          <p class="text-sm text-slate-warm">
+            提供建築師、室內設計師與企業 IT 團隊所需的產品型錄、安裝尺寸與 CAD 圖檔。
+          </p>
+          <div class="divide-y divide-aluminum/40">
+            <div class="py-4 flex items-center justify-between gap-4">
+              <div>
+                <p class="text-sm font-medium text-matte-charcoal">enzoroom 空間整合方案型錄</p>
+                <p class="text-xs text-slate-warm">PDF · 2027 最新版本</p>
+              </div>
+              <button type="button" onclick="showToast('型錄下載請求已記錄，或來信 sales@enzo.com.tw 索取完整高解析版。')" class="px-4 py-2 text-xs border border-aluminum rounded-full hover:border-matte-charcoal transition-colors shrink-0">
+                索取檔案
+              </button>
+            </div>
+            <div class="py-4 flex items-center justify-between gap-4">
+              <div>
+                <p class="text-sm font-medium text-matte-charcoal">建築師與設計師 CAD / 尺寸圖庫</p>
+                <p class="text-xs text-slate-warm">DWG / PDF · 吸頂麥克風與顯示嵌入規範</p>
+              </div>
+              <button type="button" onclick="showToast('CAD 圖庫下載請求已記錄，顧問將協助提供對應設備圖檔。')" class="px-4 py-2 text-xs border border-aluminum rounded-full hover:border-matte-charcoal transition-colors shrink-0">
+                索取檔案
+              </button>
+            </div>
+            <div class="py-4 flex items-center justify-between gap-4">
+              <div>
+                <p class="text-sm font-medium text-matte-charcoal">系統韌體與驅動支援</p>
+                <p class="text-xs text-slate-warm">企業合約客戶專屬技術更新說明</p>
+              </div>
+              <a href="#contact" class="px-4 py-2 text-xs border border-aluminum rounded-full hover:border-matte-charcoal transition-colors shrink-0">
+                聯繫工程師
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT FORM (REDESIGNED + WEB3FORMS) ==================== -->
+    <section id="contact" class="py-24 md:py-32 bg-white">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
+        <!-- Info Column -->
+        <div class="lg:col-span-5 space-y-8 lg:sticky lg:top-28">
+          <div class="space-y-4">
+            <div class="inline-flex items-center space-x-2 text-xs uppercase tracking-widest text-slate-warm">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-glow"></span>
+              <span>Contact</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal leading-snug">
+              與 enzoroom 顧問聊聊<br class="hidden sm:inline" />您的下一個空間計畫。
+            </h2>
+            <p class="text-sm text-slate-warm leading-relaxed">
+              無論是新建辦公室的整體規劃，或既有會議室的設備升級，留下您的需求，我們將於 1 個工作天內由專人與您聯繫。
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-arch-gray/80 border border-aluminum/30 space-y-4">
+            <div class="flex items-start space-x-3.5 text-sm">
+              <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-amber-glow shrink-0"></span>
+              <div>
+                <p class="text-xs text-slate-warm mb-0.5">電子信箱</p>
+                <a href="mailto:sales@enzo.com.tw" class="text-matte-charcoal font-medium hover:underline">sales@enzo.com.tw</a>
+              </div>
+            </div>
+            <div class="h-px bg-aluminum/40"></div>
+            <div class="flex items-start space-x-3.5 text-sm">
+              <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-amber-glow shrink-0"></span>
+              <div>
+                <p class="text-xs text-slate-warm mb-0.5">展示空間</p>
+                <p class="text-matte-charcoal">採預約制，歡迎親臨體驗聲學與視訊實機整合。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Redesigned Form Card (Exact 6 Required Fields) -->
+        <div class="lg:col-span-7">
+          <div class="bg-white p-7 sm:p-10 rounded-3xl shadow-[0_20px_50px_-20px_rgba(28,28,30,0.08)] border border-aluminum/40 relative overflow-hidden">
+            
+            <!-- Success State Overlay (Shown after submit) -->
+            <div id="form-success-state" class="hidden py-14 text-center space-y-5">
+              <div class="mx-auto w-14 h-14 rounded-full bg-arch-gray flex items-center justify-center border border-aluminum/40">
+                <svg class="w-6 h-6 text-amber-glow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <div class="space-y-2">
+                <h3 class="text-xl font-medium text-matte-charcoal">已收到您的專案諮詢</h3>
+                <p class="text-sm text-slate-warm max-w-md mx-auto leading-relaxed">
+                  感謝您的信任！系統已將您的需求轉交至 <span class="text-matte-charcoal font-medium">sales@enzo.com.tw</span>，顧問團隊將盡快與您聯繫。
+                </p>
+              </div>
+              <div class="pt-3">
+                <button type="button" id="reset-form-btn" class="px-6 py-2.5 text-xs font-medium border border-aluminum rounded-full text-matte-charcoal hover:border-matte-charcoal transition-colors">
+                  填寫另一筆諮詢
+                </button>
+              </div>
+            </div>
+
+            <!-- Main Form -->
+            <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-6">
+              <!-- Web3Forms Integration Hidden Inputs -->
+              <input type="hidden" name="access_key" value="4ea356a5-685e-480f-a100-680d63f36c83" />
+              <input type="hidden" name="subject" value="enzoroom.com 新專案諮詢通知" />
+              <input type="hidden" name="from_name" value="enzoroom.com 線上表單" />
+              <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
+
+              <!-- Row 1: Company & Name -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div class="space-y-1.5">
+                  <label for="company" class="block text-xs font-medium text-matte-charcoal">
+                    1. 公司寶號 <span class="text-amber-glow">*</span>
+                  </label>
+                  <input id="company" name="company" type="text" required placeholder="請輸入公司或單位名稱"
+                    class="w-full px-4 py-3 text-sm bg-arch-gray/60 border border-aluminum/60 rounded-xl text-matte-charcoal placeholder:text-slate-warm/60 focus:outline-none focus:bg-white focus:border-matte-charcoal focus:ring-2 focus:ring-matte-charcoal/5 transition-all" />
+                </div>
+
+                <div class="space-y-1.5">
+                  <label for="name" class="block text-xs font-medium text-matte-charcoal">
+                    2. 姓名 <span class="text-amber-glow">*</span>
+                  </label>
+                  <input id="name" name="name" type="text" required placeholder="請輸入您的姓名"
+                    class="w-full px-4 py-3 text-sm bg-arch-gray/60 border border-aluminum/60 rounded-xl text-matte-charcoal placeholder:text-slate-warm/60 focus:outline-none focus:bg-white focus:border-matte-charcoal focus:ring-2 focus:ring-matte-charcoal/5 transition-all" />
+                </div>
+              </div>
+
+              <!-- Row 2: Phone & Email -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div class="space-y-1.5">
+                  <label for="phone" class="block text-xs font-medium text-matte-charcoal">
+                    3. 電話 <span class="text-amber-glow">*</span>
+                  </label>
+                  <input id="phone" name="phone" type="tel" required placeholder="09xx-xxx-xxx 或市話"
+                    class="w-full px-4 py-3 text-sm bg-arch-gray/60 border border-aluminum/60 rounded-xl text-matte-charcoal placeholder:text-slate-warm/60 focus:outline-none focus:bg-white focus:border-matte-charcoal focus:ring-2 focus:ring-matte-charcoal/5 transition-all" />
+                </div>
+
+                <div class="space-y-1.5">
+                  <label for="email" class="block text-xs font-medium text-matte-charcoal">
+                    4. mail <span class="text-amber-glow">*</span>
+                  </label>
+                  <input id="email" name="email" type="email" required placeholder="name@company.com"
+                    class="w-full px-4 py-3 text-sm bg-arch-gray/60 border border-aluminum/60 rounded-xl text-matte-charcoal placeholder:text-slate-warm/60 focus:outline-none focus:bg-white focus:border-matte-charcoal focus:ring-2 focus:ring-matte-charcoal/5 transition-all" />
+                </div>
+              </div>
+
+              <!-- Row 3: Inquiry Type (Interactive Pill Selector) -->
+              <div class="space-y-2.5">
+                <label class="block text-xs font-medium text-matte-charcoal">
+                  5. 諮詢項目 <span class="text-amber-glow">*</span>
+                </label>
+                <input type="hidden" id="inquiry-type" name="service_item" required />
+                <div id="service-pills" class="flex flex-wrap gap-2.5" role="radiogroup" aria-label="諮詢項目">
+                  <button type="button" data-value="新建會議室規劃" class="service-pill px-4 py-2 text-xs rounded-full border border-aluminum/80 bg-white text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-all">新建會議室規劃</button>
+                  <button type="button" data-value="舊有設備升級" class="service-pill px-4 py-2 text-xs rounded-full border border-aluminum/80 bg-white text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-all">舊有設備升級</button>
+                  <button type="button" data-value="建築師與設計師配合" class="service-pill px-4 py-2 text-xs rounded-full border border-aluminum/80 bg-white text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-all">建築師與設計師配合</button>
+                  <button type="button" data-value="企業採購詢價" class="service-pill px-4 py-2 text-xs rounded-full border border-aluminum/80 bg-white text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-all">企業採購詢價</button>
+                  <button type="button" data-value="其他需求" class="service-pill px-4 py-2 text-xs rounded-full border border-aluminum/80 bg-white text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-all">其他需求</button>
+                </div>
+                <p id="service-error" class="hidden text-xs text-red-600 pt-0.5">請至少選擇一項諮詢項目。</p>
+              </div>
+
+              <!-- Row 4: Message -->
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <label for="message" class="block text-xs font-medium text-matte-charcoal">
+                    6. 留言內容 <span class="text-amber-glow">*</span>
+                  </label>
+                  <span id="char-count" class="text-[11px] text-slate-warm/70">0 / 500</span>
+                </div>
+                <textarea id="message" name="message" rows="4" maxlength="500" required placeholder="請簡述您的空間現況、人數規模或預計時程..."
+                  class="w-full px-4 py-3 text-sm bg-arch-gray/60 border border-aluminum/60 rounded-xl text-matte-charcoal placeholder:text-slate-warm/60 focus:outline-none focus:bg-white focus:border-matte-charcoal focus:ring-2 focus:ring-matte-charcoal/5 transition-all resize-y"></textarea>
+              </div>
+
+              <!-- Submit Button -->
+              <button id="submit-btn" type="submit"
+                class="w-full py-4 mt-2 text-sm font-medium bg-matte-charcoal text-white rounded-full hover:bg-neutral-800 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed transition-all tracking-wide flex items-center justify-center space-x-2">
+                <span>送出專案諮詢</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </button>
+              <p class="text-[11px] text-center text-slate-warm/75">
+                您的資料僅供本次專案評估與聯繫使用，不會對外提供。
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-matte-charcoal text-white py-16 md:py-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <div class="md:col-span-5 space-y-4">
+          <!-- White Nordic Minimalist Inline SVG Wordmark Logo -->
+          <svg viewBox="0 0 218 42" class="h-7 w-auto text-white" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="enzoroom">
+            <path d="M23.5 22.2H6.5C6.8 26.8 10.4 30.2 15.2 30.2C18.3 30.2 20.8 28.9 22.3 26.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M6.5 22.2C6.5 16.5 10.2 12.6 15.2 12.6C20.2 12.6 23.5 16.3 23.5 22.2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M35.5 30V13.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M35.5 18.8C36.8 15.1 39.8 12.6 43.8 12.6C48.8 12.6 51.8 16 51.8 21.4V30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M64 13.2H79.5L64 30H80" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="101.2" cy="21.4" r="8.8" stroke="currentColor" stroke-width="2"/>
+            <path d="M122.2 30V13.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M122.2 19.5C123.3 15.4 126.2 12.8 130.5 12.8H132" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="147.8" cy="21.4" r="8.8" stroke="currentColor" stroke-width="2"/>
+            <circle cx="160.2" cy="21.4" r="8.8" stroke="currentColor" stroke-width="2"/>
+            <path d="M181.5 30V13.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M181.5 18.4C182.6 14.9 185.2 12.6 188.8 12.6C192.6 12.6 195.2 15 196.2 18.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M196.2 30V18.4C197.3 14.9 199.9 12.6 203.6 12.6C207.8 12.6 210.5 15.6 210.5 20.6V30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <p class="text-sm text-white/60 max-w-sm">
+            視訊會議與空間聲學系統整合專家。科技隱身空間，讓對話回歸純粹。
+          </p>
+        </div>
+
+        <div class="md:col-span-4 space-y-3">
+          <p class="text-xs uppercase tracking-widest text-white/40">Quick Links</p>
+          <div class="grid grid-cols-2 gap-y-2.5 text-sm text-white/75">
+            <a href="#solutions" class="hover:text-white transition-colors">解決方案</a>
+            <a href="products.html" class="hover:text-white transition-colors">產品介紹</a>
+            <a href="#showcase" class="hover:text-white transition-colors">成功案例</a>
+            <a href="#about" class="hover:text-white transition-colors">關於我們</a>
+            <a href="#support" class="hover:text-white transition-colors">技術支援</a>
+            <a href="#contact" class="hover:text-white transition-colors">預約諮詢</a>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 space-y-3">
+          <p class="text-xs uppercase tracking-widest text-white/40">Contact</p>
+          <p class="text-sm text-white/80">
+            <a href="mailto:sales@enzo.com.tw" class="hover:underline">sales@enzo.com.tw</a>
+          </p>
+          <p class="text-xs text-white/50">展示空間採預約制</p>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-white/40">
+        <p>© 2027 enzoroom. All rights reserved.</p>
+        <p>enzoroom.com</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PRODUCT SPEC MODAL ==================== -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="modal-backdrop" class="modal-backdrop absolute inset-0 bg-matte-charcoal/50 backdrop-blur-sm opacity-0"></div>
+    <div id="modal-panel" class="modal-panel relative bg-white rounded-2xl max-w-2xl w-full p-8 md:p-10 shadow-2xl transform scale-95 opacity-0 max-h-[90vh] overflow-y-auto">
+      <button id="modal-close" type="button" class="absolute top-6 right-6 p-2 rounded-full text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray transition-colors" aria-label="關閉視窗">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <p id="modal-category" class="text-xs uppercase tracking-widest text-amber-glow mb-2"></p>
+      <h3 id="modal-title" class="text-2xl font-medium text-matte-charcoal mb-3"></h3>
+      <p id="modal-desc" class="text-sm text-slate-warm leading-relaxed mb-6"></p>
+      <div class="bg-arch-gray rounded-xl p-5 space-y-3 mb-6">
+        <p class="text-xs uppercase tracking-widest text-slate-warm">核心規格亮點</p>
+        <ul id="modal-specs" class="text-sm text-matte-charcoal space-y-2 list-disc list-inside"></ul>
+      </div>
+      <div class="flex flex-wrap gap-3 justify-end">
+        <button type="button" onclick="showToast('已記錄規格書與 CAD 圖檔索取需求。')" class="px-5 py-2.5 text-xs border border-aluminum rounded-full hover:border-matte-charcoal transition-colors">
+          索取 PDF / CAD
+        </button>
+        <a href="#contact" id="modal-cta" class="px-5 py-2.5 text-xs bg-matte-charcoal text-white rounded-full hover:bg-neutral-800 transition-colors">
+          諮詢此設備
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 max-w-sm bg-matte-charcoal text-white text-xs sm:text-sm px-5 py-4 rounded-xl shadow-xl transform translate-y-6 opacity-0 pointer-events-none transition-all duration-300 flex items-center space-x-3">
+    <span class="w-2 h-2 rounded-full bg-amber-glow shrink-0"></span>
+    <span id="toast-message"></span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', isHidden);
+      iconClose.classList.toggle('hidden', !isHidden);
+      mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+    });
+
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Mobile Solutions Accordion Toggle
+    const mobileSolutionsBtn = document.getElementById('mobile-solutions-btn');
+    const mobileSolutionsMenu = document.getElementById('mobile-solutions-menu');
+    const mobileSolutionsArrow = document.getElementById('mobile-solutions-arrow');
+
+    if (mobileSolutionsBtn && mobileSolutionsMenu) {
+      mobileSolutionsBtn.addEventListener('click', () => {
+        const isHidden = mobileSolutionsMenu.classList.contains('hidden');
+        mobileSolutionsMenu.classList.toggle('hidden');
+        mobileSolutionsMenu.classList.toggle('flex', isHidden);
+        mobileSolutionsArrow.classList.toggle('rotate-180', isHidden);
+        mobileSolutionsBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+    }
+
+    // Toast Helper
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.classList.remove('translate-y-6', 'opacity-0', 'pointer-events-none');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-6', 'opacity-0', 'pointer-events-none');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 4200);
+    }
+
+    // Six Core Solutions Data & Tabs
+    const solutionsData = {
+      vc: {
+        tag: 'Video Conferencing Design',
+        title: '視訊會議規劃設計',
+        desc: '依空間尺度與建築語彙量身規劃，整合光學自動追蹤鏡頭、吸頂陣列麥克風與空間聲學調校，打造零外露線材、清晰無回音的沉浸式協作場域。',
+        points: ['空間聲學殘響評估與模擬', '隱藏式走線與裝潢美學整合', '跨平台雲端視訊會議相容'],
+        img: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=80'
+      },
+      mtr: {
+        tag: 'Microsoft Teams Rooms',
+        title: 'MTR視訊會議解決方案',
+        desc: '專為混合辦公打造的 Microsoft Teams Rooms 原生整合方案。走進會議室只需一鍵即可開會，支援智慧與會者取景與跨裝置無線內容分享。',
+        points: ['一鍵入會的直覺觸控操作介面', '原生支援 Microsoft Teams 生態系', '穩定可靠的企業級集中管理'],
+        img: 'https://images.unsplash.com/photo-1577412647305-991150c7d163?auto=format&fit=crop&w=1000&q=80'
+      },
+      display: {
+        tag: 'Commercial Display & Projection',
+        title: '商用顯示器投影機',
+        desc: '嚴選高亮度、抗眩光商用級顯示器與雷射投影機，即使在自然採光充足的現代會議室中，依然呈現銳利細膩的圖面與簡報色彩。',
+        points: ['4K 防眩光面板與極窄邊框設計', '支援長時間穩定運作與貼壁安裝', '無縫搭配無線投影協作系統'],
+        img: 'https://images.unsplash.com/photo-1431540015161-0bf868a2d407?auto=format&fit=crop&w=1000&q=80'
+      },
+      led: {
+        tag: 'LED Video Wall',
+        title: 'LED電視牆',
+        desc: '為企業總部大廳、高階董事會與多功能演講廳打造的無縫大尺寸顯示牆，具備極高對比度、廣視角與模組化隱藏結構，展現震撼的視覺張力。',
+        points: ['零接縫高解析度沉浸式大畫面', '模組化前維護結構節省空間', '精準色彩校準與環境亮度自適應'],
+        img: 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1000&q=80'
+      },
+      wifi: {
+        tag: 'Enterprise Wi-Fi Planning',
+        title: '無線網路規劃',
+        desc: '針對現代辦公空間與高密度會議環境進行熱圖模擬與頻段規劃，消除訊號死角與漫遊中斷，確保視訊會議與無線投影時刻維持穩定低延遲。',
+        points: ['現場訊號熱圖模擬與 AP 佈點設計', '高密度併發與無縫漫遊調校', '企業級無線資安隔離與訪客網路管理'],
+        img: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80'
+      },
+      ippbx: {
+        tag: 'IP-PBX Communication System',
+        title: 'IPPBX解決方案',
+        desc: '打造彈性的企業網路通訊中樞，整合總部與跨區分點分機、行動分機與語音信箱，讓內外溝通不受地點限制，大幅降低長途與維護成本。',
+        points: ['跨據點內線互撥與行動分機整合', '彈性IVR語音導覽與自動總機設定', '集中式網頁管理介面與高穩定備援架構'],
+        img: 'https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1000&q=80'
+      }
+    };
+
+    const solutionContent = document.getElementById('solution-content');
+    function renderSolution(key) {
+      const data = solutionsData[key];
+      if (!data) return;
+      solutionContent.innerHTML = `
+        <div class="lg:col-span-6 space-y-5">
+          <p class="text-xs uppercase tracking-widest text-amber-glow">${data.tag}</p>
+          <h3 class="text-2xl font-medium text-matte-charcoal">${data.title}</h3>
+          <p class="text-sm text-slate-warm leading-relaxed">${data.desc}</p>
+          <ul class="space-y-2.5 pt-2">
+            ${data.points.map(p => `
+              <li class="flex items-center space-x-3 text-sm text-matte-charcoal">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-glow shrink-0"></span>
+                <span>${p}</span>
+              </li>
+            `).join('')}
+          </ul>
+          <div class="pt-4">
+            <a href="#contact" class="inline-flex items-center px-6 py-3 bg-matte-charcoal text-white text-xs font-medium rounded-full hover:bg-neutral-800 transition-colors">
+              預約此方案規劃
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-6">
+          <div class="rounded-2xl overflow-hidden aspect-[4/3] bg-arch-gray">
+            <img src="${data.img}" onerror="this.src='https://placehold.co/1000x750/F6F6F4/1C1C1E?text=Solution'" alt="${data.title}" class="w-full h-full object-cover" />
+          </div>
+        </div>
+      `;
+    }
+
+    function activateSolutionTab(tabKey) {
+      document.querySelectorAll('.tab-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.tab === tabKey);
+      });
+      renderSolution(tabKey);
+    }
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => activateSolutionTab(btn.dataset.tab));
+    });
+
+    // Header & Mobile Dropdown Link -> Auto Switch Solution Tab
+    document.querySelectorAll('.solution-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        const targetTab = link.dataset.gotoTab;
+        if (targetTab) activateSolutionTab(targetTab);
+      });
+    });
+
+    // Default active tab
+    renderSolution('vc');
+
+    // Products Data & Filtering
+    const productsData = [
+      {
+        id: 'p1',
+        category: 'video',
+        categoryLabel: '光學視訊 · Video',
+        name: 'AI 自動追蹤視訊條',
+        summary: '極簡消光鋁合金一體化設計，支援 4K 光學取景與即時發言者追蹤。',
+        specs: ['4K UHD 超廣角光學鏡頭', '智慧多人取景與發言者自動聚焦', '內建波束成形降噪麥克風陣列', '支援 USB 單線材即插即用']
+      },
+      {
+        id: 'p2',
+        category: 'audio',
+        categoryLabel: '純淨音訊 · Audio',
+        name: '吸頂式陣列麥克風',
+        summary: '無縫嵌入現代天花板裝潢，徹底釋放會議桌面空間，實現 360 度清晰收音。',
+        specs: ['多區段動態波束追蹤技術', '支援標準輕鋼架與嵌入式安裝', 'Dante 數位網路音訊傳輸', '可選配消光白／霧面黑客製外觀']
+      },
+      {
+        id: 'p3',
+        category: 'control',
+        categoryLabel: '空間中控 · Control',
+        name: '極簡觸控中控面板',
+        summary: '一鍵整合視訊會議、螢幕切換、燈光場景與電動窗簾控制。',
+        specs: ['10.1 吋抗眩光高解析電容觸控螢幕', 'PoE 單線材供電與網路連接', '可依企業識別客製化直覺 UI', '支援桌面立架或壁掛嵌入']
+      },
+      {
+        id: 'p4',
+        category: 'display',
+        categoryLabel: '顯示協作 · Display',
+        name: '商用無邊框顯示器',
+        summary: '超薄極窄邊框與抗反光塗層，在自然採光的會議室中依然保持清晰銳利。',
+        specs: ['65–98 吋 4K 商用級防眩光面板', '支援 7×16 小時長時間穩定運作', '超薄貼壁隱藏式壁掛結構', '無縫搭配無線投影協作系統']
+      },
+      {
+        id: 'p5',
+        category: 'audio',
+        categoryLabel: '純淨音訊 · Audio',
+        name: '數位音訊處理器 DSP',
+        summary: '會議室的聲學大腦，精準運算回音消除、環境降噪與自動增益控制。',
+        specs: ['進階 AEC 回音消除演算法', '支援多間會議室合併與拆分模式', '低延遲網路音訊矩陣路由', '1U 極簡機櫃式散熱設計']
+      },
+      {
+        id: 'p6',
+        category: 'display',
+        categoryLabel: '顯示協作 · Display',
+        name: '無線簡報協作系統',
+        summary: '免安裝軟體、免轉接線，任何筆電與行動裝置都能一鍵分享高畫質畫面。',
+        specs: ['支援 4K 低延遲多畫面同步投影', '兼容 Windows / macOS / iOS / Android', '企業級無線加密傳輸安全防護', '反向觸控回控功能']
+      }
+    ];
+
+    const productGrid = document.getElementById('product-grid');
+    function renderProducts(filter = 'all') {
+      const filtered = filter === 'all' ? productsData : productsData.filter(p => p.category === filter);
+      productGrid.innerHTML = filtered.map(p => `
+        <div class="bg-white rounded-2xl p-7 flex flex-col justify-between border border-aluminum/30 hover:border-matte-charcoal/40 hover:shadow-[0_12px_30px_-15px_rgba(28,28,30,0.08)] transition-all">
+          <div class="space-y-3">
+            <p class="text-[11px] uppercase tracking-widest text-amber-glow">${p.categoryLabel}</p>
+            <h3 class="text-lg font-medium text-matte-charcoal">${p.name}</h3>
+            <p class="text-sm text-slate-warm leading-relaxed">${p.summary}</p>
+          </div>
+          <div class="pt-6">
+            <button type="button" onclick="openProductModal('${p.id}')" class="inline-flex items-center text-xs font-medium text-matte-charcoal hover:text-amber-glow transition-colors">
+              查看規格與亮點 <span class="ml-1.5">→</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderProducts(btn.dataset.filter);
+      });
+    });
+    renderProducts('all');
+
+    // Product Spec Modal Logic
+    const modal = document.getElementById('product-modal');
+    const modalBackdrop = document.getElementById('modal-backdrop');
+    const modalPanel = document.getElementById('modal-panel');
+    const modalClose = document.getElementById('modal-close');
+    const modalCta = document.getElementById('modal-cta');
+
+    function openProductModal(id) {
+      const p = productsData.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById('modal-category').textContent = p.categoryLabel;
+      document.getElementById('modal-title').textContent = p.name;
+      document.getElementById('modal-desc').textContent = p.summary;
+      document.getElementById('modal-specs').innerHTML = p.specs.map(s => `<li>${s}</li>`).join('');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      requestAnimationFrame(() => {
+        modalBackdrop.classList.remove('opacity-0');
+        modalPanel.classList.remove('scale-95', 'opacity-0');
+      });
+    }
+
+    function closeProductModal() {
+      modalBackdrop.classList.add('opacity-0');
+      modalPanel.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }, 220);
+    }
+
+    modalClose.addEventListener('click', closeProductModal);
+    modalBackdrop.addEventListener('click', closeProductModal);
+    modalCta.addEventListener('click', closeProductModal);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeProductModal();
+    });
+
+    // Service Item Pill Selector Logic
+    const serviceInput = document.getElementById('inquiry-type');
+    const serviceError = document.getElementById('service-error');
+    const servicePills = document.querySelectorAll('.service-pill');
+
+    servicePills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        servicePills.forEach((p) => {
+          p.classList.remove('bg-matte-charcoal', 'text-white', 'border-matte-charcoal');
+          p.classList.add('bg-white', 'text-slate-warm', 'border-aluminum/80');
+        });
+        pill.classList.remove('bg-white', 'text-slate-warm', 'border-aluminum/80');
+        pill.classList.add('bg-matte-charcoal', 'text-white', 'border-matte-charcoal');
+        serviceInput.value = pill.dataset.value;
+        serviceError.classList.add('hidden');
+      });
+    });
+
+    // Character Counter
+    const messageField = document.getElementById('message');
+    const charCount = document.getElementById('char-count');
+    messageField.addEventListener('input', () => {
+      charCount.textContent = `${messageField.value.length} / 500`;
+    });
+
+    // Contact Form Async Submission via Web3Forms API
+    const contactForm = document.getElementById('contact-form');
+    const submitBtn = document.getElementById('submit-btn');
+    const successState = document.getElementById('form-success-state');
+    const resetFormBtn = document.getElementById('reset-form-btn');
+
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // Validate custom pill selector
+      if (!serviceInput.value) {
+        serviceError.classList.remove('hidden');
+        servicePills[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      const formData = new FormData(contactForm);
+      const originalBtnHTML = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span>傳送中...</span>';
+
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData,
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+          showToast('已收到您的專案諮詢！系統已將需求轉交至 sales@enzo.com.tw。');
+          contactForm.reset();
+          serviceInput.value = '';
+          charCount.textContent = '0 / 500';
+          servicePills.forEach((p) => {
+            p.classList.remove('bg-matte-charcoal', 'text-white', 'border-matte-charcoal');
+            p.classList.add('bg-white', 'text-slate-warm', 'border-aluminum/80');
+          });
+          contactForm.classList.add('hidden');
+          successState.classList.remove('hidden');
+        } else {
+          showToast(result.message || '傳送失敗，請稍後再試，或直接來信至 sales@enzo.com.tw。');
+        }
+      } catch (error) {
+        showToast('網路連線異常，請稍後再試，或直接來信至 sales@enzo.com.tw。');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHTML;
+      }
+    });
+
+    resetFormBtn.addEventListener('click', () => {
+      successState.classList.add('hidden');
+      contactForm.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>
