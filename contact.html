@@ -41,6 +41,8 @@
       -moz-osx-font-smoothing: grayscale;
     }
   </style>
+  <link rel="stylesheet" href="dark-theme.css" />
+  <script src="theme-toggle.js"></script>
 </head>
 <body class="bg-arch-gray text-matte-charcoal font-sans overflow-x-hidden flex flex-col min-h-screen">
 
@@ -74,7 +76,9 @@
       </a>
 
       <!-- Desktop Navigation -->
-      <nav class="hidden lg:flex items-center space-x-8 text-sm text-slate-warm">
+      <nav class="hidden lg:flex items-center space-x-5 xl:space-x-7 text-sm text-slate-warm whitespace-nowrap">
+        <a href="about.html" class="hover:text-matte-charcoal transition-colors">關於我們</a>
+
         <!-- 解決方案 Dropdown (6 Items) -->
         <div class="relative group py-2">
           <button type="button" class="inline-flex items-center gap-1 hover:text-matte-charcoal transition-colors focus:outline-none">
@@ -98,15 +102,14 @@
         </div>
 
         <a href="products.html" class="hover:text-matte-charcoal transition-colors">產品介紹</a>
-        <a href="index.html#showcase" class="hover:text-matte-charcoal transition-colors">成功案例</a>
-        <a href="about.html" class="hover:text-matte-charcoal transition-colors">關於我們</a>
+        <a href="showcase.html" class="hover:text-matte-charcoal transition-colors">成功案例</a>
         <a href="index.html#support" class="hover:text-matte-charcoal transition-colors">技術支援</a>
         <!-- 聯絡我們（作用中 Active 狀態） -->
         <a href="contact.html" aria-current="page" class="text-matte-charcoal font-medium relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1.5px] after:bg-amber-glow">
           聯絡我們
         </a>
         <a href="#contact-form-section" class="ml-2 px-5 py-2.5 bg-matte-charcoal text-white rounded-full text-xs font-medium tracking-wide hover:bg-neutral-800 transition-colors">
-          預約諮詢
+          線上表單
         </a>
       </nav>
 
@@ -124,6 +127,8 @@
     <!-- Mobile Navigation Panel -->
     <div id="mobile-menu" class="lg:hidden hidden bg-white border-b border-aluminum/40 px-6 pb-6 pt-2">
       <nav class="flex flex-col space-y-4 text-sm text-slate-warm">
+        <a href="about.html" class="mobile-link py-1.5 hover:text-matte-charcoal transition-colors">關於我們</a>
+
         <!-- Mobile Solutions Accordion (6 Items) -->
         <div>
           <button id="mobile-solutions-btn" type="button" class="w-full flex items-center justify-between py-1.5 hover:text-matte-charcoal transition-colors" aria-expanded="false">
@@ -143,15 +148,14 @@
         </div>
 
         <a href="products.html" class="mobile-link py-1.5 hover:text-matte-charcoal transition-colors">產品介紹</a>
-        <a href="index.html#showcase" class="mobile-link py-1.5 hover:text-matte-charcoal transition-colors">成功案例</a>
-        <a href="about.html" class="mobile-link py-1.5 hover:text-matte-charcoal transition-colors">關於我們</a>
+        <a href="showcase.html" class="mobile-link py-1.5 hover:text-matte-charcoal transition-colors">成功案例</a>
         <a href="index.html#support" class="mobile-link py-1.5 hover:text-matte-charcoal transition-colors">技術支援</a>
         <a href="contact.html" aria-current="page" class="mobile-link py-1.5 text-matte-charcoal font-medium flex items-center justify-between">
           <span>聯絡我們</span>
           <span class="w-1.5 h-1.5 rounded-full bg-amber-glow"></span>
         </a>
         <a href="#contact-form-section" class="mobile-link inline-flex justify-center items-center mt-2 px-5 py-3 bg-matte-charcoal text-white rounded-full text-sm font-medium hover:bg-neutral-800 transition-colors">
-          預約諮詢
+          線上表單
         </a>
       </nav>
     </div>
@@ -683,10 +687,10 @@
         <div class="md:col-span-4 space-y-3">
           <p class="text-xs uppercase tracking-widest text-white/40">Quick Links</p>
           <div class="grid grid-cols-2 gap-y-2.5 text-sm text-white/75">
+            <a href="about.html" class="hover:text-white transition-colors">關於我們</a>
             <a href="index.html#solutions" class="hover:text-white transition-colors">解決方案</a>
             <a href="products.html" class="hover:text-white transition-colors">產品介紹</a>
-            <a href="index.html#showcase" class="hover:text-white transition-colors">成功案例</a>
-            <a href="about.html" class="hover:text-white transition-colors">關於我們</a>
+            <a href="showcase.html" class="hover:text-white transition-colors">成功案例</a>
             <a href="index.html#support" class="hover:text-white transition-colors">技術支援</a>
             <a href="contact.html" class="text-white font-medium">聯絡我們</a>
           </div>

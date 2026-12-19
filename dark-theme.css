@@ -1,0 +1,372 @@
+/* ==========================================================================
+   enzoroom — Day / Night Dual Theme System (Light & Eye-Friendly Dark Mode)
+   Scoped under html[data-theme="dark"] so visitors can toggle anytime.
+   ========================================================================== */
+
+:root {
+  --dark-bg-base: #121214;
+  --dark-bg-alt: #18181C;
+  --dark-surface: #1F1F24;
+  --dark-surface-elevated: #26262C;
+  --dark-input: #151519;
+  --dark-border: rgba(255, 255, 255, 0.09);
+  --dark-border-strong: rgba(255, 255, 255, 0.18);
+  --dark-text-primary: #ECECEF;
+  --dark-text-secondary: #A4A4AE;
+  --dark-text-muted: #7C7C87;
+  --dark-accent: #C99B68;
+  --dark-accent-hover: #D8AE7D;
+}
+
+/* Smooth theme transition once initialized */
+html.theme-ready body,
+html.theme-ready header,
+html.theme-ready section,
+html.theme-ready article,
+html.theme-ready footer {
+  transition: background-color 0.28s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+/* ==================== THEME TOGGLE BUTTON (BOTH MODES) ==================== */
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  height: 2.25rem;
+  padding: 0 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(199, 199, 204, 0.85);
+  background-color: rgba(246, 246, 244, 0.9);
+  color: #1C1C1E;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.theme-toggle-btn:hover {
+  border-color: #1C1C1E;
+  background-color: #FFFFFF;
+}
+
+.theme-toggle-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+html[data-theme="dark"] .theme-toggle-btn {
+  border-color: rgba(255, 255, 255, 0.18);
+  background-color: rgba(38, 38, 44, 0.9);
+  color: #ECECEF;
+}
+
+html[data-theme="dark"] .theme-toggle-btn:hover {
+  border-color: var(--dark-accent);
+  color: var(--dark-accent);
+  background-color: #2E2E36;
+}
+
+/* ==================== DARK MODE (NIGHT MODE) OVERRIDES ==================== */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  background-color: var(--dark-bg-base);
+}
+
+html[data-theme="dark"] body {
+  background-color: var(--dark-bg-base) !important;
+  color: var(--dark-text-primary) !important;
+}
+
+/* Header & Navigation */
+html[data-theme="dark"] header,
+html[data-theme="dark"] header.bg-white\/85,
+html[data-theme="dark"] header.bg-white\/90 {
+  background-color: rgba(18, 18, 20, 0.88) !important;
+  border-color: var(--dark-border) !important;
+}
+
+html[data-theme="dark"] header #mobile-menu {
+  background-color: #17171B !important;
+  border-color: var(--dark-border) !important;
+}
+
+html[data-theme="dark"] header .bg-white\/95 {
+  background-color: rgba(28, 28, 33, 0.98) !important;
+  border-color: var(--dark-border-strong) !important;
+  box-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.65) !important;
+}
+
+/* Sticky Filter Bar (products.html) */
+html[data-theme="dark"] section.sticky {
+  background-color: rgba(20, 20, 24, 0.94) !important;
+  border-color: var(--dark-border) !important;
+}
+
+/* Section & Card Surfaces */
+html[data-theme="dark"] main section.bg-white {
+  background-color: var(--dark-bg-base) !important;
+}
+
+html[data-theme="dark"] main section.bg-arch-gray,
+html[data-theme="dark"] main section.bg-enzo-bg {
+  background-color: var(--dark-bg-alt) !important;
+}
+
+html[data-theme="dark"] main .bg-white,
+html[data-theme="dark"] main .bg-white\/90,
+html[data-theme="dark"] main .bg-white\/85,
+html[data-theme="dark"] #product-modal .bg-white,
+html[data-theme="dark"] #brand-modal .bg-white,
+html[data-theme="dark"] #case-modal .bg-white {
+  background-color: var(--dark-surface) !important;
+}
+
+html[data-theme="dark"] main .bg-white\/90,
+html[data-theme="dark"] main .bg-white\/85 {
+  background-color: rgba(24, 24, 29, 0.88) !important;
+  border-color: var(--dark-border-strong) !important;
+}
+
+html[data-theme="dark"] main .bg-arch-gray,
+html[data-theme="dark"] main .bg-arch-gray\/80,
+html[data-theme="dark"] main .bg-arch-gray\/70,
+html[data-theme="dark"] main .bg-arch-gray\/60,
+html[data-theme="dark"] main .bg-enzo-bg,
+html[data-theme="dark"] main .bg-enzo-bg\/50,
+html[data-theme="dark"] #product-modal .bg-arch-gray,
+html[data-theme="dark"] #brand-modal .bg-enzo-bg,
+html[data-theme="dark"] #case-modal .bg-arch-gray,
+html[data-theme="dark"] #case-modal .bg-arch-gray\/70 {
+  background-color: var(--dark-surface-elevated) !important;
+}
+
+html[data-theme="dark"] .bg-neutral-200 {
+  background-color: #24242A !important;
+}
+
+/* Typography Colors */
+html[data-theme="dark"] .text-matte-charcoal,
+html[data-theme="dark"] .text-enzo-dark {
+  color: var(--dark-text-primary) !important;
+}
+
+html[data-theme="dark"] .text-slate-warm,
+html[data-theme="dark"] .text-enzo-slate,
+html[data-theme="dark"] .text-slate-warm\/75,
+html[data-theme="dark"] .text-slate-warm\/70 {
+  color: var(--dark-text-secondary) !important;
+}
+
+html[data-theme="dark"] .text-amber-glow,
+html[data-theme="dark"] .text-enzo-amber {
+  color: var(--dark-accent) !important;
+}
+
+html[data-theme="dark"] .bg-amber-glow,
+html[data-theme="dark"] .bg-enzo-amber {
+  background-color: var(--dark-accent) !important;
+}
+
+html[data-theme="dark"] .hover\:text-matte-charcoal:hover,
+html[data-theme="dark"] .hover\:text-enzo-dark:hover,
+html[data-theme="dark"] .group:hover .group-hover\:text-matte-charcoal,
+html[data-theme="dark"] .group:hover .group-hover\:text-enzo-dark {
+  color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .hover\:text-amber-glow:hover,
+html[data-theme="dark"] .hover\:text-enzo-amber:hover {
+  color: var(--dark-accent-hover) !important;
+}
+
+/* Borders & Dividers */
+html[data-theme="dark"] .border-aluminum,
+html[data-theme="dark"] .border-aluminum\/80,
+html[data-theme="dark"] .border-aluminum\/60,
+html[data-theme="dark"] .border-aluminum\/50,
+html[data-theme="dark"] .border-aluminum\/45,
+html[data-theme="dark"] .border-aluminum\/40,
+html[data-theme="dark"] .border-aluminum\/35,
+html[data-theme="dark"] .border-aluminum\/30,
+html[data-theme="dark"] .border-enzo-border,
+html[data-theme="dark"] .border-enzo-border\/80,
+html[data-theme="dark"] .border-enzo-border\/70,
+html[data-theme="dark"] .border-enzo-border\/60,
+html[data-theme="dark"] .border-enzo-border\/50,
+html[data-theme="dark"] .border-enzo-silver,
+html[data-theme="dark"] .border-matte-charcoal\/30,
+html[data-theme="dark"] .border-white\/60 {
+  border-color: var(--dark-border) !important;
+}
+
+html[data-theme="dark"] .divide-aluminum\/40 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--dark-border) !important;
+}
+
+html[data-theme="dark"] .bg-aluminum\/40 {
+  background-color: var(--dark-border) !important;
+}
+
+html[data-theme="dark"] .hover\:border-matte-charcoal:hover,
+html[data-theme="dark"] .hover\:border-matte-charcoal\/50:hover,
+html[data-theme="dark"] .hover\:border-matte-charcoal\/40:hover,
+html[data-theme="dark"] .hover\:border-enzo-dark:hover,
+html[data-theme="dark"] .hover\:border-enzo-dark\/40:hover {
+  border-color: rgba(201, 155, 104, 0.55) !important;
+}
+
+html[data-theme="dark"] .hover\:bg-arch-gray:hover,
+html[data-theme="dark"] .hover\:bg-enzo-bg:hover,
+html[data-theme="dark"] .group:hover .group-hover\:bg-white {
+  background-color: var(--dark-surface-elevated) !important;
+}
+
+/* Primary CTA Buttons & Active Pills */
+html[data-theme="dark"] a.bg-matte-charcoal,
+html[data-theme="dark"] button.bg-matte-charcoal,
+html[data-theme="dark"] a.bg-enzo-dark,
+html[data-theme="dark"] button.bg-enzo-dark,
+html[data-theme="dark"] .filter-btn.active,
+html[data-theme="dark"] .filter-tab.active,
+html[data-theme="dark"] .case-filter.active,
+html[data-theme="dark"] .service-pill.bg-matte-charcoal {
+  background-color: var(--dark-accent) !important;
+  color: #121214 !important;
+  border-color: var(--dark-accent) !important;
+  font-weight: 600;
+}
+
+html[data-theme="dark"] a.bg-matte-charcoal:hover,
+html[data-theme="dark"] button.bg-matte-charcoal:hover,
+html[data-theme="dark"] a.bg-enzo-dark:hover,
+html[data-theme="dark"] button.bg-enzo-dark:hover {
+  background-color: var(--dark-accent-hover) !important;
+  color: #121214 !important;
+}
+
+html[data-theme="dark"] .filter-btn:not(.active),
+html[data-theme="dark"] .filter-tab:not(.active),
+html[data-theme="dark"] .case-filter:not(.active),
+html[data-theme="dark"] .service-pill:not(.bg-matte-charcoal) {
+  background-color: var(--dark-surface) !important;
+  color: var(--dark-text-secondary) !important;
+  border-color: var(--dark-border-strong) !important;
+}
+
+html[data-theme="dark"] .filter-btn:not(.active):hover,
+html[data-theme="dark"] .filter-tab:not(.active):hover,
+html[data-theme="dark"] .case-filter:not(.active):hover,
+html[data-theme="dark"] .service-pill:not(.bg-matte-charcoal):hover {
+  border-color: var(--dark-accent) !important;
+  color: var(--dark-text-primary) !important;
+}
+
+/* Solution Tabs Underline (index.html) */
+html[data-theme="dark"] .tab-btn::after {
+  background-color: var(--dark-accent) !important;
+}
+html[data-theme="dark"] .tab-btn.active {
+  color: var(--dark-text-primary) !important;
+}
+
+/* Form Inputs & Textarea */
+html[data-theme="dark"] input[type="text"],
+html[data-theme="dark"] input[type="tel"],
+html[data-theme="dark"] input[type="email"],
+html[data-theme="dark"] textarea {
+  background-color: var(--dark-input) !important;
+  border-color: var(--dark-border-strong) !important;
+  color: var(--dark-text-primary) !important;
+}
+
+html[data-theme="dark"] input[type="text"]::placeholder,
+html[data-theme="dark"] input[type="tel"]::placeholder,
+html[data-theme="dark"] input[type="email"]::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: var(--dark-text-muted) !important;
+}
+
+html[data-theme="dark"] input[type="text"]:focus,
+html[data-theme="dark"] input[type="tel"]:focus,
+html[data-theme="dark"] input[type="email"]:focus,
+html[data-theme="dark"] textarea:focus {
+  background-color: #1A1A20 !important;
+  border-color: var(--dark-accent) !important;
+  box-shadow: 0 0 0 3px rgba(201, 155, 104, 0.16) !important;
+}
+
+/* Showcase Before/After Emphasis */
+html[data-theme="dark"] div.bg-matte-charcoal.text-white {
+  background-color: #26221E !important;
+  border: 1px solid rgba(201, 155, 104, 0.35) !important;
+  color: var(--dark-text-primary) !important;
+}
+
+/* Brand & Client Logos on Dark Mode */
+html[data-theme="dark"] .brand-logo-svg {
+  color: #E8E8EE !important;
+}
+
+html[data-theme="dark"] .brand-card:hover .brand-logo-svg {
+  color: var(--brand-color, #C99B68) !important;
+  filter: brightness(1.42) saturate(1.15);
+}
+
+html[data-theme="dark"] #modal-logo-container svg {
+  filter: brightness(1.42) saturate(1.15);
+}
+
+html[data-theme="dark"] .client-logo-card {
+  background-color: #E7E7E3 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+html[data-theme="dark"] .client-logo-card:hover {
+  background-color: #F2F2EE !important;
+  border-color: var(--dark-accent) !important;
+}
+
+html[data-theme="dark"] img[alt*="LINE QR Code"] {
+  background-color: #ECECE8 !important;
+  padding: 3px;
+}
+
+/* Modals & Toast */
+html[data-theme="dark"] #product-modal .modal-backdrop,
+html[data-theme="dark"] #brand-modal #modal-backdrop,
+html[data-theme="dark"] #case-modal .modal-backdrop {
+  background-color: rgba(8, 8, 10, 0.78) !important;
+}
+
+html[data-theme="dark"] #case-modal-close {
+  background-color: rgba(24, 24, 29, 0.9) !important;
+  color: var(--dark-text-primary) !important;
+  border: 1px solid var(--dark-border-strong);
+}
+
+html[data-theme="dark"] #case-modal-close:hover {
+  background-color: var(--dark-accent) !important;
+  color: #121214 !important;
+}
+
+html[data-theme="dark"] #toast {
+  background-color: #27272E !important;
+  border: 1px solid var(--dark-border-strong);
+  color: var(--dark-text-primary) !important;
+}
+
+/* Footer */
+html[data-theme="dark"] footer.bg-matte-charcoal,
+html[data-theme="dark"] footer.bg-enzo-dark {
+  background-color: #0B0B0D !important;
+  border-top: 1px solid var(--dark-border) !important;
+}
+
+/* Subtle Glare Reduction on Large Photos in Night Mode */
+html[data-theme="dark"] main img:not([alt*="QR Code"]):not(.client-logo-card img) {
+  filter: brightness(0.93) contrast(1.03);
+}

@@ -75,6 +75,8 @@
       border-color: #1C1C1E;
     }
   </style>
+  <link rel="stylesheet" href="dark-theme.css" />
+  <script src="theme-toggle.js"></script>
 </head>
 <body class="bg-white text-matte-charcoal font-sans overflow-x-hidden">
 
@@ -108,7 +110,9 @@
       </a>
 
       <!-- Desktop Navigation -->
-      <nav class="hidden lg:flex items-center space-x-8 text-sm text-slate-warm">
+      <nav class="hidden lg:flex items-center space-x-5 xl:space-x-7 text-sm text-slate-warm whitespace-nowrap">
+        <a href="about.html" class="hover:text-matte-charcoal transition-colors">關於我們</a>
+
         <!-- 解決方案 Dropdown (6 Items) -->
         <div class="relative group py-2">
           <button type="button" class="inline-flex items-center gap-1 hover:text-matte-charcoal transition-colors focus:outline-none">
@@ -144,12 +148,11 @@
         </div>
 
         <a href="products.html" class="hover:text-matte-charcoal transition-colors">產品介紹</a>
-        <a href="#showcase" class="hover:text-matte-charcoal transition-colors">成功案例</a>
-        <a href="about.html" class="hover:text-matte-charcoal transition-colors">關於我們</a>
+        <a href="showcase.html" class="hover:text-matte-charcoal transition-colors">成功案例</a>
         <a href="#support" class="hover:text-matte-charcoal transition-colors">技術支援</a>
         <a href="contact.html" class="hover:text-matte-charcoal transition-colors">聯絡我們</a>
         <a href="contact.html" class="ml-2 px-5 py-2.5 bg-matte-charcoal text-white rounded-full text-xs font-medium tracking-wide hover:bg-neutral-800 transition-colors">
-          預約諮詢
+          線上表單
         </a>
       </nav>
 
@@ -167,6 +170,8 @@
     <!-- Mobile Navigation Panel -->
     <div id="mobile-menu" class="lg:hidden hidden bg-white border-b border-aluminum/40 px-6 pb-6 pt-2">
       <nav class="flex flex-col space-y-4 text-sm text-slate-warm">
+        <a href="about.html" class="mobile-link py-1.5 hover:text-matte-charcoal transition-colors">關於我們</a>
+
         <!-- Mobile Solutions Accordion (6 Items) -->
         <div>
           <button id="mobile-solutions-btn" type="button" class="w-full flex items-center justify-between py-1.5 hover:text-matte-charcoal transition-colors" aria-expanded="false">
@@ -186,12 +191,11 @@
         </div>
 
         <a href="products.html" class="mobile-link py-1.5 hover:text-matte-charcoal transition-colors">產品介紹</a>
-        <a href="#showcase" class="mobile-link py-1.5 hover:text-matte-charcoal transition-colors">成功案例</a>
-        <a href="about.html" class="mobile-link py-1.5 hover:text-matte-charcoal transition-colors">關於我們</a>
+        <a href="showcase.html" class="mobile-link py-1.5 hover:text-matte-charcoal transition-colors">成功案例</a>
         <a href="#support" class="mobile-link py-1.5 hover:text-matte-charcoal transition-colors">技術支援</a>
         <a href="contact.html" class="mobile-link py-1.5 hover:text-matte-charcoal transition-colors">聯絡我們</a>
         <a href="contact.html" class="mobile-link inline-flex justify-center items-center mt-2 px-5 py-3 bg-matte-charcoal text-white rounded-full text-sm font-medium hover:bg-neutral-800 transition-colors">
-          預約諮詢
+          線上表單
         </a>
       </nav>
     </div>
@@ -379,14 +383,19 @@
     <!-- ==================== SHOWCASE (CASE STUDIES) ==================== -->
     <section id="showcase" class="py-24 md:py-32 bg-white">
       <div class="max-w-7xl mx-auto px-6 md:px-10">
-        <div class="max-w-2xl space-y-3 mb-16">
-          <p class="text-xs uppercase tracking-widest text-slate-warm">Showcase</p>
-          <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal">
-            與遠見卓識的企業同行，見證空間的蛻變。
-          </h2>
-          <p class="text-sm text-slate-warm">
-            每一間會議室，都是一場工程技術與室內設計的對話。
-          </p>
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+          <div class="max-w-2xl space-y-3">
+            <p class="text-xs uppercase tracking-widest text-slate-warm">Showcase</p>
+            <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal">
+              與遠見卓識的企業同行，見證空間的蛻變。
+            </h2>
+            <p class="text-sm text-slate-warm">
+              每一間會議室，都是一場工程技術與室內設計的對話。
+            </p>
+          </div>
+          <a href="showcase.html" class="inline-flex items-center text-sm font-medium text-matte-charcoal hover:text-amber-glow transition-colors shrink-0">
+            查看全部實績與 80+ 企業見證 <span class="ml-1.5">→</span>
+          </a>
         </div>
 
         <div class="space-y-20">
@@ -685,10 +694,10 @@
         <div class="md:col-span-4 space-y-3">
           <p class="text-xs uppercase tracking-widest text-white/40">Quick Links</p>
           <div class="grid grid-cols-2 gap-y-2.5 text-sm text-white/75">
+            <a href="about.html" class="hover:text-white transition-colors">關於我們</a>
             <a href="#solutions" class="hover:text-white transition-colors">解決方案</a>
             <a href="products.html" class="hover:text-white transition-colors">產品介紹</a>
-            <a href="#showcase" class="hover:text-white transition-colors">成功案例</a>
-            <a href="about.html" class="hover:text-white transition-colors">關於我們</a>
+            <a href="showcase.html" class="hover:text-white transition-colors">成功案例</a>
             <a href="#support" class="hover:text-white transition-colors">技術支援</a>
             <a href="contact.html" class="hover:text-white transition-colors">聯絡我們</a>
           </div>

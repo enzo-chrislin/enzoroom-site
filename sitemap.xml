@@ -31,4 +31,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+
+  <!-- 成功案例（全景實證與客戶見證） -->
+  <url>
+    <loc>https://enzoroom.com/showcase</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
 </urlset>
