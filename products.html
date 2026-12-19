@@ -456,16 +456,24 @@
                 shortDesc: '會議視訊與音訊全系列、IP Phone',
                 fullDesc: '全球領先的企業通訊與協作解決方案供應商，提供通過 Microsoft Teams 與 Zoom 雙認證的一體化視訊機種、分體式會議系統與高音質 IP 話機，部署簡便且穩定可靠。',
                 products: [
-                    { name: 'MeetingBar A50 旗艦三鏡頭 50MP AI 視訊一體機', url: 'product-yealink-a50.html' },
-                    'MeetingBar A10 / A20 / A30 / A40 一體化視訊機種',
+                    { name: 'MeetingBar A10 迷你專注室 4K 一體機', url: 'product-yealink-a10.html' },
+                    { name: 'MeetingBar A20 小型會議室 20MP 一體機', url: 'product-yealink-a20.html' },
+                    { name: 'MeetingBar A25 151° 三鏡頭 AI 一體機', url: 'product-yealink-a25.html' },
+                    { name: 'MeetingBar A30 中型雙鏡頭光學 PTZ 一體機', url: 'product-yealink-a30.html' },
+                    { name: 'MeetingBar A40 雙 48MP 無縫拼接一體機', url: 'product-yealink-a40.html' },
+                    { name: 'MeetingBar A50 旗艦三鏡頭 50MP AI 一體機', url: 'product-yealink-a50.html' },
                     'MVC 系列 Microsoft Teams Rooms 會議系統',
                     'SmartVision 60 360° 全景智慧攝影機',
                     'T4 / T5 系列企業級商務 IP Phone'
                 ],
-                featuredLink: {
-                    label: 'MeetingBar A50 獨立介紹頁',
-                    url: 'product-yealink-a50.html'
-                },
+                modelLinks: [
+                    { label: 'A10', url: 'product-yealink-a10.html' },
+                    { label: 'A20', url: 'product-yealink-a20.html' },
+                    { label: 'A25', url: 'product-yealink-a25.html' },
+                    { label: 'A30', url: 'product-yealink-a30.html' },
+                    { label: 'A40', url: 'product-yealink-a40.html' },
+                    { label: 'A50', url: 'product-yealink-a50.html' }
+                ],
                 spaces: ['專注艙 (1–2 人)', 'Huddle Room (2–4 人)', '中型協作室 (6–12 人)', '大型董事會 (12+ 人)'],
                 svg: `<svg class="brand-logo-svg h-7 w-auto" viewBox="0 0 150 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M8 7L17 17.5V25H13.5V18.2L5 7H8.8L15.3 15.2L21.5 7H25L17 17.5" fill="currentColor"/>
@@ -791,16 +799,19 @@
                                 <span class="w-1.5 h-1.5 rounded-full bg-enzo-border group-hover:bg-enzo-amber transition-colors"></span>
                             </div>
                             <h3 class="text-[18px] font-medium text-enzo-dark mb-2 tracking-tight">${brand.name}</h3>
-                            <p class="text-[13.5px] text-enzo-slate font-light leading-[1.7] ${brand.featuredLink ? 'mb-3.5' : 'mb-6'}">
+                            <p class="text-[13.5px] text-enzo-slate font-light leading-[1.7] ${brand.modelLinks ? 'mb-3.5' : 'mb-6'}">
                                 ${brand.shortDesc}
                             </p>
-                            ${brand.featuredLink ? `
+                            ${brand.modelLinks ? `
                             <div class="mb-5">
-                                <a href="${brand.featuredLink.url}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-medium bg-enzo-bg border border-enzo-border text-enzo-dark hover:border-enzo-amber hover:text-enzo-amber transition-colors">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-enzo-amber"></span>
-                                    <span>${brand.featuredLink.label}</span>
-                                    <span>&rarr;</span>
-                                </a>
+                                <p class="text-[11px] text-enzo-slate mb-1.5">MeetingBar 獨立專頁：</p>
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${brand.modelLinks.map(m => `
+                                        <a href="${m.url}" class="inline-flex items-center px-2.5 py-1 rounded-full text-[11.5px] font-medium bg-enzo-bg border border-enzo-border text-enzo-dark hover:border-enzo-amber hover:text-enzo-amber transition-colors">
+                                            ${m.label} &rarr;
+                                        </a>
+                                    `).join('')}
+                                </div>
                             </div>
                             ` : ''}
                         </div>
@@ -866,13 +877,13 @@
             productsList.innerHTML = brand.products.map(item => {
                 if (typeof item === 'object' && item.url) {
                     return `
-                        <li class="sm:col-span-2">
-                            <a href="${item.url}" class="group/item flex items-center justify-between gap-3 text-[13.5px] text-enzo-dark font-medium bg-white px-3.5 py-2.5 rounded-lg border border-enzo-amber/60 hover:border-enzo-dark transition-colors">
+                        <li>
+                            <a href="${item.url}" class="group/item flex items-center justify-between gap-2 text-[13px] text-enzo-dark font-medium bg-white px-3.5 py-2.5 rounded-lg border border-enzo-amber/55 hover:border-enzo-dark transition-colors">
                                 <span class="flex items-start">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-enzo-amber mt-2 mr-2.5 flex-shrink-0"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-enzo-amber mt-1.5 mr-2 flex-shrink-0"></span>
                                     <span>${item.name}</span>
                                 </span>
-                                <span class="text-[12px] text-enzo-amber whitespace-nowrap group-hover/item:translate-x-0.5 transition-transform">獨立專頁 &rarr;</span>
+                                <span class="text-[11px] text-enzo-amber whitespace-nowrap group-hover/item:translate-x-0.5 transition-transform">專頁 &rarr;</span>
                             </a>
                         </li>
                     `;

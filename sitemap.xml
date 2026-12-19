@@ -48,7 +48,37 @@
     <priority>0.8</priority>
   </url>
 
-  <!-- 旗艦產品專頁：Yealink MeetingBar A50 -->
+  <!-- 產品專頁：Yealink MeetingBar 全系列 (A10 / A20 / A25 / A30 / A40 / A50) -->
+  <url>
+    <loc>https://enzoroom.com/product-yealink-a10</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://enzoroom.com/product-yealink-a20</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://enzoroom.com/product-yealink-a25</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://enzoroom.com/product-yealink-a30</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://enzoroom.com/product-yealink-a40</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <url>
     <loc>https://enzoroom.com/product-yealink-a50</loc>
     <lastmod>2026-12-20</lastmod>

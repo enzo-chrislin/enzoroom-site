@@ -210,14 +210,27 @@
     <!-- ==================== BREADCRUMB + HERO ==================== -->
     <section class="bg-arch-gray border-b border-aluminum/40 pt-8 pb-16 sm:pt-10 sm:pb-24">
       <div class="max-w-7xl mx-auto px-6 md:px-10">
-        <!-- Breadcrumb -->
-        <nav aria-label="麵包屑導覽" class="flex flex-wrap items-center gap-2 text-xs text-slate-warm mb-10">
-          <a href="index.html" class="hover:text-matte-charcoal transition-colors">首頁</a>
-          <span class="opacity-50">/</span>
-          <a href="products.html" class="hover:text-matte-charcoal transition-colors">產品介紹</a>
-          <span class="opacity-50">/</span>
-          <span class="text-matte-charcoal font-medium">Yealink MeetingBar A50</span>
-        </nav>
+        <!-- Breadcrumb + Series Switcher -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
+          <nav aria-label="麵包屑導覽" class="flex flex-wrap items-center gap-2 text-xs text-slate-warm">
+            <a href="index.html" class="hover:text-matte-charcoal transition-colors">首頁</a>
+            <span class="opacity-50">/</span>
+            <a href="products.html" class="hover:text-matte-charcoal transition-colors">產品介紹</a>
+            <span class="opacity-50">/</span>
+            <span class="text-matte-charcoal font-medium">Yealink MeetingBar A50</span>
+          </nav>
+
+          <!-- MeetingBar A-Series Quick Switcher -->
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <span class="text-slate-warm mr-1">A 系列：</span>
+            <a href="product-yealink-a10.html" class="px-3 py-1 rounded-full bg-white border border-aluminum/70 text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">A10</a>
+            <a href="product-yealink-a20.html" class="px-3 py-1 rounded-full bg-white border border-aluminum/70 text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">A20</a>
+            <a href="product-yealink-a25.html" class="px-3 py-1 rounded-full bg-white border border-aluminum/70 text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">A25</a>
+            <a href="product-yealink-a30.html" class="px-3 py-1 rounded-full bg-white border border-aluminum/70 text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">A30</a>
+            <a href="product-yealink-a40.html" class="px-3 py-1 rounded-full bg-white border border-aluminum/70 text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">A40</a>
+            <a href="product-yealink-a50.html" aria-current="page" class="px-3 py-1 rounded-full bg-matte-charcoal text-white font-medium">A50</a>
+          </div>
+        </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
           <!-- Left Info -->
