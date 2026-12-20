@@ -335,6 +335,17 @@
 /northvision-visionshare-air60 /product-northvision-air60 301
 /northvision-visionshare-air70 /product-northvision-air70 301
 
+# Explicit 200 pass-through for valid hyphenated static sub-hub pages (must precede brand-prefix splat rules)
+/cisco-accessories /cisco-accessories.html 200
+/enzo-stands /enzo-stands.html 200
+/jabra-accessories /jabra-accessories.html 200
+/logitech-accessories /logitech-accessories.html 200
+/poly-accessories /poly-accessories.html 200
+/sgc-led /sgc-led.html 200
+/yealink-accessories /yealink-accessories.html 200
+/yealink-headsets /yealink-headsets.html 200
+/yealink-ip-phones /yealink-ip-phones.html 200
+
 # Brand-Prefix Dynamic Fallback 301 Rules (catches any other legacy indexed product URL)
 /yealink-* /yealink 301
 /poly-* /poly 301
