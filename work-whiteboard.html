@@ -3,12 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>月份工作電子白板 — 每日工作事項看板</title>
+  <title>月份工作電子白板 — 每日工作事項與 Google 行事曆／Tasks 同步看板</title>
   <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" href="assets/brands/enzo-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     :root {
       --background: #F6F6F4;
@@ -98,7 +100,7 @@
           </div>
           <div class="min-w-0">
             <h1 class="text-base sm:text-lg font-semibold tracking-tight truncate">月份工作電子白板</h1>
-            <p class="text-xs text-[var(--muted-foreground)] truncate">點擊任一日期新增事項，可拖曳卡片直接改期，資料自動儲存於本機瀏覽器</p>
+            <p class="text-xs text-[var(--muted-foreground)] truncate">支援本機儲存與 Google 行事曆／Google Tasks 雙向同步，可拖曳卡片直接改期</p>
           </div>
         </div>
 
@@ -108,7 +110,31 @@
           <div id="month-label" class="min-w-[116px] text-center text-sm sm:text-base font-semibold tabular-nums px-2"></div>
           <button id="btn-next" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-medium cursor-pointer" title="下個月">下月 &rsaquo;</button>
           <button id="btn-today" type="button" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium cursor-pointer hover:opacity-90">今天</button>
-          <button id="btn-theme" type="button" class="no-print px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-medium cursor-pointer" title="切換淺色／深色主題">深色</button>
+          <button id="btn-theme" type="button" class="no-print px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-medium cursor-pointer" title="切換標準／護眼模式">護眼</button>
+        </div>
+      </div>
+
+      <!-- Google Calendar & Google Tasks Bidirectional Sync Bar -->
+      <div class="no-print flex flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)]">
+        <div class="flex flex-wrap items-center gap-2.5 text-xs min-w-0">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.54-5.17 3.54-8.87z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.91l-3.88-3c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.27v3.1A12 12 0 0 0 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.29A7.22 7.22 0 0 1 4.9 12c0-.79.14-1.56.38-2.29V6.61H1.27A12 12 0 0 0 0 12c0 1.94.46 3.77 1.27 5.39l4.01-3.1z"/>
+            <path fill="#EA4335" d="M12 4.76c1.76 0 3.34.61 4.59 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.27 6.61l4.01 3.1C6.23 6.87 8.88 4.76 12 4.76z"/>
+          </svg>
+          <span class="font-semibold">Google 雙向同步</span>
+          <span id="google-status-pill" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] bg-[var(--secondary)] text-[var(--muted-foreground)]">
+            <span id="google-status-dot" class="w-1.5 h-1.5 rounded-full bg-[var(--muted-foreground)]"></span>
+            <span id="google-status-text">未連結（可點右側連結或設定 Client ID）</span>
+          </span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="btn-google-connect" type="button" class="px-3 py-1.5 rounded-lg bg-[var(--chart-1)] text-white text-xs font-medium cursor-pointer hover:opacity-90">連結 Google 帳號</button>
+          <button id="btn-google-sync" type="button" class="hidden px-3 py-1.5 rounded-lg bg-[var(--chart-2)] text-white text-xs font-medium cursor-pointer hover:opacity-90">立即同步</button>
+          <button id="btn-google-disconnect" type="button" class="hidden px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-xs cursor-pointer">中斷連線</button>
+          <button id="btn-google-settings" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-xs cursor-pointer">同步設定</button>
+          <button id="btn-export-ics" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-xs cursor-pointer" title="免 OAuth 登入，直接匯出本月行程為 .ics 匯入 Google／Apple 行事曆">匯出 .ics</button>
         </div>
       </div>
 
@@ -155,7 +181,7 @@
         </div>
       </div>
 
-      <!-- Category Legend -->
+      <!-- Category & Sync Legend -->
       <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[var(--muted-foreground)]">
         <span class="font-medium text-[var(--foreground)]">色標說明：</span>
         <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--chart-1);"></span>客戶會議</span>
@@ -163,6 +189,9 @@
         <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--chart-3);"></span>現場勘查／安裝</span>
         <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--chart-4);"></span>行政／報價</span>
         <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--error);"></span>緊急優先</span>
+        <span class="hidden sm:inline opacity-40">|</span>
+        <span class="inline-flex items-center gap-1"><span class="px-1.5 py-0.2 rounded text-[10px] font-semibold" style="background: color-mix(in srgb, var(--chart-1) 18%, transparent); color: var(--chart-1);">G曆</span>Google 行事曆</span>
+        <span class="inline-flex items-center gap-1"><span class="px-1.5 py-0.2 rounded text-[10px] font-semibold" style="background: color-mix(in srgb, var(--chart-2) 18%, transparent); color: var(--chart-2);">G單</span>Google Tasks</span>
       </div>
     </header>
 
@@ -216,14 +245,14 @@
           <label for="task-title" class="block text-xs font-medium">工作事項內容</label>
           <input id="task-title" type="text" required placeholder="例如：10:00 客戶會議室場勘、提交報價單..." class="w-full px-3 py-2 text-sm rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
         </div>
-        <div class="grid grid-cols-2 gap-2.5">
+        <div class="grid grid-cols-3 gap-2">
           <div class="space-y-1">
             <label for="task-time" class="block text-xs text-[var(--muted-foreground)]">時間（選填）</label>
-            <input id="task-time" type="time" class="w-full px-3 py-1.5 text-xs rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]" />
+            <input id="task-time" type="time" class="w-full px-2.5 py-1.5 text-xs rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]" />
           </div>
           <div class="space-y-1">
             <label for="task-category" class="block text-xs text-[var(--muted-foreground)]">分類色標</label>
-            <select id="task-category" class="w-full px-3 py-1.5 text-xs rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">
+            <select id="task-category" class="w-full px-2.5 py-1.5 text-xs rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">
               <option value="meeting">客戶會議</option>
               <option value="project">專案推進</option>
               <option value="onsite">現場勘查／安裝</option>
@@ -231,14 +260,25 @@
               <option value="urgent">緊急優先</option>
             </select>
           </div>
+          <div class="space-y-1">
+            <label for="task-sync-target" class="block text-xs text-[var(--muted-foreground)]">Google 同步</label>
+            <select id="task-sync-target" class="w-full px-2.5 py-1.5 text-xs rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">
+              <option value="tasks">Google Tasks</option>
+              <option value="calendar">Google 行事曆</option>
+              <option value="none">僅存本機</option>
+            </select>
+          </div>
         </div>
         <div class="space-y-1">
           <label for="task-note" class="block text-xs text-[var(--muted-foreground)]">補充備註（選填）</label>
           <textarea id="task-note" rows="2" placeholder="聯絡人、地點、交辦細節..." class="w-full px-3 py-1.5 text-xs rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]"></textarea>
         </div>
-        <div class="flex items-center justify-end gap-2 pt-1">
-          <button id="btn-cancel-edit" type="button" class="hidden px-3 py-1.5 text-xs rounded-lg border border-[var(--border)] hover:bg-[var(--secondary)] cursor-pointer">取消編輯</button>
-          <button id="btn-submit-task" type="submit" class="px-4 py-2 text-xs font-medium rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">+ 新增工作事項</button>
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <span id="form-sync-hint" class="text-[11px] text-[var(--muted-foreground)]"></span>
+          <div class="flex items-center gap-2">
+            <button id="btn-cancel-edit" type="button" class="hidden px-3 py-1.5 text-xs rounded-lg border border-[var(--border)] hover:bg-[var(--secondary)] cursor-pointer">取消編輯</button>
+            <button id="btn-submit-task" type="submit" class="px-4 py-2 text-xs font-medium rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">+ 新增工作事項</button>
+          </div>
         </div>
       </form>
 
@@ -252,9 +292,76 @@
     </div>
   </div>
 
+  <!-- Google Sync Settings Modal -->
+  <div id="google-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6" style="background: rgba(0,0,0,0.45);">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-[var(--border)] flex items-center justify-between gap-3">
+        <div>
+          <p class="text-xs text-[var(--muted-foreground)]">OAuth 2.0 前端直連（免後端伺服器）</p>
+          <h3 class="text-base font-semibold">Google 行事曆 &amp; Tasks 雙向同步設定</h3>
+        </div>
+        <button id="google-modal-close" type="button" class="w-8 h-8 rounded-lg border border-[var(--border)] flex items-center justify-center text-sm hover:bg-[var(--secondary)] cursor-pointer">&times;</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 text-xs">
+        <div class="space-y-1.5">
+          <label for="input-google-client-id" class="block font-semibold text-sm">Google OAuth Client ID</label>
+          <input id="input-google-client-id" type="text" placeholder="例如：1234567890-abcdefg.apps.googleusercontent.com" class="w-full px-3 py-2 text-xs font-mono rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+          <p class="text-[11px] text-[var(--muted-foreground)]">Client ID 僅儲存於您的瀏覽器本機，授權存取權杖直接由您的瀏覽器與 Google 官方 API 通訊。</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <label class="flex items-center gap-2 p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] cursor-pointer">
+            <input id="chk-sync-calendar" type="checkbox" checked class="cursor-pointer" />
+            <div>
+              <p class="font-medium">同步 Google 行事曆</p>
+              <p class="text-[11px] text-[var(--muted-foreground)]">雙向讀寫 primary 行事曆行程</p>
+            </div>
+          </label>
+          <label class="flex items-center gap-2 p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] cursor-pointer">
+            <input id="chk-sync-tasks" type="checkbox" checked class="cursor-pointer" />
+            <div>
+              <p class="font-medium">同步 Google 工作表 (Tasks)</p>
+              <p class="text-[11px] text-[var(--muted-foreground)]">雙向讀寫待辦事項與完成打勾</p>
+            </div>
+          </label>
+        </div>
+
+        <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2.5 leading-relaxed">
+          <p class="font-semibold text-[var(--foreground)]">3 分鐘取得免費 Google OAuth Client ID 步驟：</p>
+          <ol class="list-decimal list-inside space-y-1.5 text-[var(--muted-foreground)]">
+            <li>開啟 <a href="https://console.cloud.google.com/apis/library" target="_blank" rel="noopener noreferrer" class="underline font-medium" style="color: var(--chart-1);">Google Cloud Console</a>，建立或選擇專案。</li>
+            <li>於「API 和服務 &rarr; 程式庫」啟用 <strong>Google Calendar API</strong> 與 <strong>Google Tasks API</strong>。</li>
+            <li>於「OAuth 同意畫面」新增您的 Google 帳號為測試使用者（或選用內部）。</li>
+            <li>於「憑證 &rarr; 建立憑證 &rarr; OAuth 用戶端 ID &rarr; 網頁應用程式」，在「已授權的 JavaScript 來源」填入：
+              <div class="mt-1.5 flex items-center gap-2">
+                <code id="origin-code" class="px-2 py-1 rounded bg-[var(--card)] border border-[var(--border)] font-mono text-[11px] text-[var(--foreground)]">https://enzo.com.tw</code>
+                <button id="btn-copy-origin" type="button" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-[11px] cursor-pointer">複製網址</button>
+              </div>
+            </li>
+            <li>將產生的 Client ID 貼回上方欄位並點擊「儲存並連結 Google」即可開始雙向同步！</li>
+          </ol>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button id="btn-save-google-only" type="button" class="px-3.5 py-2 rounded-xl border border-[var(--border)] hover:bg-[var(--secondary)] cursor-pointer">僅儲存設定</button>
+          <button id="btn-save-google-connect" type="button" class="px-4 py-2 rounded-xl bg-[var(--chart-1)] text-white font-medium hover:opacity-90 cursor-pointer">儲存並連結 Google</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="wb-toast" class="no-print fixed bottom-5 right-5 z-50 max-w-sm px-4 py-3 rounded-xl text-xs font-medium shadow-xl transition-all duration-300 opacity-0 translate-y-4 pointer-events-none" style="background: var(--primary); color: var(--primary-foreground);"></div>
+
   <script>
     (function () {
       const STORAGE_KEY = 'enzo_monthly_whiteboard_v1';
+      const GOOGLE_CFG_KEY = 'enzo_wb_google_cfg_v1';
+      // 如需全公司跨裝置免貼設定，可將 Google OAuth Client ID 填入下方引號內：
+      const DEFAULT_GOOGLE_CLIENT_ID = '';
+      const GOOGLE_SCOPES = 'https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/tasks';
+
       const CATEGORIES = {
         meeting: { label: '客戶會議', color: 'var(--chart-1)' },
         project: { label: '專案推進', color: 'var(--chart-2)' },
@@ -271,16 +378,39 @@
       let selectedDateKey = null;
       let draggedTask = null;
 
+      // Google OAuth Runtime State
+      let googleAccessToken = null;
+      let googleTokenExpiry = 0;
+      let tokenClient = null;
+      let isSyncing = false;
+      let lastSyncTimeStr = '';
+
       function pad(n) { return String(n).padStart(2, '0'); }
       function dateKey(y, m, d) { return `${y}-${pad(m + 1)}-${pad(d)}`; }
       function monthKey(y, m) { return `${y}-${pad(m + 1)}`; }
       const todayKey = dateKey(today.getFullYear(), today.getMonth(), today.getDate());
 
+      // Toast helper
+      let toastTimer = null;
+      function showToast(msg, isError) {
+        const el = document.getElementById('wb-toast');
+        el.textContent = msg;
+        el.style.background = isError ? 'var(--error)' : 'var(--primary)';
+        el.style.color = isError ? '#FFFFFF' : 'var(--primary-foreground)';
+        el.classList.remove('opacity-0', 'translate-y-4');
+        el.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.add('opacity-0', 'translate-y-4');
+          el.classList.remove('opacity-100', 'translate-y-0');
+        }, 3800);
+      }
+
       // Theme Toggle
       const themeBtn = document.getElementById('btn-theme');
       function syncThemeLabel() {
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        themeBtn.textContent = isDark ? '淺色' : '深色';
+        themeBtn.textContent = isDark ? '標準' : '護眼';
       }
       themeBtn.addEventListener('click', () => {
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
@@ -295,6 +425,68 @@
       });
       syncThemeLabel();
 
+      // Google Config Load / Save
+      function loadGoogleCfg() {
+        try {
+          const raw = localStorage.getItem(GOOGLE_CFG_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            return {
+              clientId: p.clientId || DEFAULT_GOOGLE_CLIENT_ID,
+              syncCalendar: p.syncCalendar !== false,
+              syncTasks: p.syncTasks !== false
+            };
+          }
+        } catch (e) {}
+        return { clientId: DEFAULT_GOOGLE_CLIENT_ID, syncCalendar: true, syncTasks: true };
+      }
+      let googleCfg = loadGoogleCfg();
+      function saveGoogleCfg() {
+        try { localStorage.setItem(GOOGLE_CFG_KEY, JSON.stringify(googleCfg)); } catch (e) {}
+      }
+
+      function isGoogleConnected() {
+        return !!(googleAccessToken && Date.now() < googleTokenExpiry);
+      }
+
+      function updateGoogleUI(customStatus) {
+        const dot = document.getElementById('google-status-dot');
+        const txt = document.getElementById('google-status-text');
+        const btnConnect = document.getElementById('btn-google-connect');
+        const btnSync = document.getElementById('btn-google-sync');
+        const btnDisc = document.getElementById('btn-google-disconnect');
+        const formHint = document.getElementById('form-sync-hint');
+
+        const connected = isGoogleConnected();
+        btnConnect.classList.toggle('hidden', connected);
+        btnSync.classList.toggle('hidden', !connected);
+        btnDisc.classList.toggle('hidden', !connected);
+        btnSync.disabled = isSyncing;
+        btnSync.textContent = isSyncing ? '同步中...' : '立即同步';
+
+        if (customStatus) {
+          txt.textContent = customStatus;
+        } else if (isSyncing) {
+          dot.style.backgroundColor = 'var(--warning)';
+          txt.textContent = '正在與 Google 雙向同步...';
+        } else if (connected) {
+          dot.style.backgroundColor = 'var(--success)';
+          txt.textContent = lastSyncTimeStr ? `已連結 Google（最後同步 ${lastSyncTimeStr}）` : '已連結 Google 行事曆與 Tasks';
+        } else if (googleCfg.clientId) {
+          dot.style.backgroundColor = 'var(--muted-foreground)';
+          txt.textContent = '已設定 Client ID，點擊「連結 Google 帳號」啟用雙向同步';
+        } else {
+          dot.style.backgroundColor = 'var(--muted-foreground)';
+          txt.textContent = '未連結（點「同步設定」填入 Client ID，或直接使用「匯出 .ics」）';
+        }
+
+        if (formHint) {
+          formHint.textContent = connected
+            ? '已連線：儲存將自動同步至所選 Google 服務'
+            : '未連線：目前僅存於本機（可於卡片點 +G曆 送出）';
+        }
+      }
+
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
@@ -307,7 +499,6 @@
       }
 
       let state = loadState();
-
       function saveState() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
       }
@@ -318,6 +509,362 @@
         }[c]));
       }
 
+      // Build Zero-Setup Google Calendar Template URL
+      function buildGoogleCalTemplateUrl(dKey, t) {
+        const ymd = dKey.replace(/-/g, '');
+        let datesParam = '';
+        if (t.time && /^\d{2}:\d{2}$/.test(t.time)) {
+          const [hh, mm] = t.time.split(':').map(Number);
+          const startDt = new Date(Number(dKey.slice(0, 4)), Number(dKey.slice(5, 7)) - 1, Number(dKey.slice(8, 10)), hh, mm);
+          const endDt = new Date(startDt.getTime() + 60 * 60 * 1000);
+          const fmt = dt => `${dt.getFullYear()}${pad(dt.getMonth() + 1)}${pad(dt.getDate())}T${pad(dt.getHours())}${pad(dt.getMinutes())}00`;
+          datesParam = `${fmt(startDt)}/${fmt(endDt)}`;
+        } else {
+          const nextDt = new Date(Number(dKey.slice(0, 4)), Number(dKey.slice(5, 7)) - 1, Number(dKey.slice(8, 10)) + 1);
+          const nextYmd = `${nextDt.getFullYear()}${pad(nextDt.getMonth() + 1)}${pad(nextDt.getDate())}`;
+          datesParam = `${ymd}/${nextYmd}`;
+        }
+        const params = new URLSearchParams({
+          action: 'TEMPLATE',
+          text: t.title,
+          dates: datesParam,
+          details: t.note || '由恩左科技月份工作電子白板建立'
+        });
+        return `https://calendar.google.com/calendar/render?${params.toString()}`;
+      }
+
+      // ==================== GOOGLE OAUTH & API LAYER ====================
+      async function googleFetch(url, options) {
+        if (!isGoogleConnected()) throw new Error('尚未連結 Google 帳號或授權已逾時');
+        const opts = Object.assign({}, options || {});
+        opts.headers = Object.assign({
+          'Authorization': 'Bearer ' + googleAccessToken,
+          'Content-Type': 'application/json'
+        }, opts.headers || {});
+        const resp = await fetch(url, opts);
+        if (resp.status === 401) {
+          googleAccessToken = null;
+          googleTokenExpiry = 0;
+          updateGoogleUI('授權已過期，請重新連結 Google');
+          throw new Error('Google 授權已過期，請重新點擊「連結 Google 帳號」');
+        }
+        if (resp.status === 204) return null;
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) {
+          const errMsg = (data && data.error && data.error.message) ? data.error.message : `HTTP ${resp.status}`;
+          throw new Error(errMsg);
+        }
+        return data;
+      }
+
+      function initGoogleConnect() {
+        if (!googleCfg.clientId) {
+          openGoogleModal();
+          showToast('請先填入您的 Google OAuth Client ID', false);
+          return;
+        }
+        if (typeof google === 'undefined' || !google.accounts || !google.accounts.oauth2) {
+          showToast('Google 登入元件載入中，請稍候再試一次', true);
+          return;
+        }
+        try {
+          tokenClient = google.accounts.oauth2.initTokenClient({
+            client_id: googleCfg.clientId.trim(),
+            scope: GOOGLE_SCOPES,
+            callback: async (tokenResponse) => {
+              if (tokenResponse && tokenResponse.error) {
+                showToast('Google 授權失敗：' + tokenResponse.error, true);
+                return;
+              }
+              googleAccessToken = tokenResponse.access_token;
+              googleTokenExpiry = Date.now() + ((tokenResponse.expires_in || 3500) - 60) * 1000;
+              updateGoogleUI();
+              showToast('已成功連結 Google 帳號，正在同步本月行程與工作表...');
+              await syncFromGoogle();
+            }
+          });
+          tokenClient.requestAccessToken({ prompt: isGoogleConnected() ? '' : 'consent' });
+        } catch (err) {
+          showToast('初始化 Google 登入失敗：' + err.message, true);
+        }
+      }
+
+      function disconnectGoogle() {
+        if (googleAccessToken && typeof google !== 'undefined' && google.accounts && google.accounts.oauth2) {
+          try { google.accounts.oauth2.revoke(googleAccessToken, () => {}); } catch (e) {}
+        }
+        googleAccessToken = null;
+        googleTokenExpiry = 0;
+        updateGoogleUI();
+        showToast('已中斷 Google 同步連線（本機資料已保留）');
+      }
+
+      function getTzOffsetString() {
+        const offsetMin = -new Date().getTimezoneOffset();
+        const sign = offsetMin >= 0 ? '+' : '-';
+        const abs = Math.abs(offsetMin);
+        return `${sign}${pad(Math.floor(abs / 60))}:${pad(abs % 60)}`;
+      }
+
+      function buildCalendarEventBody(dKey, task) {
+        const body = {
+          summary: task.title,
+          description: task.note || ''
+        };
+        if (task.time && /^\d{2}:\d{2}$/.test(task.time)) {
+          const tz = getTzOffsetString();
+          const [hh, mm] = task.time.split(':').map(Number);
+          const startDt = new Date(Number(dKey.slice(0, 4)), Number(dKey.slice(5, 7)) - 1, Number(dKey.slice(8, 10)), hh, mm);
+          const endDt = new Date(startDt.getTime() + 60 * 60 * 1000);
+          body.start = { dateTime: `${dKey}T${pad(hh)}:${pad(mm)}:00${tz}` };
+          body.end = { dateTime: `${dateKey(endDt.getFullYear(), endDt.getMonth(), endDt.getDate())}T${pad(endDt.getHours())}:${pad(endDt.getMinutes())}:00${tz}` };
+        } else {
+          const nextDt = new Date(Number(dKey.slice(0, 4)), Number(dKey.slice(5, 7)) - 1, Number(dKey.slice(8, 10)) + 1);
+          body.start = { date: dKey };
+          body.end = { date: dateKey(nextDt.getFullYear(), nextDt.getMonth(), nextDt.getDate()) };
+        }
+        return body;
+      }
+
+      function buildGoogleTaskBody(dKey, task) {
+        return {
+          title: (task.time ? `[${task.time}] ` : '') + task.title,
+          notes: task.note || '',
+          due: `${dKey}T00:00:00.000Z`,
+          status: task.done ? 'completed' : 'needsAction'
+        };
+      }
+
+      async function pushTaskToGoogle(dKey, task) {
+        if (!isGoogleConnected()) return;
+        const target = task.syncTarget || 'none';
+        if (target === 'none') return;
+        try {
+          if (target === 'calendar' && googleCfg.syncCalendar) {
+            const payload = buildCalendarEventBody(dKey, task);
+            if (task.googleEventId) {
+              const updated = await googleFetch(
+                `https://www.googleapis.com/calendar/v3/calendars/primary/events/${encodeURIComponent(task.googleEventId)}`,
+                { method: 'PATCH', body: JSON.stringify(payload) }
+              );
+              if (updated && updated.htmlLink) task.googleHtmlLink = updated.htmlLink;
+            } else {
+              const created = await googleFetch(
+                'https://www.googleapis.com/calendar/v3/calendars/primary/events',
+                { method: 'POST', body: JSON.stringify(payload) }
+              );
+              if (created && created.id) {
+                task.googleEventId = created.id;
+                task.googleHtmlLink = created.htmlLink || '';
+              }
+            }
+            saveState();
+            render();
+            showToast('已同步至 Google 行事曆');
+          } else if (target === 'tasks' && googleCfg.syncTasks) {
+            const payload = buildGoogleTaskBody(dKey, task);
+            if (task.googleTaskId) {
+              await googleFetch(
+                `https://tasks.googleapis.com/tasks/v1/lists/@default/tasks/${encodeURIComponent(task.googleTaskId)}`,
+                { method: 'PATCH', body: JSON.stringify(payload) }
+              );
+            } else {
+              const created = await googleFetch(
+                'https://tasks.googleapis.com/tasks/v1/lists/@default/tasks',
+                { method: 'POST', body: JSON.stringify(payload) }
+              );
+              if (created && created.id) task.googleTaskId = created.id;
+            }
+            saveState();
+            render();
+            showToast('已同步至 Google 工作表 (Tasks)');
+          }
+        } catch (err) {
+          showToast('同步失敗：' + err.message, true);
+        }
+      }
+
+      async function deleteTaskFromGoogle(task) {
+        if (!isGoogleConnected() || !task) return;
+        try {
+          if (task.googleEventId && googleCfg.syncCalendar) {
+            await googleFetch(
+              `https://www.googleapis.com/calendar/v3/calendars/primary/events/${encodeURIComponent(task.googleEventId)}`,
+              { method: 'DELETE' }
+            );
+            showToast('已同步從 Google 行事曆刪除');
+          } else if (task.googleTaskId && googleCfg.syncTasks) {
+            await googleFetch(
+              `https://tasks.googleapis.com/tasks/v1/lists/@default/tasks/${encodeURIComponent(task.googleTaskId)}`,
+              { method: 'DELETE' }
+            );
+            showToast('已同步從 Google 工作表刪除');
+          }
+        } catch (err) {
+          showToast('遠端刪除失敗：' + err.message, true);
+        }
+      }
+
+      function findTaskLocationByGoogleId(field, gId) {
+        for (const k of Object.keys(state.tasks)) {
+          const arr = state.tasks[k] || [];
+          const idx = arr.findIndex(x => x[field] === gId);
+          if (idx !== -1) return { dKey: k, idx, task: arr[idx] };
+        }
+        return null;
+      }
+
+      async function syncFromGoogle() {
+        if (!isGoogleConnected() || isSyncing) return;
+        isSyncing = true;
+        updateGoogleUI();
+
+        let calCount = 0;
+        let taskCount = 0;
+
+        try {
+          const tz = getTzOffsetString();
+          const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+          const mStart = `${currentYear}-${pad(currentMonth + 1)}-01`;
+          const mEnd = `${currentYear}-${pad(currentMonth + 1)}-${pad(daysInMonth)}`;
+
+          // 1. Pull Google Calendar Events for active month
+          if (googleCfg.syncCalendar) {
+            const calUrl = 'https://www.googleapis.com/calendar/v3/calendars/primary/events?' + new URLSearchParams({
+              singleEvents: 'true',
+              orderBy: 'startTime',
+              maxResults: '250',
+              timeMin: `${mStart}T00:00:00${tz}`,
+              timeMax: `${mEnd}T23:59:59${tz}`
+            }).toString();
+            const calData = await googleFetch(calUrl);
+            const seenEventIds = new Set();
+
+            for (const ev of (calData.items || [])) {
+              if (!ev.id || ev.status === 'cancelled') continue;
+              seenEventIds.add(ev.id);
+              let evDate = '';
+              let evTime = '';
+              if (ev.start && ev.start.dateTime) {
+                const dt = new Date(ev.start.dateTime);
+                evDate = dateKey(dt.getFullYear(), dt.getMonth(), dt.getDate());
+                evTime = `${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
+              } else if (ev.start && ev.start.date) {
+                evDate = ev.start.date.slice(0, 10);
+              }
+              if (!evDate) continue;
+
+              const existing = findTaskLocationByGoogleId('googleEventId', ev.id);
+              if (existing) {
+                existing.task.title = ev.summary || '(無標題行程)';
+                existing.task.time = evTime;
+                existing.task.note = ev.description || '';
+                existing.task.googleHtmlLink = ev.htmlLink || '';
+                existing.task.syncTarget = 'calendar';
+                if (existing.dKey !== evDate) {
+                  state.tasks[existing.dKey].splice(existing.idx, 1);
+                  if (state.tasks[existing.dKey].length === 0) delete state.tasks[existing.dKey];
+                  if (!state.tasks[evDate]) state.tasks[evDate] = [];
+                  state.tasks[evDate].push(existing.task);
+                }
+              } else {
+                if (!state.tasks[evDate]) state.tasks[evDate] = [];
+                state.tasks[evDate].push({
+                  id: 'gcal_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                  title: ev.summary || '(無標題行程)',
+                  time: evTime,
+                  category: 'meeting',
+                  note: ev.description || '',
+                  done: false,
+                  syncTarget: 'calendar',
+                  googleEventId: ev.id,
+                  googleHtmlLink: ev.htmlLink || ''
+                });
+              }
+              calCount++;
+            }
+
+            // Clean up calendar events in this month deleted on Google side
+            for (let d = 1; d <= daysInMonth; d++) {
+              const dk = dateKey(currentYear, currentMonth, d);
+              if (!state.tasks[dk]) continue;
+              state.tasks[dk] = state.tasks[dk].filter(t => !t.googleEventId || seenEventIds.has(t.googleEventId));
+              if (state.tasks[dk].length === 0) delete state.tasks[dk];
+            }
+          }
+
+          // 2. Pull Google Tasks from @default list
+          if (googleCfg.syncTasks) {
+            const tasksUrl = 'https://tasks.googleapis.com/tasks/v1/lists/@default/tasks?' + new URLSearchParams({
+              showCompleted: 'true',
+              showHidden: 'true',
+              maxResults: '100'
+            }).toString();
+            const tasksData = await googleFetch(tasksUrl);
+            const seenTaskIds = new Set();
+
+            for (const gt of (tasksData.items || [])) {
+              if (!gt.id || gt.deleted || !gt.title) continue;
+              seenTaskIds.add(gt.id);
+              const dueDate = gt.due ? gt.due.slice(0, 10) : todayKey;
+              let cleanTitle = gt.title;
+              let parsedTime = '';
+              const timeMatch = cleanTitle.match(/^\[(\d{2}:\d{2})\]\s*/);
+              if (timeMatch) {
+                parsedTime = timeMatch[1];
+                cleanTitle = cleanTitle.slice(timeMatch[0].length);
+              }
+
+              const existing = findTaskLocationByGoogleId('googleTaskId', gt.id);
+              if (existing) {
+                existing.task.title = cleanTitle;
+                if (parsedTime) existing.task.time = parsedTime;
+                existing.task.note = gt.notes || '';
+                existing.task.done = (gt.status === 'completed');
+                existing.task.syncTarget = 'tasks';
+                if (existing.dKey !== dueDate) {
+                  state.tasks[existing.dKey].splice(existing.idx, 1);
+                  if (state.tasks[existing.dKey].length === 0) delete state.tasks[existing.dKey];
+                  if (!state.tasks[dueDate]) state.tasks[dueDate] = [];
+                  state.tasks[dueDate].push(existing.task);
+                }
+              } else {
+                if (!state.tasks[dueDate]) state.tasks[dueDate] = [];
+                state.tasks[dueDate].push({
+                  id: 'gtask_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                  title: cleanTitle,
+                  time: parsedTime,
+                  category: 'project',
+                  note: gt.notes || '',
+                  done: gt.status === 'completed',
+                  syncTarget: 'tasks',
+                  googleTaskId: gt.id
+                });
+              }
+              taskCount++;
+            }
+
+            // Clean up Google Tasks deleted on Google side
+            for (const dk of Object.keys(state.tasks)) {
+              state.tasks[dk] = state.tasks[dk].filter(t => !t.googleTaskId || seenTaskIds.has(t.googleTaskId));
+              if (state.tasks[dk].length === 0) delete state.tasks[dk];
+            }
+          }
+
+          saveState();
+          const now = new Date();
+          lastSyncTimeStr = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+          showToast(`同步完成：${calCount} 筆行事曆、${taskCount} 筆 Google Tasks`);
+        } catch (err) {
+          showToast('Google 同步發生錯誤：' + err.message, true);
+        } finally {
+          isSyncing = false;
+          updateGoogleUI();
+          render();
+        }
+      }
+
+      // ==================== RENDERING & INTERACTION ====================
       function getFilteredTasks(dKey) {
         const list = (state.tasks[dKey] || []).slice().sort((a, b) => {
           if (a.done !== b.done) return a.done ? 1 : -1;
@@ -333,6 +880,16 @@
           if (q && !(t.title.toLowerCase().includes(q) || (t.note || '').toLowerCase().includes(q))) return false;
           return true;
         });
+      }
+
+      function syncBadgeHtml(t) {
+        if (t.googleEventId || t.syncTarget === 'calendar') {
+          return '<span class="px-1 rounded text-[10px] font-semibold shrink-0" style="background:color-mix(in srgb,var(--chart-1) 18%,transparent);color:var(--chart-1);">G曆</span>';
+        }
+        if (t.googleTaskId || t.syncTarget === 'tasks') {
+          return '<span class="px-1 rounded text-[10px] font-semibold shrink-0" style="background:color-mix(in srgb,var(--chart-2) 18%,transparent);color:var(--chart-2);">G單</span>';
+        }
+        return '';
       }
 
       function updateViewButtons() {
@@ -445,7 +1002,7 @@
             const cat = CATEGORIES[t.category] || CATEGORIES.project;
             const pill = document.createElement('div');
             pill.draggable = true;
-            pill.className = 'task-pill group flex items-center gap-1.5 px-1.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs cursor-grab';
+            pill.className = 'task-pill group flex items-center gap-1 px-1.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs cursor-grab';
             pill.style.borderLeftWidth = '3px';
             pill.style.borderLeftColor = cat.color;
             if (t.done) pill.style.opacity = '0.55';
@@ -466,6 +1023,11 @@
 
             pill.appendChild(chk);
             pill.appendChild(txt);
+            if (t.googleEventId || t.googleTaskId) {
+              const tagWrap = document.createElement('span');
+              tagWrap.innerHTML = syncBadgeHtml(t);
+              pill.appendChild(tagWrap.firstChild);
+            }
             listEl.appendChild(pill);
           });
 
@@ -536,6 +1098,7 @@
                       ${t.time ? `<span class="text-xs font-mono text-[var(--muted-foreground)]">${escapeHtml(t.time)}</span>` : ''}
                       <span class="text-xs sm:text-sm font-medium ${t.done ? 'line-through text-[var(--muted-foreground)]' : ''}">${escapeHtml(t.title)}</span>
                       <span class="px-1.5 py-0.5 rounded text-xs" style="background: color-mix(in srgb, ${cat.color} 15%, transparent); color: ${cat.color};">${cat.label}</span>
+                      ${(t.googleEventId || t.googleTaskId) ? syncBadgeHtml(t) : ''}
                     </div>
                     ${t.note ? `<p class="text-xs text-[var(--muted-foreground)] mt-1 whitespace-pre-wrap">${escapeHtml(t.note)}</p>` : ''}
                   </div>
@@ -562,6 +1125,7 @@
         const jsDay = new Date(y, m - 1, d).getDay();
         document.getElementById('modal-date-title').textContent = `${y} 年 ${m} 月 ${d} 日（${WEEKDAYS_ZH[jsDay]}）`;
         resetForm();
+        updateGoogleUI();
         renderModalList();
         document.getElementById('day-modal').classList.remove('hidden');
         if (focusInput) setTimeout(() => document.getElementById('task-title').focus(), 40);
@@ -578,6 +1142,7 @@
         document.getElementById('task-title').value = '';
         document.getElementById('task-time').value = '';
         document.getElementById('task-category').value = 'project';
+        document.getElementById('task-sync-target').value = isGoogleConnected() ? 'tasks' : 'none';
         document.getElementById('task-note').value = '';
         document.getElementById('btn-submit-task').textContent = '+ 新增工作事項';
         document.getElementById('btn-cancel-edit').classList.add('hidden');
@@ -599,8 +1164,10 @@
 
         arr.forEach(t => {
           const cat = CATEGORIES[t.category] || CATEGORIES.project;
+          const gcalHref = t.googleHtmlLink || buildGoogleCalTemplateUrl(selectedDateKey, t);
+          const gcalLabel = t.googleHtmlLink ? '開G曆' : '+G曆';
           const item = document.createElement('div');
-          item.className = 'p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] flex items-start justify-between gap-3';
+          item.className = 'p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] flex items-start justify-between gap-2.5';
           item.style.borderLeftWidth = '3.5px';
           item.style.borderLeftColor = cat.color;
           item.innerHTML = `
@@ -611,11 +1178,13 @@
                   ${t.time ? `<span class="text-xs font-mono px-1.5 py-0.5 rounded bg-[var(--secondary)]">${escapeHtml(t.time)}</span>` : ''}
                   <span class="text-sm font-medium ${t.done ? 'line-through text-[var(--muted-foreground)]' : ''}">${escapeHtml(t.title)}</span>
                   <span class="text-xs px-1.5 py-0.5 rounded" style="background: color-mix(in srgb, ${cat.color} 15%, transparent); color: ${cat.color};">${cat.label}</span>
+                  ${(t.googleEventId || t.googleTaskId) ? syncBadgeHtml(t) : ''}
                 </div>
                 ${t.note ? `<p class="text-xs text-[var(--muted-foreground)] mt-1 whitespace-pre-wrap">${escapeHtml(t.note)}</p>` : ''}
               </div>
             </div>
             <div class="flex items-center gap-1 shrink-0">
+              <a href="${escapeHtml(gcalHref)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 text-xs rounded-lg border border-[var(--border)] hover:bg-[var(--secondary)]" style="color:var(--chart-1);" title="於 Google 行事曆開啟或加入">${gcalLabel}</a>
               <button type="button" class="btn-edit px-2 py-1 text-xs rounded-lg border border-[var(--border)] hover:bg-[var(--secondary)] cursor-pointer">編輯</button>
               <button type="button" class="btn-del px-2 py-1 text-xs rounded-lg border border-[var(--border)] hover:bg-[var(--secondary)] cursor-pointer" style="color:var(--error);">刪除</button>
             </div>
@@ -626,6 +1195,7 @@
             document.getElementById('task-title').value = t.title;
             document.getElementById('task-time').value = t.time || '';
             document.getElementById('task-category').value = t.category || 'project';
+            document.getElementById('task-sync-target').value = t.syncTarget || (t.googleEventId ? 'calendar' : (t.googleTaskId ? 'tasks' : 'none'));
             document.getElementById('task-note').value = t.note || '';
             document.getElementById('btn-submit-task').textContent = '儲存修改';
             document.getElementById('btn-cancel-edit').classList.remove('hidden');
@@ -639,14 +1209,26 @@
       function toggleTask(dKey, id) {
         const arr = state.tasks[dKey] || [];
         const t = arr.find(x => x.id === id);
-        if (t) { t.done = !t.done; saveState(); render(); }
+        if (t) {
+          t.done = !t.done;
+          saveState();
+          render();
+          if (t.googleTaskId && isGoogleConnected()) {
+            pushTaskToGoogle(dKey, t);
+          }
+        }
       }
 
       function deleteTask(dKey, id) {
-        state.tasks[dKey] = (state.tasks[dKey] || []).filter(x => x.id !== id);
+        const arr = state.tasks[dKey] || [];
+        const target = arr.find(x => x.id === id);
+        state.tasks[dKey] = arr.filter(x => x.id !== id);
         if (state.tasks[dKey].length === 0) delete state.tasks[dKey];
         saveState();
         render();
+        if (target && (target.googleEventId || target.googleTaskId)) {
+          deleteTaskFromGoogle(target);
+        }
       }
 
       function moveTask(fromDate, toDate, id) {
@@ -659,6 +1241,9 @@
         state.tasks[toDate].push(task);
         saveState();
         render();
+        if ((task.googleEventId || task.googleTaskId) && isGoogleConnected()) {
+          pushTaskToGoogle(toDate, task);
+        }
       }
 
       document.getElementById('task-form').addEventListener('submit', e => {
@@ -668,37 +1253,157 @@
         if (!title) return;
         const time = document.getElementById('task-time').value;
         const category = document.getElementById('task-category').value;
+        const syncTarget = document.getElementById('task-sync-target').value;
         const note = document.getElementById('task-note').value.trim();
         const editId = document.getElementById('editing-task-id').value;
 
         if (!state.tasks[selectedDateKey]) state.tasks[selectedDateKey] = [];
+        let savedTask = null;
         if (editId) {
           const target = state.tasks[selectedDateKey].find(x => x.id === editId);
-          if (target) { target.title = title; target.time = time; target.category = category; target.note = note; }
+          if (target) {
+            target.title = title;
+            target.time = time;
+            target.category = category;
+            target.syncTarget = syncTarget;
+            target.note = note;
+            savedTask = target;
+          }
         } else {
-          state.tasks[selectedDateKey].push({
+          savedTask = {
             id: 't_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
-            title, time, category, note, done: false
-          });
+            title, time, category, syncTarget, note, done: false
+          };
+          state.tasks[selectedDateKey].push(savedTask);
         }
+        const targetDate = selectedDateKey;
         saveState();
         resetForm();
         render();
+        if (savedTask && syncTarget !== 'none' && isGoogleConnected()) {
+          pushTaskToGoogle(targetDate, savedTask);
+        }
+      });
+
+      // Google Settings Modal Handlers
+      function openGoogleModal() {
+        document.getElementById('input-google-client-id').value = googleCfg.clientId || '';
+        document.getElementById('chk-sync-calendar').checked = googleCfg.syncCalendar !== false;
+        document.getElementById('chk-sync-tasks').checked = googleCfg.syncTasks !== false;
+        const origin = (window.location.origin && window.location.origin.startsWith('http')) ? window.location.origin : 'https://enzo.com.tw';
+        document.getElementById('origin-code').textContent = origin;
+        document.getElementById('google-modal').classList.remove('hidden');
+      }
+      function closeGoogleModal() {
+        document.getElementById('google-modal').classList.add('hidden');
+      }
+      function readGoogleModalAndSave() {
+        googleCfg.clientId = document.getElementById('input-google-client-id').value.trim();
+        googleCfg.syncCalendar = document.getElementById('chk-sync-calendar').checked;
+        googleCfg.syncTasks = document.getElementById('chk-sync-tasks').checked;
+        saveGoogleCfg();
+        updateGoogleUI();
+      }
+
+      document.getElementById('btn-google-connect').addEventListener('click', initGoogleConnect);
+      document.getElementById('btn-google-sync').addEventListener('click', syncFromGoogle);
+      document.getElementById('btn-google-disconnect').addEventListener('click', disconnectGoogle);
+      document.getElementById('btn-google-settings').addEventListener('click', openGoogleModal);
+      document.getElementById('google-modal-close').addEventListener('click', closeGoogleModal);
+      document.getElementById('google-modal').addEventListener('click', e => { if (e.target.id === 'google-modal') closeGoogleModal(); });
+      document.getElementById('btn-save-google-only').addEventListener('click', () => {
+        readGoogleModalAndSave();
+        closeGoogleModal();
+        showToast('已儲存 Google 同步設定');
+      });
+      document.getElementById('btn-save-google-connect').addEventListener('click', () => {
+        readGoogleModalAndSave();
+        closeGoogleModal();
+        initGoogleConnect();
+      });
+      document.getElementById('btn-copy-origin').addEventListener('click', () => {
+        const text = document.getElementById('origin-code').textContent;
+        if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => showToast('已複製授權來源網址：' + text));
+      });
+
+      // Zero-Setup .ics Calendar Export for Active Month
+      function escapeIcs(s) {
+        return String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+      }
+      document.getElementById('btn-export-ics').addEventListener('click', () => {
+        const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+        const lines = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Enzo Technology//Monthly Work Whiteboard//ZH',
+          'CALSCALE:GREGORIAN',
+          'METHOD:PUBLISH'
+        ];
+        let count = 0;
+        const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dKey = dateKey(currentYear, currentMonth, d);
+          const arr = state.tasks[dKey] || [];
+          for (const t of arr) {
+            count++;
+            const ymd = dKey.replace(/-/g, '');
+            lines.push('BEGIN:VEVENT');
+            lines.push(`UID:${t.id}@enzo.com.tw`);
+            lines.push(`DTSTAMP:${stamp}`);
+            if (t.time && /^\d{2}:\d{2}$/.test(t.time)) {
+              const [hh, mm] = t.time.split(':').map(Number);
+              const startDt = new Date(currentYear, currentMonth, d, hh, mm);
+              const endDt = new Date(startDt.getTime() + 60 * 60 * 1000);
+              const fmt = dt => `${dt.getFullYear()}${pad(dt.getMonth() + 1)}${pad(dt.getDate())}T${pad(dt.getHours())}${pad(dt.getMinutes())}00`;
+              lines.push(`DTSTART:${fmt(startDt)}`);
+              lines.push(`DTEND:${fmt(endDt)}`);
+            } else {
+              const nextDt = new Date(currentYear, currentMonth, d + 1);
+              const nextYmd = `${nextDt.getFullYear()}${pad(nextDt.getMonth() + 1)}${pad(nextDt.getDate())}`;
+              lines.push(`DTSTART;VALUE=DATE:${ymd}`);
+              lines.push(`DTEND;VALUE=DATE:${nextYmd}`);
+            }
+            lines.push(`SUMMARY:${escapeIcs((t.done ? '[完成] ' : '') + t.title)}`);
+            if (t.note) lines.push(`DESCRIPTION:${escapeIcs(t.note)}`);
+            lines.push('END:VEVENT');
+          }
+        }
+        lines.push('END:VCALENDAR');
+        if (count === 0) {
+          showToast('本月尚無排程事項可供匯出', true);
+          return;
+        }
+        const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `enzo-whiteboard-${monthKey(currentYear, currentMonth)}.ics`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast(`已匯出 ${count} 筆本月事項為 .ics 行事曆檔`);
       });
 
       document.getElementById('btn-cancel-edit').addEventListener('click', resetForm);
       document.getElementById('modal-close').addEventListener('click', closeDayModal);
       document.getElementById('day-modal').addEventListener('click', e => { if (e.target.id === 'day-modal') closeDayModal(); });
-      document.addEventListener('keydown', e => { if (e.key === 'Escape' && selectedDateKey) closeDayModal(); });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          if (selectedDateKey) closeDayModal();
+          else closeGoogleModal();
+        }
+      });
 
+      function onMonthChanged() {
+        render();
+        if (isGoogleConnected()) syncFromGoogle();
+      }
       document.getElementById('btn-prev').addEventListener('click', () => {
-        currentMonth--; if (currentMonth < 0) { currentMonth = 11; currentYear--; } render();
+        currentMonth--; if (currentMonth < 0) { currentMonth = 11; currentYear--; } onMonthChanged();
       });
       document.getElementById('btn-next').addEventListener('click', () => {
-        currentMonth++; if (currentMonth > 11) { currentMonth = 0; currentYear++; } render();
+        currentMonth++; if (currentMonth > 11) { currentMonth = 0; currentYear++; } onMonthChanged();
       });
       document.getElementById('btn-today').addEventListener('click', () => {
-        currentYear = today.getFullYear(); currentMonth = today.getMonth(); render();
+        currentYear = today.getFullYear(); currentMonth = today.getMonth(); onMonthChanged();
       });
 
       document.querySelectorAll('.view-btn').forEach(btn => {
@@ -743,6 +1448,7 @@
               state = { tasks: imported.tasks || {}, memos: imported.memos || {} };
               saveState();
               render();
+              showToast('已成功匯入 JSON 備份檔');
             }
           } catch (err) {
             alert('匯入失敗：檔案格式不是有效的 JSON 備份檔。');
@@ -753,6 +1459,7 @@
       });
       document.getElementById('btn-print').addEventListener('click', () => window.print());
 
+      updateGoogleUI();
       render();
     })();
   </script>
