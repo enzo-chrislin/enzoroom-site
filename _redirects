@@ -1592,6 +1592,9 @@
 /Logitech-Rally-Bar-2 /product-logitech-rally-bar-2 301
 /logitech-rally-bar2 /product-logitech-rally-bar-2 301
 /rally-bar-2 /product-logitech-rally-bar-2 301
+/logitech-rally-bar-2-all-in-one-video-bar-enzo /product-logitech-rally-bar-2 301
+/Logitech-Rally-Bar-2-All-in-One-Video-Bar-Enzo /product-logitech-rally-bar-2 301
+/logitech-rally-bar-2-all-in-one-video-bar /product-logitech-rally-bar-2 301
 /logitech-ptz-pro2 /product-logitech-ptz-pro2 301
 /logitech-PTZ-Pro2 /product-logitech-ptz-pro2 301
 /Logitech-PTZ-Pro2 /product-logitech-ptz-pro2 301
@@ -1741,4 +1744,6 @@
 /Jabra-ENGAGE* /jabra-accessories 301
 /jabra-biz* /jabra-accessories 301
 /Jabra-Biz* /jabra-accessories 301
+/logitech-rally-bar-2-* /product-logitech-rally-bar-2 301
+/Logitech-Rally-Bar-2-* /product-logitech-rally-bar-2 301
 /solutions-* /products 301
