@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "include": [
+    "/*"
+  ],
+  "exclude": [
+    "/assets/*",
+    "/dark-theme.css",
+    "/theme-toggle.js",
+    "/sitemap.xml",
+    "/robots.txt",
+    "/favicon.ico"
+  ]
+}
