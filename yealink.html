@@ -268,7 +268,7 @@
           <!-- Series Tabs -->
           <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" role="tablist" aria-label="Yealink 產品系列分類">
             <button type="button" data-series="all" class="filter-btn active whitespace-nowrap px-4 py-2 rounded-full text-xs font-medium border border-matte-charcoal bg-matte-charcoal text-white transition-all">
-              全部系列 <span class="opacity-75 ml-1">(19)</span>
+              全部系列 <span class="opacity-75 ml-1">(22)</span>
             </button>
             <button type="button" data-series="meetingbar" class="filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-normal border border-aluminum bg-white text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-all">
               MeetingBar A 系列 <span class="opacity-65 ml-1">(6)</span>
@@ -281,6 +281,9 @@
             </button>
             <button type="button" data-series="desktop" class="filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-normal border border-aluminum bg-white text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-all">
               桌面協作終端 <span class="opacity-65 ml-1">(1)</span>
+            </button>
+            <button type="button" data-series="vc" class="filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-normal border border-aluminum bg-white text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-all">
+              VC H.323 / SIP 終端 <span class="opacity-65 ml-1">(3)</span>
             </button>
             <a href="yealink-accessories.html" class="whitespace-nowrap px-4 py-2 rounded-full text-xs font-medium border border-amber-glow/60 bg-arch-gray text-amber-glow hover:bg-amber-glow hover:text-white transition-all">
               配件與鏡頭系列 <span class="opacity-80 ml-0.5">(24) &rarr;</span>
@@ -305,7 +308,7 @@
       <div class="max-w-7xl mx-auto px-6 md:px-10">
         <div class="flex items-center justify-between gap-4 mb-7">
           <p id="result-count" class="text-xs sm:text-sm text-slate-warm">
-            顯示全部 <strong class="text-matte-charcoal">19</strong> 款 Yealink 產品
+            顯示全部 <strong class="text-matte-charcoal">22</strong> 款 Yealink 產品
           </p>
           <a href="#room-guide" class="text-xs font-medium text-amber-glow hover:underline">
             查看會議室規模選型對照表 &darr;
@@ -723,6 +726,47 @@
         lightStage: false,
         url: 'product-yealink-deskvision-a24.html',
         keywords: 'deskvision a24 桌面 主管 電話亭 專注艙 23.8吋 觸控 螢幕 qi 無線充電 usb-c teams zoom'
+      },
+
+      // VC H.323 / SIP Series (3)
+      {
+        name: 'Yealink VC200',
+        series: 'vc',
+        seriesLabel: 'VC H.323 / SIP 終端',
+        room: 'focus',
+        roomLabel: '2–6 人小型會議室',
+        summary: '小型會議室六合一 4K 103° 超廣角視訊終端，內建 6 顆波束降噪麥克風、PoE 單線安裝與 H.323 / SIP 雙協議。',
+        tags: ['4K 103° 廣角', '6 麥陣列', 'H.323 / SIP'],
+        img: 'assets/products/yealink-a10-product.png',
+        lightStage: true,
+        url: 'product-yealink-vc200.html',
+        keywords: 'vc200 vc 200 h323 sip 小型 4k 103度 六合一 poe h265'
+      },
+      {
+        name: 'Yealink VC500',
+        series: 'vc',
+        seriesLabel: 'VC H.323 / SIP 終端',
+        room: 'small-med',
+        roomLabel: '6–12 人中小型會議室',
+        summary: '中小型會議室 5× 光學變焦 1080P/60fps PTZ 視訊終端，支援雙 HDMI、DECT 無線麥克風與 H.323 / SIP 雙協議。',
+        tags: ['5× 光學 PTZ', '83° 廣角 / 60fps', '雙 HDMI / H.323'],
+        img: 'assets/accessories/yealink-uvc85.webp',
+        lightStage: true,
+        url: 'product-yealink-vc500.html',
+        keywords: 'vc500 vc 500 h323 sip 中小型 5x 光學變焦 ptz cpw90 vcm34 h265'
+      },
+      {
+        name: 'Yealink VC800',
+        series: 'vc',
+        seriesLabel: 'VC H.323 / SIP 終端',
+        room: 'large',
+        roomLabel: '12–30 人大型會議室',
+        summary: '旗艦 12× 光學變焦 PTZ 視訊系統，內建最高 24 方 HD MCU（支援雙 VMR 虛擬會議室）與 1+8 多鏡頭擴充。',
+        tags: ['內建 24 方 MCU', '12× 光學 PTZ', '1+8 多鏡頭'],
+        img: 'assets/accessories/yealink-uvc84.png',
+        lightStage: true,
+        url: 'product-yealink-vc800.html',
+        keywords: 'vc800 vc 800 h323 sip 大型 24方 mcu vmr 12x 光學變焦 ptz vcc22 h265'
       }
     ];
 
