@@ -1605,8 +1605,11 @@
 /logitech-c920e /product-logitech-c920e 301
 /logitech-C920e /product-logitech-c920e 301
 /Logitech-C920e /product-logitech-c920e 301
-/logitech-group /logitech 301
-/logitech-group-extension-mics /logitech 301
+/logitech-group /product-logitech-group 301
+/logitech-GROUP /product-logitech-group 301
+/Logitech-Group /product-logitech-group 301
+/Logitech-GROUP /product-logitech-group 301
+/logitech-group-extension-mics /product-logitech-group 301
 /logitech-gather /logitech 301
 /cisco-room-usb /cisco-accessories 301
 /cisco-table-microphone /cisco-accessories 301
