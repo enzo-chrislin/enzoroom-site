@@ -61,7 +61,7 @@
         <a href="showcase.html" class="hover:text-matte-charcoal">成功案例</a>
         <a href="support.html" class="hover:text-matte-charcoal">技術支援</a>
         <a href="contact.html" class="hover:text-matte-charcoal">聯絡我們</a>
-        <a href="contact.html" class="ml-2 px-5 py-2.5 bg-matte-charcoal text-white rounded-full text-xs font-medium">線上表單</a>
+        <a href="contact.html" class="ml-2 px-5 py-2.5 bg-matte-charcoal text-white rounded-full text-xs font-medium">線上諮詢</a>
       </nav>
       <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg text-matte-charcoal" aria-label="開啟選單"><svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" /></svg><svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg></button>
     </div>
@@ -126,7 +126,7 @@
       </div>
     </section>
 
-    <section class="py-12 sm:py-16">
+    <section class="py-12 sm:py-16 bg-arch-gray/60">
       <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-16">
         <div id="phone-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
 
@@ -184,39 +184,43 @@
 
     function renderPhones() {
       const q = searchInput.value.trim().toLowerCase();
-      const list = phones.filter(p => {
+      const list = phones.filter((p) => {
         if (activeS !== 'all' && p.series !== activeS) return false;
         if (!q) return true;
         return [p.name, p.seriesLabel, p.tag, p.desc, p.specs].join(' ').toLowerCase().includes(q);
       });
-      countEl.textContent = 顯示  款話機;
-      grid.innerHTML = list.map(p => 
-        <article class="bg-white rounded-2xl border border-aluminum/60 hover:border-matte-charcoal transition-all duration-300 flex flex-col overflow-hidden hover:shadow-lg">
-          <div class="product-thumb-light p-6 h-56 flex items-center justify-center border-b border-aluminum/40">
-            <img src="" alt="" class="max-h-44 w-auto object-contain mix-blend-multiply" loading="lazy" />
-          </div>
-          <div class="p-6 flex flex-col flex-grow justify-between space-y-4">
-            <div class="space-y-2.5">
+      countEl.innerHTML = `顯示 <strong class="text-matte-charcoal">${list.length}</strong> / ${phones.length} 款話機`;
+      if (!list.length) {
+        grid.innerHTML = '<div class="col-span-full text-center py-16 text-sm text-slate-warm bg-white border border-dashed border-aluminum rounded-2xl">找不到符合條件的話機型號。</div>';
+        return;
+      }
+      grid.innerHTML = list.map((p) => `
+        <article class="group bg-white rounded-2xl border border-aluminum/45 overflow-hidden flex flex-col justify-between hover:border-matte-charcoal/50 hover:shadow-[0_18px_40px_-18px_rgba(28,28,30,0.12)] transition-all duration-300">
+          <div>
+            <div class="aspect-[16/10] product-thumb-light p-5 flex items-center justify-center overflow-hidden border-b border-aluminum/35">
+              <img src="${p.img}" alt="${p.name}" loading="lazy" class="brand-logo-img max-h-full max-w-full object-contain mix-blend-multiply group-hover:scale-[1.04] transition-transform duration-500" />
+            </div>
+            <div class="p-6 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                <span class="px-2.5 py-0.5 rounded-full bg-arch-gray text-amber-glow font-medium"></span>
-                <span class="text-slate-warm"></span>
+                <span class="px-2.5 py-0.5 rounded-full bg-arch-gray text-amber-glow font-medium">${p.seriesLabel}</span>
+                <span class="text-slate-warm">${p.tag}</span>
               </div>
-              <h2 class="text-lg font-medium text-matte-charcoal"></h2>
-              <p class="text-xs text-slate-warm leading-relaxed"></p>
+              <h2 class="text-lg font-medium text-matte-charcoal">${p.name}</h2>
+              <p class="text-xs text-slate-warm leading-relaxed">${p.desc}</p>
             </div>
-            <div class="pt-3.5 border-t border-aluminum/40 space-y-2.5">
-              <p class="text-[11px] text-matte-charcoal/80"></p>
-              <a href="contact.html" class="inline-flex items-center text-xs font-medium text-matte-charcoal hover:text-amber-glow">洽詢 IP-PBX 整合與報價 &rarr;</a>
-            </div>
+          </div>
+          <div class="px-6 py-4 bg-arch-gray/40 border-t border-aluminum/35 space-y-2">
+            <p class="text-[11px] text-matte-charcoal/80">${p.specs}</p>
+            <a href="contact.html" class="inline-flex items-center text-xs font-medium text-matte-charcoal hover:text-amber-glow">洽詢 IP-PBX 整合與報價 &rarr;</a>
           </div>
         </article>
-      ).join('');
+      `).join('');
     }
 
-    document.querySelectorAll('.s-tab').forEach(btn => {
+    document.querySelectorAll('.s-tab').forEach((btn) => {
       btn.addEventListener('click', () => {
         activeS = btn.dataset.s;
-        document.querySelectorAll('.s-tab').forEach(b => {
+        document.querySelectorAll('.s-tab').forEach((b) => {
           const active = b === btn;
           b.className = active
             ? 's-tab whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-medium bg-matte-charcoal text-white border border-matte-charcoal'
@@ -226,19 +230,19 @@
       });
     });
     searchInput.addEventListener('input', renderPhones);
-    document.querySelectorAll('.qk').forEach(b => b.addEventListener('click', () => { searchInput.value = b.dataset.q; renderPhones(); }));
+    document.querySelectorAll('.qk').forEach((b) => b.addEventListener('click', () => { searchInput.value = b.dataset.q; renderPhones(); }));
     renderPhones();
-  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-  const mobileMenu = document.getElementById('mobile-menu');
-  const menuIconOpen = document.getElementById('menu-icon-open');
-  const menuIconClose = document.getElementById('menu-icon-close');
-  if (mobileMenuBtn) {
-    mobileMenuBtn.addEventListener('click', () => {
-      const hidden = mobileMenu.classList.toggle('hidden');
-      menuIconOpen.classList.toggle('hidden', !hidden);
-      menuIconClose.classList.toggle('hidden', hidden);
-    });
-  }
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('menu-icon-open');
+    const menuIconClose = document.getElementById('menu-icon-close');
+    if (mobileMenuBtn) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const hidden = mobileMenu.classList.toggle('hidden');
+        menuIconOpen.classList.toggle('hidden', !hidden);
+        menuIconClose.classList.toggle('hidden', hidden);
+      });
+    }
   </script>
 </body>
 </html>

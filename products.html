@@ -40,7 +40,7 @@
             { "@type": "ListItem", "position": 2, "name": "Poly / HP", "url": "https://enzoroom.com/poly" },
             { "@type": "ListItem", "position": 3, "name": "Cisco", "url": "https://enzoroom.com/cisco" },
             { "@type": "ListItem", "position": 4, "name": "Logitech", "url": "https://enzoroom.com/logitech" },
-            { "@type": "ListItem", "position": 5, "name": "Jabra" },
+            { "@type": "ListItem", "position": 5, "name": "Jabra", "url": "https://enzoroom.com/jabra" },
             { "@type": "ListItem", "position": 6, "name": "AVer 圓展" },
             { "@type": "ListItem", "position": 7, "name": "EPOS" },
             { "@type": "ListItem", "position": 8, "name": "VTech" },
@@ -187,7 +187,7 @@
                 <a href="showcase.html" class="text-enzo-slate hover:text-enzo-dark transition-colors">成功案例</a>
                 <a href="support.html" class="text-enzo-slate hover:text-enzo-dark transition-colors">技術支援</a>
                 <a href="contact.html" class="text-enzo-slate hover:text-enzo-dark transition-colors">聯絡我們</a>
-                <a href="contact.html" class="px-5 py-2.5 bg-enzo-dark text-white text-[13px] tracking-wider rounded-full hover:bg-enzo-amber transition-colors duration-300">線上表單</a>
+                <a href="contact.html" class="px-5 py-2.5 bg-enzo-dark text-white text-[13px] tracking-wider rounded-full hover:bg-enzo-amber transition-colors duration-300">線上諮詢</a>
             </nav>
 
             <!-- 手機版漢堡按鈕 -->
@@ -231,7 +231,7 @@
             <a href="support.html" class="block text-base text-enzo-slate hover:text-enzo-dark">技術支援</a>
             <a href="contact.html" class="block text-base text-enzo-slate hover:text-enzo-dark">聯絡我們</a>
             <div class="pt-2">
-                <a href="contact.html" class="block w-full text-center py-3 bg-enzo-dark text-white text-sm tracking-wider rounded-full">線上表單</a>
+                <a href="contact.html" class="block w-full text-center py-3 bg-enzo-dark text-white text-sm tracking-wider rounded-full">線上諮詢</a>
             </div>
         </div>
     </header>
@@ -581,11 +581,17 @@
                 shortDesc: '智慧全景視訊條、專業抗噪耳機與揚聲器',
                 fullDesc: '源自丹麥的聲學與視訊創新品牌。以獨特的 180° 零死角全景拼接攝影技術著稱，即使在極窄的空間內，也能讓每一位與會者完整清晰地入鏡。',
                 products: [
-                    'PanaCast 50 / PanaCast 50 VBS 180° 全景視訊條',
-                    'PanaCast 20 個人 4K AI 智慧攝影機',
-                    'Speak2 75 / 55 全雙工便攜式會議揚聲器',
-                    'Evolve2 65 Flex / 85 專業商務降噪耳機'
+                    { name: 'Jabra PanaCast 50 180° 4K 三鏡頭全景 USB 視訊條', url: 'product-jabra-panacast-50.html' },
+                    { name: 'Jabra PanaCast 50 VBS Android 一體化全景系統（含 10.1" 觸控板）', url: 'product-jabra-panacast-50-vbs.html' },
+                    { name: 'Jabra PanaCast 50 Room System Windows MTR 完整套件', url: 'product-jabra-panacast-50-room-system.html' },
+                    { name: 'Jabra PanaCast 40 VBS 新一代小型會議室 180° 雙鏡頭一體機', url: 'product-jabra-panacast-40-vbs.html' },
+                    { name: 'Jabra PanaCast 20 個人高階 4K Edge AI 智慧攝影機', url: 'product-jabra-panacast-20.html' },
+                    { name: 'Jabra Speak2 揚聲器與 Evolve2／Engage 商務降噪耳機（7 款）', url: 'jabra-accessories.html' }
                 ],
+                hubLink: {
+                    label: '進入 Jabra 品牌專館 (5 款主力視訊總覽)',
+                    url: 'jabra.html'
+                },
                 spaces: ['個人辦公空間', '小型專注室 (2–4 人)', '寬型協作會議室 (6–10 人)'],
                 svg: `<svg class="brand-logo-svg h-7 w-auto" viewBox="0 0 128 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <text x="64" y="23" text-anchor="middle" font-family="Inter, Plus Jakarta Sans, sans-serif" font-weight="700" font-size="22" letter-spacing="0.06em" fill="currentColor">Jabra</text>
