@@ -671,6 +671,7 @@
         ],
         tags: ['20 小時續航', 'IP64 防塵防水', 'USB + 藍牙'],
         img: 'assets/accessories/poly-sync-20.webp',
+        url: 'product-poly-sync-20.html',
         lightStage: true,
         keywords: 'sync 20 揚聲器 全向麥克風 speakerphone 個人 藍牙 便攜 ip64 續航'
       },
@@ -691,6 +692,7 @@
         ],
         tags: ['雙台無線串聯', '30 小時續航', '2.5m 定向收音'],
         img: 'assets/accessories/poly-sync-40.webp',
+        url: 'product-poly-sync-40.html',
         lightStage: true,
         keywords: 'sync 40 揚聲器 會議喇叭 speakerphone 串聯 小型 中型 藍牙 usb'
       },
@@ -711,6 +713,7 @@
         ],
         tags: ['6 麥克風陣列', '雙高功率喇叭', '支援鏡頭串接'],
         img: 'assets/accessories/poly-sync-60.webp',
+        url: 'product-poly-sync-60.html',
         lightStage: true,
         keywords: 'sync 60 揚聲器 會議喇叭 speakerphone 六麥克風 中大型 串聯 藍牙 usb'
       },
@@ -840,7 +843,7 @@
             </div>
           </div>
           <div class="px-6 py-4 border-t border-aluminum/35 flex items-center justify-between gap-3">
-            <span class="text-[11px] text-slate-warm">原廠授權供貨</span>
+            ${p.url ? `<a href="${p.url}" class="inline-flex items-center text-[12px] font-medium text-amber-glow hover:underline">查看完整規格頁 &rarr;</a>` : '<span class="text-[11px] text-slate-warm">原廠授權供貨</span>'}
             <a href="contact.html?brand=${encodeURIComponent(p.name)}&amp;item=${encodeURIComponent('會議室配件詢價')}" class="inline-flex items-center text-[13px] font-medium text-matte-charcoal group-hover:text-amber-glow transition-colors">
               詢問此配件報價 <span class="ml-1.5 transition-transform group-hover:translate-x-1">&rarr;</span>
             </a>

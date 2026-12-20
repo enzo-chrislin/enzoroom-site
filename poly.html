@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/png" href="assets/brands/enzo-logo.png" />
   <title>Poly / HP 品牌專館 — 全系列 Studio X、Studio V、G62 與 Base Kit G9 Plus 總覽 | enzoroom 恩左科技</title>
-  <meta name="description" content="探索恩左科技官方授權代理的 HP Poly 全系列企業視訊與協作設備：Poly Studio X32／X52／X72 一體機、Studio V12／V52／V72／R30 USB 智慧視訊條、Studio G62 模組化主機與 Base Kit G9 Plus Windows MTR 套件，支援即時搜尋與會議室人數選型對照。" />
+  <meta name="description" content="探索恩左科技官方授權代理的 HP Poly 全系列企業視訊與協作設備：Poly Studio X32／X52／X72 一體機、Studio V12／V52／V72／R30 USB 智慧視訊條、Studio G62 模組化主機、Base Kit G9 Plus Windows MTR 套件與 Sync 20／40／60 會議揚聲器。" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://enzoroom.com/poly" />
   <!-- Open Graph & Twitter -->
@@ -42,7 +42,7 @@
       {
         "@type": "ItemList",
         "name": "Poly / HP 主力產品目錄",
-        "numberOfItems": 9,
+        "numberOfItems": 12,
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Poly Studio X32", "url": "https://enzoroom.com/product-poly-x32" },
           { "@type": "ListItem", "position": 2, "name": "Poly Studio X52", "url": "https://enzoroom.com/product-poly-x52" },
@@ -52,7 +52,10 @@
           { "@type": "ListItem", "position": 6, "name": "Poly Studio V72", "url": "https://enzoroom.com/product-poly-v72" },
           { "@type": "ListItem", "position": 7, "name": "Poly Studio R30", "url": "https://enzoroom.com/product-poly-r30" },
           { "@type": "ListItem", "position": 8, "name": "Poly Studio G62", "url": "https://enzoroom.com/product-poly-g62" },
-          { "@type": "ListItem", "position": 9, "name": "Poly Studio Base Kit G9 Plus", "url": "https://enzoroom.com/product-poly-g9-plus" }
+          { "@type": "ListItem", "position": 9, "name": "Poly Studio Base Kit G9 Plus", "url": "https://enzoroom.com/product-poly-g9-plus" },
+          { "@type": "ListItem", "position": 10, "name": "HP Poly Sync 20", "url": "https://enzoroom.com/product-poly-sync-20" },
+          { "@type": "ListItem", "position": 11, "name": "HP Poly Sync 40", "url": "https://enzoroom.com/product-poly-sync-40" },
+          { "@type": "ListItem", "position": 12, "name": "HP Poly Sync 60", "url": "https://enzoroom.com/product-poly-sync-60" }
         ]
       }
     ]
@@ -223,7 +226,7 @@
               <input
                 id="poly-search"
                 type="text"
-                placeholder="輸入型號或關鍵字，例如：X52、X72、V52、G62、G9 Plus、雙鏡頭、PoE..."
+                placeholder="輸入型號或關鍵字，例如：X52、X72、V52、G62、G9 Plus、Sync 20、Sync 40、Sync 60..."
                 class="w-full pl-11 pr-10 py-3.5 text-sm bg-white border border-aluminum/80 rounded-2xl text-matte-charcoal placeholder:text-slate-warm/65 focus:outline-none focus:border-matte-charcoal transition-all"
               />
               <button id="clear-search-btn" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-warm hover:text-matte-charcoal" aria-label="清除搜尋">
@@ -236,6 +239,7 @@
               <button type="button" data-quick-search="PoE" class="quick-keyword px-2.5 py-0.5 rounded-full bg-white border border-aluminum/60 hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">PoE++</button>
               <button type="button" data-quick-search="BYOM" class="quick-keyword px-2.5 py-0.5 rounded-full bg-white border border-aluminum/60 hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">USB BYOM</button>
               <button type="button" data-quick-search="Windows MTR" class="quick-keyword px-2.5 py-0.5 rounded-full bg-white border border-aluminum/60 hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">Windows MTR</button>
+              <button type="button" data-quick-search="Sync" class="quick-keyword px-2.5 py-0.5 rounded-full bg-white border border-aluminum/60 hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">Sync 20/40/60</button>
               <button type="button" data-quick-search="ProAV" class="quick-keyword px-2.5 py-0.5 rounded-full bg-white border border-aluminum/60 hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">模組化 ProAV</button>
             </div>
           </div>
@@ -250,7 +254,7 @@
           <!-- Series Tabs -->
           <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" role="tablist" aria-label="Poly 產品系列分類">
             <button type="button" data-series="all" class="filter-btn active whitespace-nowrap px-4 py-2 rounded-full text-xs font-medium border border-matte-charcoal bg-matte-charcoal text-white transition-all">
-              全部系列 <span class="opacity-75 ml-1">(9)</span>
+              全部系列 <span class="opacity-75 ml-1">(12)</span>
             </button>
             <button type="button" data-series="studio-x" class="filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-normal border border-aluminum bg-white text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-all">
               Studio X 一體機 <span class="opacity-65 ml-1">(3)</span>
@@ -260,6 +264,9 @@
             </button>
             <button type="button" data-series="modular" class="filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-normal border border-aluminum bg-white text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-all">
               模組化與 Windows MTR <span class="opacity-65 ml-1">(2)</span>
+            </button>
+            <button type="button" data-series="sync" class="filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-normal border border-aluminum bg-white text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-all">
+              Sync 會議揚聲器 <span class="opacity-65 ml-1">(3)</span>
             </button>
             <a href="poly-accessories.html" class="whitespace-nowrap px-4 py-2 rounded-full text-xs font-medium border border-amber-glow/60 bg-arch-gray text-amber-glow hover:bg-amber-glow hover:text-white transition-all">
               配件與高階鏡頭 <span class="opacity-80 ml-0.5">(14) &rarr;</span>
@@ -284,7 +291,7 @@
       <div class="max-w-7xl mx-auto px-6 md:px-10">
         <div class="flex items-center justify-between gap-4 mb-7">
           <p id="result-count" class="text-xs sm:text-sm text-slate-warm">
-            顯示全部 <strong class="text-matte-charcoal">9</strong> 款 Poly 主力產品
+            顯示全部 <strong class="text-matte-charcoal">12</strong> 款 Poly 主力產品
           </p>
           <a href="#room-guide" class="text-xs font-medium text-amber-glow hover:underline">
             查看會議室規模選型對照表 &darr;
@@ -329,7 +336,7 @@
               <tr>
                 <td class="py-4 px-5 font-medium text-matte-charcoal">個人主管室／遠距辦公 (1–2人)</td>
                 <td class="py-4 px-5 text-slate-warm">—</td>
-                <td class="py-4 px-5"><a href="poly-accessories.html#p15" class="text-amber-glow font-medium hover:underline">Studio P15</a> <span class="text-aluminum">|</span> <a href="poly-accessories.html#sync20" class="text-slate-warm hover:text-matte-charcoal hover:underline">Sync 20</a></td>
+                <td class="py-4 px-5"><a href="poly-accessories.html#p15" class="text-amber-glow font-medium hover:underline">Studio P15</a> <span class="text-aluminum">|</span> <a href="product-poly-sync-20.html" class="text-amber-glow font-medium hover:underline">Sync 20</a></td>
                 <td class="py-4 px-5 text-slate-warm">搭配 Voyager Free 60 / Focus 2</td>
               </tr>
               <tr>
@@ -556,6 +563,47 @@
         lightStage: true,
         url: 'product-poly-g9-plus.html',
         keywords: 'g9 g9 plus base kit windows mtr teams rooms hp mini pc i7 vpro tc10 sure start 模組化 e70 e60 v52 v72'
+      },
+
+      // Sync Smart Speakerphone Series (3)
+      {
+        name: 'HP Poly Sync 20 / Sync 20+',
+        series: 'sync',
+        seriesLabel: 'Sync 會議揚聲器',
+        room: 'small',
+        roomLabel: '個人辦公 / 1–4 人討論',
+        summary: '可攜式 USB／藍牙智慧會議揚聲器，配備 3 麥克風 2m 定向拾音、20 小時續航、IP64 防塵防水與手機反充，Teams／Zoom 雙認證。',
+        tags: ['3 麥克風 2m 拾音', '20 小時續航', 'IP64 防塵防水'],
+        img: 'assets/accessories/poly-sync-20.webp',
+        lightStage: true,
+        url: 'product-poly-sync-20.html',
+        keywords: 'sync 20 sync20 hp poly 揚聲器 會議喇叭 全向麥克風 speakerphone 個人 藍牙 usb ip64 續航 teams'
+      },
+      {
+        name: 'HP Poly Sync 40 / Sync 40+',
+        series: 'sync',
+        seriesLabel: 'Sync 會議揚聲器',
+        room: 'medium',
+        roomLabel: '4–8 人中小型會議室',
+        summary: '彈性會議空間無線串聯揚聲器，具備 2.5m 定向收音、雙台無線串聯擴大覆蓋、30 小時超長續航與 USB-A/C 雙頭整合線材。',
+        tags: ['支援雙台無線串聯', '30 小時續航', '2.5m 定向收音'],
+        img: 'assets/accessories/poly-sync-40.webp',
+        lightStage: true,
+        url: 'product-poly-sync-40.html',
+        keywords: 'sync 40 sync40 hp poly 揚聲器 會議喇叭 串聯 speakerphone 中小型 藍牙 usb ip64 30小時 teams'
+      },
+      {
+        name: 'HP Poly Sync 60',
+        series: 'sync',
+        seriesLabel: 'Sync 旗艦會議揚聲器',
+        room: 'large',
+        roomLabel: '8–16 人中大型會議室',
+        summary: 'Sync 系列頂級旗艦，內建 6 顆波束成形追蹤麥克風（3m 拾音）、雙 50mm 高功率揚聲器、USB 攝影機串接埠與雙台無線串聯。',
+        tags: ['6 麥克風 3m 拾音', '雙 50mm 高功率音響', '支援 USB 鏡頭串接'],
+        img: 'assets/accessories/poly-sync-60.webp',
+        lightStage: true,
+        url: 'product-poly-sync-60.html',
+        keywords: 'sync 60 sync60 hp poly 旗艦 揚聲器 會議喇叭 六麥克風 speakerphone 中大型 鏡頭串接 串聯 teams'
       }
     ];
 
