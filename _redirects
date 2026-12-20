@@ -1117,7 +1117,10 @@
 /yealink-mtouchplus /product-yealink-mtouch-plus 301
 /yealink-mtouch-plus-ext /product-yealink-mtouch-plus 301
 /yealink-roompanel-plus /product-yealink-roompanel 301
-/yealink-roompanel-e2 /product-yealink-roompanel 301
+/yealink-roompanel-e2 /product-yealink-roompanel-e2 301
+/yealink-RoomPanel-E2 /product-yealink-roompanel-e2 301
+/Yealink-RoomPanel-E2 /product-yealink-roompanel-e2 301
+/yealink-ROOMPANEL-E2 /product-yealink-roompanel-e2 301
 /yealink-vcm36w /product-yealink-vcm36-w 301
 /yealink-vcm36w-pro /product-yealink-vcm36-w-pro 301
 /yealink-vcm35pro /product-yealink-vcm35-pro 301
@@ -1665,6 +1668,8 @@
 /yealink-UVC-40-E2 /yealink-accessories 301
 /yealink-uvc-40-e2 /yealink-accessories 301
 /yealink-roompanel-plus-e2 /product-yealink-roompanel 301
+/yealink-RoomPanel-Plus-E2 /product-yealink-roompanel 301
+/Yealink-RoomPanel-Plus-E2 /product-yealink-roompanel 301
 /LG-Probeam-BU70QGT /product-lg-bu70qgt 301
 /lg-probeam-bu70qgt /product-lg-bu70qgt 301
 /LG-Probeam-BU60RG /lg 301
