@@ -445,6 +445,22 @@
 /px-wtr5601h /product-px-wtr5601h 301
 /px-WTR5601H /product-px-wtr5601h 301
 /PX-WTR5601H /product-px-wtr5601h 301
+/quickin-accounting /product-quickin-accounting 301
+/quickin-ACCOUNTING /product-quickin-accounting 301
+/quickin-ai-cloud /product-quickin-ai-cloud 301
+/quickin-AI-CLOUD /product-quickin-ai-cloud 301
+/quickin-hr /product-quickin-hr 301
+/quickin-HR /product-quickin-hr 301
+/quickin-inventory /product-quickin-inventory 301
+/quickin-INVENTORY /product-quickin-inventory 301
+/quickin-manufacturing /product-quickin-manufacturing 301
+/quickin-MANUFACTURING /product-quickin-manufacturing 301
+/quickin-pos-einvoice /product-quickin-pos-einvoice 301
+/quickin-POS-EINVOICE /product-quickin-pos-einvoice 301
+/quickin-vietnam-erp /product-quickin-vietnam-erp 301
+/quickin-VIETNAM-ERP /product-quickin-vietnam-erp 301
+/quickin-wms-tms /product-quickin-wms-tms 301
+/quickin-WMS-TMS /product-quickin-wms-tms 301
 /samsung-flip-ra /product-samsung-flip-ra 301
 /samsung-FLIP-RA /product-samsung-flip-ra 301
 /Samsung-FLIP-RA /product-samsung-flip-ra 301
@@ -1192,6 +1208,9 @@
 /northvision-visionshare-air50 /product-northvision-air50 301
 /northvision-visionshare-air60 /product-northvision-air60 301
 /northvision-visionshare-air70 /product-northvision-air70 301
+/dataking /quickin 301
+/DATAKING /quickin 301
+/uquick /quickin 301
 
 # === DYNAMIC BRAND FALLBACK 301 REDIRECTS ===
 /trio-* /poly 301
@@ -1222,4 +1241,6 @@
 /px-* /px 301
 /northvision-* /northvision 301
 /NorthVision-* /northvision 301
+/quickin-* /quickin 301
+/QuickIn-* /quickin 301
 /solutions-* /products 301

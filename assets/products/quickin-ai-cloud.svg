@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" rx="24" fill="#F8F8F6"/>
+  <rect x="28" y="28" width="744" height="444" rx="20" fill="#FFFFFF" stroke="#E2E2DE" stroke-width="1.5"/>
+  <!-- Top Window Bar -->
+  <path d="M28 48C28 36.954 36.954 28 48 28H752C763.046 28 772 36.954 772 48V74H28V48Z" fill="#1C1C1E"/>
+  <circle cx="54" cy="51" r="5" fill="#E06C5A"/>
+  <circle cx="72" cy="51" r="5" fill="#E5B567"/>
+  <circle cx="90" cy="51" r="5" fill="#6BBF72"/>
+  <text x="116" y="55" font-family="'Inter',Arial,sans-serif" font-weight="600" font-size="12" letter-spacing="0.12em" fill="#C7C7CC">QUICKIN ERP — AI CLOUD & MOBILE APP</text>
+  <rect x="656" y="40" width="96" height="22" rx="11" fill="#3B4CCA"/>
+  <text x="704" y="55" text-anchor="middle" font-family="'Inter',Arial,sans-serif" font-weight="600" font-size="11" fill="#FFFFFF">QuickIn 鈞陽</text>
+
+  <!-- Title Block -->
+  <rect x="54" y="98" width="692" height="84" rx="14" fill="#EEF0FC"/>
+  <text x="78" y="134" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif" font-weight="700" font-size="24" fill="#1C1C1E">AI 雲特助（B2B/B2C）與行動 APP</text>
+  <text x="78" y="162" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif" font-weight="400" font-size="14" fill="#4A4A50">經銷商線上自助下單 · AI OCR 辨識 · 行動盤點與業務報價</text>
+
+  <!-- 3 KPI Cards -->
+  <rect x="54" y="204" width="218" height="122" rx="14" fill="#FFFFFF" stroke="#E5E5E1" stroke-width="1.5"/>
+  <text x="74" y="232" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif" font-weight="500" font-size="13" fill="#6E6E73">B2B / B2C 雲特助</text>
+  <text x="74" y="274" font-family="'Inter','Noto Sans TC',sans-serif" font-weight="700" font-size="28" fill="#3B4CCA">24/7 接單</text>
+  <text x="74" y="305" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif" font-weight="400" font-size="12" fill="#6E6E73">客戶專屬價目與即時庫存</text>
+
+  <rect x="291" y="204" width="218" height="122" rx="14" fill="#FFFFFF" stroke="#E5E5E1" stroke-width="1.5"/>
+  <text x="311" y="232" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif" font-weight="500" font-size="13" fill="#6E6E73">AI OCR 智慧建檔</text>
+  <text x="311" y="274" font-family="'Inter','Noto Sans TC',sans-serif" font-weight="700" font-size="28" fill="#3B4CCA">省時 80%</text>
+  <text x="311" y="305" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif" font-weight="400" font-size="12" fill="#6E6E73">自動辨識發票與往來單據</text>
+
+  <rect x="528" y="204" width="218" height="122" rx="14" fill="#FFFFFF" stroke="#E5E5E1" stroke-width="1.5"/>
+  <text x="548" y="232" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif" font-weight="500" font-size="13" fill="#6E6E73">業務行動 APP</text>
+  <text x="548" y="274" font-family="'Inter','Noto Sans TC',sans-serif" font-weight="700" font-size="28" fill="#3B4CCA">即時同步</text>
+  <text x="548" y="305" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif" font-weight="400" font-size="12" fill="#6E6E73">手機報價 / 盤點 / 揀貨追蹤</text>
+
+  <!-- Bottom 4-Step Flow -->
+  <rect x="54" y="348" width="692" height="96" rx="14" fill="#F6F6F4" stroke="#E5E5E1" stroke-width="1"/>
+  <text x="74" y="374" font-family="'Inter','Noto Sans TC',sans-serif" font-weight="600" font-size="11" letter-spacing="0.14em" fill="#B88A5A">WORKFLOW ARCHITECTURE</text>
+
+  <rect x="74" y="388" width="144" height="38" rx="10" fill="#FFFFFF" stroke="#D8D8D2" stroke-width="1.2"/>
+  <text x="146" y="412" text-anchor="middle" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif" font-weight="600" font-size="13" fill="#1C1C1E">客戶線上自助下單</text>
+  <path d="M224 407H238M234 403L239 407L234 411" stroke="#B88A5A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="244" y="388" width="144" height="38" rx="10" fill="#FFFFFF" stroke="#D8D8D2" stroke-width="1.2"/>
+  <text x="316" y="412" text-anchor="middle" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif" font-weight="600" font-size="13" fill="#1C1C1E">AI OCR 單據辨識</text>
+  <path d="M394 407H408M404 403L409 407L404 411" stroke="#B88A5A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="414" y="388" width="144" height="38" rx="10" fill="#FFFFFF" stroke="#D8D8D2" stroke-width="1.2"/>
+  <text x="486" y="412" text-anchor="middle" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif" font-weight="600" font-size="13" fill="#1C1C1E">行動盤點揀貨</text>
+  <path d="M564 407H578M574 403L579 407L574 411" stroke="#B88A5A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="584" y="388" width="144" height="38" rx="10" fill="#3B4CCA"/>
+  <text x="656" y="412" text-anchor="middle" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif" font-weight="600" font-size="13" fill="#FFFFFF">直連後台 ERP</text>
+</svg>
