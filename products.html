@@ -41,14 +41,14 @@
             { "@type": "ListItem", "position": 3, "name": "Cisco", "url": "https://enzoroom.com/cisco" },
             { "@type": "ListItem", "position": 4, "name": "Logitech", "url": "https://enzoroom.com/logitech" },
             { "@type": "ListItem", "position": 5, "name": "Jabra", "url": "https://enzoroom.com/jabra" },
-            { "@type": "ListItem", "position": 6, "name": "AVer 圓展" },
-            { "@type": "ListItem", "position": 7, "name": "EPOS" },
-            { "@type": "ListItem", "position": 8, "name": "VTech" },
+            { "@type": "ListItem", "position": 6, "name": "AVer 圓展", "url": "https://enzoroom.com/aver" },
+            { "@type": "ListItem", "position": 7, "name": "EPOS", "url": "https://enzoroom.com/epos" },
+            { "@type": "ListItem", "position": 8, "name": "VTech", "url": "https://enzoroom.com/vtech" },
             { "@type": "ListItem", "position": 9, "name": "Samsung", "url": "https://enzoroom.com/samsung" },
             { "@type": "ListItem", "position": 10, "name": "LG" },
             { "@type": "ListItem", "position": 11, "name": "EPSON" },
             { "@type": "ListItem", "position": 12, "name": "ViewSonic" },
-            { "@type": "ListItem", "position": 13, "name": "BenQ" }
+            { "@type": "ListItem", "position": 13, "name": "BenQ", "url": "https://enzoroom.com/benq" }
           ]
         },
         {
@@ -159,6 +159,7 @@
             <!-- 桌機版導覽選單 -->
             <nav class="hidden lg:flex items-center space-x-5 xl:space-x-7 text-[14px] font-normal tracking-wide whitespace-nowrap">
                 <a href="about.html" class="text-enzo-slate hover:text-enzo-dark transition-colors">關於我們</a>
+          <a href="news.html" class="text-enzo-slate hover:text-enzo-dark transition-colors">新聞中心</a>
 
                 <!-- 解決方案 Dropdown (6 Items) -->
                 <div class="relative group py-2">
@@ -204,6 +205,7 @@
         <!-- 手機版下拉選單 -->
         <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-enzo-border px-6 py-6 space-y-5 shadow-sm">
             <a href="about.html" class="block text-base text-enzo-slate hover:text-enzo-dark">關於我們</a>
+          <a href="news.html" class="block text-base text-enzo-slate hover:text-enzo-dark">新聞中心</a>
 
             <!-- Mobile Solutions Accordion (6 Items) -->
             <div>
@@ -382,7 +384,8 @@
                 <div>
                     <h4 class="text-[12px] uppercase tracking-[0.18em] text-enzo-amber font-medium mb-5">導覽連結</h4>
                     <ul class="space-y-3 text-[13.5px] text-white/70 font-light">
-                        <li><a href="about.html" class="hover:text-white transition-colors">關於我們</a></li>
+                        <li><a href="about.html" class="hover:text-white transition-colors">關於我們</a>
+            <a href="news.html" class="hover:text-white transition-colors">新聞中心</a></li>
                         <li><a href="index.html#solutions" class="hover:text-white transition-colors">解決方案</a></li>
                         <li><a href="products.html" class="text-white font-normal">產品介紹（代理品牌）</a></li>
                         <li><a href="showcase.html" class="hover:text-white transition-colors">成功案例</a></li>
@@ -608,11 +611,16 @@
                 shortDesc: 'AI 自動追蹤攝影機、視訊會議與實物投影機',
                 fullDesc: '台灣之光、享譽全球的視訊與教育科技品牌。AVer 圓展具備極致精準的 AI 聲音追蹤與人臉偵測技術，廣泛應用於大型演講廳、遠距教學與高階企業會議室。',
                 products: [
-                    'CAM550 / CAM570 雙鏡頭智慧追蹤攝影機',
-                    'VB342 Pro / VB350 一體化視訊會議 Soundbar',
-                    'TR315 / TR335 專業級 AI 自動追蹤 PTZ 攝影機',
-                    'F50+ / M11-8M 互動式實物攝影機'
+                    { name: 'AVer VB130 / VB150 小型與中小型 4K 視訊一體機', url: 'product-aver-vb150.html' },
+                    { name: 'AVer VB350 / VB370A 中大型雙 4K 18× 變焦一體機', url: 'product-aver-vb350.html' },
+                    { name: 'AVer CAM570 雙鏡頭 36× 變焦 AI 聽音辨位 PTZ', url: 'product-aver-cam570.html' },
+                    { name: 'AVer CAM520 Pro3 / VC520 Pro3 36× 光學視訊系統', url: 'product-aver-vc520-pro3.html' },
+                    { name: 'AVer FONE540 / FONE700 擴充與天花板吸頂音訊系統', url: 'aver.html' }
                 ],
+                hubLink: {
+                    label: '進入 AVer 圓展專館 (9 款主力總覽)',
+                    url: 'aver.html'
+                },
                 spaces: ['中型協作室 (6–12 人)', '大型董事會 (12–20 人)', '多功能演講廳 / 階梯教室'],
                 svg: `<svg class="brand-logo-svg h-7 w-auto" viewBox="0 0 155 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M12 24L20.5 8H24.5L33 24H28.8L26.8 20H18.2L16.2 24H12ZM19.8 17H25.2L22.5 11.6L19.8 17Z" fill="currentColor"/>
@@ -632,11 +640,14 @@
                 shortDesc: '高階商務耳機與會議全向麥克風',
                 fullDesc: '承襲歐洲頂級聲學實驗室血統，專注於透過「大腦音訊科技（BrainAdapt™）」減少長時間會議的聽覺疲勞，提供極致清晰、自然通透的通話品質。',
                 products: [
-                    'EXPAND 40 / 80 系列全向會議麥克風揚聲器',
-                    'EXPAND Vision 1M / 5 視訊協作設備',
-                    'ADAPT 660 / 360 頂級主動降噪商務耳機',
-                    'IMPACT 1000 系列辦公室雙耳無線耳機'
+                    { name: 'EPOS EXPAND 80T 中大型 6 麥克風可擴充會議揚聲器', url: 'product-epos-expand-80t.html' },
+                    { name: 'EPOS EXPAND 40 / 40+ 超薄全雙工便攜會議揚聲器', url: 'product-epos-expand-40.html' },
+                    { name: 'EPOS EXPAND SP 30T 經典隨身 Teams 會議揚聲器', url: 'product-epos-expand-30.html' }
                 ],
+                hubLink: {
+                    label: '進入 EPOS 品牌專館 (會議聲學總覽)',
+                    url: 'epos.html'
+                },
                 spaces: ['個人專注辦公', 'Huddle Room (2–4 人)', '開放式協作空間'],
                 svg: `<svg class="brand-logo-svg h-7 w-auto" viewBox="0 0 130 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <text x="65" y="23" text-anchor="middle" font-family="Inter, Plus Jakarta Sans, sans-serif" font-weight="500" font-size="22" letter-spacing="0.22em" fill="currentColor">EPOS</text>
@@ -653,10 +664,14 @@
                 shortDesc: '商務會議電話與通訊設備',
                 fullDesc: '全球領先的商務通訊設備製造商，以高性價比、穩定耐用與清晰的無線擴展會議電話系統著稱，滿足各類型企業會議室與飯店場域的通訊需求。',
                 products: [
-                    'VCS754 / VCS850 ErisStation 無線麥克風會議電話',
-                    'VCS704 類比式商務會議電話系統',
-                    'ErisTerminal SIP 企業級桌上話機系列'
+                    { name: 'VTech VCS754A ErisStation SIP 4 顆無線麥克風會議電話', url: 'product-vtech-vcs754a.html' },
+                    { name: 'VTech VCS704A ErisStation 類比 4 顆無線麥克風會議電話', url: 'product-vtech-vcs704a.html' },
+                    { name: 'VTech VCS702 ErisStation 類比 2 顆無線麥克風會議電話', url: 'product-vtech-vcs702.html' }
                 ],
+                hubLink: {
+                    label: '進入 VTech 品牌專館 (3 款主力會議電話)',
+                    url: 'vtech.html'
+                },
                 spaces: ['中型會議室 (6–12 人)', '長型會議桌空間', '商務飯店與行政中心'],
                 svg: `<svg class="brand-logo-svg h-7 w-auto" viewBox="0 0 130 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <circle cx="24" cy="16" r="8" stroke="currentColor" stroke-width="2"/>
@@ -767,11 +782,16 @@
                 shortDesc: '企業級互動電子白板、護眼顯示器與無線簡報系統',
                 fullDesc: '結合抗菌護眼面板技術與獨家 InstaShow 無線投影系統，免安裝軟體即可一鍵分享 4K 畫面，大幅消除會議室桌面線材，提升跨裝置協作效率。',
                 products: [
-                    'InstaShow WDC10 / WDC20 / S WDC30 無線簡報系統',
-                    'RP / RM 系列企業級互動電子白板',
-                    'LH / LU 系列雷射高亮度商務投影機',
-                    'SL 系列色彩精準商用數位看板'
+                    { name: 'BenQ Board RP04 旗艦 Google EDLA 互動電子白板（65"/75"/86"）', url: 'product-benq-rp04.html' },
+                    { name: 'BenQ Board RM04 / RE04F 企業主力 4K 互動電子白板', url: 'product-benq-rm04.html' },
+                    { name: 'BenQ SE27205 / SE27105 / SE21105 醫療用手術顯示器（DICOM）', url: 'product-benq-se27205.html' },
+                    { name: 'BenQ SL04 Pantone 雙認證 500 nits 商用顯示器（43"–86"）', url: 'product-benq-sl04.html' },
+                    { name: 'BenQ ST04 智慧 4K 防眩光商用顯示器（43"–75"）', url: 'product-benq-st04.html' }
                 ],
+                hubLink: {
+                    label: '進入 BenQ 品牌專館 (11 款白板／醫療／商用)',
+                    url: 'benq.html'
+                },
                 spaces: ['Huddle Room (2–4 人)', '中型協作會議室 (6–12 人)', '企業培訓中心'],
                 svg: `<svg class="brand-logo-svg h-7 w-auto" viewBox="0 0 120 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <text x="60" y="23" text-anchor="middle" font-family="Inter, Plus Jakarta Sans, sans-serif" font-weight="700" font-size="22" letter-spacing="0.06em" fill="currentColor">BenQ</text>
