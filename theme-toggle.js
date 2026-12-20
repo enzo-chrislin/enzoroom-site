@@ -1,8 +1,8 @@
-// enzoroom — Day / Night Mode Controller
+// Enzo Technology — Day / Night Mode Controller
 // Persists visitor preference across all pages via localStorage.
 // Default: "dark" (eye-friendly night mode tailored for IT professionals).
 (function () {
-  const STORAGE_KEY = 'enzoroom-theme';
+  const STORAGE_KEY = 'enzo-theme';
 
   function getSavedTheme() {
     try {
