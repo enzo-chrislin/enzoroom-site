@@ -172,6 +172,9 @@
               <a href="#solutions" data-goto-tab="ippbx" class="solution-nav-link block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray transition-colors">
                 IPPBX解決方案
               </a>
+              <a href="erp-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray transition-colors">
+                ERP解決方案
+              </a>
             </div>
           </div>
         </div>
@@ -217,6 +220,7 @@
             <a href="#solutions" data-goto-tab="led" class="mobile-link solution-nav-link block py-1 hover:text-matte-charcoal transition-colors">LED電視牆</a>
             <a href="#solutions" data-goto-tab="wifi" class="mobile-link solution-nav-link block py-1 hover:text-matte-charcoal transition-colors">無線網路規劃</a>
             <a href="#solutions" data-goto-tab="ippbx" class="mobile-link solution-nav-link block py-1 hover:text-matte-charcoal transition-colors">IPPBX解決方案</a>
+            <a href="erp-solution.html" class="mobile-link block py-1 hover:text-matte-charcoal transition-colors">ERP解決方案</a>
           </div>
         </div>
 
@@ -342,6 +346,9 @@
           </button>
           <button type="button" class="tab-btn pb-3 text-sm font-medium text-slate-warm" data-tab="ippbx">
             IPPBX解決方案
+          </button>
+          <button type="button" class="tab-btn pb-3 text-sm font-medium text-slate-warm" data-tab="erp">
+            ERP解決方案
           </button>
         </div>
 
@@ -872,6 +879,14 @@
         desc: '打造彈性的企業網路通訊中樞，整合總部與跨區分點分機、行動分機與語音信箱，讓內外溝通不受地點限制，大幅降低長途與維護成本。',
         points: ['跨據點內線互撥與行動分機整合', '彈性IVR語音導覽與自動總機設定', '集中式網頁管理介面與高穩定備援架構'],
         img: 'https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1000&q=80'
+      },
+      erp: {
+        tag: 'Enterprise Resource Planning • 鈞陽 QuickIn ERP',
+        title: 'ERP解決方案（鈞陽系統整合授權代理）',
+        desc: '恩左科技官方授權代理鈞陽系統整合（QuickIn）ERP 企業資源規劃系統，完整串聯進銷存訂單採購、BOM 生產製造與四大即時看板、多公司多幣別會計總帳自動拋轉，並提供產業深度客製化與行動 APP／POS／電商整合。',
+        points: ['進銷存訂單採購與 POS／電商庫存即時同步', 'BOM 樹狀用料、MRP 生管排程與四大即時生產看板', '多公司多幣別會計總帳自動拋轉與產業客製化開發'],
+        img: 'assets/products/quickin-erp-screen.jpg',
+        detailUrl: 'erp-solution.html'
       }
     };
 
@@ -879,6 +894,9 @@
     function renderSolution(key) {
       const data = solutionsData[key];
       if (!data) return;
+      const detailBtn = data.detailUrl
+        ? `<a href="${data.detailUrl}" class="inline-flex items-center px-6 py-3 bg-white text-matte-charcoal border border-aluminum text-xs font-medium rounded-full hover:border-matte-charcoal transition-colors">了解完整 ERP 解決方案 &rarr;</a>`
+        : '';
       solutionContent.innerHTML = `
         <div class="lg:col-span-6 space-y-5">
           <p class="text-xs uppercase tracking-widest text-amber-glow">${data.tag}</p>
@@ -892,10 +910,11 @@
               </li>
             `).join('')}
           </ul>
-          <div class="pt-4">
+          <div class="pt-4 flex flex-wrap gap-3">
             <a href="#contact" class="inline-flex items-center px-6 py-3 bg-matte-charcoal text-white text-xs font-medium rounded-full hover:bg-neutral-800 transition-colors">
               預約此方案規劃
             </a>
+            ${detailBtn}
           </div>
         </div>
         <div class="lg:col-span-6">
