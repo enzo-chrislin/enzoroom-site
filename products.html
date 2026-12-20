@@ -45,9 +45,9 @@
             { "@type": "ListItem", "position": 7, "name": "EPOS", "url": "https://enzoroom.com/epos" },
             { "@type": "ListItem", "position": 8, "name": "VTech", "url": "https://enzoroom.com/vtech" },
             { "@type": "ListItem", "position": 9, "name": "Samsung", "url": "https://enzoroom.com/samsung" },
-            { "@type": "ListItem", "position": 10, "name": "LG" },
-            { "@type": "ListItem", "position": 11, "name": "EPSON" },
-            { "@type": "ListItem", "position": 12, "name": "ViewSonic" },
+            { "@type": "ListItem", "position": 10, "name": "LG", "url": "https://enzoroom.com/lg" },
+            { "@type": "ListItem", "position": 11, "name": "EPSON", "url": "https://enzoroom.com/epson" },
+            { "@type": "ListItem", "position": 12, "name": "ViewSonic", "url": "https://enzoroom.com/viewsonic" },
             { "@type": "ListItem", "position": 13, "name": "BenQ", "url": "https://enzoroom.com/benq" }
           ]
         },
@@ -713,14 +713,19 @@
                 brandColor: '#A50034',
                 logo: 'assets/brands/lg.svg',
                 logoClass: 'max-h-8 max-w-[116px]',
-                shortDesc: '商用顯示器、OLED 透明螢幕與企業顯示方案',
-                fullDesc: '以獨步全球的 OLED 顯示面板與超寬比例（21:9）商用螢幕聞名，專為 Microsoft Teams Front Row 等次世代混合會議排版量身打造，展現極致未來感。',
+                shortDesc: '商用顯示器、CreateBoard 互動電子白板與 105 吋超寬螢幕',
+                fullDesc: '完整涵蓋 LG CreateBoard Google EDLA 互動電子白板、24/7 500 nits 高亮抗反射商用數位看板，以及專為 Microsoft Teams Front Row 量身打造的 105 吋 21:9 5K 超寬比例螢幕。',
                 products: [
-                    '105" 21:9 超寬比例商用顯示器 (105WP5A)',
-                    'UL3J / UH5J 4K 商用數位看板系列',
-                    'LG OLED Transparent 透明顯示螢幕',
-                    'CreateBoard 互動式觸控顯示器'
+                    { name: 'LG CreateBoard TR3DQ-B Google EDLA 互動電子白板（65"/75"/86"）', url: 'product-lg-tr3dq.html' },
+                    { name: 'LG 105" 21:9 5K 超寬比例商用／互動顯示器（105BM5N / 105TR5WP）', url: 'product-lg-105bm5n.html' },
+                    { name: 'LG UL5Q-M / UH5N / UH5Q 24/7 500 nits 商用顯示器系列', url: 'product-lg-ul5q.html' },
+                    { name: 'LG UH5F（最高 98"）與 UL3J-B 會議室 4K 商用顯示器', url: 'product-lg-ul3j.html' },
+                    { name: 'LG ProBeam BU70QGT 4K 7000 流明雷射工程投影機', url: 'product-lg-bu70qgt.html' }
                 ],
+                hubLink: {
+                    label: '進入 LG 品牌專館 (7 大商顯／白板系列)',
+                    url: 'lg.html'
+                },
                 spaces: ['Front Row 混合會議室', '企業旗艦展廳', '現代建築大廳', '董事會'],
                 svg: `<svg class="brand-logo-svg h-7 w-auto" viewBox="0 0 100 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <circle cx="32" cy="16" r="10" stroke="currentColor" stroke-width="1.8"/>
@@ -740,11 +745,16 @@
                 shortDesc: '高亮度雷射工程投影機、3LCD 商務投影',
                 fullDesc: '採用獨家 3LCD 投影技術，提供極致真實的彩色亮度與細膩畫質。雷射光源具備免維護、長壽命與超短焦設計，是大型演講廳與明亮會議室的首選。',
                 products: [
-                    'EB-PU 系列高亮度雷射工程投影機',
-                    'EB-810E 超短焦 160 吋大畫面雷射投影機',
-                    'EB-1485Fi 互動式超短焦雷射投影機',
-                    'EB-L 系列商務高階雷射投影機'
+                    { name: 'Epson EB-810E / EB-815E 極短焦 4K 5000 流明雷射會議投影', url: 'product-epson-eb-810e.html' },
+                    { name: 'Epson EB-L530U / L630U / L690U / L790U 商務主力雷射投影', url: 'product-epson-eb-l530u.html' },
+                    { name: 'Epson EB-L690SU / L790SU / L790SE 短焦高亮度雷射投影', url: 'product-epson-eb-l790su.html' },
+                    { name: 'Epson EB-L890E / EB-PQ 系列 8000–20000 流明 4K 工程雷射', url: 'product-epson-eb-l890e.html' },
+                    { name: 'Epson EB-L260F / EB-FH52 商務標準與輕巧高亮彩投影機', url: 'product-epson-eb-l260f.html' }
                 ],
+                hubLink: {
+                    label: '進入 EPSON 品牌專館 (7 大商用投影系列)',
+                    url: 'epson.html'
+                },
                 spaces: ['大型演講廳 / 階梯教室', '明亮開放式會議室', '企業培訓中心'],
                 svg: `<svg class="brand-logo-svg h-7 w-auto" viewBox="0 0 132 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <text x="66" y="23" text-anchor="middle" font-family="Inter, Plus Jakarta Sans, sans-serif" font-weight="700" font-size="21" letter-spacing="0.12em" fill="currentColor">EPSON</text>
@@ -758,14 +768,19 @@
                 brandColor: '#9E1B32',
                 logo: 'assets/brands/viewsonic.svg',
                 logoClass: 'max-h-6 max-w-[136px]',
-                shortDesc: '商用/教育投影機、大型互動電子白板',
-                fullDesc: '深耕視覺科技領域，旗下 ViewBoard 互動電子白板結合 myViewBoard 雲端協作軟體，讓企業腦力激盪與團隊簡報變得直覺生動、無縫銜接。',
+                shortDesc: '商用/教育雷射投影機、ViewBoard 互動電子白板',
+                fullDesc: '深耕視覺科技領域，旗下 ViewBoard Google EDLA 互動電子白板結合 myViewBoard 雲端協作軟體與高亮度無燈泡雷射投影機，讓企業腦力激盪與團隊簡報變得直覺生動、無縫銜接。',
                 products: [
-                    'ViewBoard IFP52 / IFP53 系列 4K 互動電子白板',
-                    'LS740HD / LS740W 高亮度無燈泡雷射投影機',
-                    'LDC135-151 摺疊式一體化 LED 顯示屏',
-                    '商用高解析度護眼顯示器'
+                    { name: 'ViewBoard IFP53 旗艦 Google EDLA 互動電子白板（65"–98"）', url: 'product-viewsonic-ifp53.html' },
+                    { name: 'ViewBoard IFP52-2ED 前置音響＋8 陣列麥克風 EDLA 白板', url: 'product-viewsonic-ifp52.html' },
+                    { name: 'ViewBoard IFP105S / IFP105UW 105 吋 21:9 5K 互動白板', url: 'product-viewsonic-ifp105s.html' },
+                    { name: 'LS740HD / LS832WU 5000 流明無燈泡商務與超短焦雷射投影', url: 'product-viewsonic-ls740hd.html' },
+                    { name: 'LS901-4K / LS951WU / LS960WU 4K 與大型工程雷射投影機', url: 'product-viewsonic-ls901-4k.html' }
                 ],
+                hubLink: {
+                    label: '進入 ViewSonic 品牌專館 (7 大白板／投影系列)',
+                    url: 'viewsonic.html'
+                },
                 spaces: ['腦力激盪協作室', '企業教育訓練室', '大型多功能會議廳'],
                 svg: `<svg class="brand-logo-svg h-7 w-auto" viewBox="0 0 150 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <text x="75" y="22.5" text-anchor="middle" font-family="Inter, Plus Jakarta Sans, sans-serif" font-weight="600" font-size="19.5" letter-spacing="0.01em" fill="currentColor">ViewSonic</text>
