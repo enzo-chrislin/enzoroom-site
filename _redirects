@@ -1,0 +1,114 @@
+# Cloudflare Pages 301 Redirects: Old enzo.com.tw URLs -> New enzo.com.tw Architecture
+# Preserves Google SEO indexing and inbound backlinks from legacy website
+
+# Legacy Top-Level & Info Pages
+/aboutenzo /about 301
+/contactenzo /contact 301
+/enzo-online-service /contact 301
+/enzo-collaboration-interior-designer /contact 301
+/enzo-brand-image-series /products 301
+
+# Legacy Brand Hubs (Slug Mapping)
+/poly-vc-solutions /poly 301
+/poly-usb-bluetooth-speakerphone /poly 301
+/Poly-ip-hone /poly 301
+/yealink-vc-device /yealink 301
+/yealink-vc-device-pro-av /yealink-headsets 301
+/yealink-ip-phone /yealink-ip-phones 301
+/yealink-vc-accessories /yealink-accessories 301
+/Samsung-smart-signage /samsung 301
+/samsung-digital-flipchart /samsung 301
+/benq-medical-monitor /benq 301
+/lg-information-display /lg 301
+/lg-medical-monitor /lg 301
+/lg-projectors /lg 301
+/sgc-led-wall /sgc-led 301
+/TP-Link /tplink 301
+/enzo /enzo-stands 301
+
+# Legacy Fanvil Product Slugs
+/fanvil-x303p /product-fanvil-x303 301
+/fanvil-x303g /product-fanvil-x303 301
+/fanvil-x303w /product-fanvil-x303 301
+/fanvil-x7c /product-fanvil-x7c 301
+/fanvil-v60p /product-fanvil-v60 301
+
+# Legacy Yeastar Product Slugs
+/yeastar-s20 /product-yeastar-s20 301
+/yeastar-s50 /product-yeastar-s50 301
+/yeastar-s100 /product-yeastar-s100 301
+/yeastar-s300 /product-yeastar-s300 301
+/yeastar-p520 /product-yeastar-p520 301
+/yeastar-p550 /product-yeastar-p550 301
+/yeastar-p560 /product-yeastar-p560 301
+/yeastar-p570 /product-yeastar-p570 301
+
+# Legacy Sony Product Slugs
+/sony-BRC-AM7 /product-sony-brc-am7 301
+/sony-BRC-x400 /product-sony-brc-x400 301
+/sony-srg-x40uh /product-sony-srg-x40uh 301
+/sony-srg-a12 /product-sony-srg-a12 301
+/sony-srg-a40 /product-sony-srg-a40 301
+
+# Legacy Crestron, Konftel & Axtel Product Slugs
+/crestron-AUDIO-HUB-DR5 /product-crestron-audio-hub-dr5 301
+/crestron-flex-pods /product-crestron-flex-pods 301
+/Crestron-AirMedia-AM3200 /product-crestron-airmedia-am3200 301
+/konftel300 /product-konftel-300 301
+/konftel300IP /product-konftel-300ip 301
+/konftel300IPX /product-konftel-300ipx 301
+/konftel300Wx /product-konftel-300wx 301
+/axtel-ax100 /product-axtel-ax100 301
+/axtel-AXH-FLOWUCDC /product-axtel-flowucdc 301
+
+# Legacy Sharp, Boxlight & Optoma Product Slugs
+/sharp-xp-p621u-w /product-sharp-xp-p621u-p721u 301
+/sharp-xp-p721u-w /product-sharp-xp-p621u-p721u 301
+/sharp-XP-P601Q-W /product-sharp-xp-p601q-p721q 301
+/sharp-PN-SC751TE01 /product-sharp-pn-sc-whiteboard 301
+/sharp-PN-SC861TE01 /product-sharp-pn-sc-whiteboard 301
+/boxlight-ayu520 /product-boxlight-ayu520 301
+/boxlight-ayu620 /product-boxlight-ayu620 301
+/boxlight-kvu700 /product-boxlight-kvu700 301
+/boxlight-kvu800 /product-boxlight-kvu800 301
+/optoma-opz500h /product-optoma-opz500h-460h 301
+/optoma-opz460h /product-optoma-opz500h-460h 301
+/optoma-opz504w /product-optoma-opz500h-460h 301
+/optoma-zh350 /product-optoma-zh521-series 301
+/optoma-zh421 /product-optoma-zh521-series 301
+/optoma-ZH451ST /product-optoma-zh521-series 301
+/optoma-zh521 /product-optoma-zh521-series 301
+/optoma-zh521st /product-optoma-zh521-series 301
+/optoma-zw521 /product-optoma-zh521-series 301
+/optoma-azh500 /product-optoma-azh500-501 301
+/optoma-azh501 /product-optoma-azh500-501 301
+/optoma-AZU517ST /product-optoma-azh500-501 301
+/optoma-AZH430UST /product-optoma-azh430ust 301
+/optoma-zk507 /product-optoma-zk507-zk521st 301
+/optoma-zk521st /product-optoma-zk507-zk521st 301
+/optoma-azk618tst /product-optoma-azk618tst-718t 301
+/optoma-AZK718T /product-optoma-azk618tst-718t 301
+/optoma-eh412 /product-optoma-eh412 301
+
+# Legacy Enzo Stands, Network & Wireless Product Slugs
+/enzo-mr65 /product-enzo-mr65 301
+/enzo-mr65-Poly /product-enzo-mr65-kits 301
+/enzo-mr65-yealink /product-enzo-mr65-kits 301
+/enzo-mr65-logitech /product-enzo-mr65-kits 301
+/enzo-mr65-jabra /product-enzo-mr65-kits 301
+/enzo-mr164w-2p /product-enzo-mr164w-2p 301
+/enzo-mr75b /product-enzo-mr75-b 301
+/tplink-er707-m2 /product-tplink-er707-m2 301
+/tplink-oc200 /product-tplink-oc200 301
+/tplink-sg2428p /product-tplink-sg2428p 301
+/tplink-eap610 /product-tplink-eap610 301
+/zyxel-WBE510D /product-zyxel-wbe510d 301
+/zyxel-WBE630s /product-zyxel-wbe630s 301
+/zyxel-NWA90AX-PRO /product-zyxel-nwa90ax-pro 301
+/px-wtr5600h /product-px-wtr5600h 301
+/px-wtr5600c /product-px-wtr5600c 301
+/px-wtr5500 /product-px-wtr5500 301
+/px-wtr5601h /product-px-wtr5601h 301
+/NorthVision-VisionShare-Air50 /product-northvision-air50 301
+/NorthVision-VisionShare-Air60 /product-northvision-air60 301
+/NorthVision-VisionShare-Air70 /product-northvision-air70 301

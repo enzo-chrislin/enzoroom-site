@@ -2,43 +2,43 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- 核心頁面 -->
   <url>
-    <loc>https://enzoroom.com/</loc>
+    <loc>https://enzo.com.tw/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/products</loc>
+    <loc>https://enzo.com.tw/products</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/showcase</loc>
+    <loc>https://enzo.com.tw/showcase</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/about</loc>
+    <loc>https://enzo.com.tw/about</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/news</loc>
+    <loc>https://enzo.com.tw/news</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/support</loc>
+    <loc>https://enzo.com.tw/support</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/contact</loc>
+    <loc>https://enzo.com.tw/contact</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -46,133 +46,133 @@
 
   <!-- Yealink 品牌專館、配件、耳麥會議電話與 IP Phone 專館 -->
   <url>
-    <loc>https://enzoroom.com/yealink</loc>
+    <loc>https://enzo.com.tw/yealink</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/yealink-accessories</loc>
+    <loc>https://enzo.com.tw/yealink-accessories</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/yealink-headsets</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://enzoroom.com/yealink-ip-phones</loc>
+    <loc>https://enzo.com.tw/yealink-headsets</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-yealink-t31</loc>
+    <loc>https://enzo.com.tw/yealink-ip-phones</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/product-yealink-t31</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-yealink-a10</loc>
+    <loc>https://enzo.com.tw/product-yealink-a10</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-yealink-a20</loc>
+    <loc>https://enzo.com.tw/product-yealink-a20</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-yealink-a25</loc>
+    <loc>https://enzo.com.tw/product-yealink-a25</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-yealink-a30</loc>
+    <loc>https://enzo.com.tw/product-yealink-a30</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-yealink-a40</loc>
+    <loc>https://enzo.com.tw/product-yealink-a40</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-yealink-a50</loc>
+    <loc>https://enzo.com.tw/product-yealink-a50</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-yealink-mvc-s40</loc>
+    <loc>https://enzo.com.tw/product-yealink-mvc-s40</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-yealink-mvc-s50</loc>
+    <loc>https://enzo.com.tw/product-yealink-mvc-s50</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-yealink-mvc-s80</loc>
+    <loc>https://enzo.com.tw/product-yealink-mvc-s80</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-yealink-mvc-s90</loc>
+    <loc>https://enzo.com.tw/product-yealink-mvc-s90</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-yealink-mvc-s98</loc>
+    <loc>https://enzo.com.tw/product-yealink-mvc-s98</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-yealink-mvc860</loc>
+    <loc>https://enzo.com.tw/product-yealink-mvc860</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-yealink-deskvision-a24</loc>
+    <loc>https://enzo.com.tw/product-yealink-deskvision-a24</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-yealink-meetingboard-65</loc>
+    <loc>https://enzo.com.tw/product-yealink-meetingboard-65</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-yealink-meetingboard-86</loc>
+    <loc>https://enzo.com.tw/product-yealink-meetingboard-86</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-yealink-meetingboard-pro-65</loc>
+    <loc>https://enzo.com.tw/product-yealink-meetingboard-pro-65</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-yealink-meetingboard-pro-86</loc>
+    <loc>https://enzo.com.tw/product-yealink-meetingboard-pro-86</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -180,97 +180,97 @@
 
   <!-- Poly / HP 品牌專館、配件與主力系列 -->
   <url>
-    <loc>https://enzoroom.com/poly</loc>
+    <loc>https://enzo.com.tw/poly</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/poly-accessories</loc>
+    <loc>https://enzo.com.tw/poly-accessories</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-poly-x32</loc>
+    <loc>https://enzo.com.tw/product-poly-x32</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-poly-x52</loc>
+    <loc>https://enzo.com.tw/product-poly-x52</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-poly-x72</loc>
+    <loc>https://enzo.com.tw/product-poly-x72</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-poly-v12</loc>
+    <loc>https://enzo.com.tw/product-poly-v12</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-poly-v52</loc>
+    <loc>https://enzo.com.tw/product-poly-v52</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-poly-v72</loc>
+    <loc>https://enzo.com.tw/product-poly-v72</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-poly-r30</loc>
+    <loc>https://enzo.com.tw/product-poly-r30</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-poly-g62</loc>
+    <loc>https://enzo.com.tw/product-poly-g62</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-poly-g9-plus</loc>
+    <loc>https://enzo.com.tw/product-poly-g9-plus</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-poly-sync-20</loc>
+    <loc>https://enzo.com.tw/product-poly-sync-20</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-poly-sync-40</loc>
+    <loc>https://enzo.com.tw/product-poly-sync-40</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-poly-sync-60</loc>
+    <loc>https://enzo.com.tw/product-poly-sync-60</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-poly-trio-8800</loc>
+    <loc>https://enzo.com.tw/product-poly-trio-8800</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-poly-trio-c60</loc>
+    <loc>https://enzo.com.tw/product-poly-trio-c60</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -278,43 +278,43 @@
 
   <!-- Cisco 品牌專館、配件與旗艦視訊系列 -->
   <url>
-    <loc>https://enzoroom.com/cisco</loc>
+    <loc>https://enzo.com.tw/cisco</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/cisco-accessories</loc>
+    <loc>https://enzo.com.tw/cisco-accessories</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-cisco-room-bar</loc>
+    <loc>https://enzo.com.tw/product-cisco-room-bar</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-cisco-room-bar-pro</loc>
+    <loc>https://enzo.com.tw/product-cisco-room-bar-pro</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-cisco-room-kit-eq</loc>
+    <loc>https://enzo.com.tw/product-cisco-room-kit-eq</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-cisco-room-kit-eqx</loc>
+    <loc>https://enzo.com.tw/product-cisco-room-kit-eqx</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-cisco-board-pro</loc>
+    <loc>https://enzo.com.tw/product-cisco-board-pro</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -322,49 +322,49 @@
 
   <!-- Logitech 品牌專館、配件與視訊協作系列 -->
   <url>
-    <loc>https://enzoroom.com/logitech</loc>
+    <loc>https://enzo.com.tw/logitech</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/logitech-accessories</loc>
+    <loc>https://enzo.com.tw/logitech-accessories</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-logitech-rally-bar-huddle</loc>
+    <loc>https://enzo.com.tw/product-logitech-rally-bar-huddle</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-logitech-rally-bar-mini</loc>
+    <loc>https://enzo.com.tw/product-logitech-rally-bar-mini</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-logitech-rally-bar</loc>
+    <loc>https://enzo.com.tw/product-logitech-rally-bar</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-logitech-rally-plus</loc>
+    <loc>https://enzo.com.tw/product-logitech-rally-plus</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-logitech-sight</loc>
+    <loc>https://enzo.com.tw/product-logitech-sight</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-logitech-roommate</loc>
+    <loc>https://enzo.com.tw/product-logitech-roommate</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -372,80 +372,80 @@
 
   <!-- Samsung 商用顯示與互動白板專館 -->
   <url>
-    <loc>https://enzoroom.com/samsung</loc>
+    <loc>https://enzo.com.tw/samsung</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-samsung-flip-wmfx</loc>
+    <loc>https://enzo.com.tw/product-samsung-flip-wmfx</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-samsung-flip-ra</loc>
+    <loc>https://enzo.com.tw/product-samsung-flip-ra</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-samsung-qbc</loc>
+    <loc>https://enzo.com.tw/product-samsung-qbc</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-samsung-qmc</loc>
+    <loc>https://enzo.com.tw/product-samsung-qmc</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-samsung-qm32c</loc>
+    <loc>https://enzo.com.tw/product-samsung-qm32c</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <!-- Jabra 品牌專館、Speak2/Evolve2 音訊與 PanaCast 主力視訊系列 -->
   <url>
-    <loc>https://enzoroom.com/jabra</loc>
+    <loc>https://enzo.com.tw/jabra</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/jabra-accessories</loc>
+    <loc>https://enzo.com.tw/jabra-accessories</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-jabra-panacast-50</loc>
+    <loc>https://enzo.com.tw/product-jabra-panacast-50</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-jabra-panacast-50-vbs</loc>
+    <loc>https://enzo.com.tw/product-jabra-panacast-50-vbs</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-jabra-panacast-50-room-system</loc>
+    <loc>https://enzo.com.tw/product-jabra-panacast-50-room-system</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-jabra-panacast-40-vbs</loc>
+    <loc>https://enzo.com.tw/product-jabra-panacast-40-vbs</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-jabra-panacast-20</loc>
+    <loc>https://enzo.com.tw/product-jabra-panacast-20</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -453,67 +453,67 @@
 
   <!-- BenQ 品牌專館 — 互動電子白板、醫療用顯示器與商用顯示器 -->
   <url>
-    <loc>https://enzoroom.com/benq</loc>
+    <loc>https://enzo.com.tw/benq</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-benq-rp05</loc>
+    <loc>https://enzo.com.tw/product-benq-rp05</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-benq-re05ac</loc>
+    <loc>https://enzo.com.tw/product-benq-re05ac</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-benq-rp04</loc>
+    <loc>https://enzo.com.tw/product-benq-rp04</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-benq-rm04</loc>
+    <loc>https://enzo.com.tw/product-benq-rm04</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-benq-re04f</loc>
+    <loc>https://enzo.com.tw/product-benq-re04f</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-benq-se27205</loc>
+    <loc>https://enzo.com.tw/product-benq-se27205</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-benq-se27105</loc>
+    <loc>https://enzo.com.tw/product-benq-se27105</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-benq-se21105</loc>
+    <loc>https://enzo.com.tw/product-benq-se21105</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-benq-sl04</loc>
+    <loc>https://enzo.com.tw/product-benq-sl04</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-benq-st04</loc>
+    <loc>https://enzo.com.tw/product-benq-st04</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -521,25 +521,25 @@
 
   <!-- EPOS 品牌專館與會議聲學系列 -->
   <url>
-    <loc>https://enzoroom.com/epos</loc>
+    <loc>https://enzo.com.tw/epos</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-epos-expand-80t</loc>
+    <loc>https://enzo.com.tw/product-epos-expand-80t</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-epos-expand-40</loc>
+    <loc>https://enzo.com.tw/product-epos-expand-40</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-epos-expand-30</loc>
+    <loc>https://enzo.com.tw/product-epos-expand-30</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -547,25 +547,25 @@
 
   <!-- VTech 品牌專館與無線麥克風會議電話系列 -->
   <url>
-    <loc>https://enzoroom.com/vtech</loc>
+    <loc>https://enzo.com.tw/vtech</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-vtech-vcs754a</loc>
+    <loc>https://enzo.com.tw/product-vtech-vcs754a</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-vtech-vcs704a</loc>
+    <loc>https://enzo.com.tw/product-vtech-vcs704a</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-vtech-vcs702</loc>
+    <loc>https://enzo.com.tw/product-vtech-vcs702</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -573,49 +573,49 @@
 
   <!-- AVer 圓展品牌專館與主力視訊系列 -->
   <url>
-    <loc>https://enzoroom.com/aver</loc>
+    <loc>https://enzo.com.tw/aver</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-aver-vb130</loc>
+    <loc>https://enzo.com.tw/product-aver-vb130</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-aver-vb150</loc>
+    <loc>https://enzo.com.tw/product-aver-vb150</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-aver-vb350</loc>
+    <loc>https://enzo.com.tw/product-aver-vb350</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-aver-vb370a</loc>
+    <loc>https://enzo.com.tw/product-aver-vb370a</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-aver-cam520-pro3</loc>
+    <loc>https://enzo.com.tw/product-aver-cam520-pro3</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-aver-cam570</loc>
+    <loc>https://enzo.com.tw/product-aver-cam570</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-aver-vc520-pro3</loc>
+    <loc>https://enzo.com.tw/product-aver-vc520-pro3</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -623,49 +623,49 @@
 
   <!-- LG 品牌專館與商用顯示／CreateBoard 電子白板系列 -->
   <url>
-    <loc>https://enzoroom.com/lg</loc>
+    <loc>https://enzo.com.tw/lg</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-lg-tr3dq</loc>
+    <loc>https://enzo.com.tw/product-lg-tr3dq</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-lg-105bm5n</loc>
+    <loc>https://enzo.com.tw/product-lg-105bm5n</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-lg-ul5q</loc>
+    <loc>https://enzo.com.tw/product-lg-ul5q</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-lg-uh5n</loc>
+    <loc>https://enzo.com.tw/product-lg-uh5n</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-lg-uh5f</loc>
+    <loc>https://enzo.com.tw/product-lg-uh5f</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-lg-ul3j</loc>
+    <loc>https://enzo.com.tw/product-lg-ul3j</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-lg-bu70qgt</loc>
+    <loc>https://enzo.com.tw/product-lg-bu70qgt</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -673,49 +673,49 @@
 
   <!-- EPSON 品牌專館與商用雷射投影機系列 -->
   <url>
-    <loc>https://enzoroom.com/epson</loc>
+    <loc>https://enzo.com.tw/epson</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-epson-eb-810e</loc>
+    <loc>https://enzo.com.tw/product-epson-eb-810e</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-epson-eb-l260f</loc>
+    <loc>https://enzo.com.tw/product-epson-eb-l260f</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-epson-eb-l530u</loc>
+    <loc>https://enzo.com.tw/product-epson-eb-l530u</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-epson-eb-l690u</loc>
+    <loc>https://enzo.com.tw/product-epson-eb-l690u</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-epson-eb-l790su</loc>
+    <loc>https://enzo.com.tw/product-epson-eb-l790su</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-epson-eb-l890e</loc>
+    <loc>https://enzo.com.tw/product-epson-eb-l890e</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-epson-eb-fh52</loc>
+    <loc>https://enzo.com.tw/product-epson-eb-fh52</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -723,49 +723,49 @@
 
   <!-- ViewSonic 品牌專館與 ViewBoard 電子白板／雷射投影機系列 -->
   <url>
-    <loc>https://enzoroom.com/viewsonic</loc>
+    <loc>https://enzo.com.tw/viewsonic</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-viewsonic-ifp53</loc>
+    <loc>https://enzo.com.tw/product-viewsonic-ifp53</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-viewsonic-ifp52</loc>
+    <loc>https://enzo.com.tw/product-viewsonic-ifp52</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-viewsonic-ifp105s</loc>
+    <loc>https://enzo.com.tw/product-viewsonic-ifp105s</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-viewsonic-ls740hd</loc>
+    <loc>https://enzo.com.tw/product-viewsonic-ls740hd</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-viewsonic-ls832wu</loc>
+    <loc>https://enzo.com.tw/product-viewsonic-ls832wu</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-viewsonic-ls901-4k</loc>
+    <loc>https://enzo.com.tw/product-viewsonic-ls901-4k</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-viewsonic-ls951wu</loc>
+    <loc>https://enzo.com.tw/product-viewsonic-ls951wu</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -773,79 +773,79 @@
 
   <!-- Fanvil 品牌專館與 X 系列／V 系列企業 IP 話機全系列 -->
   <url>
-    <loc>https://enzoroom.com/fanvil</loc>
+    <loc>https://enzo.com.tw/fanvil</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-fanvil-x301</loc>
+    <loc>https://enzo.com.tw/product-fanvil-x301</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-fanvil-x303</loc>
+    <loc>https://enzo.com.tw/product-fanvil-x303</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-fanvil-x3s</loc>
+    <loc>https://enzo.com.tw/product-fanvil-x3s</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-fanvil-x7c</loc>
+    <loc>https://enzo.com.tw/product-fanvil-x7c</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-fanvil-x7</loc>
+    <loc>https://enzo.com.tw/product-fanvil-x7</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-fanvil-v60</loc>
+    <loc>https://enzo.com.tw/product-fanvil-v60</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-fanvil-v61</loc>
+    <loc>https://enzo.com.tw/product-fanvil-v61</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-fanvil-v62</loc>
+    <loc>https://enzo.com.tw/product-fanvil-v62</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-fanvil-v63-v64</loc>
+    <loc>https://enzo.com.tw/product-fanvil-v63-v64</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-fanvil-v65</loc>
+    <loc>https://enzo.com.tw/product-fanvil-v65</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-fanvil-v66</loc>
+    <loc>https://enzo.com.tw/product-fanvil-v66</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-fanvil-v67</loc>
+    <loc>https://enzo.com.tw/product-fanvil-v67</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -853,451 +853,451 @@
 
   <!-- 其餘 14 大代理與整合品牌專館與產品全系列（Yeastar / Sony / Crestron / Konftel / Axtel / Enzo / NorthVision / Sharp / Optoma / Boxlight / SGC-LED / TP-Link / Zyxel / 大通 PX） -->
   <url>
-    <loc>https://enzoroom.com/yeastar</loc>
+    <loc>https://enzo.com.tw/yeastar</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-yeastar-p520</loc>
+    <loc>https://enzo.com.tw/product-yeastar-p520</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-yeastar-p550</loc>
+    <loc>https://enzo.com.tw/product-yeastar-p550</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-yeastar-p560</loc>
+    <loc>https://enzo.com.tw/product-yeastar-p560</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-yeastar-p570</loc>
+    <loc>https://enzo.com.tw/product-yeastar-p570</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-yeastar-s20</loc>
+    <loc>https://enzo.com.tw/product-yeastar-s20</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-yeastar-s50</loc>
+    <loc>https://enzo.com.tw/product-yeastar-s50</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-yeastar-s100</loc>
+    <loc>https://enzo.com.tw/product-yeastar-s100</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-yeastar-s300</loc>
+    <loc>https://enzo.com.tw/product-yeastar-s300</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-yeastar-modules</loc>
+    <loc>https://enzo.com.tw/product-yeastar-modules</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/sony</loc>
+    <loc>https://enzo.com.tw/sony</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-sony-brc-am7</loc>
+    <loc>https://enzo.com.tw/product-sony-brc-am7</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-sony-brc-x400</loc>
+    <loc>https://enzo.com.tw/product-sony-brc-x400</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-sony-srg-x40uh</loc>
+    <loc>https://enzo.com.tw/product-sony-srg-x40uh</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-sony-srg-a12</loc>
+    <loc>https://enzo.com.tw/product-sony-srg-a12</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-sony-srg-a40</loc>
+    <loc>https://enzo.com.tw/product-sony-srg-a40</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/crestron</loc>
+    <loc>https://enzo.com.tw/crestron</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-crestron-airmedia-am3200</loc>
+    <loc>https://enzo.com.tw/product-crestron-airmedia-am3200</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-crestron-flex-pods</loc>
+    <loc>https://enzo.com.tw/product-crestron-flex-pods</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-crestron-audio-hub-dr5</loc>
+    <loc>https://enzo.com.tw/product-crestron-audio-hub-dr5</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/konftel</loc>
+    <loc>https://enzo.com.tw/konftel</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-konftel-300</loc>
+    <loc>https://enzo.com.tw/product-konftel-300</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-konftel-300ip</loc>
+    <loc>https://enzo.com.tw/product-konftel-300ip</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-konftel-300ipx</loc>
+    <loc>https://enzo.com.tw/product-konftel-300ipx</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-konftel-300wx</loc>
+    <loc>https://enzo.com.tw/product-konftel-300wx</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/axtel</loc>
+    <loc>https://enzo.com.tw/axtel</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-axtel-ax100</loc>
+    <loc>https://enzo.com.tw/product-axtel-ax100</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-axtel-flowucdc</loc>
+    <loc>https://enzo.com.tw/product-axtel-flowucdc</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/enzo-stands</loc>
+    <loc>https://enzo.com.tw/enzo-stands</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-enzo-mr65</loc>
+    <loc>https://enzo.com.tw/product-enzo-mr65</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-enzo-mr65-kits</loc>
+    <loc>https://enzo.com.tw/product-enzo-mr65-kits</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-enzo-mr164w-2p</loc>
+    <loc>https://enzo.com.tw/product-enzo-mr164w-2p</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-enzo-mr75-b</loc>
+    <loc>https://enzo.com.tw/product-enzo-mr75-b</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/northvision</loc>
+    <loc>https://enzo.com.tw/northvision</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-northvision-air50</loc>
+    <loc>https://enzo.com.tw/product-northvision-air50</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-northvision-air60</loc>
+    <loc>https://enzo.com.tw/product-northvision-air60</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-northvision-air70</loc>
+    <loc>https://enzo.com.tw/product-northvision-air70</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/sharp</loc>
+    <loc>https://enzo.com.tw/sharp</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-sharp-pn-me</loc>
+    <loc>https://enzo.com.tw/product-sharp-pn-me</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-sharp-xp-p621u-p721u</loc>
+    <loc>https://enzo.com.tw/product-sharp-xp-p621u-p721u</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-sharp-xp-p601q-p721q</loc>
+    <loc>https://enzo.com.tw/product-sharp-xp-p601q-p721q</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-sharp-pn-sc-whiteboard</loc>
+    <loc>https://enzo.com.tw/product-sharp-pn-sc-whiteboard</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/optoma</loc>
+    <loc>https://enzo.com.tw/optoma</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-optoma-opz500h-460h</loc>
+    <loc>https://enzo.com.tw/product-optoma-opz500h-460h</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-optoma-zh521-series</loc>
+    <loc>https://enzo.com.tw/product-optoma-zh521-series</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-optoma-azh500-501</loc>
+    <loc>https://enzo.com.tw/product-optoma-azh500-501</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-optoma-azh430ust</loc>
+    <loc>https://enzo.com.tw/product-optoma-azh430ust</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-optoma-zk507-zk521st</loc>
+    <loc>https://enzo.com.tw/product-optoma-zk507-zk521st</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-optoma-azk618tst-718t</loc>
+    <loc>https://enzo.com.tw/product-optoma-azk618tst-718t</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-optoma-eh412</loc>
+    <loc>https://enzo.com.tw/product-optoma-eh412</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/boxlight</loc>
+    <loc>https://enzo.com.tw/boxlight</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-boxlight-ayu520</loc>
+    <loc>https://enzo.com.tw/product-boxlight-ayu520</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-boxlight-ayu620</loc>
+    <loc>https://enzo.com.tw/product-boxlight-ayu620</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-boxlight-kvu700</loc>
+    <loc>https://enzo.com.tw/product-boxlight-kvu700</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-boxlight-kvu800</loc>
+    <loc>https://enzo.com.tw/product-boxlight-kvu800</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/sgc-led</loc>
+    <loc>https://enzo.com.tw/sgc-led</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-sgc-cob-fine-pitch</loc>
+    <loc>https://enzo.com.tw/product-sgc-cob-fine-pitch</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-sgc-gob-commercial</loc>
+    <loc>https://enzo.com.tw/product-sgc-gob-commercial</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/tplink</loc>
+    <loc>https://enzo.com.tw/tplink</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-tplink-er707-m2</loc>
+    <loc>https://enzo.com.tw/product-tplink-er707-m2</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-tplink-oc200</loc>
+    <loc>https://enzo.com.tw/product-tplink-oc200</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-tplink-sg2428p</loc>
+    <loc>https://enzo.com.tw/product-tplink-sg2428p</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-tplink-eap610</loc>
+    <loc>https://enzo.com.tw/product-tplink-eap610</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/zyxel</loc>
+    <loc>https://enzo.com.tw/zyxel</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-zyxel-wbe510d</loc>
+    <loc>https://enzo.com.tw/product-zyxel-wbe510d</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-zyxel-wbe630s</loc>
+    <loc>https://enzo.com.tw/product-zyxel-wbe630s</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-zyxel-nwa90ax-pro</loc>
+    <loc>https://enzo.com.tw/product-zyxel-nwa90ax-pro</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-zyxel-gs1350-26hp</loc>
+    <loc>https://enzo.com.tw/product-zyxel-gs1350-26hp</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-zyxel-gs1920-24hp</loc>
+    <loc>https://enzo.com.tw/product-zyxel-gs1920-24hp</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-zyxel-usg-flex100h</loc>
+    <loc>https://enzo.com.tw/product-zyxel-usg-flex100h</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/px</loc>
+    <loc>https://enzo.com.tw/px</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-px-wtr5600h</loc>
+    <loc>https://enzo.com.tw/product-px-wtr5600h</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-px-wtr5600c</loc>
+    <loc>https://enzo.com.tw/product-px-wtr5600c</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-px-wtr5500</loc>
+    <loc>https://enzo.com.tw/product-px-wtr5500</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://enzoroom.com/product-px-wtr5601h</loc>
+    <loc>https://enzo.com.tw/product-px-wtr5601h</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
