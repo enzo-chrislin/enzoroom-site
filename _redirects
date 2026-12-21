@@ -1594,10 +1594,11 @@
 /Logitech-Sight /product-logitech-sight 301
 /Logitech-rally-camera /logitech-accessories 301
 /logitech-rally-camera /logitech-accessories 301
-/logitech-meetup /logitech-accessories 301
-/logitech-meetup2 /logitech-accessories 301
-/logitech-meetup-tv-mount /logitech-accessories 301
-/logitech-meetup-expansion-mics /logitech-accessories 301
+/logitech-meetup /product-logitech-meetup 301
+/logitech-meetup2 /product-logitech-meetup-2 301
+/logitech-meetup-2 /product-logitech-meetup-2 301
+/logitech-meetup-tv-mount /product-logitech-meetup 301
+/logitech-meetup-expansion-mics /product-logitech-meetup 301
 /logitech-tap-ip /logitech-accessories 301
 /logitech-tap-scheduler /logitech-accessories 301
 /logitech-rally-mic-pod-extension /logitech-accessories 301
