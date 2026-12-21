@@ -1601,8 +1601,9 @@
 /logitech-meetup-expansion-mics /product-logitech-meetup 301
 /logitech-tap-ip /logitech-accessories 301
 /logitech-tap-scheduler /logitech-accessories 301
-/logitech-rally-mic-pod-extension /logitech-accessories 301
-/logitech-mic-pod-mount /logitech-accessories 301
+/logitech-rally-mic-pod /product-logitech-rally-mic-pod 301
+/logitech-rally-mic-pod-extension /product-logitech-rally-mic-pod 301
+/logitech-mic-pod-mount /product-logitech-rally-mic-pod 301
 /logitech-rally-speaker /product-logitech-rally-plus 301
 /logitech-rally-ai-camera /logitech 301
 /logitech-rally-ai-camera-pro /logitech 301
