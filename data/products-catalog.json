@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T21:58:10+08:00",
+  "updatedAt": "2026-12-21T15:41:41.946Z",
   "brands": [
     {
       "id": "yealink",
@@ -38,12 +38,12 @@
           "url": "product-yealink-a50.html"
         },
         {
-          "name": "MVC S40 中小型雙 48MP Windows MTR",
-          "url": "product-yealink-mvc-s40.html"
-        },
-        {
           "name": "SmartVision 40 雙 48MP 120° AI 一體化 USB 視訊一體機",
           "url": "product-yealink-smartvision-40.html"
+        },
+        {
+          "name": "MVC S40 中小型雙 48MP Windows MTR",
+          "url": "product-yealink-mvc-s40.html"
         },
         {
           "name": "MVC S50 中大型 3×50MP Windows MTR",
