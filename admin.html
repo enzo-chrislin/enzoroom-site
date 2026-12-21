@@ -83,7 +83,7 @@
             <img src="assets/brands/enzo-logo.png" alt="Enzo" class="h-7 w-auto object-contain" />
           </a>
           <div class="hidden sm:block h-5 w-px bg-aluminum/60"></div>
-          <span class="text-sm font-semibold text-matte-charcoal truncate">產品管理後台</span>
+          <span class="text-sm font-semibold text-matte-charcoal truncate">全站管理後台</span>
           <span id="mode-badge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium">線上同步模式</span>
           <span id="dirty-badge" class="hidden text-[11px] px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-300 font-medium">尚有未發布變更</span>
         </div>
@@ -102,15 +102,15 @@
       </div>
 
       <!-- Navigation Tabs -->
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-aluminum/30 flex items-center gap-1 overflow-x-auto">
+      <div id="admin-tab-bar" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-aluminum/30 flex items-center gap-1 overflow-x-auto">
         <button type="button" data-tab="catalog" class="admin-tab px-4 py-3 text-xs font-medium border-b-2 border-matte-charcoal text-matte-charcoal whitespace-nowrap">
-          1. 品牌與產品品項（新增／修改／刪除）
+          產品目錄
         </button>
         <button type="button" data-tab="pagegen" class="admin-tab px-4 py-3 text-xs font-medium border-b-2 border-transparent text-slate-warm hover:text-matte-charcoal whitespace-nowrap">
-          2. 獨立產品頁產生器
+          新建產品頁
         </button>
         <button type="button" data-tab="media" class="admin-tab px-4 py-3 text-xs font-medium border-b-2 border-transparent text-slate-warm hover:text-matte-charcoal whitespace-nowrap">
-          3. 產品圖與型錄上傳
+          媒體上傳
         </button>
       </div>
     </header>
@@ -361,6 +361,8 @@
               <option value="assets/products">assets/products（主力產品圖與電子型錄 DM）</option>
               <option value="assets/accessories">assets/accessories（配件與麥克風產品圖）</option>
               <option value="assets/brands">assets/brands（品牌 Logo）</option>
+              <option value="assets/news">assets/news（新聞中心封面圖）</option>
+              <option value="assets/showcase">assets/showcase（成功案例實景照）</option>
             </select>
           </div>
           <div>
@@ -526,21 +528,63 @@
       populatePageGenBrandSelect();
     }
 
-    // ==================== TAB SWITCHING ====================
-    document.querySelectorAll('.admin-tab').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.tab;
-        document.querySelectorAll('.admin-tab').forEach((b) => {
-          const active = b === btn;
-          b.className = active
-            ? 'admin-tab px-4 py-3 text-xs font-medium border-b-2 border-matte-charcoal text-matte-charcoal whitespace-nowrap'
-            : 'admin-tab px-4 py-3 text-xs font-medium border-b-2 border-transparent text-slate-warm hover:text-matte-charcoal whitespace-nowrap';
-        });
-        ['catalog', 'pagegen', 'media'].forEach((t) => {
-          $(`tab-${t}`).classList.toggle('hidden', t !== target);
-        });
+    // ==================== TAB SWITCHING & MODULAR REGISTRY ====================
+    const registeredTabs = new Map();
+    const knownTabIds = new Set(['catalog', 'pagegen', 'media']);
+
+    function activateTab(target) {
+      document.querySelectorAll('.admin-tab').forEach((b) => {
+        const active = b.dataset.tab === target;
+        b.className = active
+          ? 'admin-tab px-4 py-3 text-xs font-medium border-b-2 border-matte-charcoal text-matte-charcoal whitespace-nowrap'
+          : 'admin-tab px-4 py-3 text-xs font-medium border-b-2 border-transparent text-slate-warm hover:text-matte-charcoal whitespace-nowrap';
       });
+      knownTabIds.forEach((t) => {
+        const panel = $(`tab-${t}`);
+        if (panel) panel.classList.toggle('hidden', t !== target);
+      });
+      const mod = registeredTabs.get(target);
+      if (mod && typeof mod.onActivate === 'function') {
+        mod.onActivate($(`tab-${target}`));
+      }
+    }
+
+    $('admin-tab-bar').addEventListener('click', (e) => {
+      const btn = e.target.closest('.admin-tab');
+      if (!btn) return;
+      activateTab(btn.dataset.tab);
     });
+
+    function registerTab({ id, label, mount, onActivate }) {
+      if (knownTabIds.has(id)) return;
+      knownTabIds.add(id);
+      const tabBar = $('admin-tab-bar');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.dataset.tab = id;
+      btn.className = 'admin-tab px-4 py-3 text-xs font-medium border-b-2 border-transparent text-slate-warm hover:text-matte-charcoal whitespace-nowrap';
+      btn.textContent = label;
+      tabBar.appendChild(btn);
+
+      const main = document.createElement('main');
+      main.id = `tab-${id}`;
+      main.className = 'hidden flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6';
+      $('app-view').appendChild(main);
+
+      registeredTabs.set(id, { mount, onActivate });
+      if (typeof mount === 'function') mount(main);
+    }
+
+    window.EnzoAdmin = {
+      state,
+      $,
+      showToast,
+      escapeAttr,
+      uploadImageFile,
+      registerTab,
+      activateTab,
+      isLocalMode: () => state.localMode,
+    };
 
     // ==================== BRAND LIST & CRUD ====================
     function getSelectedBrand() {
@@ -1040,5 +1084,6 @@
 
     checkAuth();
   </script>
+  <script src="admin-modules/phase1-content.js"></script>
 </body>
 </html>

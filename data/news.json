@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-22T00:25:00.000Z",
+  "articles": [
+    {
+      "id": "gemini-transcribe-2026",
+      "featured": true,
+      "date": "2026-12-18",
+      "category": "產業新訊",
+      "title": "Google 發表 Gemini Transcribe 語音轉錄模型：大型企業會議即時記錄與 AI 協作再進化",
+      "summary": "新一代 Gemini Transcribe Live 1 與 Gemini Transcribe 1 全面提升高雜訊環境與長達 8 小時跨國會議的語音辨識精度，搭配專業波束成形陣列麥克風更能發揮極致轉寫效能。",
+      "image": "assets/products/yealink-a50-hero.webp",
+      "imageAlt": "企業 AI 會議室與智慧語音收音系統",
+      "tags": ["AI 語音轉錄", "智慧會議室", "聲學拾音"],
+      "relatedLabel": "探索 Yealink AI 視訊會議全系列",
+      "relatedUrl": "yealink.html",
+      "paragraphs": [
+        "隨著生成式 AI 深度走入日常企業協作，語音轉文字與自動會議紀要已成為跨國團隊不可或缺的生產力核心。Google 最新發表的 Gemini Transcribe Live 1（低延遲即時串流）與 Gemini Transcribe 1（長音訊高精度轉寫），針對電話客服、多人交錯發言與長達 8 小時的大型會議錄音帶來顯著的準確率突破。",
+        "然而在實際會議室場域中，AI 語音模型能否精準辨識每一位發言者，關鍵仍取決於「前端硬體拾音品質」。空間殘響過高、空調低頻噪音或多人同時發言時的聲音遮蔽，都會直接影響即時字幕與 AI 摘要的準確度。",
+        "恩左科技建議企業在規劃 AI 協作會議室時，優先搭配具備 AI 智慧降噪、去殘響與發言者聲紋分離能力的專業陣列麥克風（如 Yealink MeetingBar A50、Poly Studio X72 或吸頂式波束成形麥克風），讓前端純淨音訊與雲端 AI 模型相輔相成。"
+      ],
+      "highlights": [
+        "支援即時串流與超長時數會議錄音轉寫，大幅降低人工整理會議紀錄成本。",
+        "結合硬體 AI 降噪與波束成形收音，顯著提升多人混音與專有名詞辨識率。",
+        "可無縫銜接 Microsoft Teams Copilot、Zoom AI Companion 與 Google Meet AI 生態。"
+      ]
+    },
+    {
+      "id": "four-brands-hub-launch",
+      "featured": false,
+      "date": "2026-12-12",
+      "category": "新品發布",
+      "title": "恩左科技四大國際品牌專館同步上線：BenQ 醫療與電子白板、EPOS、VTech 與 AVer 圓展完整進駐",
+      "summary": "恩左科技產品中心再度擴充，一次推出 BenQ 智慧白板／醫療顯示器、EPOS 會議揚聲器、VTech 無線會議電話與 AVer 圓展專業攝影機四大專屬館別，提供一站式規格對照。",
+      "image": "assets/products/benq-rp04.jpg",
+      "imageAlt": "BenQ RP04 旗艦智慧電子白板",
+      "tags": ["BenQ", "EPOS", "AVer", "VTech"],
+      "relatedLabel": "前往 BenQ 品牌旗艦專館",
+      "relatedUrl": "benq.html",
+      "paragraphs": [
+        "為滿足台灣與亞太區企業客戶在多元空間的視聽整合需求，恩左科技正式擴充品牌專館版圖，全新上線 BenQ、EPOS、VTech 與 AVer 圓展四大品牌完整型錄與獨立產品規格頁。",
+        "其中 BenQ 專館涵蓋通過 Google EDLA 認證的 RP04／RM04／RE04F 互動電子白板、專為手術室與臨床打造的 SE27205／SE27105／SE21105 4K 醫療影像顯示器，以及 SL04／ST04 商用顯示器與雷射投影機。",
+        "音訊與攝影機領域則同步收錄丹麥聲學品牌 EPOS EXPAND 80T／40／30 系列、VTech VCS754A／704A／702 會議電話，以及 AVer VB130～VB370A 視訊一體機與 CAM520 Pro3／CAM570 雙鏡頭追蹤系統，讓 IT 與總務團隊能快速比對適用坪數與連接介面。"
+      ],
+      "highlights": [
+        "BenQ：完整涵蓋互動電子白板、4K 醫療影像顯示器、商用看板與高流明雷射投影機。",
+        "EPOS & VTech：從小型攜帶式 USB/藍牙揚聲器到中大型 DECT 無線麥克風會議電話一應俱全。",
+        "AVer 圓展：台灣研發製造專業 AI 追蹤攝影機與一體式視訊會議系統，售後支援快速即時。"
+      ]
+    },
+    {
+      "id": "m365-outage-byod-guide",
+      "featured": false,
+      "date": "2026-11-24",
+      "category": "方案指南",
+      "title": "Microsoft 365 服務異常應變指南：企業會議室一鍵切換 BYOD 與本地無線投影備援架構",
+      "summary": "當雲端平台遭遇突發性服務中斷，如何讓高階會議照常進行？解析雙模式 BYOD 切換、本地端無線簡報與跨平台備援會議室設計心法。",
+      "image": "assets/products/poly-g62-hero.jpg",
+      "imageAlt": "Poly Studio G62 模組化會議室系統",
+      "tags": ["MTR 備援", "BYOD 模式", "營運不中斷"],
+      "relatedLabel": "查看 Poly 視訊會議解決方案",
+      "relatedUrl": "poly.html",
+      "paragraphs": [
+        "現代企業高度依賴 Microsoft Teams、Exchange Online 與 SharePoint 等雲端服務，一旦遇上區域性或全球性雲端連線異常，純單一平台綁定的傳統會議室往往會面臨無法開會或投影中斷的窘境。",
+        "恩左科技在規劃企業級 MTR（Microsoft Teams Rooms）空間時，特別強調「高韌性備援架構」：透過具備 USB-C 一線通 BYOD 切換功能的視訊主機（如 Yealink MeetingBar / MVC、Poly Studio G62 / X 系列或 Logitech Rally Bar），人員只需插上筆電即可在 5 秒內接管會議室原有的 4K 攝影機、吸頂麥克風與喇叭，立即改以 Zoom、Google Meet 或 Webex 接續會議。",
+        "同時搭配支援純本地端點對點直連（無須經過外網雲端）的無線投影器，即便內外網出現波動，會議室內的簡報分享仍能穩定流暢運作。"
+      ],
+      "highlights": [
+        "支援一鍵切換 BYOD 模式，筆電直連即可呼叫會議室全套專業影音設備。",
+        "內建硬體 HDMI Ingest 與本地無線投影，斷網時依然能流暢進行現場簡報。",
+        "跨平台認證硬體保障企業投資彈性，隨時因應多平台客戶會議需求。"
+      ]
+    },
+    {
+      "id": "yealink-android15-mdep",
+      "featured": false,
+      "date": "2026-10-18",
+      "category": "產業新訊",
+      "title": "Yealink Android 15 攜手微軟 MDEP 平台升級藍圖：MeetingBar A50 與 MeetingBoard Pro 資安全面強化",
+      "summary": "深度解析微軟 MDEP（Microsoft Device Ecosystem Platform）架構為企業會議室帶來的系統安全、長期支援與遠端批次維運優勢。",
+      "image": "assets/products/yealink-mb-pro-hero.webp",
+      "imageAlt": "Yealink MeetingBoard Pro 智慧會議觸控白板",
+      "tags": ["Yealink", "Android 15", "MDEP 資安"],
+      "relatedLabel": "查看 Yealink 全系列旗艦機型",
+      "relatedUrl": "yealink.html",
+      "paragraphs": [
+        "金融業、半導體與大型跨國集團在導入 Android-based 視訊會議終端時，最關注的議題莫過於作業系統版本生命週期與企業資安合規性。",
+        "Yealink 攜手微軟全面推進 MDEP（Microsoft Device Ecosystem Platform）底層平台與 Android 15 升級計畫，涵蓋新一代 MeetingBar A25／A40／A50 視訊一體機、MeetingBoard Pro 觸控白板與 CTP25 觸控面板等主力設備。",
+        "透過微軟直接主導的系統安全修補、硬體級金鑰保護與 Microsoft Intune 深度整合，IT 團隊能以統一政策納管全台與海外據點的會議室終端，大幅降低資安稽核風險與長期維運負擔。"
+      ],
+      "highlights": [
+        "導入微軟 MDEP 企業級安全底層，強化開機驗證、加密通訊與權限控管。",
+        "支援 Microsoft Teams Admin Center（TAC）與 YMCS 雲端集中監控與自動派送更新。",
+        "確保企業會議室硬體享有更長期的系統相容性與最新 AI 會議功能支援。"
+      ]
+    },
+    {
+      "id": "poly-studio-x72-g62-launch",
+      "featured": false,
+      "date": "2026-09-28",
+      "category": "新品發布",
+      "title": "HP Poly Studio X72／V72 與模組化 G62 登台：雙 4K 20MP 智慧鏡頭重塑大型董事會議室標準",
+      "summary": "結合 Poly DirectorAI 多模式取景與 NoiseBlockAI 聲學圍欄技術，為中大型與可拆分會議廳帶來影院級視聽臨場感。",
+      "image": "assets/products/poly-x72-hero.jpg",
+      "imageAlt": "HP Poly Studio X72 旗艦雙鏡頭視訊會議系統",
+      "tags": ["HP Poly", "Studio X72", "DirectorAI"],
+      "relatedLabel": "瀏覽 HP Poly 品牌旗艦專館",
+      "relatedUrl": "poly.html",
+      "paragraphs": [
+        "針對中大型會議室與高階主管簡報廳，HP Poly 推出全新世代 Studio X72 視訊一體機、Studio V72 USB 視訊系統，以及專為複雜整合空間設計的模組化主機 Studio G62。",
+        "Studio X72 配備雙 2000 萬畫素 4K 廣角與長焦鏡頭，透過 Poly DirectorAI 技術可流暢實現發言者特寫、群組自動框選與人物分割模式（People Framing），即使與會者坐在 7 至 8 公尺外的會議桌尾端，遠端夥伴依然能看清細微表情。",
+        "模組化的 Studio G62 更進一步簡化機櫃佈線，透過單一 PoE+ 網線即可彈性串聯 Poly Studio E70／E60／E360 攝影機、TC10 觸控控制器與第三方專業 DSP 音響系統，成為大型專案首選核心。"
+      ],
+      "highlights": [
+        "雙 20MP 4K 鏡頭無縫切換遠近景，徹底消除大型會議室數位變焦模糊問題。",
+        "獨家 Acoustic Fence 聲學圍欄技術，精準阻隔玻璃隔間與走廊外部干擾音。",
+        "Studio G62 採用磁吸模組化機身，支援雙螢幕輸出與完整第三方環控整合。"
+      ]
+    },
+    {
+      "id": "benq-medical-displays-guide",
+      "featured": false,
+      "date": "2026-09-10",
+      "category": "新品發布",
+      "title": "智慧手術室與臨床影像新標準：BenQ SE27205／SE27105 4K 醫療顯示器導入解析",
+      "summary": "專為微創內視鏡手術與臨床多科會診打造，具備醫療級色彩校準、12G-SDI 零延遲傳輸與 IP 防塵防液體飛濺設計。",
+      "image": "assets/products/benq-se27205.jpg",
+      "imageAlt": "BenQ SE27205 27吋 4K 手術醫療影像顯示器",
+      "tags": ["智慧醫療", "BenQ SE 系列", "4K 手術室"],
+      "relatedLabel": "查看 BenQ SE27205 醫療顯示器規格",
+      "relatedUrl": "product-benq-se27205.html",
+      "paragraphs": [
+        "在現代智慧手術室與遠距醫療會診中心，顯示器的色彩準確度、暗部組織細節還原與訊號零延遲，直接攸關執刀醫師的精準判斷。",
+        "BenQ SE 系列醫療手術顯示器（SE27205、SE27105、SE21105）通過嚴格醫療安規認證，專為內視鏡微創影像最佳化紅色與深層組織色階表現，並提供高亮度抗反光全貼合玻璃面板，即使在手術無影燈強光照射下也能保持畫面清晰銳利。",
+        "恩左科技除深耕企業會議室外，亦協助多家指標醫學中心與專科醫院整合 4K 手術示教直播、跨院區 MDT 多專科視訊會診室與醫護交班大尺寸顯示系統，打造安全合規的智慧醫療影音基礎建設。"
+      ],
+      "highlights": [
+        "支援 12G-SDI、HDMI 2.0 與 DisplayPort 多路輸入，實現超低延遲手術影像同步。",
+        "全平面抗菌防潑水機身與無風扇散熱結構，符合手術室清潔消毒標準。",
+        "可搭配專業 4K 視訊編解碼與錄播系統，支援跨院區遠距教學與臨床會診。"
+      ]
+    },
+    {
+      "id": "led-wall-front-row-guide",
+      "featured": false,
+      "date": "2026-08-15",
+      "category": "方案指南",
+      "title": "大型會議室 LED 電視牆與 Teams Rooms 規劃全攻略：打造微軟 Front Row 沉浸式前排視訊廳",
+      "summary": "從點間距挑選公式、21:9 超寬比例配置到雙眼 4K 攝影機與吸頂麥克風陣列整合，完整剖析董事會廳級視聽空間設計要點。",
+      "image": "assets/products/yealink-mvc-s98-hero.png",
+      "imageAlt": "大型會議室 Teams Rooms 多鏡頭與大尺寸顯示方案",
+      "tags": ["LED 電視牆", "Front Row", "大型會議室"],
+      "relatedLabel": "探索 Samsung 商用顯示與大螢幕專館",
+      "relatedUrl": "samsung.html",
+      "paragraphs": [
+        "對於容納 16 至 40 人以上的大型董事會廳與企業戰情室，傳統單台 85 吋電視常面臨後排看不清簡報文字的困擾，而投影機在開燈環境下對比度不足。因此，小間距無縫 LED 電視牆與超寬 21:9 商用顯示方案已成為旗艦會議室的主流選擇。",
+        "選配 LED 電視牆時，建議依據「最近觀看距離（公尺）≒ 點間距 Pitch（mm）× 2 至 2.5」原則評估，多數高階會議室會採用 P0.9 至 P1.25 COB 封裝模組，兼顧防撞、低炫光與絕佳對比度。",
+        "配合 Microsoft Teams Rooms 的 Front Row 前排佈局，將遠端與會者等比例顯示於畫面下方平視高度、簡報與即時聊天室分區呈現，再結合 Yealink MVC S98 或 Cisco Room Kit EQX 多鏡頭自動追蹤，讓跨國會議彷彿共處一室。"
+      ],
+      "highlights": [
+        "依空間縱深精算最佳點間距（P0.9 / P1.25 / P1.5），兼顧畫質細膩度與採購預算。",
+        "原生支援 21:9 與 32:9 超寬螢幕格式，完整釋放 Microsoft Teams Front Row 視覺優勢。",
+        "一站式統籌鋼構承重、電源配電、散熱通風、聲學吸音與環控系統整合。"
+      ]
+    },
+    {
+      "id": "yealink-deskvision-a24-news",
+      "featured": false,
+      "date": "2026-06-22",
+      "category": "商業新聞",
+      "title": "【商業新聞】領袖案頭的極簡革命：微軟認證 Yealink DeskVision A24 打造總裁級個人視訊戰情室",
+      "summary": "恩左科技引進旗艦桌面協作終端 DeskVision A24，將 23.8 吋觸控螢幕、隱藏式電動升降 4K 鏡頭與 90W USB-C 一線通工作站化繁為簡。",
+      "image": "assets/products/yealink-a24-hero.jpg",
+      "imageAlt": "Yealink DeskVision A24 旗艦個人桌面協作終端",
+      "tags": ["商業新聞", "DeskVision A24", "高階主管辦公室"],
+      "relatedLabel": "查看 DeskVision A24 完整產品頁",
+      "relatedUrl": "product-yealink-deskvision-a24.html",
+      "paragraphs": [
+        "對每天穿梭於跨國視訊會議與決策簡報的高階主管而言，雜亂的攝影機夾具、外接麥克風線材與繁瑣的會議操作，往往消耗寶貴的專注力。",
+        "恩左科技正式引進榮獲紅點設計大獎與微軟 Teams 官方認證的旗艦個人協作終端 Yealink DeskVision A24，以北歐極簡美學整合 23.8 吋 IPS 觸控螢幕、電動升降式 4K 超廣角攝影機、立體聲揚聲器與底座無線充電板。",
+        "平時僅需一條 USB-C 線即可作為筆電的 90W 供電擴充螢幕；需要開會時一鍵切換為獨立原生 Teams 視訊終端，會議結束鏡頭自動收回底座，兼顧頂級隱私與桌面美學。"
+      ],
+      "highlights": [
+        "雙模無縫切換：既是獨立 Microsoft Teams 視訊終端，也是筆電 90W 一線通擴充螢幕。",
+        "4K 電動隱藏式攝影機搭配智慧追蹤，離線自動收納確保高階主管隱私安全。",
+        "內建陣列麥克風與劇院級喇叭，無須配戴耳機也能享有純淨清晰的雙向通話體驗。"
+      ]
+    },
+    {
+      "id": "conference-mic-selection-guide",
+      "featured": false,
+      "date": "2026-05-14",
+      "category": "方案指南",
+      "title": "企業視訊會議麥克風挑選實務指南：從中小型桌面揚聲器到大型吸頂陣列麥克風的聲學配置",
+      "summary": "視訊畫面偶爾卡頓尚可忍受，但聲音斷續或回音干擾將直接中斷溝通。帶您依空間坪數、桌面材質與人數挑選最合適的專業收音方案。",
+      "image": "assets/products/epos-expand-80.jpg",
+      "imageAlt": "EPOS EXPAND 80 企業級會議揚聲器",
+      "tags": ["會議麥克風", "聲學規劃", "EPOS"],
+      "relatedLabel": "瀏覽 EPOS 專業會議音訊專館",
+      "relatedUrl": "epos.html",
+      "paragraphs": [
+        "在無數場企業視訊會議檢修案例中，超過七成的抱怨來自「對方聽不清楚」、「聲音有回音」或「翻紙敲鍵盤聲蓋過發言」。選對麥克風架構，往往比盲目升級更高解析度鏡頭更能立即改善會議體驗。",
+        "針對 1 至 6 人小型討論室與個人行動辦公，推薦採用 EPOS EXPAND 30／40 或 Poly Sync 系列全雙工會議揚聲器，隨插即用且收音均勻；6 至 14 人中大型會議桌則可選配 EPOS EXPAND 80 串聯延伸麥克風，或 VTech 無線 DECT 麥克風系統，徹底免除桌面走線煩惱。",
+        "若會議室超過 15 人、採用長型實木／玻璃會議桌，或需要頻繁變換桌椅排法（如培訓室、多功能廳），則強烈建議導入吸頂式波束成形麥克風陣列（如 Yealink CM20／CM50、Shure MXA 系列）搭配專業聲學吸音微調，讓科技真正隱身於空間之中。"
+      ],
+      "highlights": [
+        "小型空間（1–6人）：隨插即用全雙工會議揚聲器，兼顧行動彈性與清晰度。",
+        "中型會議室（6–14人）：支援延伸子麥克風或無線桌面麥克風，消除長桌尾端收音死角。",
+        "大型與多功能廳（15人以上）：吸頂波束成形陣列麥克風，桌面零線材、收音範圍可精準分區設定。"
+      ]
+    }
+  ]
+}

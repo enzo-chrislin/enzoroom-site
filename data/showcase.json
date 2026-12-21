@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-22T00:25:00.000Z",
+  "cases": [
+    {
+      "id": "c1",
+      "region": "north",
+      "regionLabel": "台北 ｜ 美商國際電子大廠",
+      "scale": "10–14 人跨國會議室",
+      "title": "美商喜瑪慶國際 — Poly Studio X52 一體化視訊整合",
+      "summary": "導入 Poly Studio X52 搭配牆面隱藏式走線，實現免主機一鍵開啟高畫質跨國視訊會議。",
+      "before": "桌面轉接線與視訊器材雜亂，開會前需反覆測試鏡頭與麥克風設定。",
+      "after": "單一視訊機種完成 4K AI 取景與降噪收音，桌面零雜線、30 秒流暢開場。",
+      "brands": ["Poly Studio X52", "隱藏走線"],
+      "specs": [
+        "Poly Studio X52 一體化 4K 視訊機種",
+        "Poly DirectorAI 智慧發言者追蹤與群組取景",
+        "NoiseBlockAI 環境雜訊與鍵盤聲過濾技術",
+        "壁掛隱藏走線與既有網路架構整合"
+      ],
+      "img": "assets/products/poly-x52-hero.jpg",
+      "fallbackImg": "assets/products/poly-x52-hero.jpg"
+    },
+    {
+      "id": "c2",
+      "region": "north",
+      "regionLabel": "台北信義 ｜ 金融控股總部",
+      "scale": "28 坪高階董事會廳",
+      "title": "石材與木質語彙中，零外露線材的全球決策中心",
+      "summary": "結合天花板嵌入式陣列麥克風與旗艦視訊端點，完整保留建築師極簡天花設計與 360° 純淨收音。",
+      "before": "大坪數硬質石材與玻璃隔間導致嚴重回音，遠端聽不清楚角落發言。",
+      "after": "吸頂動態波束追蹤搭配 DSP 聲學調校，全室 20 人任何位置發言皆清晰如面談。",
+      "brands": ["Cisco RoomOS", "吸頂陣列麥克風", "DSP 聲學"],
+      "specs": [
+        "旗艦級雙鏡頭自動追蹤視訊系統",
+        "天花板嵌入式波束成形陣列麥克風",
+        "數位音訊處理器 DSP 回音消除與殘響調校",
+        "桌面極簡 10.1 吋觸控中控面板一鍵啟動"
+      ],
+      "img": "assets/products/poly-x72-hero.jpg",
+      "fallbackImg": "assets/products/poly-x72-hero.jpg"
+    },
+    {
+      "id": "c3",
+      "region": "global",
+      "regionLabel": "設計師合作 ｜ 建築設計事務所",
+      "scale": "12 坪清水模協作室",
+      "title": "清水模與自然採光下的無線美學簡報體驗",
+      "summary": "與室內設計師前期同步介入圖面，搭配防眩光商用大螢幕與一鍵無線投影，無需任何桌面線材。",
+      "before": "白天大片落地窗反光嚴重，業主來訪簡報時不同筆電轉接頭頻繁出錯。",
+      "after": "防眩光 4K 商用面板搭配免安裝無線協作系統，自然光下圖面依然銳利清晰。",
+      "brands": ["Logitech", "防眩光顯示器", "無線投影"],
+      "specs": [
+        "4K 抗眩光商用無邊框顯示器（超薄貼壁安裝）",
+        "跨系統 4K 低延遲無線簡報協作系統",
+        "AI 自動取景視訊鏡頭與隱藏式壁掛結構",
+        "前期建築圖面會勘與設計師同步弱電佈點"
+      ],
+      "img": "assets/products/yealink-a40-hero.webp",
+      "fallbackImg": "assets/products/yealink-a40-hero.webp"
+    },
+    {
+      "id": "c4",
+      "region": "central",
+      "regionLabel": "台中中科 ｜ 精密科技企業總部",
+      "scale": "16 人 Microsoft Teams 會議中心",
+      "title": "MTR 原生雙螢幕會議室與資安級視訊架構",
+      "summary": "針對中科廠辦多部門高頻率 Teams 會議，導入原生 Microsoft Teams Rooms 與雙顯示器配置。",
+      "before": "每次開會皆需借用個人筆電連接視訊，會議中斷或音訊切換錯誤頻繁。",
+      "after": "獨立 MTR 會議主機搭配桌面觸控板，人員進場點一下即可加入行事曆會議。",
+      "brands": ["Yealink MVC", "MTR 認證", "雙螢幕配置"],
+      "specs": [
+        "Yealink MVC 系列 Microsoft Teams Rooms 會議系統",
+        "雙商用顯示器同步呈現與會者畫面與簡報內容",
+        "多點延伸收音麥克風與企業級網路資安隔離",
+        "中區工程團隊就近場勘施工與 IT 教育訓練"
+      ],
+      "img": "assets/products/poly-v72-hero.jpg",
+      "fallbackImg": "assets/products/poly-v72-hero.jpg"
+    },
+    {
+      "id": "c5",
+      "region": "south",
+      "regionLabel": "高雄亞灣 ｜ 製造業集團總部",
+      "scale": "60 人多功能演講廳",
+      "title": "無縫 LED 電視牆與高密度無線網路整合工程",
+      "summary": "結合大尺寸前維護 LED 顯示牆、無線手握／領夾音訊系統與高密度 Wi-Fi，支援大型發表會與跨廠連線。",
+      "before": "既有投影機亮度不足必須關燈簡報，且多人同時連線時無線網路嚴重延遲。",
+      "after": "高亮無縫 LED 電視牆開燈依然震撼鮮明，全廳穩定支援高併發無線簡報與直播。",
+      "brands": ["LED 電視牆", "DSP 音訊", "企業 Wi-Fi"],
+      "specs": [
+        "高對比無縫 LED 電視牆（模組化前維護結構）",
+        "多區段演講廳擴聲與回饋抑制音訊系統",
+        "現場訊號熱圖模擬與高密度企業 Wi-Fi 佈點",
+        "南區據點在地工程團隊駐點調校與長效維運"
+      ],
+      "img": "assets/products/sgc-led-cob.jpg",
+      "fallbackImg": "assets/products/sgc-led-cob.jpg"
+    },
+    {
+      "id": "c6",
+      "region": "global",
+      "regionLabel": "跨國部署 ｜ 台北・上海・越南廠區",
+      "scale": "多據點標準化 12 間會議室",
+      "title": "跨國集團統一規格視訊與 IP-PBX 通訊整合",
+      "summary": "透過恩左科技跨區服務據點，於台北總部、上海與越南胡志明市廠區同步導入一致的會議與通訊標準。",
+      "before": "各地廠區設備品牌不一，跨國 IT 無法遠端診斷故障，操作習慣難以統一。",
+      "after": "全集團採用標準化視訊介面與雲端集中管理，大幅降低跨國維護與長途通訊成本。",
+      "brands": ["HP / Poly", "IP-PBX", "跨區維運"],
+      "specs": [
+        "台北、上海、越南三地一致的會議室操作標準",
+        "雲端集中式設備監控與遠端韌體更新管理",
+        "跨據點 IP-PBX 內線互撥與行動分機整合",
+        "台灣總窗口統一專案管理，當地團隊同步施工"
+      ],
+      "img": "assets/products/poly-g62-hero.jpg",
+      "fallbackImg": "assets/products/poly-g62-hero.jpg"
+    }
+  ]
+}

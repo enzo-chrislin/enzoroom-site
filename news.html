@@ -350,7 +350,7 @@
 
   <!-- ==================== JAVASCRIPT ==================== -->
   <script>
-    const NEWS_ARTICLES = [
+    let NEWS_ARTICLES = [
       {
         id: 'gemini-transcribe-2026',
         featured: true,
@@ -766,12 +766,26 @@
     });
 
     renderNews();
-    if (window.location.hash) {
-      const initialId = window.location.hash.slice(1);
-      if (NEWS_ARTICLES.some((a) => a.id === initialId)) {
-        openArticleModal(initialId);
+    function openHashArticle() {
+      if (window.location.hash) {
+        const initialId = window.location.hash.slice(1);
+        if (NEWS_ARTICLES.some((a) => a.id === initialId)) {
+          openArticleModal(initialId);
+        }
       }
     }
+    openHashArticle();
+
+    fetch('data/news.json', { cache: 'no-cache' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((payload) => {
+        if (payload && Array.isArray(payload.articles)) {
+          NEWS_ARTICLES = payload.articles;
+          renderNews();
+          if (modal.classList.contains('hidden')) openHashArticle();
+        }
+      })
+      .catch(() => {});
 
     // Mobile Menu Toggle
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');

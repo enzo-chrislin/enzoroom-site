@@ -624,7 +624,7 @@
     }
 
     // Visual Case Studies Data
-    const casesData = [
+    let casesData = [
       {
         id: 'c1',
         region: 'north',
@@ -785,6 +785,7 @@
       `).join('');
     }
 
+    let activeCaseFilter = 'all';
     document.querySelectorAll('.case-filter').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.case-filter').forEach((b) => {
@@ -793,10 +794,21 @@
         });
         btn.classList.remove('bg-white', 'text-slate-warm', 'border-aluminum/80', 'font-normal');
         btn.classList.add('active', 'bg-matte-charcoal', 'text-white', 'border-matte-charcoal', 'font-medium');
-        renderCases(btn.dataset.filter);
+        activeCaseFilter = btn.dataset.filter;
+        renderCases(activeCaseFilter);
       });
     });
     renderCases('all');
+
+    fetch('data/showcase.json', { cache: 'no-cache' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((payload) => {
+        if (payload && Array.isArray(payload.cases)) {
+          casesData = payload.cases;
+          renderCases(activeCaseFilter);
+        }
+      })
+      .catch(() => {});
 
     // Case Detail Modal Logic
     const caseModal = document.getElementById('case-modal');

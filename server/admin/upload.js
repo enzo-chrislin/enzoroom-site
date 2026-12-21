@@ -1,6 +1,12 @@
 import { jsonResponse, verifySession, githubGetFile, githubPutFile } from './_utils.js';
 
-const ALLOWED_FOLDERS = new Set(['assets/products', 'assets/accessories', 'assets/brands']);
+const ALLOWED_FOLDERS = new Set([
+  'assets/products',
+  'assets/accessories',
+  'assets/brands',
+  'assets/news',
+  'assets/showcase',
+]);
 const MAX_BASE64_LENGTH = 6 * 1024 * 1024; // ~4.5MB binary
 
 export async function onRequestPost({ request, env }) {

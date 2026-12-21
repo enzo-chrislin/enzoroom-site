@@ -598,7 +598,7 @@
     }
 
     // Technical Resources Data & Filtering
-    const resourcesData = [
+    let resourcesData = [
       {
         category: 'it',
         tag: 'PDF · 2027 最新版',
@@ -686,6 +686,7 @@
       `).join('');
     }
 
+    let activeResFilter = 'all';
     document.querySelectorAll('.res-filter').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.res-filter').forEach((b) => {
@@ -694,24 +695,62 @@
         });
         btn.classList.remove('bg-white', 'text-slate-warm', 'border-aluminum/80', 'font-normal');
         btn.classList.add('active', 'bg-matte-charcoal', 'text-white', 'border-matte-charcoal', 'font-medium');
-        renderResources(btn.dataset.filter);
+        activeResFilter = btn.dataset.filter;
+        renderResources(activeResFilter);
       });
     });
     renderResources('all');
 
-    // FAQ Accordion
-    document.querySelectorAll('.faq-trigger').forEach((trigger) => {
-      trigger.addEventListener('click', () => {
+    // Dynamic FAQ Accordion Rendering & Delegation
+    const faqListEl = document.getElementById('faq-list');
+    function escFaq(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function renderFaqs(faqs) {
+      if (!faqListEl || !Array.isArray(faqs) || faqs.length === 0) return;
+      faqListEl.innerHTML = faqs.map((f, idx) => {
+        const open = idx === 0;
+        return `
+          <div class="faq-item bg-arch-gray/70 rounded-2xl border border-aluminum/45 overflow-hidden">
+            <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none" aria-expanded="${open}">
+              <span class="text-sm sm:text-base font-medium text-matte-charcoal">${idx + 1}. ${escFaq(f.question)}</span>
+              <svg class="faq-icon w-4 h-4 text-amber-glow shrink-0 transition-transform duration-200 ${open ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-content ${open ? '' : 'hidden'} px-6 pb-5 text-sm text-slate-warm leading-relaxed">${escFaq(f.answer)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+    if (faqListEl) {
+      faqListEl.addEventListener('click', (e) => {
+        const trigger = e.target.closest('.faq-trigger');
+        if (!trigger) return;
         const item = trigger.closest('.faq-item');
         const content = item.querySelector('.faq-content');
         const icon = item.querySelector('.faq-icon');
         const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
-
         trigger.setAttribute('aria-expanded', String(!isExpanded));
         content.classList.toggle('hidden', isExpanded);
         icon.classList.toggle('rotate-180', !isExpanded);
       });
-    });
+    }
+
+    fetch('data/support.json', { cache: 'no-cache' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((payload) => {
+        if (payload && Array.isArray(payload.resources)) {
+          resourcesData = payload.resources;
+          const allBtn = document.querySelector('.res-filter[data-filter="all"]');
+          if (allBtn) allBtn.textContent = `全部資源 (${resourcesData.length})`;
+          renderResources(activeResFilter);
+        }
+        if (payload && Array.isArray(payload.faqs) && payload.faqs.length > 0) {
+          renderFaqs(payload.faqs);
+        }
+      })
+      .catch(() => {});
   </script>
 </body>
 </html>
