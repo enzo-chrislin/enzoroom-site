@@ -51,7 +51,7 @@
       {
         "@type": "ItemList",
         "name": "Yealink 會議室周邊配件與攝影機目錄",
-        "numberOfItems": 24,
+        "numberOfItems": 26,
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Yealink WPP30 4K 無線傳屏器", "url": "https://enzo.com.tw/product-yealink-wpp30" },
           { "@type": "ListItem", "position": 2, "name": "Yealink VCH51 / VCH51 Pro 有線分享盒", "url": "https://enzo.com.tw/product-yealink-vch51" },
@@ -76,7 +76,9 @@
           { "@type": "ListItem", "position": 21, "name": "Yealink AVHub 多鏡頭影音處理中樞", "url": "https://enzo.com.tw/product-yealink-avhub" },
           { "@type": "ListItem", "position": 22, "name": "Yealink RoomSensor 多功能空間智慧感測器", "url": "https://enzo.com.tw/product-yealink-roomsensor" },
           { "@type": "ListItem", "position": 23, "name": "Yealink RCH40 / RCH40 E2 會議室 PoE+ 集線交換器", "url": "https://enzo.com.tw/product-yealink-rch40" },
-          { "@type": "ListItem", "position": 24, "name": "Yealink RoomPanel E2 8 吋智慧排程面板", "url": "https://enzo.com.tw/product-yealink-roompanel-e2" }
+          { "@type": "ListItem", "position": 24, "name": "Yealink RoomPanel E2 8 吋智慧排程面板", "url": "https://enzo.com.tw/product-yealink-roompanel-e2" },
+          { "@type": "ListItem", "position": 25, "name": "Yealink CP50 專業 8 麥克風全向會議揚聲器", "url": "https://enzo.com.tw/product-yealink-cp50" },
+          { "@type": "ListItem", "position": 26, "name": "Yealink CPE40 專業 8 麥克風全向擴充揚聲器", "url": "https://enzo.com.tw/product-yealink-cpe40" }
         ]
       }
     ]
@@ -331,7 +333,7 @@
           <!-- Category Tabs -->
           <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Yealink 配件分類">
             <button type="button" data-category="all" class="filter-btn active whitespace-nowrap px-4 py-2 rounded-full text-xs font-medium border border-matte-charcoal bg-matte-charcoal text-white transition-all">
-              全部配件 <span class="opacity-75 ml-1">(24)</span>
+              全部配件 <span class="opacity-75 ml-1">(26)</span>
             </button>
             <button type="button" data-category="casting" class="filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-normal border border-aluminum bg-white text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-all">
               無線簡報與 BYOD <span class="opacity-65 ml-1">(2)</span>
@@ -340,7 +342,7 @@
               觸控與預約面板 <span class="opacity-65 ml-1">(4)</span>
             </button>
             <button type="button" data-category="audio" class="filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-normal border border-aluminum bg-white text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-all">
-              麥克風與聲學擴充 <span class="opacity-65 ml-1">(9)</span>
+              麥克風與聲學擴充 <span class="opacity-65 ml-1">(11)</span>
             </button>
             <button type="button" data-category="camera" class="filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-normal border border-aluminum bg-white text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-all">
               高階視訊攝影機 <span class="opacity-65 ml-1">(7)</span>
@@ -656,6 +658,48 @@
       },
 
       // 3. 麥克風與聲學擴充 (9)
+      {
+        id: 'cp50',
+        url: 'product-yealink-cp50.html',
+        name: 'Yealink CP50',
+        subtitle: '專業 8 麥克風全向會議揚聲器主機（最高串接 8 台）',
+        featured: false,
+        category: 'audio',
+        categoryLabel: '麥克風與聲學擴充',
+        hosts: ['meetingbar', 'mvc'],
+        compatLabel: 'BYOD / UVC85 / MVC 系列',
+        summary: '內建 8 單元 360° 6 公尺麥克風陣列與全音域喇叭，搭載第二代 AI 降噪與去殘響，支援 USB-C／RJ45／藍牙 5.0 並可 PoE 串接最多 7 台 CPE40。',
+        specs: [
+          '8 單元 360° 6 公尺全向收音 ＋ 全音域高傳真喇叭（最大 6W）',
+          '第二代 AI 智慧降噪、去殘響與真正全雙工通訊',
+          'PoE 單線菊鍊串接最多 7 台 CPE40（總計 8 台覆蓋超大型會議室）'
+        ],
+        tags: ['8 麥 6m 收音', 'PoE 最高串接 8 台', 'AI 降噪／去殘響'],
+        img: 'assets/accessories/yealink-cp50.png',
+        lightStage: true,
+        keywords: 'cp50 全向麥克風 會議揚聲器 8麥克風 6公尺 串接 級聯 poe byod uvc85 ai降噪 去殘響'
+      },
+      {
+        id: 'cpe40',
+        url: 'product-yealink-cpe40.html',
+        name: 'Yealink CPE40',
+        subtitle: 'CP50 專用 8 麥克風全向收放音擴充單元',
+        featured: false,
+        category: 'audio',
+        categoryLabel: '麥克風與聲學擴充',
+        hosts: ['meetingbar', 'mvc'],
+        compatLabel: '搭配 Yealink CP50 系統專用',
+        summary: '專為 CP50 打造的同步收音＋放音擴充單元，單顆擴展 6 公尺全向覆蓋，雙 RJ45 埠單條網路線 PoE 級聯供電，輕鬆涵蓋大型長桌會議室。',
+        specs: [
+          '8 單元 360° 6 公尺收音陣列 ＋ 內建全音域擴充喇叭（4W／6W）',
+          '雙 RJ45 埠 PoE 單線菊鍊串聯，最高與 CP50 組成 8 台音訊網',
+          '實體靜音與音量鍵全桌雙向同步 Teams／Zoom 狀態燈號'
+        ],
+        tags: ['CP50 擴充單元', '同步收放音 6m', '雙 RJ45 PoE 串聯'],
+        img: 'assets/accessories/yealink-cpe40.webp',
+        lightStage: false,
+        keywords: 'cpe40 cp50 擴充麥克風 擴充揚聲器 級聯 串接 poe 8麥克風 6公尺 長桌會議室'
+      },
       {
         id: 'vcm36wpro',
         url: 'product-yealink-vcm36-w-pro.html',

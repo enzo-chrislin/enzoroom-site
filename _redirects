@@ -1646,8 +1646,12 @@
 /yealink-DeskVision-A24 /product-yealink-deskvision-a24 301
 /yealink-vcm36w-wireless-microphone /product-yealink-vcm36-w 301
 /yealink-vcm34 /product-yealink-vcm35 301
-/yealink-cp50 /yealink-accessories 301
-/yealink-cpe40 /yealink-accessories 301
+/yealink-cp50 /product-yealink-cp50 301
+/yealink-CP50 /product-yealink-cp50 301
+/Yealink-CP50 /product-yealink-cp50 301
+/yealink-cpe40 /product-yealink-cpe40 301
+/yealink-CPE40 /product-yealink-cpe40 301
+/Yealink-CPE40 /product-yealink-cpe40 301
 /yealink-roomcast-e2 /yealink-accessories 301
 /yealink-t30 /product-yealink-t31 301
 /yealink-vc800 /product-yealink-vc800 301

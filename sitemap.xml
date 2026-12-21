@@ -1545,6 +1545,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://enzo.com.tw/product-yealink-cp50</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/product-yealink-cpe40</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://enzo.com.tw/product-yealink-vcm36-w-pro</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
