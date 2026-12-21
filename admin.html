@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>恩左科技產品管理後台 | Enzo Admin</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" href="assets/brands/enzo-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'arch-gray': '#F6F6F4',
+            'matte-charcoal': '#1C1C1E',
+            'slate-warm': '#6E6E73',
+            'aluminum': '#C7C7CC',
+            'amber-glow': '#B88A5A',
+          },
+          fontFamily: { sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { background-color: #F6F6F4; color: #1C1C1E; -webkit-font-smoothing: antialiased; }
+    .input-base {
+      width: 100%; padding: 0.55rem 0.85rem; font-size: 0.875rem;
+      background: #FFFFFF; border: 1px solid rgba(199,199,204,0.85); border-radius: 0.75rem;
+      color: #1C1C1E; outline: none; transition: border-color 0.15s;
+    }
+    .input-base:focus { border-color: #1C1C1E; }
+  </style>
+</head>
+<body class="font-sans min-h-screen flex flex-col">
+
+  <!-- ==================== LOGIN SCREEN ==================== -->
+  <section id="login-view" class="flex-grow flex items-center justify-center p-6">
+    <div class="w-full max-w-md bg-white rounded-3xl border border-aluminum/60 shadow-sm p-8 space-y-6">
+      <div class="flex items-center justify-between">
+        <img src="assets/brands/enzo-logo.png" alt="Enzo" class="h-8 w-auto object-contain" />
+        <span class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Admin Console</span>
+      </div>
+      <div>
+        <h1 class="text-2xl font-semibold text-matte-charcoal">產品介紹管理後台</h1>
+        <p class="text-xs text-slate-warm mt-1.5 leading-relaxed">登入後即可針對全站品牌與產品品項進行新增、修改、刪除、排序、圖片上傳與建立獨立產品頁，儲存後自動同步至網站上線。</p>
+      </div>
+
+      <div id="setup-warning" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-1.5">
+        <p class="font-semibold">尚未完成 Cloudflare Pages 環境變數設定</p>
+        <p id="setup-warning-text"></p>
+      </div>
+
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label for="login-password" class="block text-xs font-medium text-matte-charcoal mb-1.5">管理員密碼</label>
+          <input id="login-password" type="password" required autocomplete="current-password" placeholder="請輸入後台管理密碼" class="input-base" />
+        </div>
+        <p id="login-error" class="hidden text-xs text-red-600 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2"></p>
+        <button id="login-btn" type="submit" class="w-full py-3 rounded-full bg-matte-charcoal text-white text-sm font-medium hover:bg-amber-glow transition-colors">
+          登入管理後台
+        </button>
+      </form>
+
+      <div class="pt-4 border-t border-aluminum/40 flex items-center justify-between text-xs text-slate-warm">
+        <a href="products.html" class="hover:text-matte-charcoal">&larr; 返回產品介紹頁</a>
+        <button id="local-mode-btn" type="button" class="text-amber-glow hover:underline">本機預覽模式（匯出 JSON）</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ADMIN APP ==================== -->
+  <div id="app-view" class="hidden flex-grow flex flex-col">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-aluminum/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <a href="index.html" target="_blank" rel="noopener" class="shrink-0">
+            <img src="assets/brands/enzo-logo.png" alt="Enzo" class="h-7 w-auto object-contain" />
+          </a>
+          <div class="hidden sm:block h-5 w-px bg-aluminum/60"></div>
+          <span class="text-sm font-semibold text-matte-charcoal truncate">產品管理後台</span>
+          <span id="mode-badge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium">線上同步模式</span>
+          <span id="dirty-badge" class="hidden text-[11px] px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-300 font-medium">尚有未發布變更</span>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <a href="products.html" target="_blank" rel="noopener" class="hidden md:inline-flex px-3.5 py-2 rounded-full border border-aluminum text-xs font-medium text-matte-charcoal hover:border-matte-charcoal transition-colors">
+            檢視前台 &nearr;
+          </a>
+          <button id="publish-btn" type="button" class="px-5 py-2 rounded-full bg-matte-charcoal text-white text-xs font-medium hover:bg-amber-glow transition-colors disabled:opacity-50">
+            儲存並發布上線
+          </button>
+          <button id="logout-btn" type="button" class="px-3.5 py-2 rounded-full border border-aluminum text-xs text-slate-warm hover:text-matte-charcoal hover:border-matte-charcoal transition-colors">
+            登出
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-aluminum/30 flex items-center gap-1 overflow-x-auto">
+        <button type="button" data-tab="catalog" class="admin-tab px-4 py-3 text-xs font-medium border-b-2 border-matte-charcoal text-matte-charcoal whitespace-nowrap">
+          1. 品牌與產品品項（新增／修改／刪除）
+        </button>
+        <button type="button" data-tab="pagegen" class="admin-tab px-4 py-3 text-xs font-medium border-b-2 border-transparent text-slate-warm hover:text-matte-charcoal whitespace-nowrap">
+          2. 獨立產品頁產生器
+        </button>
+        <button type="button" data-tab="media" class="admin-tab px-4 py-3 text-xs font-medium border-b-2 border-transparent text-slate-warm hover:text-matte-charcoal whitespace-nowrap">
+          3. 產品圖與型錄上傳
+        </button>
+      </div>
+    </header>
+
+    <!-- Toast Banner -->
+    <div id="toast" class="hidden fixed bottom-6 right-6 z-50 max-w-md px-5 py-3.5 rounded-2xl shadow-lg text-xs font-medium text-white"></div>
+
+    <!-- ==================== TAB 1: CATALOG EDITOR ==================== -->
+    <main id="tab-catalog" class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Sidebar: Brand List -->
+        <aside class="lg:col-span-4 bg-white rounded-2xl border border-aluminum/60 overflow-hidden">
+          <div class="p-4 border-b border-aluminum/40 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-semibold text-matte-charcoal">代理品牌清單（<span id="brand-total-count">0</span>）</h2>
+              <button id="add-brand-btn" type="button" class="px-3 py-1.5 rounded-full bg-matte-charcoal text-white text-xs font-medium hover:bg-amber-glow transition-colors">
+                ＋ 新增品牌
+              </button>
+            </div>
+            <input id="brand-search" type="text" placeholder="搜尋品牌名稱或產品關鍵字..." class="input-base text-xs" />
+          </div>
+          <div id="brand-list" class="divide-y divide-aluminum/30 max-h-[70vh] overflow-y-auto"></div>
+        </aside>
+
+        <!-- Right Editor: Selected Brand & Products -->
+        <section class="lg:col-span-8 space-y-6">
+          <div id="editor-empty" class="bg-white rounded-2xl border border-aluminum/60 p-12 text-center text-sm text-slate-warm">
+            請從左側選擇一個品牌開始編輯，或點選「＋ 新增品牌」。
+          </div>
+
+          <div id="brand-editor" class="hidden space-y-6">
+            <!-- Brand Metadata Card -->
+            <div class="bg-white rounded-2xl border border-aluminum/60 p-6 space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-aluminum/40">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-10 rounded-xl bg-arch-gray border border-aluminum/50 flex items-center justify-center p-1.5 shrink-0">
+                    <img id="edit-logo-preview" src="assets/brands/enzo-logo.png" alt="Logo" class="max-h-7 max-w-full object-contain" />
+                  </div>
+                  <div>
+                    <h3 id="editor-heading" class="text-base font-semibold text-matte-charcoal"></h3>
+                    <p class="text-xs text-slate-warm">修改品牌資訊後，點右上角「儲存並發布上線」即同步更新前台。</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button id="move-brand-up" type="button" class="px-2.5 py-1.5 rounded-lg border border-aluminum text-xs hover:border-matte-charcoal" title="品牌上移">&uarr;</button>
+                  <button id="move-brand-down" type="button" class="px-2.5 py-1.5 rounded-lg border border-aluminum text-xs hover:border-matte-charcoal" title="品牌下移">&darr;</button>
+                  <button id="delete-brand-btn" type="button" class="px-3 py-1.5 rounded-lg border border-red-200 bg-red-50 text-red-700 text-xs font-medium hover:bg-red-100">刪除品牌</button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-medium text-matte-charcoal mb-1">品牌名稱 *</label>
+                  <input id="f-name" type="text" class="input-base" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-matte-charcoal mb-1">英文代碼 ID（小寫英數）*</label>
+                  <input id="f-id" type="text" class="input-base font-mono text-xs" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-matte-charcoal mb-1">所屬分類</label>
+                  <select id="f-category" class="input-base">
+                    <option value="video">視訊會議與協作 (video)</option>
+                    <option value="display">商用顯示與白板 (display)</option>
+                    <option value="network">網路通訊與交換器 (network)</option>
+                    <option value="erp">企業 ERP 系統 (erp)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-matte-charcoal mb-1">Logo 圖片路徑</label>
+                  <div class="flex gap-2">
+                    <input id="f-logo" type="text" class="input-base font-mono text-xs" placeholder="assets/brands/xxx.png" />
+                    <label class="shrink-0 px-3 py-2 rounded-xl border border-aluminum text-xs font-medium cursor-pointer hover:border-matte-charcoal bg-arch-gray">
+                      上傳
+                      <input id="f-logo-upload" type="file" accept="image/*" class="hidden" />
+                    </label>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-matte-charcoal mb-1">品牌專館連結文字（選填）</label>
+                  <input id="f-hub-label" type="text" class="input-base" placeholder="例如：進入 Yealink 品牌專館 (22 款總覽)" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-matte-charcoal mb-1">品牌專館網址（選填）</label>
+                  <input id="f-hub-url" type="text" class="input-base font-mono text-xs" placeholder="例如：yealink.html" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-matte-charcoal mb-1">卡片簡短介紹</label>
+                <input id="f-shortDesc" type="text" class="input-base" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-matte-charcoal mb-1">品牌完整介紹（彈窗顯示）</label>
+                <textarea id="f-fullDesc" rows="3" class="input-base"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-matte-charcoal mb-1">適用空間標籤（以逗號分隔）</label>
+                <input id="f-spaces" type="text" class="input-base" placeholder="小型會議室 (2–6 人), 中型會議室 (6–12 人), 大型董事會" />
+              </div>
+            </div>
+
+            <!-- Products CRUD Card -->
+            <div class="bg-white rounded-2xl border border-aluminum/60 p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 class="text-base font-semibold text-matte-charcoal">
+                    重點產品品項列表（<span id="product-item-count">0</span> 筆）
+                  </h3>
+                  <p class="text-xs text-slate-warm mt-0.5">可直接新增、修改名稱與連結、上下調整順序，或刪除不要的品項。</p>
+                </div>
+                <button id="add-product-btn" type="button" class="px-4 py-2 rounded-full bg-amber-glow text-white text-xs font-medium hover:bg-matte-charcoal transition-colors">
+                  ＋ 新增產品品項
+                </button>
+              </div>
+
+              <div id="products-list" class="space-y-2.5"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ==================== TAB 2: STANDALONE PRODUCT PAGE GENERATOR ==================== -->
+    <main id="tab-pagegen" class="hidden flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="bg-white rounded-2xl border border-aluminum/60 p-6 sm:p-8 space-y-6">
+        <div>
+          <h2 class="text-lg font-semibold text-matte-charcoal">一鍵建立獨立產品介紹頁（自動含 GA4、B2B ItemPage SEO 與 Sitemap）</h2>
+          <p class="text-xs text-slate-warm mt-1">填寫產品資訊並上傳主圖／電子型錄後，系統會自動產生符合恩左全站規格的 `product-xxx.html` 獨立頁面，並可同步加入所選品牌的產品目錄中。</p>
+        </div>
+
+        <form id="pagegen-form" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-medium text-matte-charcoal mb-1">歸屬品牌 *</label>
+              <select id="pg-brand" class="input-base"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-matte-charcoal mb-1">網址代稱 Slug（僅小寫英文、數字與 -）*</label>
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs text-slate-warm font-mono shrink-0">product-</span>
+                <input id="pg-slug" type="text" required placeholder="yealink-new-model" class="input-base font-mono text-xs" />
+                <span class="text-xs text-slate-warm font-mono shrink-0">.html</span>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-matte-charcoal mb-1">產品完整名稱 *</label>
+              <input id="pg-name" type="text" required placeholder="例如：Yealink MeetingBar A60" class="input-base" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-matte-charcoal mb-1">定位副標題 *</label>
+              <input id="pg-subtitle" type="text" required placeholder="例如：中大型會議室旗艦三鏡頭 4K 視訊一體機" class="input-base" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-matte-charcoal mb-1">分類標籤</label>
+              <input id="pg-catlabel" type="text" placeholder="例如：視訊會議系統 / 會議揚聲器" class="input-base" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-matte-charcoal mb-1">適用空間人數</label>
+              <input id="pg-room" type="text" placeholder="例如：中大型會議室 (10–20 人)" class="input-base" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-matte-charcoal mb-1">產品核心簡介 *</label>
+            <textarea id="pg-desc" rows="3" required placeholder="完整描述產品的核心定位、技術亮點與適用場景..." class="input-base"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-matte-charcoal mb-1">特色標籤（以逗號分隔）</label>
+            <input id="pg-tags" type="text" placeholder="4K 三鏡頭, 12× 光學變焦, AI 降噪, Teams / Zoom 認證" class="input-base" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-medium text-matte-charcoal mb-1">產品主圖路徑（可直接上傳）</label>
+              <div class="flex gap-2">
+                <input id="pg-image" type="text" placeholder="assets/products/xxx.png" class="input-base font-mono text-xs" />
+                <label class="shrink-0 px-3 py-2 rounded-xl border border-aluminum text-xs font-medium cursor-pointer hover:border-matte-charcoal bg-arch-gray">
+                  上傳主圖
+                  <input id="pg-image-upload" type="file" accept="image/*" class="hidden" />
+                </label>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-matte-charcoal mb-1">官方電子型錄 DM 路徑（選填，可直接上傳）</label>
+              <div class="flex gap-2">
+                <input id="pg-dm" type="text" placeholder="assets/products/xxx-dm.jpg" class="input-base font-mono text-xs" />
+                <label class="shrink-0 px-3 py-2 rounded-xl border border-aluminum text-xs font-medium cursor-pointer hover:border-matte-charcoal bg-arch-gray">
+                  上傳型錄
+                  <input id="pg-dm-upload" type="file" accept="image/*" class="hidden" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Highlights -->
+          <div class="space-y-3 pt-2 border-t border-aluminum/40">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-semibold text-matte-charcoal">核心優勢亮點卡片</label>
+              <button id="pg-add-highlight" type="button" class="text-xs text-amber-glow hover:underline">＋ 增加一張亮點卡</button>
+            </div>
+            <div id="pg-highlights" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Specs -->
+          <div class="space-y-3 pt-2 border-t border-aluminum/40">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-semibold text-matte-charcoal">主要技術規格表</label>
+              <button id="pg-add-spec" type="button" class="text-xs text-amber-glow hover:underline">＋ 增加一列規格</button>
+            </div>
+            <div id="pg-specs" class="space-y-2"></div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-6 pt-3 border-t border-aluminum/40 text-xs text-matte-charcoal">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input id="pg-add-catalog" type="checkbox" checked class="rounded border-aluminum" />
+              <span>建立完成後自動加入該品牌的產品清單（需按發布或自動同步）</span>
+            </label>
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input id="pg-add-sitemap" type="checkbox" checked class="rounded border-aluminum" />
+              <span>自動收錄至全站 sitemap.xml</span>
+            </label>
+          </div>
+
+          <div class="flex items-center gap-3 pt-2">
+            <button id="pg-submit-btn" type="submit" class="px-7 py-3 rounded-full bg-matte-charcoal text-white text-sm font-medium hover:bg-amber-glow transition-colors">
+              建立獨立產品頁並發布
+            </button>
+            <span id="pg-status" class="text-xs text-slate-warm"></span>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <!-- ==================== TAB 3: MEDIA UPLOADER ==================== -->
+    <main id="tab-media" class="hidden flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="bg-white rounded-2xl border border-aluminum/60 p-6 sm:p-8 space-y-6">
+        <div>
+          <h2 class="text-lg font-semibold text-matte-charcoal">產品圖與電子型錄 DM 上傳中心</h2>
+          <p class="text-xs text-slate-warm mt-1">支援 JPG、PNG、WebP、SVG（單檔上限 4.5MB）。上傳後會直接歸檔至指定資料夾並回傳可貼入產品頁的相對路徑。</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-medium text-matte-charcoal mb-1">目標資料夾</label>
+            <select id="media-folder" class="input-base">
+              <option value="assets/products">assets/products（主力產品圖與電子型錄 DM）</option>
+              <option value="assets/accessories">assets/accessories（配件與麥克風產品圖）</option>
+              <option value="assets/brands">assets/brands（品牌 Logo）</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-matte-charcoal mb-1">自訂檔名（留空則沿用原檔名）</label>
+            <input id="media-filename" type="text" placeholder="例如：yealink-a60-dm.jpg" class="input-base font-mono text-xs" />
+          </div>
+        </div>
+
+        <label class="block border-2 border-dashed border-aluminum hover:border-matte-charcoal rounded-2xl p-10 text-center cursor-pointer bg-arch-gray/50 transition-colors">
+          <p class="text-sm font-medium text-matte-charcoal">點擊選擇圖片檔，或直接拖曳檔案至此</p>
+          <p class="text-xs text-slate-warm mt-1">JPG / PNG / WebP / SVG &bull; 最大 4.5MB</p>
+          <input id="media-file-input" type="file" accept="image/*" class="hidden" />
+        </label>
+
+        <div id="media-history" class="space-y-2.5"></div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const CATEGORY_LABELS = {
+      video: '視訊會議與協作',
+      display: '商用顯示與白板',
+      network: '網路通訊與交換器',
+      erp: '企業 ERP 系統',
+    };
+
+    let state = {
+      localMode: false,
+      sha: '',
+      catalog: { version: 1, updatedAt: '', brands: [] },
+      selectedBrandId: null,
+      dirty: false,
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg, type = 'success') {
+      const el = $('toast');
+      el.textContent = msg;
+      el.className =
+        'fixed bottom-6 right-6 z-50 max-w-md px-5 py-3.5 rounded-2xl shadow-lg text-xs font-medium text-white ' +
+        (type === 'error' ? 'bg-red-600' : type === 'info' ? 'bg-matte-charcoal' : 'bg-emerald-700');
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 4500);
+    }
+
+    function markDirty(isDirty = true) {
+      state.dirty = isDirty;
+      $('dirty-badge').classList.toggle('hidden', !isDirty);
+    }
+
+    function escapeAttr(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    // ==================== AUTH & BOOTSTRAP ====================
+    async function checkAuth() {
+      try {
+        const res = await fetch('/api/admin/login', { cache: 'no-store' });
+        if (!res.ok) throw new Error('API unavailable');
+        const data = await res.json();
+        if (!data.configured?.adminPassword || !data.configured?.githubToken) {
+          const missing = [];
+          if (!data.configured?.adminPassword) missing.push('ADMIN_PASSWORD');
+          if (!data.configured?.githubToken) missing.push('GITHUB_TOKEN');
+          $('setup-warning-text').textContent =
+            `缺少環境變數：${missing.join('、')}。請至 Cloudflare Pages → 專案設定 → Environment variables 新增後重新部署。`;
+          $('setup-warning').classList.remove('hidden');
+        }
+        if (data.authenticated) {
+          enterApp(false);
+        }
+      } catch {
+        $('setup-warning-text').textContent =
+          '目前為本機開啟或尚未部署 Cloudflare Pages Functions，您可點右下角「本機預覽模式」先體驗編修並匯出 JSON。';
+        $('setup-warning').classList.remove('hidden');
+      }
+    }
+
+    $('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      $('login-error').classList.add('hidden');
+      $('login-btn').disabled = true;
+      $('login-btn').textContent = '驗證中...';
+      try {
+        const res = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: $('login-password').value }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          $('login-error').textContent = data.error || '登入失敗';
+          $('login-error').classList.remove('hidden');
+          return;
+        }
+        $('login-password').value = '';
+        enterApp(false);
+      } catch {
+        $('login-error').textContent = '無法連線至後端 API，請確認已部署至 Cloudflare Pages 或使用本機預覽模式。';
+        $('login-error').classList.remove('hidden');
+      } finally {
+        $('login-btn').disabled = false;
+        $('login-btn').textContent = '登入管理後台';
+      }
+    });
+
+    $('local-mode-btn').addEventListener('click', () => enterApp(true));
+
+    $('logout-btn').addEventListener('click', async () => {
+      if (!state.localMode) {
+        await fetch('/api/admin/logout', { method: 'POST' }).catch(() => {});
+      }
+      location.reload();
+    });
+
+    async function enterApp(localMode) {
+      state.localMode = localMode;
+      $('login-view').classList.add('hidden');
+      $('app-view').classList.remove('hidden');
+      if (localMode) {
+        $('mode-badge').textContent = '本機預覽模式（下載 JSON）';
+        $('mode-badge').className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-medium';
+        $('publish-btn').textContent = '匯出 products-catalog.json';
+      }
+      await loadCatalog();
+      initPageGenDefaults();
+    }
+
+    async function loadCatalog() {
+      try {
+        if (!state.localMode) {
+          const res = await fetch('/api/admin/catalog', { cache: 'no-store' });
+          if (res.ok) {
+            const data = await res.json();
+            state.sha = data.sha || '';
+            state.catalog = data.catalog;
+          } else {
+            throw new Error((await res.json()).error || 'GitHub 讀取失敗');
+          }
+        } else {
+          const res = await fetch('data/products-catalog.json', { cache: 'no-store' });
+          if (!res.ok) throw new Error('無法讀取 data/products-catalog.json');
+          state.catalog = await res.json();
+        }
+      } catch (err) {
+        showToast(`讀取遠端資料改以靜態檔載入：${err.message}`, 'info');
+        const fallback = await fetch('data/products-catalog.json', { cache: 'no-store' });
+        state.catalog = await fallback.json();
+      }
+      if (!state.selectedBrandId && state.catalog.brands.length) {
+        state.selectedBrandId = state.catalog.brands[0].id;
+      }
+      markDirty(false);
+      renderBrandList();
+      renderSelectedBrand();
+      populatePageGenBrandSelect();
+    }
+
+    // ==================== TAB SWITCHING ====================
+    document.querySelectorAll('.admin-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.admin-tab').forEach((b) => {
+          const active = b === btn;
+          b.className = active
+            ? 'admin-tab px-4 py-3 text-xs font-medium border-b-2 border-matte-charcoal text-matte-charcoal whitespace-nowrap'
+            : 'admin-tab px-4 py-3 text-xs font-medium border-b-2 border-transparent text-slate-warm hover:text-matte-charcoal whitespace-nowrap';
+        });
+        ['catalog', 'pagegen', 'media'].forEach((t) => {
+          $(`tab-${t}`).classList.toggle('hidden', t !== target);
+        });
+      });
+    });
+
+    // ==================== BRAND LIST & CRUD ====================
+    function getSelectedBrand() {
+      return state.catalog.brands.find((b) => b.id === state.selectedBrandId) || null;
+    }
+
+    function renderBrandList() {
+      const q = $('brand-search').value.trim().toLowerCase();
+      const brands = state.catalog.brands;
+      $('brand-total-count').textContent = brands.length;
+
+      const filtered = brands.filter((b) => {
+        if (!q) return true;
+        const hay = [b.name, b.id, b.categoryLabel, b.shortDesc, ...(b.products || []).map((p) => p.name)].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+
+      $('brand-list').innerHTML = filtered
+        .map((b) => {
+          const active = b.id === state.selectedBrandId;
+          return `
+            <button type="button" data-brand-id="${escapeAttr(b.id)}"
+              class="brand-row w-full text-left px-4 py-3 flex items-center justify-between gap-3 transition-colors ${active ? 'bg-arch-gray font-medium' : 'hover:bg-arch-gray/50'}">
+              <div class="min-w-0">
+                <p class="text-sm text-matte-charcoal truncate">${escapeAttr(b.name)}</p>
+                <p class="text-[11px] text-slate-warm truncate">${escapeAttr(b.categoryLabel)} &bull; ${(b.products || []).length} 項產品</p>
+              </div>
+              <span class="w-2 h-2 rounded-full shrink-0 ${active ? 'bg-amber-glow' : 'bg-transparent'}"></span>
+            </button>
+          `;
+        })
+        .join('');
+
+      document.querySelectorAll('.brand-row').forEach((row) => {
+        row.addEventListener('click', () => {
+          state.selectedBrandId = row.dataset.brandId;
+          renderBrandList();
+          renderSelectedBrand();
+        });
+      });
+    }
+
+    $('brand-search').addEventListener('input', renderBrandList);
+
+    function renderSelectedBrand() {
+      const b = getSelectedBrand();
+      if (!b) {
+        $('editor-empty').classList.remove('hidden');
+        $('brand-editor').classList.add('hidden');
+        return;
+      }
+      $('editor-empty').classList.add('hidden');
+      $('brand-editor').classList.remove('hidden');
+      $('editor-heading').textContent = b.name;
+      $('edit-logo-preview').src = b.logo || 'assets/brands/enzo-logo.png';
+      $('f-name').value = b.name || '';
+      $('f-id').value = b.id || '';
+      $('f-category').value = b.category || 'video';
+      $('f-logo').value = b.logo || '';
+      $('f-hub-label').value = b.hubLink?.label || '';
+      $('f-hub-url').value = b.hubLink?.url || '';
+      $('f-shortDesc').value = b.shortDesc || '';
+      $('f-fullDesc').value = b.fullDesc || '';
+      $('f-spaces').value = (b.spaces || []).join(', ');
+      renderProductsEditor(b);
+    }
+
+    function bindBrandField(id, updater) {
+      $(id).addEventListener('input', () => {
+        const b = getSelectedBrand();
+        if (!b) return;
+        updater(b, $(id).value);
+        markDirty(true);
+        renderBrandList();
+        populatePageGenBrandSelect();
+      });
+    }
+
+    bindBrandField('f-name', (b, v) => { b.name = v; $('editor-heading').textContent = v || '未命名品牌'; });
+    bindBrandField('f-id', (b, v) => {
+      const clean = v.trim().toLowerCase().replace(/[^a-z0-9\-_]/g, '');
+      b.id = clean;
+      state.selectedBrandId = clean;
+    });
+    $('f-category').addEventListener('change', () => {
+      const b = getSelectedBrand();
+      if (!b) return;
+      b.category = $('f-category').value;
+      b.categoryLabel = CATEGORY_LABELS[b.category] || '視訊會議與協作';
+      markDirty(true);
+      renderBrandList();
+    });
+    bindBrandField('f-logo', (b, v) => { b.logo = v.trim(); $('edit-logo-preview').src = b.logo || 'assets/brands/enzo-logo.png'; });
+    bindBrandField('f-hub-label', (b, v) => {
+      const url = $('f-hub-url').value.trim();
+      b.hubLink = v.trim() || url ? { label: v.trim(), url } : null;
+    });
+    bindBrandField('f-hub-url', (b, v) => {
+      const label = $('f-hub-label').value.trim();
+      b.hubLink = label || v.trim() ? { label, url: v.trim() } : null;
+    });
+    bindBrandField('f-shortDesc', (b, v) => { b.shortDesc = v; });
+    bindBrandField('f-fullDesc', (b, v) => { b.fullDesc = v; });
+    bindBrandField('f-spaces', (b, v) => {
+      b.spaces = v.split(/[,，]/).map((s) => s.trim()).filter(Boolean);
+    });
+
+    $('add-brand-btn').addEventListener('click', () => {
+      const newId = `new-brand-${Date.now().toString().slice(-4)}`;
+      const brand = {
+        id: newId,
+        name: '新代理品牌',
+        category: 'video',
+        categoryLabel: '視訊會議與協作',
+        brandColor: '#1C1C1E',
+        logo: 'assets/brands/enzo-logo.png',
+        logoClass: 'max-h-8 max-w-[128px]',
+        shortDesc: '請填寫簡短品牌特色介紹',
+        fullDesc: '請填寫完整品牌背景與整合優勢',
+        products: [{ name: '新產品型號範例', url: '' }],
+        hubLink: null,
+        spaces: ['中小型會議室 (4–8 人)'],
+      };
+      state.catalog.brands.unshift(brand);
+      state.selectedBrandId = newId;
+      markDirty(true);
+      renderBrandList();
+      renderSelectedBrand();
+      populatePageGenBrandSelect();
+      showToast('已新增品牌草稿，請填寫資訊後點擊「儲存並發布上線」', 'info');
+    });
+
+    $('move-brand-up').addEventListener('click', () => moveBrand(-1));
+    $('move-brand-down').addEventListener('click', () => moveBrand(1));
+    function moveBrand(delta) {
+      const idx = state.catalog.brands.findIndex((b) => b.id === state.selectedBrandId);
+      const next = idx + delta;
+      if (idx < 0 || next < 0 || next >= state.catalog.brands.length) return;
+      const arr = state.catalog.brands;
+      [arr[idx], arr[next]] = [arr[next], arr[idx]];
+      markDirty(true);
+      renderBrandList();
+    }
+
+    $('delete-brand-btn').addEventListener('click', () => {
+      const b = getSelectedBrand();
+      if (!b) return;
+      if (!confirm(`確定要從產品介紹總覽刪除「${b.name}」品牌及其 ${b.products.length} 筆品項嗎？（發布前可重新整理還原）`)) return;
+      state.catalog.brands = state.catalog.brands.filter((x) => x.id !== b.id);
+      state.selectedBrandId = state.catalog.brands[0]?.id || null;
+      markDirty(true);
+      renderBrandList();
+      renderSelectedBrand();
+      populatePageGenBrandSelect();
+    });
+
+    // ==================== PRODUCTS LIST CRUD ====================
+    function renderProductsEditor(brand) {
+      const list = brand.products || [];
+      $('product-item-count').textContent = list.length;
+      const container = $('products-list');
+      if (!list.length) {
+        container.innerHTML = '<p class="text-xs text-slate-warm py-6 text-center bg-arch-gray/50 rounded-xl border border-dashed border-aluminum">尚無產品品項，請點擊右上方「＋ 新增產品品項」。</p>';
+        return;
+      }
+
+      container.innerHTML = list
+        .map(
+          (item, i) => `
+          <div class="p-3 rounded-xl bg-arch-gray/60 border border-aluminum/50 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <div class="flex items-center gap-1 shrink-0">
+              <span class="w-6 text-center text-[11px] font-mono text-slate-warm">${i + 1}</span>
+              <button type="button" data-act="up" data-idx="${i}" class="p-1.5 rounded-lg bg-white border border-aluminum/70 text-xs hover:border-matte-charcoal" title="上移">&uarr;</button>
+              <button type="button" data-act="down" data-idx="${i}" class="p-1.5 rounded-lg bg-white border border-aluminum/70 text-xs hover:border-matte-charcoal" title="下移">&darr;</button>
+            </div>
+            <div class="flex-grow grid grid-cols-1 md:grid-cols-12 gap-2">
+              <input type="text" data-field="name" data-idx="${i}" value="${escapeAttr(item.name)}" placeholder="品項顯示名稱" class="md:col-span-7 input-base text-xs py-1.5" />
+              <input type="text" data-field="url" data-idx="${i}" value="${escapeAttr(item.url || '')}" placeholder="連結（例如 product-xxx.html）" class="md:col-span-5 input-base font-mono text-xs py-1.5" />
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0 justify-end">
+              ${item.url ? `<a href="${escapeAttr(item.url)}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg bg-white border border-aluminum/70 text-[11px] text-matte-charcoal hover:border-matte-charcoal">預覽 &nearr;</a>` : `<button type="button" data-act="gen" data-idx="${i}" class="px-2.5 py-1.5 rounded-lg bg-white border border-amber-glow/60 text-[11px] text-amber-glow hover:bg-amber-glow hover:text-white">建獨立頁</button>`}
+              <button type="button" data-act="del" data-idx="${i}" class="px-2.5 py-1.5 rounded-lg bg-red-50 border border-red-200 text-[11px] text-red-700 hover:bg-red-100">刪除</button>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      container.querySelectorAll('input[data-field]').forEach((inp) => {
+        inp.addEventListener('input', () => {
+          const idx = Number(inp.dataset.idx);
+          brand.products[idx][inp.dataset.field] = inp.value;
+          markDirty(true);
+        });
+      });
+
+      container.querySelectorAll('button[data-act]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.idx);
+          const act = btn.dataset.act;
+          if (act === 'up' && idx > 0) {
+            [brand.products[idx - 1], brand.products[idx]] = [brand.products[idx], brand.products[idx - 1]];
+            markDirty(true);
+            renderProductsEditor(brand);
+          } else if (act === 'down' && idx < brand.products.length - 1) {
+            [brand.products[idx], brand.products[idx + 1]] = [brand.products[idx + 1], brand.products[idx]];
+            markDirty(true);
+            renderProductsEditor(brand);
+          } else if (act === 'del') {
+            brand.products.splice(idx, 1);
+            markDirty(true);
+            renderBrandList();
+            renderProductsEditor(brand);
+          } else if (act === 'gen') {
+            const p = brand.products[idx];
+            $('pg-brand').value = brand.id;
+            $('pg-name').value = p.name;
+            $('pg-slug').value = `${brand.id}-${p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`.slice(0, 50);
+            document.querySelector('.admin-tab[data-tab="pagegen"]').click();
+          }
+        });
+      });
+    }
+
+    $('add-product-btn').addEventListener('click', () => {
+      const b = getSelectedBrand();
+      if (!b) return;
+      b.products.push({ name: '', url: '' });
+      markDirty(true);
+      renderBrandList();
+      renderProductsEditor(b);
+      const inputs = $('products-list').querySelectorAll('input[data-field="name"]');
+      if (inputs.length) inputs[inputs.length - 1].focus();
+    });
+
+    // ==================== PUBLISH CATALOG ====================
+    $('publish-btn').addEventListener('click', async () => {
+      if (state.localMode) {
+        const blob = new Blob([JSON.stringify(state.catalog, null, 2) + '\n'], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'products-catalog.json';
+        a.click();
+        markDirty(false);
+        showToast('已匯出 products-catalog.json，覆蓋專案 data/products-catalog.json 後推送即可上線！');
+        return;
+      }
+
+      $('publish-btn').disabled = true;
+      $('publish-btn').textContent = '發布中...';
+      try {
+        const res = await fetch('/api/admin/catalog', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            sha: state.sha,
+            catalog: state.catalog,
+            commitMessage: `chore(admin): update products catalog (${state.catalog.brands.length} brands)`,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || '發布失敗');
+        state.sha = data.sha || '';
+        state.catalog = data.catalog;
+        markDirty(false);
+        showToast(`已成功發布至 GitHub（${(data.commitSha || '').slice(0, 7)}），Cloudflare Pages 約 1 分鐘自動更新上線！`);
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        $('publish-btn').disabled = false;
+        $('publish-btn').textContent = '儲存並發布上線';
+      }
+    });
+
+    // ==================== MEDIA UPLOAD HELPER ====================
+    async function uploadImageFile(file, folder, customFilename = '') {
+      if (state.localMode) {
+        showToast('本機預覽模式無法直接上傳至 GitHub，請先部署至 Cloudflare Pages 並登入線上後台。', 'error');
+        return null;
+      }
+      if (file.size > 4.5 * 1024 * 1024) {
+        showToast('圖片檔案超過 4.5MB 上限，請壓縮後再上傳。', 'error');
+        return null;
+      }
+      const base64 = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+      const filename = (customFilename || file.name).trim().toLowerCase().replace(/[^a-z0-9._-]/g, '-');
+      const res = await fetch('/api/admin/upload', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ folder, filename, base64 }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || '上傳失敗');
+      return data.path;
+    }
+
+    $('f-logo-upload').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        showToast('Logo 上傳中...', 'info');
+        const path = await uploadImageFile(file, 'assets/brands');
+        if (path) {
+          $('f-logo').value = path;
+          $('f-logo').dispatchEvent(new Event('input'));
+          showToast(`Logo 已上傳：${path}`);
+        }
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+      e.target.value = '';
+    });
+
+    $('pg-image-upload').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        showToast('產品主圖上傳中...', 'info');
+        const path = await uploadImageFile(file, 'assets/products');
+        if (path) {
+          $('pg-image').value = path;
+          showToast(`主圖已上傳：${path}`);
+        }
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+      e.target.value = '';
+    });
+
+    $('pg-dm-upload').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        showToast('電子型錄 DM 上傳中...', 'info');
+        const path = await uploadImageFile(file, 'assets/products');
+        if (path) {
+          $('pg-dm').value = path;
+          showToast(`電子型錄已上傳：${path}`);
+        }
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+      e.target.value = '';
+    });
+
+    $('media-file-input').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        showToast('檔案上傳至 GitHub 中...', 'info');
+        const path = await uploadImageFile(file, $('media-folder').value, $('media-filename').value);
+        if (path) {
+          $('media-filename').value = '';
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-3 text-xs';
+          row.innerHTML = `<span class="font-mono text-emerald-900 truncate">${escapeAttr(path)}</span><button type="button" class="px-3 py-1 rounded-lg bg-white border border-emerald-300 text-emerald-800 font-medium shrink-0">複製路徑</button>`;
+          row.querySelector('button').addEventListener('click', () => {
+            navigator.clipboard.writeText(path);
+            showToast('已複製圖片路徑！');
+          });
+          $('media-history').prepend(row);
+          showToast(`上傳完成：${path}`);
+        }
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+      e.target.value = '';
+    });
+
+    // ==================== PAGE GENERATOR ====================
+    function populatePageGenBrandSelect() {
+      const sel = $('pg-brand');
+      const prev = sel.value;
+      sel.innerHTML = state.catalog.brands
+        .map((b) => `<option value="${escapeAttr(b.id)}">${escapeAttr(b.name)}</option>`)
+        .join('');
+      if (prev) sel.value = prev;
+    }
+
+    function addHighlightRow(title = '', body = '') {
+      const div = document.createElement('div');
+      div.className = 'grid grid-cols-1 sm:grid-cols-12 gap-2 p-3 rounded-xl bg-arch-gray/60 border border-aluminum/40';
+      div.innerHTML = `
+        <input type="text" class="pg-h-title sm:col-span-4 input-base text-xs" placeholder="亮點標題" value="${escapeAttr(title)}" />
+        <input type="text" class="pg-h-body sm:col-span-7 input-base text-xs" placeholder="亮點詳細說明" value="${escapeAttr(body)}" />
+        <button type="button" class="sm:col-span-1 px-2 py-1.5 rounded-lg bg-red-50 text-red-700 text-xs">刪</button>
+      `;
+      div.querySelector('button').addEventListener('click', () => div.remove());
+      $('pg-highlights').appendChild(div);
+    }
+
+    function addSpecRow(label = '', value = '') {
+      const div = document.createElement('div');
+      div.className = 'grid grid-cols-1 sm:grid-cols-12 gap-2';
+      div.innerHTML = `
+        <input type="text" class="pg-s-label sm:col-span-4 input-base text-xs" placeholder="規格項目（例如：解析度）" value="${escapeAttr(label)}" />
+        <input type="text" class="pg-s-value sm:col-span-7 input-base text-xs" placeholder="規格內容（例如：4K UHD 60fps）" value="${escapeAttr(value)}" />
+        <button type="button" class="sm:col-span-1 px-2 py-1.5 rounded-lg bg-red-50 text-red-700 text-xs">刪</button>
+      `;
+      div.querySelector('button').addEventListener('click', () => div.remove());
+      $('pg-specs').appendChild(div);
+    }
+
+    function initPageGenDefaults() {
+      if ($('pg-highlights').children.length === 0) {
+        addHighlightRow('核心技術優勢 01', '');
+        addHighlightRow('核心技術優勢 02', '');
+      }
+      if ($('pg-specs').children.length === 0) {
+        addSpecRow('適用空間與人數', '');
+        addSpecRow('核心影音規格', '');
+        addSpecRow('連線與系統相容', '');
+        addSpecRow('保固與導入服務', '恩左科技官方授權供貨、現場場勘規劃與原廠保固支援');
+      }
+    }
+
+    $('pg-add-highlight').addEventListener('click', () => addHighlightRow());
+    $('pg-add-spec').addEventListener('click', () => addSpecRow());
+
+    $('pagegen-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (state.localMode) {
+        showToast('本機預覽模式無法直接建立檔案至 GitHub，請登入線上 /admin 後台操作。', 'error');
+        return;
+      }
+      const brand = state.catalog.brands.find((b) => b.id === $('pg-brand').value);
+      const highlights = [...$('pg-highlights').children].map((row) => ({
+        title: row.querySelector('.pg-h-title').value.trim(),
+        body: row.querySelector('.pg-h-body').value.trim(),
+      })).filter((h) => h.title && h.body);
+      const specs = [...$('pg-specs').children].map((row) => ({
+        label: row.querySelector('.pg-s-label').value.trim(),
+        value: row.querySelector('.pg-s-value').value.trim(),
+      })).filter((s) => s.label && s.value);
+
+      $('pg-submit-btn').disabled = true;
+      $('pg-status').textContent = '正在建立獨立產品頁並同步至 GitHub...';
+      try {
+        const res = await fetch('/api/admin/create-page', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            slug: $('pg-slug').value,
+            name: $('pg-name').value,
+            brandName: brand?.name || 'Enzo',
+            brandLogo: brand?.logo || 'assets/brands/enzo-logo.png',
+            hubUrl: brand?.hubLink?.url || 'products.html',
+            hubName: brand ? `${brand.name} 品牌專館` : '產品介紹',
+            categoryLabel: $('pg-catlabel').value || brand?.categoryLabel || '企業視訊與協作',
+            roomLabel: $('pg-room').value,
+            subtitle: $('pg-subtitle').value,
+            description: $('pg-desc').value,
+            tags: $('pg-tags').value,
+            image: $('pg-image').value,
+            dmImage: $('pg-dm').value,
+            highlights,
+            specs,
+            addToSitemap: $('pg-add-sitemap').checked,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || '建立失敗');
+
+        if ($('pg-add-catalog').checked && brand) {
+          const exists = brand.products.some((p) => p.url === data.filename);
+          if (!exists) {
+            brand.products.push({
+              name: `${$('pg-name').value.trim()} ${$('pg-subtitle').value.trim()}`.trim(),
+              url: data.filename,
+            });
+            markDirty(true);
+            renderBrandList();
+            if (state.selectedBrandId === brand.id) renderProductsEditor(brand);
+          }
+        }
+        $('pg-status').textContent = `建立成功：${data.url}${data.sitemapUpdated ? '（已同步加入 Sitemap）' : ''}`;
+        showToast(`獨立產品頁 ${data.filename} 已發布！若已勾選加入目錄，別忘了按右上角「儲存並發布上線」。`);
+      } catch (err) {
+        $('pg-status').textContent = '';
+        showToast(err.message, 'error');
+      } finally {
+        $('pg-submit-btn').disabled = false;
+      }
+    });
+
+    window.addEventListener('beforeunload', (e) => {
+      if (state.dirty) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+
+    checkAuth();
+  </script>
+</body>
+</html>

@@ -462,7 +462,7 @@
     <!-- ==================== JavaScript 資料與互動邏輯 ==================== -->
     <script>
         // 13 個恩左科技官方代理品牌資料與客製化極簡向量 SVG Logo
-        const brandsData = [
+        let brandsData = [
             {
                 id: 'yealink',
                 name: 'Yealink',
@@ -1302,6 +1302,7 @@
             });
         }
 
+        let currentFilter = 'all';
         // 切換分類篩選標籤
         filterTabs.forEach(tab => {
             tab.addEventListener('click', () => {
@@ -1315,6 +1316,7 @@
 
                 // 執行篩選
                 const filterValue = tab.getAttribute('data-filter');
+                currentFilter = filterValue;
                 renderBrands(filterValue);
             });
         });
@@ -1343,14 +1345,17 @@
             document.getElementById('modal-description').textContent = brand.fullDesc;
 
             const productsList = document.getElementById('modal-products');
-            productsList.innerHTML = brand.products.map(item => {
-                if (typeof item === 'object' && item.url) {
+            const escText = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            productsList.innerHTML = (brand.products || []).map(item => {
+                const itemName = typeof item === 'object' ? (item.name || '') : String(item || '');
+                const itemUrl = typeof item === 'object' ? (item.url || '') : '';
+                if (itemUrl) {
                     return `
                         <li>
-                            <a href="${item.url}" class="group/item flex items-center justify-between gap-2 text-[13px] text-enzo-dark font-medium bg-white px-3.5 py-2.5 rounded-lg border border-enzo-amber/55 hover:border-enzo-dark transition-colors">
+                            <a href="${escText(itemUrl)}" class="group/item flex items-center justify-between gap-2 text-[13px] text-enzo-dark font-medium bg-white px-3.5 py-2.5 rounded-lg border border-enzo-amber/55 hover:border-enzo-dark transition-colors">
                                 <span class="flex items-start">
                                     <span class="w-1.5 h-1.5 rounded-full bg-enzo-amber mt-1.5 mr-2 flex-shrink-0"></span>
-                                    <span>${item.name}</span>
+                                    <span>${escText(itemName)}</span>
                                 </span>
                                 <span class="text-[11px] text-enzo-amber whitespace-nowrap group-hover/item:translate-x-0.5 transition-transform">專頁 &rarr;</span>
                             </a>
@@ -1360,7 +1365,7 @@
                 return `
                     <li class="flex items-start text-[13.5px] text-enzo-dark font-light bg-white px-3.5 py-2.5 rounded-lg border border-enzo-border/60">
                         <span class="w-1.5 h-1.5 rounded-full bg-enzo-amber mt-2 mr-2.5 flex-shrink-0"></span>
-                        <span>${item}</span>
+                        <span>${escText(itemName)}</span>
                     </li>
                 `;
             }).join('');
@@ -1421,8 +1426,17 @@
             });
         }
 
-        // 初始化渲染全部品牌
+        // 初始化渲染全部品牌，並同步載入最新 data/products-catalog.json（供 /admin 後台即時編修生效）
         renderBrands('all');
+        fetch('data/products-catalog.json', { cache: 'no-cache' })
+            .then(res => res.ok ? res.json() : null)
+            .then(payload => {
+                if (payload && Array.isArray(payload.brands) && payload.brands.length > 0) {
+                    brandsData = payload.brands;
+                    renderBrands(currentFilter);
+                }
+            })
+            .catch(() => {});
     </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"969a483a2443461490f0384a2c2da74a","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
