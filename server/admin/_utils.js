@@ -172,6 +172,89 @@ export async function githubPutFile(env, filePath, base64Content, message, sha =
   return res.json();
 }
 
+export async function githubDeleteFile(env, filePath, sha, message) {
+  const cfg = getGithubConfig(env);
+  if (!cfg.token) throw new Error('尚未設定 GITHUB_TOKEN 環境變數');
+  const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${encodeURI(filePath)}`;
+  const res = await fetch(url, {
+    method: 'DELETE',
+    headers: {
+      Authorization: `Bearer ${cfg.token}`,
+      Accept: 'application/vnd.github+json',
+      'Content-Type': 'application/json',
+      'User-Agent': 'Enzo-Admin-CMS/1.0',
+      'X-GitHub-Api-Version': '2022-11-28',
+    },
+    body: JSON.stringify({ message, sha, branch: cfg.branch }),
+  });
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`GitHub 刪除失敗 (${res.status}): ${errText.slice(0, 220)}`);
+  }
+  return res.json();
+}
+
+export async function githubListRootHtml(env) {
+  const cfg = getGithubConfig(env);
+  if (!cfg.token) throw new Error('尚未設定 GITHUB_TOKEN 環境變數');
+  const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/git/trees/${encodeURIComponent(cfg.branch)}`;
+  const res = await fetch(url, {
+    headers: {
+      Authorization: `Bearer ${cfg.token}`,
+      Accept: 'application/vnd.github+json',
+      'User-Agent': 'Enzo-Admin-CMS/1.0',
+      'X-GitHub-Api-Version': '2022-11-28',
+    },
+  });
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`GitHub 目錄讀取失敗 (${res.status}): ${errText.slice(0, 200)}`);
+  }
+  const data = await res.json();
+  return (data.tree || []).filter((item) => item.type === 'blob' && item.path.endsWith('.html'));
+}
+
+export async function githubListCommits(env, filePath = '', perPage = 15) {
+  const cfg = getGithubConfig(env);
+  if (!cfg.token) throw new Error('尚未設定 GITHUB_TOKEN 環境變數');
+  const qs = new URLSearchParams({ sha: cfg.branch, per_page: String(perPage) });
+  if (filePath) qs.set('path', filePath);
+  const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/commits?${qs.toString()}`;
+  const res = await fetch(url, {
+    headers: {
+      Authorization: `Bearer ${cfg.token}`,
+      Accept: 'application/vnd.github+json',
+      'User-Agent': 'Enzo-Admin-CMS/1.0',
+      'X-GitHub-Api-Version': '2022-11-28',
+    },
+  });
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`GitHub 紀錄讀取失敗 (${res.status}): ${errText.slice(0, 200)}`);
+  }
+  return res.json();
+}
+
+export async function githubGetFileAtRef(env, filePath, ref) {
+  const cfg = getGithubConfig(env);
+  if (!cfg.token) throw new Error('尚未設定 GITHUB_TOKEN 環境變數');
+  const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${encodeURI(filePath)}?ref=${encodeURIComponent(ref)}`;
+  const res = await fetch(url, {
+    headers: {
+      Authorization: `Bearer ${cfg.token}`,
+      Accept: 'application/vnd.github+json',
+      'User-Agent': 'Enzo-Admin-CMS/1.0',
+      'X-GitHub-Api-Version': '2022-11-28',
+    },
+  });
+  if (res.status === 404) return null;
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`GitHub 歷史檔讀取失敗 (${res.status}): ${errText.slice(0, 200)}`);
+  }
+  return res.json();
+}
+
 export function escapeHtml(str) {
   return String(str || '')
     .replace(/&/g, '&amp;')
