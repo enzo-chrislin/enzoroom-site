@@ -4,6 +4,7 @@ import { onRequestPost as logoutPost } from './server/admin/logout.js';
 import { onRequestGet as catalogGet, onRequestPut as catalogPut } from './server/admin/catalog.js';
 import { onRequestGet as contentGet, onRequestPut as contentPut } from './server/admin/content.js';
 import { onRequestListPages, onRequestGetPage, onRequestPutPage, onRequestDeletePage } from './server/admin/pages.js';
+import { onRequestGetHistory, onRequestRollback } from './server/admin/history.js';
 import { onRequestPost as uploadPost } from './server/admin/upload.js';
 import { onRequestPost as createPagePost } from './server/admin/create-page.js';
 
@@ -43,6 +44,14 @@ export default {
           if (method === 'GET') return await onRequestGetPage(context);
           if (method === 'PUT') return await onRequestPutPage(context);
           if (method === 'DELETE') return await onRequestDeletePage(context);
+          return jsonResponse({ error: '不支援的請求方法' }, 405);
+        }
+        if (pathname === '/api/admin/history') {
+          if (method === 'GET') return await onRequestGetHistory(context);
+          return jsonResponse({ error: '不支援的請求方法' }, 405);
+        }
+        if (pathname === '/api/admin/rollback') {
+          if (method === 'POST') return await onRequestRollback(context);
           return jsonResponse({ error: '不支援的請求方法' }, 405);
         }
         if (pathname === '/api/admin/upload') {
