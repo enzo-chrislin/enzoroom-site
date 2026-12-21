@@ -22,7 +22,7 @@ export async function onRequestGet({ request, env }) {
 export async function onRequestPost({ request, env }) {
   if (!env.ADMIN_PASSWORD) {
     return jsonResponse(
-      { error: '尚未於 Cloudflare Pages 設定 ADMIN_PASSWORD 環境變數，請先完成設定後重新部署。' },
+      { error: '尚未於 Cloudflare Workers「設定 → 變數和機密」設定 ADMIN_PASSWORD（請勿只填在建置變數），請完成後重新部署。' },
       503
     );
   }

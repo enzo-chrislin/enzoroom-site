@@ -51,7 +51,7 @@
       </div>
 
       <div id="setup-warning" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-1.5">
-        <p class="font-semibold">尚未完成 Cloudflare Pages 環境變數設定</p>
+        <p class="font-semibold">尚未完成 Cloudflare Workers 執行階段變數設定</p>
         <p id="setup-warning-text"></p>
       </div>
 
@@ -433,7 +433,7 @@
           if (!data.configured?.adminPassword) missing.push('ADMIN_PASSWORD');
           if (!data.configured?.githubToken) missing.push('GITHUB_TOKEN');
           $('setup-warning-text').textContent =
-            `缺少環境變數：${missing.join('、')}。請至 Cloudflare Pages → 專案設定 → Environment variables 新增後重新部署。`;
+            `缺少執行階段變數：${missing.join('、')}。請至 Cloudflare Workers「設定 → 變數和機密」（注意不是建置變數）新增後儲存即可生效。`;
           $('setup-warning').classList.remove('hidden');
         }
         if (data.authenticated) {
@@ -441,7 +441,7 @@
         }
       } catch {
         $('setup-warning-text').textContent =
-          '目前為本機開啟或尚未部署 Cloudflare Pages Functions，您可點右下角「本機預覽模式」先體驗編修並匯出 JSON。';
+          '目前為本機開啟或尚未部署 Cloudflare Workers 後端，您可點右下角「本機預覽模式」先體驗編修並匯出 JSON。';
         $('setup-warning').classList.remove('hidden');
       }
     }
@@ -466,7 +466,7 @@
         $('login-password').value = '';
         enterApp(false);
       } catch {
-        $('login-error').textContent = '無法連線至後端 API，請確認已部署至 Cloudflare Pages 或使用本機預覽模式。';
+        $('login-error').textContent = '無法連線至後端 API，請確認 Cloudflare Workers 已部署成功，或使用本機預覽模式。';
         $('login-error').classList.remove('hidden');
       } finally {
         $('login-btn').disabled = false;
@@ -806,7 +806,7 @@
         state.sha = data.sha || '';
         state.catalog = data.catalog;
         markDirty(false);
-        showToast(`已成功發布至 GitHub（${(data.commitSha || '').slice(0, 7)}），Cloudflare Pages 約 1 分鐘自動更新上線！`);
+        showToast(`已成功發布至 GitHub（${(data.commitSha || '').slice(0, 7)}），Cloudflare 約 1 分鐘自動更新上線！`);
       } catch (err) {
         showToast(err.message, 'error');
       } finally {
@@ -818,7 +818,7 @@
     // ==================== MEDIA UPLOAD HELPER ====================
     async function uploadImageFile(file, folder, customFilename = '') {
       if (state.localMode) {
-        showToast('本機預覽模式無法直接上傳至 GitHub，請先部署至 Cloudflare Pages 並登入線上後台。', 'error');
+        showToast('本機預覽模式無法直接上傳至 GitHub，請登入線上 /admin 後台操作。', 'error');
         return null;
       }
       if (file.size > 4.5 * 1024 * 1024) {

@@ -1,0 +1,50 @@
+import { jsonResponse } from './server/admin/_utils.js';
+import { onRequestGet as loginGet, onRequestPost as loginPost } from './server/admin/login.js';
+import { onRequestPost as logoutPost } from './server/admin/logout.js';
+import { onRequestGet as catalogGet, onRequestPut as catalogPut } from './server/admin/catalog.js';
+import { onRequestPost as uploadPost } from './server/admin/upload.js';
+import { onRequestPost as createPagePost } from './server/admin/create-page.js';
+
+export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    const pathname = url.pathname.replace(/\/+$/, '') || '/';
+    const method = request.method.toUpperCase();
+
+    if (pathname.startsWith('/api/admin/')) {
+      const context = { request, env, ctx };
+      try {
+        if (pathname === '/api/admin/login') {
+          if (method === 'GET') return await loginGet(context);
+          if (method === 'POST') return await loginPost(context);
+          return jsonResponse({ error: '不支援的請求方法' }, 405);
+        }
+        if (pathname === '/api/admin/logout') {
+          if (method === 'POST') return await logoutPost(context);
+          return jsonResponse({ error: '不支援的請求方法' }, 405);
+        }
+        if (pathname === '/api/admin/catalog') {
+          if (method === 'GET') return await catalogGet(context);
+          if (method === 'PUT') return await catalogPut(context);
+          return jsonResponse({ error: '不支援的請求方法' }, 405);
+        }
+        if (pathname === '/api/admin/upload') {
+          if (method === 'POST') return await uploadPost(context);
+          return jsonResponse({ error: '不支援的請求方法' }, 405);
+        }
+        if (pathname === '/api/admin/create-page') {
+          if (method === 'POST') return await createPagePost(context);
+          return jsonResponse({ error: '不支援的請求方法' }, 405);
+        }
+        return jsonResponse({ error: '找不到此 API 端點' }, 404);
+      } catch (err) {
+        return jsonResponse({ error: err?.message || '伺服器內部錯誤' }, 500);
+      }
+    }
+
+    if (env.ASSETS) {
+      return env.ASSETS.fetch(request);
+    }
+    return new Response('Not Found', { status: 404 });
+  },
+};
