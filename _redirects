@@ -1650,9 +1650,8 @@
 /Logitech-GROUP /product-logitech-group 301
 /logitech-group-extension-mics /product-logitech-group 301
 /logitech-gather /logitech 301
-/cisco-room-usb /cisco-accessories 301
-/cisco-table-microphone /cisco-accessories 301
-/cisco-room-kit-eq-ptz-4k /cisco-accessories 301
+/cisco-table-microphone /product-cisco-table-microphone-pro 301
+/cisco-room-kit-eq-ptz-4k /product-cisco-ptz-4k 301
 /yealink-meetingboard /product-yealink-meetingboard-65 301
 /yealink-meetingboard-pro /product-yealink-meetingboard-pro-65 301
 /yealink-smartVision40 /product-yealink-smartvision-40 301
