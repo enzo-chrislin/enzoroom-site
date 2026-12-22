@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /work-whiteboard
 
 Sitemap: https://enzo.com.tw/sitemap.xml
