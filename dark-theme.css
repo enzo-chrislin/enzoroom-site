@@ -143,7 +143,13 @@ header nav.has-partner-links {
 }
 @media (min-width: 1024px) and (max-width: 1279px) {
   header nav.has-partner-links > :not([hidden]) ~ :not([hidden]) {
-    margin-left: 0.95rem !important;
+    margin-left: 0.78rem !important;
+  }
+}
+
+@media (min-width: 1280px) {
+  header nav.has-utility-tools > :not([hidden]) ~ :not([hidden]) {
+    margin-left: 1.25rem !important;
   }
 }
 

@@ -403,6 +403,138 @@
     }
   }
 
+  const UTILITY_TOOLS_CONFIG = {
+    label: '實用小工具',
+    heading: '視聽與空間規劃計算工具',
+    pageUrl: 'tools.html',
+    pageLabel: '開啟實用小工具總覽',
+    items: [
+      {
+        name: '螢幕尺寸與最佳視距計算機',
+        url: 'tools.html#screen-size',
+        description: 'AVIXA 4/6/8 法則、吋數與長寬 cm 雙向換算'
+      },
+      {
+        name: '投影機投射比與距離換算器',
+        url: 'tools.html#projector-throw',
+        description: '超短焦／標準焦吊掛距離與布幕尺寸試算'
+      },
+      {
+        name: '會議室人數與視訊選型估算器',
+        url: 'tools.html#room-advisor',
+        description: '依人數與深度快速配對主力視訊與收音方案'
+      },
+      {
+        name: '商用顯示／LED 電視牆換算',
+        url: 'tools.html#led-wall',
+        description: '點距、箱體尺寸、總解析度與功耗即時計算'
+      }
+    ]
+  };
+
+  function injectUtilitiesMenu(header, config) {
+    const label = escapeHtml(config.label || '實用小工具');
+    const heading = escapeHtml(config.heading || '視聽與空間規劃計算工具');
+    const pageUrl = escapeHtml(config.pageUrl || 'tools.html');
+    const pageLabel = escapeHtml(config.pageLabel || '開啟實用小工具總覽');
+    const items = Array.isArray(config.items) ? config.items : [];
+    const isToolsPage = /\/tools(?:\.html)?$/i.test(window.location.pathname || '');
+
+    const desktopNav = header.querySelector('nav.hidden');
+    if (desktopNav && !desktopNav.querySelector('[data-utility-tools="desktop"]')) {
+      desktopNav.classList.add('has-utility-tools');
+      const wrapper = document.createElement('div');
+      wrapper.className = 'relative group py-2 partner-nav-dropdown utility-nav-dropdown';
+      wrapper.setAttribute('data-utility-tools', 'desktop');
+
+      const itemsHtml = items.map((item) =>
+        '<a href="' + escapeHtml(item.url) + '" ' +
+        'class="partner-link-item block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray transition-colors">' +
+          '<span class="block font-medium">' + escapeHtml(item.name) + '</span>' +
+          '<span class="partner-link-desc block text-[11px] mt-0.5 leading-snug">' + escapeHtml(item.description) + '</span>' +
+        '</a>'
+      ).join('');
+
+      wrapper.innerHTML =
+        '<button type="button" class="inline-flex items-center gap-1 hover:text-matte-charcoal transition-colors focus:outline-none' +
+        (isToolsPage ? ' text-matte-charcoal font-medium relative py-1 after:content-[\'\'] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1.5px] after:bg-amber-glow' : '') +
+        '" aria-haspopup="true" aria-expanded="false"' + (isToolsPage ? ' aria-current="page"' : '') + '>' +
+          '<span>' + label + '</span>' +
+          '<svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">' +
+            '<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />' +
+          '</svg>' +
+        '</button>' +
+        '<div class="partner-dropdown-wrap absolute right-0 top-full pt-2 w-72 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 z-50">' +
+          '<div class="partner-dropdown-panel bg-white/95 backdrop-blur-md border border-aluminum/50 rounded-2xl shadow-[0_18px_40px_-12px_rgba(28,28,30,0.12)] py-2 overflow-hidden">' +
+            '<div class="partner-dropdown-heading px-5 pt-2.5 pb-1.5 text-[11px] uppercase tracking-[0.14em] font-medium">' + heading + '</div>' +
+            itemsHtml +
+            '<div class="partner-dropdown-footer mt-1 pt-1 border-t border-aluminum/40">' +
+              '<a href="' + pageUrl + '" class="partner-overview-link flex items-center justify-between px-5 py-3 text-xs font-medium text-amber-glow hover:bg-arch-gray transition-colors">' +
+                '<span>' + pageLabel + '</span><span aria-hidden="true">&rarr;</span>' +
+              '</a>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+
+      const triggerBtn = wrapper.querySelector('button');
+      triggerBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = wrapper.classList.toggle('is-open');
+        triggerBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+      document.addEventListener('click', (e) => {
+        if (!wrapper.contains(e.target) && wrapper.classList.contains('is-open')) {
+          wrapper.classList.remove('is-open');
+          triggerBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && wrapper.classList.contains('is-open')) {
+          wrapper.classList.remove('is-open');
+          triggerBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // Place at the far right of the top navigation bar (after theme toggle / CTA)
+      desktopNav.appendChild(wrapper);
+    }
+
+    const mobileNav = header.querySelector('#mobile-menu nav');
+    if (mobileNav && !mobileNav.querySelector('[data-utility-tools="mobile"]')) {
+      const mobileWrap = document.createElement('div');
+      mobileWrap.setAttribute('data-utility-tools', 'mobile');
+      mobileWrap.innerHTML =
+        '<button type="button" class="w-full flex items-center justify-between py-1.5 hover:text-matte-charcoal transition-colors" aria-expanded="false">' +
+          '<span>' + label + '</span>' +
+          '<svg class="utility-mobile-arrow w-4 h-4 text-slate-warm transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">' +
+            '<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />' +
+          '</svg>' +
+        '</button>' +
+        '<div class="utility-mobile-list hidden flex-col pl-4 mt-1 space-y-2 border-l border-aluminum/50 text-[13px]">' +
+          items.map((item) =>
+            '<a href="' + escapeHtml(item.url) + '" class="mobile-link block py-1 hover:text-matte-charcoal transition-colors">' + escapeHtml(item.name) + '</a>'
+          ).join('') +
+        '</div>';
+
+      const mobileBtn = mobileWrap.querySelector('button');
+      const mobileArrow = mobileWrap.querySelector('.utility-mobile-arrow');
+      const mobileList = mobileWrap.querySelector('.utility-mobile-list');
+      mobileBtn.addEventListener('click', () => {
+        const isHidden = mobileList.classList.toggle('hidden');
+        mobileList.classList.toggle('flex', !isHidden);
+        mobileArrow.classList.toggle('rotate-180', !isHidden);
+        mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+
+      const mobileCta = mobileNav.querySelector('a.rounded-full, a.bg-matte-charcoal, a.bg-enzo-dark');
+      if (mobileCta) {
+        mobileNav.insertBefore(mobileWrap, mobileCta);
+      } else {
+        mobileNav.appendChild(mobileWrap);
+      }
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     const header = document.querySelector('header');
     if (header) {
@@ -418,6 +550,9 @@
 
       // Partner / friendly site links dropdown (desktop + mobile)
       injectPartnerLinks(header, DEFAULT_PARTNER_CONFIG);
+
+      // Utility tools dropdown on the far right of navigation (desktop + mobile)
+      injectUtilitiesMenu(header, UTILITY_TOOLS_CONFIG);
 
       // Mobile bar toggle (next to hamburger button)
       const mobileMenuBtn = document.getElementById('mobile-menu-btn');

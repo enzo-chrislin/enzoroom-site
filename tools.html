@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1DP50S83RT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-1DP50S83RT');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/brands/enzo-logo.png" />
+  <title>實用小工具 — 螢幕尺寸視距、投影機投射比、會議室選型與 LED 電視牆換算 | 恩左科技</title>
+  <meta name="description" content="恩左科技專為企業 IT 與室內設計師打造的免費視聽規劃實用小工具：AVIXA 4/6/8 會議室螢幕尺寸與觀看距離計算機、投影機投射比與安裝距離換算器、會議室人數與視訊設備選型估算器、商用顯示器與 LED 電視牆長寬像素換算工具。" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://enzo.com.tw/tools" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="恩左科技 Enzo Technology" />
+  <meta property="og:title" content="實用小工具 — 會議室視聽與顯示規劃計算中心 | 恩左科技" />
+  <meta property="og:description" content="四款免費互動計算工具：螢幕尺寸與最佳視距、投影機投射比、會議室視訊選型估算與 LED 電視牆長寬解析度換算。" />
+  <meta property="og:url" content="https://enzo.com.tw/tools" />
+  <meta property="og:image" content="https://enzo.com.tw/assets/brands/enzo-logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "恩左科技 視聽與會議室規劃實用小工具",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "url": "https://enzo.com.tw/tools",
+        "inLanguage": "zh-Hant",
+        "description": "整合螢幕尺寸與 AVIXA 視距計算機、投影機投射比換算、會議室視訊設備選型估算、商用顯示器與 LED 電視牆長寬解析度換算四款免費工程工具。",
+        "publisher": {
+          "@type": "Organization",
+          "name": "恩左科技有限公司 Enzo Technology",
+          "url": "https://enzo.com.tw/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "首頁", "item": "https://enzo.com.tw/" },
+          { "@type": "ListItem", "position": 2, "name": "實用小工具", "item": "https://enzo.com.tw/tools" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'arch-gray': '#F6F6F4',
+            'matte-charcoal': '#1C1C1E',
+            'slate-warm': '#6E6E73',
+            'aluminum': '#C7C7CC',
+            'amber-glow': '#B88A5A'
+          },
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #FFFFFF; color: #1C1C1E; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    .tool-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 9999px;
+      background: #E2E2DE;
+      outline: none;
+    }
+    .tool-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #B88A5A;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(28, 28, 30, 0.25);
+      cursor: pointer;
+    }
+    .tool-range::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #B88A5A;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(28, 28, 30, 0.25);
+      cursor: pointer;
+    }
+    html[data-theme="dark"] .tool-range {
+      background: #32323A;
+    }
+    html[data-theme="dark"] .tool-range::-webkit-slider-thumb {
+      background: #D8AE7D;
+      border-color: #1F1F24;
+    }
+    html[data-theme="dark"] .tool-range::-moz-range-thumb {
+      background: #D8AE7D;
+      border-color: #1F1F24;
+    }
+    .blueprint-box {
+      background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #F2F2EE 100%);
+    }
+    html[data-theme="dark"] .blueprint-box {
+      background: radial-gradient(circle at 50% 45%, #23232A 0%, #17171C 100%) !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
+    }
+    .tool-tab-btn.active {
+      background-color: #1C1C1E;
+      color: #FFFFFF;
+      border-color: #1C1C1E;
+    }
+    html[data-theme="dark"] .tool-tab-btn.active {
+      background-color: #C99B68 !important;
+      color: #141416 !important;
+      border-color: #C99B68 !important;
+    }
+    .seg-btn.active {
+      background-color: #1C1C1E;
+      color: #FFFFFF;
+      border-color: #1C1C1E;
+    }
+    html[data-theme="dark"] .seg-btn.active {
+      background-color: #C99B68 !important;
+      color: #141416 !important;
+      border-color: #C99B68 !important;
+    }
+  </style>
+  <link rel="stylesheet" href="dark-theme.css" />
+  <script src="theme-toggle.js"></script>
+</head>
+<body class="bg-white text-matte-charcoal font-sans overflow-x-hidden flex flex-col min-h-screen">
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-40 bg-white/90 backdrop-blur-md border-b border-aluminum/40">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 group" aria-label="恩左科技 首頁"><img src="assets/brands/enzo-logo.png" alt="Enzo" class="h-8 md:h-9 w-auto object-contain shrink-0 transition-opacity group-hover:opacity-80" /></a>
+      <nav class="hidden lg:flex items-center space-x-5 xl:space-x-7 text-sm text-slate-warm whitespace-nowrap">
+        <a href="about.html" class="hover:text-matte-charcoal">關於我們</a>
+        <a href="news.html" class="hover:text-matte-charcoal">新聞中心</a>
+        <div class="relative group py-2">
+          <button type="button" class="inline-flex items-center gap-1 hover:text-matte-charcoal"><span>解決方案</span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg></button>
+          <div class="absolute left-0 top-full pt-2 w-60 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 z-50"><div class="bg-white/95 backdrop-blur-md border border-aluminum/50 rounded-2xl shadow-lg py-2 overflow-hidden"><a href="video-conferencing-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray">視訊會議規劃設計</a><a href="mtr-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray">MTR視訊會議解決方案</a><a href="display-projection-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray">商用顯示器投影機</a><a href="led-wall-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray">LED電視牆</a><a href="wifi-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray">無線網路規劃</a><a href="ippbx-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray">IPPBX解決方案</a><a href="erp-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray">ERP解決方案</a><a href="support.html" class="solution-support-item block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray border-t border-aluminum/40 mt-1 pt-3">技術支援</a></div></div>
+        </div>
+        <a href="products.html" class="hover:text-matte-charcoal">產品介紹</a>
+        <a href="showcase.html" class="hover:text-matte-charcoal">成功案例</a>
+        <a href="contact.html" class="hover:text-matte-charcoal">聯絡我們</a>
+        <a href="contact.html" class="ml-2 px-5 py-2.5 bg-matte-charcoal text-white rounded-full text-xs font-medium">線上諮詢</a>
+      </nav>
+      <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg text-matte-charcoal" aria-label="開啟選單"><svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" /></svg><svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg></button>
+    </div>
+    <div id="mobile-menu" class="lg:hidden hidden bg-white border-b border-aluminum/40 px-6 pb-6 pt-2">
+      <nav class="flex flex-col space-y-4 text-sm text-slate-warm">
+        <a href="about.html" class="mobile-link py-1.5">關於我們</a>
+        <a href="news.html" class="mobile-link py-1.5">新聞中心</a>
+        <a href="products.html" class="mobile-link py-1.5">產品介紹</a>
+        <a href="showcase.html" class="mobile-link py-1.5">成功案例</a>
+        <a href="contact.html" class="mobile-link py-1.5">聯絡我們</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-grow pt-20">
+    <!-- Hero -->
+    <section class="bg-arch-gray border-b border-aluminum/40 pt-8 pb-12 sm:pt-12 sm:pb-14">
+      <div class="max-w-7xl mx-auto px-6 md:px-10">
+        <nav aria-label="麵包屑導覽" class="flex flex-wrap items-center gap-2 text-xs text-slate-warm mb-6">
+          <a href="index.html" class="hover:text-matte-charcoal">首頁</a><span class="opacity-50">/</span>
+          <span class="text-matte-charcoal font-medium">實用小工具</span>
+        </nav>
+        <div class="max-w-3xl space-y-4">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="text-[11px] uppercase tracking-[0.2em] px-3.5 py-1 rounded-full bg-white border border-aluminum/60 text-amber-glow font-medium">AV Planning Utilities &bull; 4 Tools</span>
+            <span class="text-xs px-3 py-1 rounded-full bg-white border border-aluminum/60 text-slate-warm">AVIXA 工程標準即時換算</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-medium tracking-tight text-matte-charcoal leading-[1.22]">會議室與視聽工程實用小工具</h1>
+          <p class="text-sm sm:text-[15px] text-slate-warm leading-relaxed">
+            專為企業 IT、採購主管與室內設計師打造的四款免費即時估算工具：從<strong>螢幕吋數與最佳視距</strong>、<strong>投影機投射距離</strong>、<strong>會議室視訊設備選型</strong>到 <strong>LED 電視牆長寬與解析度換算</strong>，輸入空間尺寸即可快速產出規劃參考數據。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky Tool Tabs -->
+    <section class="sticky top-20 z-30 bg-white/95 backdrop-blur-md border-b border-aluminum/45">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 py-3.5">
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="選擇實用小工具">
+          <button type="button" role="tab" data-tool-tab="screen-size" class="tool-tab-btn active whitespace-nowrap px-4 py-2 rounded-full text-xs font-medium border border-aluminum bg-white text-slate-warm hover:border-matte-charcoal transition-colors">1. 螢幕尺寸與視距計算機</button>
+          <button type="button" role="tab" data-tool-tab="projector-throw" class="tool-tab-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-medium border border-aluminum bg-white text-slate-warm hover:border-matte-charcoal transition-colors">2. 投影機投射比換算器</button>
+          <button type="button" role="tab" data-tool-tab="room-advisor" class="tool-tab-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-medium border border-aluminum bg-white text-slate-warm hover:border-matte-charcoal transition-colors">3. 會議室視訊選型估算器</button>
+          <button type="button" role="tab" data-tool-tab="led-wall" class="tool-tab-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-medium border border-aluminum bg-white text-slate-warm hover:border-matte-charcoal transition-colors">4. 商用螢幕／LED 電視牆換算</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TOOL 1: SCREEN SIZE & VIEWING DISTANCE ==================== -->
+    <section id="panel-screen-size" data-tool-panel="screen-size" class="py-12 sm:py-16 bg-arch-gray/50 border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium mb-1.5">Tool 01 &bull; AVIXA DISCAS Standard</p>
+            <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal">會議室螢幕尺寸與最佳觀看距離計算機</h2>
+          </div>
+          <div class="inline-flex rounded-full bg-white border border-aluminum/70 p-1 text-xs">
+            <button type="button" id="ss-mode-dist" class="seg-btn active px-4 py-1.5 rounded-full font-medium transition-colors">依最遠距離反推吋數</button>
+            <button type="button" id="ss-mode-inch" class="seg-btn px-4 py-1.5 rounded-full font-medium text-slate-warm transition-colors">依螢幕吋數查長寬與視距</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+          <!-- Controls -->
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-aluminum/55 p-6 sm:p-8 space-y-6">
+            <!-- Distance Input (Mode A) -->
+            <div id="ss-dist-box" class="space-y-3">
+              <div class="flex items-center justify-between">
+                <label for="ss-dist-range" class="text-sm font-medium text-matte-charcoal">最遠座位到螢幕牆面距離</label>
+                <span class="text-lg font-semibold text-amber-glow"><span id="ss-dist-val">4.5</span> 公尺 (m)</span>
+              </div>
+              <input id="ss-dist-range" type="range" min="1.5" max="12" step="0.1" value="4.5" class="tool-range" />
+              <div class="flex justify-between text-[11px] text-slate-warm"><span>1.5 m（小型專注室）</span><span>6 m（中大型）</span><span>12 m（演講廳）</span></div>
+            </div>
+
+            <!-- Inch Input (Mode B) -->
+            <div id="ss-inch-box" class="hidden space-y-3">
+              <div class="flex items-center justify-between">
+                <label for="ss-inch-range" class="text-sm font-medium text-matte-charcoal">選擇顯示器對角線吋數</label>
+                <span class="text-lg font-semibold text-amber-glow"><span id="ss-inch-val">75</span> 吋</span>
+              </div>
+              <input id="ss-inch-range" type="range" min="43" max="180" step="1" value="75" class="tool-range" />
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <button type="button" data-ss-preset="55" class="ss-preset px-2.5 py-1 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">55"</button>
+                <button type="button" data-ss-preset="65" class="ss-preset px-2.5 py-1 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">65"</button>
+                <button type="button" data-ss-preset="75" class="ss-preset px-2.5 py-1 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">75"</button>
+                <button type="button" data-ss-preset="85" class="ss-preset px-2.5 py-1 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">85"</button>
+                <button type="button" data-ss-preset="98" class="ss-preset px-2.5 py-1 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">98"</button>
+                <button type="button" data-ss-preset="105" class="ss-preset px-2.5 py-1 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">105" (21:9)</button>
+                <button type="button" data-ss-preset="136" class="ss-preset px-2.5 py-1 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">136" LED</button>
+              </div>
+            </div>
+
+            <!-- Aspect Ratio -->
+            <div class="space-y-2.5">
+              <p class="text-sm font-medium text-matte-charcoal">顯示比例</p>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" data-ss-ratio="16:9" class="ss-ratio-btn seg-btn active py-2.5 px-3 rounded-xl text-xs font-medium border border-aluminum text-center transition-colors">16:9 標準寬螢幕</button>
+                <button type="button" data-ss-ratio="21:9" class="ss-ratio-btn seg-btn py-2.5 px-3 rounded-xl text-xs font-medium border border-aluminum text-slate-warm text-center transition-colors">21:9 超寬（Teams Front Row）</button>
+              </div>
+            </div>
+
+            <!-- Content Type (AVIXA 4/6/8 Rule) -->
+            <div class="space-y-2.5">
+              <p class="text-sm font-medium text-matte-charcoal">主要觀看內容（AVIXA 4 / 6 / 8 視距法則）</p>
+              <div class="space-y-2">
+                <button type="button" data-ss-factor="4" class="ss-factor-btn w-full text-left p-3 rounded-xl border border-aluminum/70 hover:border-matte-charcoal transition-colors flex items-center justify-between gap-2">
+                  <span><strong class="block text-xs text-matte-charcoal">細節分析模式（4&times; 螢幕高度）</strong><span class="text-[11px] text-slate-warm">適合 CAD 工程圖、密集 Excel 試算表與程式碼</span></span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-full bg-arch-gray text-amber-glow font-medium shrink-0">最精細</span>
+                </button>
+                <button type="button" data-ss-factor="6" class="ss-factor-btn active-factor w-full text-left p-3 rounded-xl border-2 border-amber-glow bg-arch-gray/50 transition-colors flex items-center justify-between gap-2">
+                  <span><strong class="block text-xs text-matte-charcoal">標準會議簡報（6&times; 螢幕高度，推薦）</strong><span class="text-[11px] text-slate-warm">適合一般 PPT 簡報、Teams／Zoom 視訊會議</span></span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-glow text-white font-medium shrink-0">會議常用</span>
+                </button>
+                <button type="button" data-ss-factor="8" class="ss-factor-btn w-full text-left p-3 rounded-xl border border-aluminum/70 hover:border-matte-charcoal transition-colors flex items-center justify-between gap-2">
+                  <span><strong class="block text-xs text-matte-charcoal">一般公播觀賞（8&times; 螢幕高度）</strong><span class="text-[11px] text-slate-warm">適合接待大廳形象影片、數位看板與活動轉播</span></span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-full bg-arch-gray text-slate-warm font-medium shrink-0">公播展示</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Results & Live Blueprint -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="bg-white rounded-3xl border border-aluminum/55 p-6 sm:p-8 space-y-6">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p class="text-[11px] uppercase tracking-[0.18em] text-amber-glow font-medium">Recommended Display Size</p>
+                  <h3 id="ss-result-headline" class="text-2xl sm:text-3xl font-medium text-matte-charcoal mt-1">建議選擇 65"–75" 商用顯示器</h3>
+                </div>
+                <a id="ss-consult-link" href="contact.html" class="px-5 py-2.5 bg-matte-charcoal text-white rounded-full text-xs font-medium hover:bg-amber-glow transition-colors">帶著數據預約規劃 &rarr;</a>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+                <div class="p-4 rounded-2xl bg-arch-gray/80 border border-aluminum/45">
+                  <p class="text-[11px] text-slate-warm">對應標準尺寸</p>
+                  <p id="ss-stat-inch" class="text-xl font-semibold text-matte-charcoal mt-0.5">65"</p>
+                  <p id="ss-stat-exact" class="text-[11px] text-slate-warm mt-0.5">理論值 61"</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-arch-gray/80 border border-aluminum/45">
+                  <p class="text-[11px] text-slate-warm">顯示畫面寬 &times; 高</p>
+                  <p id="ss-stat-dim" class="text-xl font-semibold text-matte-charcoal mt-0.5">144 &times; 81</p>
+                  <p class="text-[11px] text-slate-warm mt-0.5">公分 (cm)</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-arch-gray/80 border border-aluminum/45">
+                  <p class="text-[11px] text-slate-warm">最佳觀看距離</p>
+                  <p id="ss-stat-dist" class="text-xl font-semibold text-matte-charcoal mt-0.5">1.6–4.9 m</p>
+                  <p id="ss-stat-factor-label" class="text-[11px] text-slate-warm mt-0.5">AVIXA 6&times; 法則</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-arch-gray/80 border border-aluminum/45">
+                  <p class="text-[11px] text-slate-warm">建議下緣離地高度</p>
+                  <p id="ss-stat-mount" class="text-xl font-semibold text-matte-charcoal mt-0.5">85–95 cm</p>
+                  <p class="text-[11px] text-slate-warm mt-0.5">預留視訊 Bar 空間</p>
+                </div>
+              </div>
+
+              <!-- Dynamic Architectural SVG Schematic -->
+              <div class="blueprint-box rounded-2xl border border-aluminum/50 p-5">
+                <svg id="ss-svg" viewBox="0 0 640 220" class="w-full h-auto" role="img" aria-label="螢幕尺寸與安裝視距比例示意圖">
+                  <rect x="20" y="184" width="600" height="2" fill="currentColor" opacity="0.25" />
+                  <text x="30" y="204" font-size="11" fill="currentColor" opacity="0.6">地面基準線 (0 cm)</text>
+                  <!-- Screen front elevation -->
+                  <g id="ss-svg-screen">
+                    <rect id="ss-svg-bezel" x="55" y="42" width="190" height="106" rx="6" fill="none" stroke="#B88A5A" stroke-width="2.5" />
+                    <rect id="ss-svg-inner" x="61" y="48" width="178" height="94" rx="2" fill="#B88A5A" opacity="0.14" />
+                    <text id="ss-svg-inch-txt" x="150" y="96" text-anchor="middle" font-size="18" font-weight="600" fill="currentColor">75" (16:9)</text>
+                    <text id="ss-svg-dim-txt" x="150" y="116" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.72">166 × 93 cm</text>
+                  </g>
+                  <!-- Height arrow -->
+                  <line x1="38" y1="42" x2="38" y2="148" stroke="#B88A5A" stroke-width="1.4" stroke-dasharray="3 3" />
+                  <line x1="150" y1="148" x2="150" y2="184" stroke="currentColor" stroke-width="1.2" opacity="0.4" stroke-dasharray="3 3" />
+                  <text id="ss-svg-floor-txt" x="160" y="170" font-size="10.5" fill="currentColor" opacity="0.68">下緣離地 ~85 cm</text>
+                  <!-- Side viewing cone -->
+                  <line x1="290" y1="95" x2="575" y2="95" stroke="#B88A5A" stroke-width="1.6" stroke-dasharray="5 4" />
+                  <polygon points="290,95 575,52 575,138" fill="#B88A5A" opacity="0.1" />
+                  <circle cx="575" cy="95" r="7" fill="#B88A5A" />
+                  <text x="575" y="156" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.75">最遠與會者</text>
+                  <rect x="380" y="76" width="110" height="24" rx="12" fill="#B88A5A" />
+                  <text id="ss-svg-dist-txt" x="435" y="92" text-anchor="middle" font-size="11.5" font-weight="600" fill="#FFFFFF">視距 4.5 m</text>
+                  <text x="435" y="42" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.65">視線中心建議高度：125–135 cm</text>
+                </svg>
+              </div>
+
+              <!-- Recommended Enzo Products -->
+              <div class="space-y-3">
+                <p class="text-xs font-medium text-matte-charcoal">對應吋數推薦恩左代理方案：</p>
+                <div id="ss-rec-links" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TOOL 2: PROJECTOR THROW RATIO ==================== -->
+    <section id="panel-projector-throw" data-tool-panel="projector-throw" class="hidden py-12 sm:py-16 bg-arch-gray/50 border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-10">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium mb-1.5">Tool 02 &bull; Optical Projection Calculator</p>
+          <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal">投影機投射比與安裝吊掛距離換算器</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-aluminum/55 p-6 sm:p-8 space-y-6">
+            <div class="space-y-2.5">
+              <p class="text-sm font-medium text-matte-charcoal">快速套用常見鏡頭類型</p>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-pj-preset="0.25,0.28,120" class="pj-preset py-2 px-2.5 rounded-xl text-xs border border-aluminum/70 hover:border-matte-charcoal bg-arch-gray/60 text-matte-charcoal">超短焦 (0.25)</button>
+                <button type="button" data-pj-preset="0.50,0.65,120" class="pj-preset py-2 px-2.5 rounded-xl text-xs border border-aluminum/70 hover:border-matte-charcoal bg-arch-gray/60 text-matte-charcoal">短焦 (0.50)</button>
+                <button type="button" data-pj-preset="1.35,2.20,150" class="pj-preset py-2 px-2.5 rounded-xl text-xs border border-aluminum/70 hover:border-matte-charcoal bg-arch-gray/60 text-matte-charcoal">標準焦 (1.35–2.2)</button>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <label for="pj-inch" class="text-sm font-medium text-matte-charcoal">目標投影布幕尺寸</label>
+                <span class="text-lg font-semibold text-amber-glow"><span id="pj-inch-val">120</span> 吋</span>
+              </div>
+              <input id="pj-inch" type="range" min="60" max="300" step="5" value="120" class="tool-range" />
+              <div class="flex justify-between text-[11px] text-slate-warm"><span>60"</span><span>150"（大會議室）</span><span>300"（禮堂）</span></div>
+            </div>
+
+            <div class="space-y-2.5">
+              <p class="text-sm font-medium text-matte-charcoal">投影比例</p>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" data-pj-ratio="16:9" class="pj-ratio-btn seg-btn active py-2.5 rounded-xl text-xs font-medium border border-aluminum">16:9（Full HD / 4K）</button>
+                <button type="button" data-pj-ratio="16:10" class="pj-ratio-btn seg-btn py-2.5 rounded-xl text-xs font-medium border border-aluminum text-slate-warm">16:10（WUXGA 商用）</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div class="space-y-1.5">
+                <label for="pj-tr-min" class="text-xs font-medium text-matte-charcoal">最小投射比（廣角端）</label>
+                <input id="pj-tr-min" type="number" step="0.01" min="0.15" max="5" value="1.35" class="w-full px-3.5 py-2.5 text-sm bg-arch-gray/60 border border-aluminum/70 rounded-xl text-matte-charcoal" />
+              </div>
+              <div class="space-y-1.5">
+                <label for="pj-tr-max" class="text-xs font-medium text-matte-charcoal">最大投射比（望遠端）</label>
+                <input id="pj-tr-max" type="number" step="0.01" min="0.15" max="5" value="2.20" class="w-full px-3.5 py-2.5 text-sm bg-arch-gray/60 border border-aluminum/70 rounded-xl text-matte-charcoal" />
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-warm">公式：<strong>投射距離 = 投影畫面寬度 &times; 投射比（Throw Ratio）</strong>。若為定焦鏡頭，將最小與最大投射比設為相同值即可。</p>
+          </div>
+
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-aluminum/55 p-6 sm:p-8 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.18em] text-amber-glow font-medium">Calculated Throw Distance</p>
+                <h3 id="pj-headline" class="text-2xl sm:text-3xl font-medium text-matte-charcoal mt-1">建議吊掛距離：3.59 – 5.85 公尺</h3>
+              </div>
+              <a id="pj-consult-link" href="contact.html" class="px-5 py-2.5 bg-matte-charcoal text-white rounded-full text-xs font-medium hover:bg-amber-glow transition-colors">預約投影工程場勘 &rarr;</a>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+              <div class="p-4 rounded-2xl bg-arch-gray/80 border border-aluminum/45">
+                <p class="text-[11px] text-slate-warm">最短安裝距離</p>
+                <p id="pj-stat-min" class="text-xl font-semibold text-matte-charcoal mt-0.5">3.59 m</p>
+                <p class="text-[11px] text-slate-warm mt-0.5">鏡頭至布幕</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-arch-gray/80 border border-aluminum/45">
+                <p class="text-[11px] text-slate-warm">最遠安裝距離</p>
+                <p id="pj-stat-max" class="text-xl font-semibold text-matte-charcoal mt-0.5">5.85 m</p>
+                <p class="text-[11px] text-slate-warm mt-0.5">光學變焦上限</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-arch-gray/80 border border-aluminum/45">
+                <p class="text-[11px] text-slate-warm">投影畫面寬 &times; 高</p>
+                <p id="pj-stat-dim" class="text-xl font-semibold text-matte-charcoal mt-0.5">266 &times; 149</p>
+                <p class="text-[11px] text-slate-warm mt-0.5">公分 (cm)</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-arch-gray/80 border border-aluminum/45">
+                <p class="text-[11px] text-slate-warm">建議投影亮度</p>
+                <p id="pj-stat-lumen" class="text-xl font-semibold text-matte-charcoal mt-0.5">5,000+ lm</p>
+                <p class="text-[11px] text-slate-warm mt-0.5">明亮會議室參考</p>
+              </div>
+            </div>
+
+            <div class="blueprint-box rounded-2xl border border-aluminum/50 p-5">
+              <svg viewBox="0 0 640 190" class="w-full h-auto" role="img" aria-label="投影機投射距離側面示意圖">
+                <line x1="28" y1="26" x2="612" y2="26" stroke="currentColor" stroke-width="1.5" opacity="0.25" />
+                <text x="36" y="18" font-size="10.5" fill="currentColor" opacity="0.6">天花板吊掛面</text>
+                <!-- Screen on left -->
+                <rect x="48" y="34" width="10" height="122" rx="3" fill="#B88A5A" />
+                <text id="pj-svg-screen" x="68" y="168" font-size="11" fill="currentColor" opacity="0.75">布幕 120" (266 × 149 cm)</text>
+                <!-- Projection cone -->
+                <polygon points="58,42 465,54 58,150" fill="#B88A5A" opacity="0.13" />
+                <!-- Projector body -->
+                <line x1="482" y1="26" x2="482" y2="44" stroke="currentColor" stroke-width="2" opacity="0.55" />
+                <rect x="456" y="44" width="54" height="22" rx="6" fill="#1C1C1E" stroke="#B88A5A" stroke-width="1.8" />
+                <circle cx="462" cy="55" r="4" fill="#B88A5A" />
+                <text x="483" y="84" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.75">雷射投影機</text>
+                <!-- Distance dimension bar -->
+                <line x1="58" y1="115" x2="456" y2="115" stroke="#B88A5A" stroke-width="1.8" stroke-dasharray="5 4" />
+                <rect x="195" y="102" width="140" height="26" rx="13" fill="#B88A5A" />
+                <text id="pj-svg-dist" x="265" y="119" text-anchor="middle" font-size="11.5" font-weight="600" fill="#FFFFFF">3.59 – 5.85 m</text>
+              </svg>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <a href="epson.html" class="p-4 rounded-2xl border border-aluminum/55 hover:border-amber-glow transition-colors flex items-center justify-between">
+                <div><p class="text-sm font-medium text-matte-charcoal">Epson 商用雷射投影機專館</p><p class="text-xs text-slate-warm">3LCD 超短焦 EB-810E 至高流明工程機</p></div>
+                <span class="text-amber-glow font-medium">&rarr;</span>
+              </a>
+              <a href="optoma.html" class="p-4 rounded-2xl border border-aluminum/55 hover:border-amber-glow transition-colors flex items-center justify-between">
+                <div><p class="text-sm font-medium text-matte-charcoal">Optoma / BenQ / ViewSonic 投影專館</p><p class="text-xs text-slate-warm">4K 雷射短焦與多場域高亮度機型</p></div>
+                <span class="text-amber-glow font-medium">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TOOL 3: MEETING ROOM EQUIPMENT ADVISOR ==================== -->
+    <section id="panel-room-advisor" data-tool-panel="room-advisor" class="hidden py-12 sm:py-16 bg-arch-gray/50 border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-10">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium mb-1.5">Tool 03 &bull; Smart Meeting Room Sizer</p>
+          <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal">會議室人數與視訊設備快速選型估算器</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-aluminum/55 p-6 sm:p-8 space-y-6">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <label for="rm-people" class="text-sm font-medium text-matte-charcoal">會議室容納人數</label>
+                <span class="text-lg font-semibold text-amber-glow"><span id="rm-people-val">10</span> 人</span>
+              </div>
+              <input id="rm-people" type="range" min="2" max="40" step="1" value="10" class="tool-range" />
+              <div class="flex justify-between text-[11px] text-slate-warm"><span>2–5 人專注室</span><span>8–14 人中型</span><span>20–40 人董事會</span></div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <label for="rm-depth" class="text-sm font-medium text-matte-charcoal">會議室深度（螢幕牆至最遠端）</label>
+                <span class="text-lg font-semibold text-amber-glow"><span id="rm-depth-val">5.5</span> 公尺</span>
+              </div>
+              <input id="rm-depth" type="range" min="2.5" max="15" step="0.5" value="5.5" class="tool-range" />
+            </div>
+
+            <div class="space-y-2.5">
+              <p class="text-sm font-medium text-matte-charcoal">主要使用平台／模式</p>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-rm-mode="mtr" class="rm-mode-btn seg-btn active py-2.5 px-2 rounded-xl text-xs font-medium border border-aluminum">Teams / Zoom 原生</button>
+                <button type="button" data-rm-mode="byod" class="rm-mode-btn seg-btn py-2.5 px-2 rounded-xl text-xs font-medium border border-aluminum text-slate-warm">筆電 BYOD USB</button>
+                <button type="button" data-rm-mode="board" class="rm-mode-btn seg-btn py-2.5 px-2 rounded-xl text-xs font-medium border border-aluminum text-slate-warm">互動電子白板</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-aluminum/55 p-6 sm:p-8 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p id="rm-tier-badge" class="text-[11px] uppercase tracking-[0.18em] text-amber-glow font-medium">Medium Conference Room</p>
+                <h3 id="rm-headline" class="text-2xl sm:text-3xl font-medium text-matte-charcoal mt-1">中大型會議室標準配置建議</h3>
+              </div>
+              <a id="rm-consult-link" href="contact.html" class="px-5 py-2.5 bg-matte-charcoal text-white rounded-full text-xs font-medium hover:bg-amber-glow transition-colors">索取此空間報價單 &rarr;</a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <div class="p-4 rounded-2xl bg-arch-gray/80 border border-aluminum/45">
+                <p class="text-[11px] text-slate-warm">建議顯示配置</p>
+                <p id="rm-stat-display" class="text-base font-semibold text-matte-charcoal mt-1">單 75"–85" 或雙 65"</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-arch-gray/80 border border-aluminum/45">
+                <p class="text-[11px] text-slate-warm">建議攝影機光學</p>
+                <p id="rm-stat-cam" class="text-base font-semibold text-matte-charcoal mt-1">雙鏡頭 AI / 5&times; 光學</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-arch-gray/80 border border-aluminum/45">
+                <p class="text-[11px] text-slate-warm">建議延伸收音</p>
+                <p id="rm-stat-mic" class="text-base font-semibold text-matte-charcoal mt-1">1–2 顆桌面延伸麥</p>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <p class="text-xs font-medium text-matte-charcoal">精選適配恩左主力視訊機型：</p>
+              <div id="rm-rec-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TOOL 4: COMMERCIAL DISPLAY / LED WALL SIZER ==================== -->
+    <section id="panel-led-wall" data-tool-panel="led-wall" class="hidden py-12 sm:py-16 bg-arch-gray/50 border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-10">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium mb-1.5">Tool 04 &bull; LED Wall &amp; Signage Dimension Estimator</p>
+          <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal">商用顯示器／LED 電視牆長寬尺寸與解析度換算工具</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-aluminum/55 p-6 sm:p-8 space-y-6">
+            <div class="space-y-2.5">
+              <p class="text-sm font-medium text-matte-charcoal">選擇 LED 電視牆點距（Pixel Pitch）</p>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-led-pitch="0.93" class="led-pitch-btn seg-btn py-2 rounded-xl text-xs font-medium border border-aluminum text-slate-warm">P0.93（COB）</button>
+                <button type="button" data-led-pitch="1.25" class="led-pitch-btn seg-btn active py-2 rounded-xl text-xs font-medium border border-aluminum">P1.25（會議室）</button>
+                <button type="button" data-led-pitch="1.56" class="led-pitch-btn seg-btn py-2 rounded-xl text-xs font-medium border border-aluminum text-slate-warm">P1.56（大廳）</button>
+                <button type="button" data-led-pitch="1.86" class="led-pitch-btn seg-btn py-2 rounded-xl text-xs font-medium border border-aluminum text-slate-warm">P1.86（講堂）</button>
+                <button type="button" data-led-pitch="2.50" class="led-pitch-btn seg-btn py-2 rounded-xl text-xs font-medium border border-aluminum text-slate-warm">P2.5（禮堂）</button>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <label for="led-cols" class="text-sm font-medium text-matte-charcoal">水平箱體數（單箱 600 &times; 337.5 mm，16:9）</label>
+                <span class="text-lg font-semibold text-amber-glow"><span id="led-cols-val">5</span> 欄</span>
+              </div>
+              <input id="led-cols" type="range" min="2" max="12" step="1" value="5" class="tool-range" />
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <label for="led-rows" class="text-sm font-medium text-matte-charcoal">垂直箱體數（標準 16:9 建議與欄數相同）</label>
+                <span class="text-lg font-semibold text-amber-glow"><span id="led-rows-val">5</span> 列</span>
+              </div>
+              <input id="led-rows" type="range" min="2" max="10" step="1" value="5" class="tool-range" />
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-led-preset="4,4" class="led-preset px-3 py-1.5 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">108" (4&times;4)</button>
+              <button type="button" data-led-preset="5,5" class="led-preset px-3 py-1.5 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">136" (5&times;5)</button>
+              <button type="button" data-led-preset="6,6" class="led-preset px-3 py-1.5 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">163" (6&times;6)</button>
+              <button type="button" data-led-preset="8,8" class="led-preset px-3 py-1.5 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">217" (8&times;8)</button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-aluminum/55 p-6 sm:p-8 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.18em] text-amber-glow font-medium">LED Wall Specifications</p>
+                <h3 id="led-headline" class="text-2xl sm:text-3xl font-medium text-matte-charcoal mt-1">約 136 吋（300 &times; 169 cm）LED 電視牆</h3>
+              </div>
+              <a id="led-consult-link" href="contact.html" class="px-5 py-2.5 bg-matte-charcoal text-white rounded-full text-xs font-medium hover:bg-amber-glow transition-colors">預約 LED 電視牆報價 &rarr;</a>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+              <div class="p-4 rounded-2xl bg-arch-gray/80 border border-aluminum/45">
+                <p class="text-[11px] text-slate-warm">畫面總寬 &times; 高</p>
+                <p id="led-stat-size" class="text-lg font-semibold text-matte-charcoal mt-0.5">300 &times; 169</p>
+                <p id="led-stat-area" class="text-[11px] text-slate-warm mt-0.5">面積 5.06 m&sup2;</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-arch-gray/80 border border-aluminum/45">
+                <p class="text-[11px] text-slate-warm">總像素解析度</p>
+                <p id="led-stat-res" class="text-lg font-semibold text-matte-charcoal mt-0.5">2400 &times; 1350</p>
+                <p id="led-stat-tier" class="text-[11px] text-slate-warm mt-0.5">超越 Full HD</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-arch-gray/80 border border-aluminum/45">
+                <p class="text-[11px] text-slate-warm">最小清晰觀賞距離</p>
+                <p id="led-stat-view" class="text-lg font-semibold text-matte-charcoal mt-0.5">1.9–3.1 m</p>
+                <p class="text-[11px] text-slate-warm mt-0.5">依點距無顆粒感</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-arch-gray/80 border border-aluminum/45">
+                <p class="text-[11px] text-slate-warm">預估平均／最大功耗</p>
+                <p id="led-stat-power" class="text-lg font-semibold text-matte-charcoal mt-0.5">0.9 / 2.5 kW</p>
+                <p class="text-[11px] text-slate-warm mt-0.5">配電規劃參考</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <a href="led-wall-solution.html" class="p-4 rounded-2xl border border-aluminum/55 hover:border-amber-glow transition-colors flex items-center justify-between">
+                <div><p class="text-sm font-medium text-matte-charcoal">LED 電視牆整體解決方案</p><p class="text-xs text-slate-warm">COB / GOB 室內小間距與大廳顯示規劃</p></div>
+                <span class="text-amber-glow font-medium">&rarr;</span>
+              </a>
+              <a href="sgc-led.html" class="p-4 rounded-2xl border border-aluminum/55 hover:border-amber-glow transition-colors flex items-center justify-between">
+                <div><p class="text-sm font-medium text-matte-charcoal">SGC LED 顯示屏品牌專館</p><p class="text-xs text-slate-warm">檢視 COB 微間距與商用 LED 產品規格</p></div>
+                <span class="text-amber-glow font-medium">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Reference Table -->
+    <section class="py-16 sm:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-6">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium mb-1.5">Quick Reference Matrix</p>
+          <h2 class="text-xl sm:text-2xl font-medium text-matte-charcoal">常用會議室商用螢幕尺寸與觀看距離速查表</h2>
+        </div>
+        <div class="overflow-x-auto rounded-2xl border border-aluminum/55 bg-white">
+          <table class="w-full text-left border-collapse min-w-[700px] text-sm">
+            <thead>
+              <tr class="bg-arch-gray/80 border-b border-aluminum/50 text-xs text-slate-warm">
+                <th class="py-3.5 px-5 font-medium">螢幕尺寸</th>
+                <th class="py-3.5 px-5 font-medium">畫面寬 &times; 高 (cm)</th>
+                <th class="py-3.5 px-5 font-medium">細節閱讀上限 (4&times;H)</th>
+                <th class="py-3.5 px-5 font-medium">簡報會議上限 (6&times;H)</th>
+                <th class="py-3.5 px-5 font-medium">適用空間與恩左推薦</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-aluminum/40">
+              <tr><td class="py-3.5 px-5 font-medium text-matte-charcoal">55" (16:9)</td><td class="py-3.5 px-5 text-slate-warm">121.8 &times; 68.5 cm</td><td class="py-3.5 px-5 text-slate-warm">2.7 m</td><td class="py-3.5 px-5 text-slate-warm">4.1 m</td><td class="py-3.5 px-5 text-slate-warm">2–5 人專注室（<a href="product-samsung-qm55c.html" class="text-amber-glow hover:underline">Samsung QM55C</a> / <a href="product-benq-sl5504.html" class="text-amber-glow hover:underline">BenQ SL5504</a>）</td></tr>
+              <tr><td class="py-3.5 px-5 font-medium text-matte-charcoal">65" (16:9)</td><td class="py-3.5 px-5 text-slate-warm">143.9 &times; 80.9 cm</td><td class="py-3.5 px-5 text-slate-warm">3.2 m</td><td class="py-3.5 px-5 text-slate-warm">4.9 m</td><td class="py-3.5 px-5 text-slate-warm">4–8 人小型室（<a href="product-logitech-rally-board-65.html" class="text-amber-glow hover:underline">Rally Board 65</a> / <a href="product-yealink-meetingboard-65.html" class="text-amber-glow hover:underline">MeetingBoard 65</a>）</td></tr>
+              <tr><td class="py-3.5 px-5 font-medium text-matte-charcoal">75" (16:9)</td><td class="py-3.5 px-5 text-slate-warm">166.0 &times; 93.4 cm</td><td class="py-3.5 px-5 text-slate-warm">3.7 m</td><td class="py-3.5 px-5 text-slate-warm">5.6 m</td><td class="py-3.5 px-5 text-slate-warm">6–12 人中型室（<a href="product-samsung-qm75c.html" class="text-amber-glow hover:underline">Samsung QM75C</a> / <a href="product-benq-rp7505.html" class="text-amber-glow hover:underline">BenQ RP7505</a>）</td></tr>
+              <tr><td class="py-3.5 px-5 font-medium text-matte-charcoal">85" / 86" (16:9)</td><td class="py-3.5 px-5 text-slate-warm">188.2 &times; 105.8 cm</td><td class="py-3.5 px-5 text-slate-warm">4.2 m</td><td class="py-3.5 px-5 text-slate-warm">6.3 m</td><td class="py-3.5 px-5 text-slate-warm">10–16 人中大型室（<a href="product-samsung-qm85c.html" class="text-amber-glow hover:underline">Samsung QM85C</a> / <a href="product-yealink-meetingboard-pro-86.html" class="text-amber-glow hover:underline">MeetingBoard Pro 86</a>）</td></tr>
+              <tr><td class="py-3.5 px-5 font-medium text-matte-charcoal">105" (21:9)</td><td class="py-3.5 px-5 text-slate-warm">245.5 &times; 105.2 cm</td><td class="py-3.5 px-5 text-slate-warm">4.2 m</td><td class="py-3.5 px-5 text-slate-warm">6.3 m</td><td class="py-3.5 px-5 text-slate-warm">Teams Front Row 寬屏室（<a href="product-lg-105bm5n.html" class="text-amber-glow hover:underline">LG 105BM5N</a> / <a href="product-viewsonic-ifp105s.html" class="text-amber-glow hover:underline">ViewSonic IFP105S</a>）</td></tr>
+              <tr><td class="py-3.5 px-5 font-medium text-matte-charcoal">136"+ LED (16:9)</td><td class="py-3.5 px-5 text-slate-warm">300.0 &times; 168.8 cm</td><td class="py-3.5 px-5 text-slate-warm">6.8 m</td><td class="py-3.5 px-5 text-slate-warm">10.1 m</td><td class="py-3.5 px-5 text-slate-warm">大型董事會／演講廳（<a href="sgc-led.html" class="text-amber-glow hover:underline">SGC COB / GOB LED 電視牆</a>）</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-matte-charcoal text-white py-16">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-white/50">
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="index.html" class="inline-flex items-center" aria-label="恩左科技 首頁"><img src="assets/brands/enzo-logo.png" alt="Enzo" class="h-6 w-auto object-contain shrink-0" /></a>
+        <p>&copy; 2027 恩左科技有限公司 Enzo Technology Co., Ltd. All rights reserved.</p>
+      </div>
+      <div class="flex gap-5">
+        <a href="products.html" class="hover:text-white">產品介紹</a>
+        <a href="partners.html" class="hover:text-white">友站連結</a>
+        <a href="tools.html" class="text-white font-medium">實用小工具</a>
+        <a href="contact.html" class="hover:text-white">聯絡我們</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ==================== TAB SWITCHING + HASH DEEP-LINK ====================
+    const VALID_TABS = ['screen-size', 'projector-throw', 'room-advisor', 'led-wall'];
+    function activateTool(tabId, updateHash) {
+      if (!VALID_TABS.includes(tabId)) tabId = 'screen-size';
+      document.querySelectorAll('[data-tool-tab]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.toolTab === tabId);
+      });
+      document.querySelectorAll('[data-tool-panel]').forEach((panel) => {
+        panel.classList.toggle('hidden', panel.dataset.toolPanel !== tabId);
+      });
+      if (updateHash) {
+        try { history.replaceState(null, '', '#' + tabId); } catch (e) {}
+      }
+    }
+    document.querySelectorAll('[data-tool-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => activateTool(btn.dataset.toolTab, true));
+    });
+    function syncFromHash() {
+      const h = (window.location.hash || '').replace(/^#/, '');
+      if (VALID_TABS.includes(h)) activateTool(h, false);
+    }
+    window.addEventListener('hashchange', syncFromHash);
+    syncFromHash();
+
+    // ==================== TOOL 1: SCREEN SIZE & VIEWING DISTANCE ====================
+    let ssMode = 'dist';
+    let ssRatio = '16:9';
+    let ssFactor = 6;
+    const STANDARD_INCHES_169 = [43, 55, 65, 75, 85, 98, 110, 136, 163];
+    const STANDARD_INCHES_219 = [92, 105, 138];
+
+    function ratioFactors(ratio) {
+      const parts = ratio.split(':').map(Number);
+      const diag = Math.hypot(parts[0], parts[1]);
+      return { wRatio: parts[0] / diag, hRatio: parts[1] / diag };
+    }
+
+    function updateScreenSize() {
+      const { wRatio, hRatio } = ratioFactors(ssRatio);
+      const distInput = parseFloat(document.getElementById('ss-dist-range').value);
+      const inchInput = parseInt(document.getElementById('ss-inch-range').value, 10);
+      document.getElementById('ss-dist-val').textContent = distInput.toFixed(1);
+      document.getElementById('ss-inch-val').textContent = String(inchInput);
+
+      let displayInch, exactInch, maxDistM;
+      if (ssMode === 'dist') {
+        const minHeightCm = (distInput * 100) / ssFactor;
+        exactInch = Math.round(minHeightCm / (2.54 * hRatio));
+        const pool = ssRatio === '21:9' ? STANDARD_INCHES_219 : STANDARD_INCHES_169;
+        displayInch = pool.find((sz) => sz >= exactInch) || Math.max(exactInch, pool[pool.length - 1]);
+        maxDistM = distInput;
+      } else {
+        displayInch = inchInput;
+        exactInch = inchInput;
+        const hCm = displayInch * 2.54 * hRatio;
+        maxDistM = (hCm * ssFactor) / 100;
+      }
+
+      const wCm = displayInch * 2.54 * wRatio;
+      const hCm = displayInch * 2.54 * hRatio;
+      const minDistM = Math.max(1.2, (hCm * 1.8) / 100);
+      const optMaxM = (hCm * ssFactor) / 100;
+      const bottomCm = Math.max(70, Math.round(128 - hCm / 2));
+
+      document.getElementById('ss-stat-inch').textContent = displayInch + '"';
+      document.getElementById('ss-stat-exact').textContent = ssMode === 'dist' ? ('理論最小值 ' + exactInch + '"') : (ssRatio + ' 比例');
+      document.getElementById('ss-stat-dim').textContent = Math.round(wCm) + ' × ' + Math.round(hCm);
+      document.getElementById('ss-stat-dist').textContent = minDistM.toFixed(1) + '–' + optMaxM.toFixed(1) + ' m';
+      document.getElementById('ss-stat-factor-label').textContent = 'AVIXA ' + ssFactor + '× 高度法則';
+      document.getElementById('ss-stat-mount').textContent = bottomCm + '–' + (bottomCm + 10) + ' cm';
+
+      const headline = displayInch >= 110
+        ? '建議採用 ' + displayInch + '" 以上 LED 電視牆或高流明雷射投影'
+        : '建議選擇 ' + displayInch + '" ' + (ssRatio === '21:9' ? '超寬商用顯示器' : '4K 商用顯示器／互動白板');
+      document.getElementById('ss-result-headline').textContent = headline;
+
+      // Update SVG schematic
+      const scaleW = Math.min(200, Math.max(120, Math.round(wCm * 0.72)));
+      const scaleH = Math.min(118, Math.max(66, Math.round(scaleW * (hRatio / wRatio))));
+      const bx = 150 - Math.round(scaleW / 2);
+      const by = 148 - scaleH;
+      document.getElementById('ss-svg-bezel').setAttribute('x', bx);
+      document.getElementById('ss-svg-bezel').setAttribute('y', by);
+      document.getElementById('ss-svg-bezel').setAttribute('width', scaleW);
+      document.getElementById('ss-svg-bezel').setAttribute('height', scaleH);
+      document.getElementById('ss-svg-inner').setAttribute('x', bx + 6);
+      document.getElementById('ss-svg-inner').setAttribute('y', by + 6);
+      document.getElementById('ss-svg-inner').setAttribute('width', scaleW - 12);
+      document.getElementById('ss-svg-inner').setAttribute('height', scaleH - 12);
+      document.getElementById('ss-svg-inch-txt').setAttribute('y', by + Math.round(scaleH * 0.48));
+      document.getElementById('ss-svg-inch-txt').textContent = displayInch + '" (' + ssRatio + ')';
+      document.getElementById('ss-svg-dim-txt').setAttribute('y', by + Math.round(scaleH * 0.68));
+      document.getElementById('ss-svg-dim-txt').textContent = Math.round(wCm) + ' × ' + Math.round(hCm) + ' cm';
+      document.getElementById('ss-svg-floor-txt').textContent = '下緣離地 ~' + bottomCm + ' cm';
+      document.getElementById('ss-svg-dist-txt').textContent = '視距 ' + maxDistM.toFixed(1) + ' m';
+
+      document.getElementById('ss-consult-link').href =
+        'contact.html?brand=' + encodeURIComponent('螢幕尺寸規劃 (' + displayInch + '" ' + ssRatio + ')') +
+        '&item=' + encodeURIComponent('最遠視距 ' + maxDistM.toFixed(1) + 'm / AVIXA ' + ssFactor + 'x');
+
+      // Recommendations
+      let recs = [];
+      if (ssRatio === '21:9') {
+        recs = [
+          { name: 'LG 105BM5N 105" 21:9 5K 商用顯示器', desc: '專為 Teams Front Row 設計的 21:9 超寬旗艦螢幕', url: 'product-lg-105bm5n.html' },
+          { name: 'ViewSonic IFP105S 105" 21:9 互動白板', desc: '5K 超寬多點觸控電子白板，大空間協作首選', url: 'product-viewsonic-ifp105s.html' }
+        ];
+      } else if (displayInch <= 65) {
+        recs = [
+          { name: 'Logitech Rally Board 65 互動視訊白板', desc: '65" 4K 觸控＋1 吋大底 AI 鏡頭一體機', url: 'product-logitech-rally-board-65.html' },
+          { name: 'Samsung QM65C / BenQ SL6504 商用顯示器', desc: '超薄高亮度 4K 專業商顯，7×24 穩定運作', url: 'product-samsung-qm65c.html' }
+        ];
+      } else if (displayInch <= 86) {
+        recs = [
+          { name: 'Samsung QM75C / QM85C 商用顯示器', desc: '4K 防眩光超窄邊框商用大螢幕，中大型會議室首選', url: displayInch >= 85 ? 'product-samsung-qm85c.html' : 'product-samsung-qm75c.html' },
+          { name: 'Yealink MeetingBoard Pro 86 / BenQ RP05', desc: '86" 4K 視訊觸控電子白板，一機整合視訊與書寫', url: 'product-yealink-meetingboard-pro-86.html' }
+        ];
+      } else if (displayInch <= 105) {
+        recs = [
+          { name: '商用大型顯示與高亮度投影方案', desc: '98" 商用顯示器或 4K 雷射投影機整體整合', url: 'display-projection-solution.html' },
+          { name: 'SGC 小間距 LED 電視牆方案', desc: '無縫拼接高對比，大空間明亮環境不反光', url: 'sgc-led.html' }
+        ];
+      } else {
+        recs = [
+          { name: 'SGC COB 微間距 LED 電視牆', desc: '136"–220" 劇院級無縫高亮度大畫面', url: 'product-sgc-cob-fine-pitch.html' },
+          { name: 'LED 電視牆整體規劃解決方案', desc: '含鋼構承重、配電散熱與環控整合施工', url: 'led-wall-solution.html' }
+        ];
+      }
+      document.getElementById('ss-rec-links').innerHTML = recs.map((r) =>
+        `<a href="${r.url}" class="p-4 rounded-2xl border border-aluminum/55 hover:border-amber-glow transition-colors flex items-center justify-between gap-3"><div><p class="text-sm font-medium text-matte-charcoal">${r.name}</p><p class="text-xs text-slate-warm mt-0.5">${r.desc}</p></div><span class="text-amber-glow font-medium shrink-0">&rarr;</span></a>`
+      ).join('');
+    }
+
+    document.getElementById('ss-mode-dist').addEventListener('click', () => {
+      ssMode = 'dist';
+      document.getElementById('ss-mode-dist').classList.add('active');
+      document.getElementById('ss-mode-inch').classList.remove('active');
+      document.getElementById('ss-dist-box').classList.remove('hidden');
+      document.getElementById('ss-inch-box').classList.add('hidden');
+      updateScreenSize();
+    });
+    document.getElementById('ss-mode-inch').addEventListener('click', () => {
+      ssMode = 'inch';
+      document.getElementById('ss-mode-inch').classList.add('active');
+      document.getElementById('ss-mode-dist').classList.remove('active');
+      document.getElementById('ss-inch-box').classList.remove('hidden');
+      document.getElementById('ss-dist-box').classList.add('hidden');
+      updateScreenSize();
+    });
+    document.getElementById('ss-dist-range').addEventListener('input', updateScreenSize);
+    document.getElementById('ss-inch-range').addEventListener('input', updateScreenSize);
+    document.querySelectorAll('.ss-preset').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = parseInt(btn.dataset.ssPreset, 10);
+        document.getElementById('ss-inch-range').value = val;
+        if (val === 105) {
+          ssRatio = '21:9';
+          document.querySelectorAll('.ss-ratio-btn').forEach((b) => b.classList.toggle('active', b.dataset.ssRatio === '21:9'));
+        }
+        updateScreenSize();
+      });
+    });
+    document.querySelectorAll('.ss-ratio-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ssRatio = btn.dataset.ssRatio;
+        document.querySelectorAll('.ss-ratio-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        updateScreenSize();
+      });
+    });
+    document.querySelectorAll('.ss-factor-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ssFactor = parseInt(btn.dataset.ssFactor, 10);
+        document.querySelectorAll('.ss-factor-btn').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('border-2', active);
+          b.classList.toggle('border-amber-glow', active);
+          b.classList.toggle('bg-arch-gray/50', active);
+          b.classList.toggle('border-aluminum/70', !active);
+        });
+        updateScreenSize();
+      });
+    });
+    updateScreenSize();
+
+    // ==================== TOOL 2: PROJECTOR THROW RATIO ====================
+    let pjRatio = '16:9';
+    function updateProjector() {
+      const inch = parseInt(document.getElementById('pj-inch').value, 10);
+      const trMin = Math.max(0.15, parseFloat(document.getElementById('pj-tr-min').value) || 1.35);
+      const trMax = Math.max(trMin, parseFloat(document.getElementById('pj-tr-max').value) || trMin);
+      document.getElementById('pj-inch-val').textContent = String(inch);
+
+      const { wRatio, hRatio } = ratioFactors(pjRatio);
+      const wM = (inch * 2.54 * wRatio) / 100;
+      const hM = (inch * 2.54 * hRatio) / 100;
+      const dMin = wM * trMin;
+      const dMax = wM * trMax;
+      const areaM2 = wM * hM;
+      const lumen = areaM2 < 2.8 ? '4,000+ lm' : areaM2 < 5.5 ? '5,000–6,000 lm' : areaM2 < 9 ? '7,000–8,000 lm' : '10,000+ lm';
+
+      const distText = Math.abs(dMax - dMin) < 0.02 ? (dMin.toFixed(2) + ' m') : (dMin.toFixed(2) + ' – ' + dMax.toFixed(2) + ' m');
+      document.getElementById('pj-headline').textContent = '建議吊掛距離：' + distText.replace(' m', ' 公尺');
+      document.getElementById('pj-stat-min').textContent = dMin.toFixed(2) + ' m';
+      document.getElementById('pj-stat-max').textContent = dMax.toFixed(2) + ' m';
+      document.getElementById('pj-stat-dim').textContent = Math.round(wM * 100) + ' × ' + Math.round(hM * 100);
+      document.getElementById('pj-stat-lumen').textContent = lumen;
+      document.getElementById('pj-svg-screen').textContent = '布幕 ' + inch + '" (' + Math.round(wM * 100) + ' × ' + Math.round(hM * 100) + ' cm)';
+      document.getElementById('pj-svg-dist').textContent = distText;
+      document.getElementById('pj-consult-link').href =
+        'contact.html?brand=' + encodeURIComponent('投影機規劃 (' + inch + '" / 投射比 ' + trMin + '-' + trMax + ')') +
+        '&item=' + encodeURIComponent('預估吊掛距離 ' + distText);
+    }
+    document.getElementById('pj-inch').addEventListener('input', updateProjector);
+    document.getElementById('pj-tr-min').addEventListener('input', updateProjector);
+    document.getElementById('pj-tr-max').addEventListener('input', updateProjector);
+    document.querySelectorAll('.pj-ratio-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        pjRatio = btn.dataset.pjRatio;
+        document.querySelectorAll('.pj-ratio-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        updateProjector();
+      });
+    });
+    document.querySelectorAll('.pj-preset').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [mn, mx, inc] = btn.dataset.pjPreset.split(',');
+        document.getElementById('pj-tr-min').value = mn;
+        document.getElementById('pj-tr-max').value = mx;
+        document.getElementById('pj-inch').value = inc;
+        updateProjector();
+      });
+    });
+    updateProjector();
+
+    // ==================== TOOL 3: MEETING ROOM ADVISOR ====================
+    let rmMode = 'mtr';
+    function updateRoomAdvisor() {
+      const people = parseInt(document.getElementById('rm-people').value, 10);
+      const depth = parseFloat(document.getElementById('rm-depth').value);
+      document.getElementById('rm-people-val').textContent = String(people);
+      document.getElementById('rm-depth-val').textContent = depth.toFixed(1);
+
+      let tier, headline, display, cam, mic, recs;
+      if (rmMode === 'board') {
+        tier = people <= 10 ? 'Interactive Collaboration Room' : 'Large Interactive Boardroom';
+        headline = people <= 10 ? '中小型智慧電子白板視訊室' : '中大型 86 吋雙模互動白板會議室';
+        display = people <= 10 ? '65" 4K 視訊觸控白板' : '86" 4K 旗艦視訊白板';
+        cam = people <= 10 ? '內建 1 吋／4K AI 鏡頭' : '150MP 三鏡頭 AI 追蹤';
+        mic = depth > 6 ? '選配 1–2 顆無線延伸麥克風' : '內建多陣列波束麥克風 (6–7m)';
+        recs = [
+          { name: 'Logitech Rally Board 65', desc: '65" 4K 觸控白板＋1 吋大底鏡頭，支援移動立架', url: 'product-logitech-rally-board-65.html' },
+          { name: 'Yealink MeetingBoard Pro 86', desc: '86" 4K 觸控＋三 50MP AI 鏡頭，中大型空間首選', url: 'product-yealink-meetingboard-pro-86.html' }
+        ];
+      } else if (people <= 6 && depth <= 4.5) {
+        tier = 'Huddle / Small Room (2–6 人)';
+        headline = '小型專注室／精巧視訊一體機方案';
+        display = '55"–65" 4K 商用顯示器';
+        cam = '120°–180° 超廣角 4K 鏡頭';
+        mic = '內建 6–8 顆波束麥克風（免延伸麥）';
+        recs = rmMode === 'byod'
+          ? [
+              { name: 'Logitech MeetUp 2', desc: '單線 USB-C BYOD＋RightSight 2 AI 取景', url: 'product-logitech-meetup-2.html' },
+              { name: 'Jabra PanaCast 50 / Yealink SmartVision 40', desc: '180° 零死角或雙 48MP 超廣角 USB 一體機', url: 'product-jabra-panacast-50.html' }
+            ]
+          : [
+              { name: 'Logitech Rally Bar Huddle', desc: 'CollabOS 原生 Teams／Zoom，數分鐘快裝', url: 'product-logitech-rally-bar-huddle.html' },
+              { name: 'Yealink MeetingBar A40 / Poly Studio X32', desc: '雙 48MP AI 一體機搭配 10.1" 觸控中控台', url: 'product-yealink-a40.html' }
+            ];
+      } else if (people <= 16 && depth <= 8.5) {
+        tier = 'Medium–Large Room (7–16 人)';
+        headline = '中大型會議室旗艦 AI 視訊一體機方案';
+        display = '單 75"–85" 或雙 65"–75" 商顯';
+        cam = '雙鏡頭／1 吋感光元件＋光學變焦';
+        mic = '建議加配 1–2 顆延伸麥克風或桌面 Sight';
+        recs = [
+          { name: 'Logitech Rally Bar 2 ＋ Sight', desc: '全新 1 吋大底＋MDEP 資安，搭桌面 315° 全景鏡', url: 'product-logitech-rally-bar-2.html' },
+          { name: 'Yealink MeetingBar A50 / MVC S50', desc: '旗艦三 50MP AI 追蹤，支援 Android 或 Windows MTR', url: 'product-yealink-a50.html' },
+          { name: 'Poly Studio X72 / Cisco Room Bar Pro', desc: '雙 4K 高階光學與企業級聲學降噪', url: 'product-poly-x72.html' },
+          { name: 'AVer VB350 / CAM570 視訊系統', desc: '台灣製造 18× 光學變焦與聲源追蹤', url: 'product-aver-vb350.html' }
+        ];
+      } else {
+        tier = 'Executive Boardroom / Auditorium (16–40 人)';
+        headline = '大型董事會／演講廳分體模組化 ProAV 方案';
+        display = '雙 85"–98" 或 136"+ LED 電視牆';
+        cam = '12×–20× 光學 PTZ 雙機／三機導播';
+        mic = '吸頂陣列麥克風（CM50）或 4–7 顆串接延伸麥';
+        recs = [
+          { name: 'Logitech Rally Plus ＋ RoomMate', desc: '4K 15× PTZ，最多擴充 7 顆吸頂／桌面 Mic Pod', url: 'product-logitech-rally-plus.html' },
+          { name: 'Yealink MVC S90 / MVC S98 ProAV', desc: '多機位自動導播＋吸頂麥克風與 DSP 專業音響', url: 'product-yealink-mvc-s90.html' },
+          { name: 'Cisco Room Kit EQ / EQX', desc: 'NVIDIA AI 運算核心與跨國總部資安標準', url: 'product-cisco-room-kit-eq.html' },
+          { name: 'SGC COB 小間距 LED 電視牆', desc: '136"–200" 高亮度無縫大畫面整合', url: 'sgc-led.html' }
+        ];
+      }
+
+      document.getElementById('rm-tier-badge').textContent = tier;
+      document.getElementById('rm-headline').textContent = headline;
+      document.getElementById('rm-stat-display').textContent = display;
+      document.getElementById('rm-stat-cam').textContent = cam;
+      document.getElementById('rm-stat-mic').textContent = mic;
+      document.getElementById('rm-consult-link').href =
+        'contact.html?brand=' + encodeURIComponent('會議室選型 (' + people + '人 / 深度 ' + depth + 'm)') +
+        '&item=' + encodeURIComponent(headline);
+      document.getElementById('rm-rec-list').innerHTML = recs.map((r) =>
+        `<a href="${r.url}" class="p-4 rounded-2xl border border-aluminum/55 hover:border-amber-glow transition-colors flex items-center justify-between gap-3"><div><p class="text-sm font-medium text-matte-charcoal">${r.name}</p><p class="text-xs text-slate-warm mt-0.5">${r.desc}</p></div><span class="text-amber-glow font-medium shrink-0">&rarr;</span></a>`
+      ).join('');
+    }
+    document.getElementById('rm-people').addEventListener('input', updateRoomAdvisor);
+    document.getElementById('rm-depth').addEventListener('input', updateRoomAdvisor);
+    document.querySelectorAll('.rm-mode-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        rmMode = btn.dataset.rmMode;
+        document.querySelectorAll('.rm-mode-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        updateRoomAdvisor();
+      });
+    });
+    updateRoomAdvisor();
+
+    // ==================== TOOL 4: LED WALL DIMENSION & RESOLUTION ====================
+    let ledPitch = 1.25;
+    function updateLedWall() {
+      const cols = parseInt(document.getElementById('led-cols').value, 10);
+      const rows = parseInt(document.getElementById('led-rows').value, 10);
+      document.getElementById('led-cols-val').textContent = String(cols);
+      document.getElementById('led-rows-val').textContent = String(rows);
+
+      const wMm = cols * 600;
+      const hMm = rows * 337.5;
+      const diagInch = Math.round(Math.hypot(wMm, hMm) / 25.4);
+      const areaM2 = (wMm / 1000) * (hMm / 1000);
+      const pxW = Math.round(wMm / ledPitch);
+      const pxH = Math.round(hMm / ledPitch);
+      const resTier = pxW >= 3840 ? '達 4K Ultra HD 級距' : pxW >= 1920 ? '達 Full HD+ 級距' : '適合大廳遠距看板';
+      const minViewM = (ledPitch * 1.5).toFixed(1);
+      const optViewM = (ledPitch * 2.5).toFixed(1);
+      const avgKw = (areaM2 * 0.18).toFixed(1);
+      const maxKw = (areaM2 * 0.50).toFixed(1);
+
+      document.getElementById('led-headline').textContent = '約 ' + diagInch + ' 吋（' + Math.round(wMm / 10) + ' × ' + Math.round(hMm / 10) + ' cm）P' + ledPitch + ' LED 電視牆';
+      document.getElementById('led-stat-size').textContent = Math.round(wMm / 10) + ' × ' + Math.round(hMm / 10);
+      document.getElementById('led-stat-area').textContent = '面積 ' + areaM2.toFixed(2) + ' m²（共 ' + (cols * rows) + ' 箱）';
+      document.getElementById('led-stat-res').textContent = pxW + ' × ' + pxH;
+      document.getElementById('led-stat-tier').textContent = resTier;
+      document.getElementById('led-stat-view').textContent = minViewM + '–' + optViewM + ' m';
+      document.getElementById('led-stat-power').textContent = avgKw + ' / ' + maxKw + ' kW';
+      document.getElementById('led-consult-link').href =
+        'contact.html?brand=' + encodeURIComponent('LED 電視牆 P' + ledPitch + ' (' + diagInch + '")') +
+        '&item=' + encodeURIComponent(Math.round(wMm / 10) + 'x' + Math.round(hMm / 10) + 'cm / ' + pxW + 'x' + pxH);
+    }
+    document.getElementById('led-cols').addEventListener('input', updateLedWall);
+    document.getElementById('led-rows').addEventListener('input', updateLedWall);
+    document.querySelectorAll('.led-pitch-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ledPitch = parseFloat(btn.dataset.ledPitch);
+        document.querySelectorAll('.led-pitch-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        updateLedWall();
+      });
+    });
+    document.querySelectorAll('.led-preset').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [c, r] = btn.dataset.ledPreset.split(',');
+        document.getElementById('led-cols').value = c;
+        document.getElementById('led-rows').value = r;
+        updateLedWall();
+      });
+    });
+    updateLedWall();
+
+    const mb = document.getElementById('mobile-menu-btn');
+    const mm = document.getElementById('mobile-menu');
+    const io = document.getElementById('menu-icon-open');
+    const ic = document.getElementById('menu-icon-close');
+    if (mb) {
+      mb.addEventListener('click', () => {
+        const h = mm.classList.contains('hidden');
+        mm.classList.toggle('hidden');
+        io.classList.toggle('hidden', h);
+        ic.classList.toggle('hidden', !h);
+      });
+    }
+  </script>
+</body>
+</html>
