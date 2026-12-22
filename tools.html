@@ -12,8 +12,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/png" href="assets/brands/enzo-logo.png" />
-  <title>實用小工具 — 螢幕尺寸視距、投影機投射比、會議室選型與 LED 電視牆換算 | 恩左科技</title>
-  <meta name="description" content="恩左科技專為企業 IT 與室內設計師打造的免費視聽規劃實用小工具：AVIXA 4/6/8 會議室螢幕尺寸與觀看距離計算機、投影機投射比與安裝距離換算器、會議室人數與視訊設備選型估算器、商用顯示器與 LED 電視牆長寬像素換算工具。" />
+  <title>實用小工具 — 螢幕尺寸、投影機投射比、會議室選型、LED 電視牆與即時匯率換算 | 恩左科技</title>
+  <meta name="description" content="恩左科技專為企業 IT 與跨國採購打造的免費實用小工具：AVIXA 會議室螢幕尺寸與視距計算機、投影機投射比換算、會議室視訊選型、LED 電視牆長寬解析度換算與跨國即時匯率換算器（TWD / USD / CNY / HKD / VND / JPY）。" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://enzo.com.tw/tools" />
   <meta property="og:locale" content="zh_TW" />
@@ -186,12 +186,12 @@
         </nav>
         <div class="max-w-3xl space-y-4">
           <div class="flex flex-wrap items-center gap-2.5">
-            <span class="text-[11px] uppercase tracking-[0.2em] px-3.5 py-1 rounded-full bg-white border border-aluminum/60 text-amber-glow font-medium">AV Planning Utilities &bull; 4 Tools</span>
+            <span class="text-[11px] uppercase tracking-[0.2em] px-3.5 py-1 rounded-full bg-white border border-aluminum/60 text-amber-glow font-medium">AV Planning Utilities &bull; 5 Tools</span>
             <span class="text-xs px-3 py-1 rounded-full bg-white border border-aluminum/60 text-slate-warm">AVIXA 工程標準即時換算</span>
           </div>
           <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-medium tracking-tight text-matte-charcoal leading-[1.22]">會議室與視聽工程實用小工具</h1>
           <p class="text-sm sm:text-[15px] text-slate-warm leading-relaxed">
-            專為企業 IT、採購主管與室內設計師打造的四款免費即時估算工具：從<strong>螢幕吋數與最佳視距</strong>、<strong>投影機投射距離</strong>、<strong>會議室視訊設備選型</strong>到 <strong>LED 電視牆長寬與解析度換算</strong>，輸入空間尺寸即可快速產出規劃參考數據。
+            專為企業 IT、採購主管與室內設計師打造的五款免費即時估算工具：從<strong>螢幕吋數與最佳視距</strong>、<strong>投影機投射距離</strong>、<strong>會議室視訊設備選型</strong>、<strong>LED 電視牆長寬與解析度換算</strong>到<strong>跨國即時匯率換算</strong>，隨時快速產出規劃與報價參考數據。
           </p>
         </div>
       </div>
@@ -205,6 +205,7 @@
           <button type="button" role="tab" data-tool-tab="projector-throw" class="tool-tab-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-medium border border-aluminum bg-white text-slate-warm hover:border-matte-charcoal transition-colors">2. 投影機投射比換算器</button>
           <button type="button" role="tab" data-tool-tab="room-advisor" class="tool-tab-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-medium border border-aluminum bg-white text-slate-warm hover:border-matte-charcoal transition-colors">3. 會議室視訊選型估算器</button>
           <button type="button" role="tab" data-tool-tab="led-wall" class="tool-tab-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-medium border border-aluminum bg-white text-slate-warm hover:border-matte-charcoal transition-colors">4. 商用螢幕／LED 電視牆換算</button>
+          <button type="button" role="tab" data-tool-tab="currency" class="tool-tab-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-medium border border-aluminum bg-white text-slate-warm hover:border-matte-charcoal transition-colors">5. 跨國即時匯率換算</button>
         </div>
       </div>
     </section>
@@ -634,6 +635,93 @@
       </div>
     </section>
 
+    <!-- ==================== TOOL 5: LIVE CURRENCY CONVERTER ==================== -->
+    <section id="panel-currency" data-tool-panel="currency" class="hidden py-12 sm:py-16 bg-arch-gray/50 border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium mb-1.5">Tool 05 &bull; Cross-Border FX Converter</p>
+            <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal">即時匯率換算器（台幣對人民幣／日幣／美金／越盾）</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 text-xs">
+            <span id="fx-status-badge" class="px-3 py-1.5 rounded-full bg-white border border-aluminum/60 text-slate-warm">載入即時匯率中...</span>
+            <button type="button" id="fx-refresh-btn" class="px-4 py-1.5 rounded-full bg-white border border-aluminum/70 text-matte-charcoal hover:border-matte-charcoal transition-colors">重新整理匯率</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+          <!-- Converter Controls -->
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-aluminum/55 p-6 sm:p-8 space-y-6">
+            <div class="space-y-2">
+              <label for="fx-amount" class="block text-sm font-medium text-matte-charcoal">輸入換算金額</label>
+              <input id="fx-amount" type="number" min="0" step="any" value="10000" class="w-full px-4 py-3 text-lg font-semibold bg-arch-gray/60 border border-aluminum/80 rounded-2xl text-matte-charcoal focus:outline-none focus:border-matte-charcoal" />
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <button type="button" data-fx-amt="1000" class="fx-amt-btn px-3 py-1 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">1,000</button>
+                <button type="button" data-fx-amt="10000" class="fx-amt-btn px-3 py-1 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">10,000</button>
+                <button type="button" data-fx-amt="50000" class="fx-amt-btn px-3 py-1 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">50,000</button>
+                <button type="button" data-fx-amt="100000" class="fx-amt-btn px-3 py-1 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">100,000</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-11 gap-3 items-end">
+              <div class="sm:col-span-5 space-y-1.5">
+                <label for="fx-from" class="block text-xs font-medium text-matte-charcoal">來源幣別</label>
+                <select id="fx-from" class="w-full px-3.5 py-3 text-sm bg-arch-gray/60 border border-aluminum/80 rounded-xl text-matte-charcoal focus:outline-none focus:border-matte-charcoal"></select>
+              </div>
+              <div class="sm:col-span-1 flex justify-center">
+                <button type="button" id="fx-swap-btn" title="互換幣別" aria-label="互換幣別" class="w-10 h-10 rounded-full bg-arch-gray border border-aluminum/70 hover:border-amber-glow hover:text-amber-glow flex items-center justify-center transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4" /></svg>
+                </button>
+              </div>
+              <div class="sm:col-span-5 space-y-1.5">
+                <label for="fx-to" class="block text-xs font-medium text-matte-charcoal">目標幣別</label>
+                <select id="fx-to" class="w-full px-3.5 py-3 text-sm bg-arch-gray/60 border border-aluminum/80 rounded-xl text-matte-charcoal focus:outline-none focus:border-matte-charcoal"></select>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <p class="text-xs font-medium text-matte-charcoal">主力匯率快速切換（以台幣為主）</p>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-fx-pair="TWD,CNY" class="fx-pair-btn px-3 py-1.5 rounded-full text-xs bg-arch-gray border border-amber-glow/70 text-matte-charcoal font-medium hover:border-matte-charcoal">台幣 &rarr; 人民幣</button>
+                <button type="button" data-fx-pair="TWD,JPY" class="fx-pair-btn px-3 py-1.5 rounded-full text-xs bg-arch-gray border border-amber-glow/70 text-matte-charcoal font-medium hover:border-matte-charcoal">台幣 &rarr; 日幣</button>
+                <button type="button" data-fx-pair="TWD,USD" class="fx-pair-btn px-3 py-1.5 rounded-full text-xs bg-arch-gray border border-amber-glow/70 text-matte-charcoal font-medium hover:border-matte-charcoal">台幣 &rarr; 美金</button>
+                <button type="button" data-fx-pair="TWD,VND" class="fx-pair-btn px-3 py-1.5 rounded-full text-xs bg-arch-gray border border-amber-glow/70 text-matte-charcoal font-medium hover:border-matte-charcoal">台幣 &rarr; 越盾</button>
+                <button type="button" data-fx-pair="CNY,TWD" class="fx-pair-btn px-3 py-1.5 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">人民幣 &rarr; 台幣</button>
+                <button type="button" data-fx-pair="JPY,TWD" class="fx-pair-btn px-3 py-1.5 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">日幣 &rarr; 台幣</button>
+                <button type="button" data-fx-pair="USD,TWD" class="fx-pair-btn px-3 py-1.5 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">美金 &rarr; 台幣</button>
+                <button type="button" data-fx-pair="VND,TWD" class="fx-pair-btn px-3 py-1.5 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">越盾 &rarr; 台幣</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Conversion Result & Multi-Currency Matrix -->
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-aluminum/55 p-6 sm:p-8 space-y-6">
+            <div class="p-6 rounded-2xl bg-arch-gray/80 border border-aluminum/50 space-y-2">
+              <p id="fx-from-line" class="text-xs text-slate-warm">1,000 USD（美元）=</p>
+              <p id="fx-result-main" class="text-3xl sm:text-4xl font-semibold tracking-tight text-matte-charcoal">32,500.00 TWD</p>
+              <div class="flex flex-wrap items-center gap-4 pt-1 text-xs text-slate-warm">
+                <span id="fx-unit-rate">1 USD = 32.5000 TWD</span>
+                <span class="opacity-40">|</span>
+                <span id="fx-reverse-rate">1 TWD = 0.0308 USD</span>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-medium text-matte-charcoal">四大主力幣別同步試算（點擊切換目標幣別）</p>
+                <span class="text-[11px] text-slate-warm">人民幣 / 日幣 / 美金 / 越盾</span>
+              </div>
+              <div id="fx-quick-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            </div>
+
+            <p class="text-[11px] text-slate-warm leading-relaxed">
+              ※ 本工具串接公開國際市場中間匯率，供跨國採購、亞太分公司專案報價與預算試算參考；實際交易匯率請以往來銀行即時牌告為準。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Quick Reference Table -->
     <section class="py-16 sm:py-20 bg-white">
       <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-6">
@@ -683,7 +771,7 @@
 
   <script>
     // ==================== TAB SWITCHING + HASH DEEP-LINK ====================
-    const VALID_TABS = ['screen-size', 'projector-throw', 'room-advisor', 'led-wall'];
+    const VALID_TABS = ['screen-size', 'projector-throw', 'room-advisor', 'led-wall', 'currency'];
     function activateTool(tabId, updateHash) {
       if (!VALID_TABS.includes(tabId)) tabId = 'screen-size';
       document.querySelectorAll('[data-tool-tab]').forEach((btn) => {
@@ -1036,6 +1124,158 @@
         ledPitch = parseFloat(btn.dataset.ledPitch);
         document.querySelectorAll('.led-pitch-btn').forEach((b) => b.classList.toggle('active', b === btn));
         updateLedWall();
+
+    // ==================== TOOL 5: LIVE CURRENCY CONVERTER ====================
+    const FX_CURRENCIES = [
+      { code: 'TWD', name: '新台幣', flag: '🇹🇼', fallback: 32.50 },
+      { code: 'CNY', name: '人民幣', flag: '🇨🇳', fallback: 7.25 },
+      { code: 'JPY', name: '日幣', flag: '🇯🇵', fallback: 155.0 },
+      { code: 'USD', name: '美金', flag: '🇺🇸', fallback: 1.00 },
+      { code: 'HKD', name: '港幣', flag: '🇭🇰', fallback: 7.78 },
+      { code: 'VND', name: '越南盾', flag: '🇻🇳', fallback: 25400 },
+      { code: 'EUR', name: '歐元', flag: '🇪🇺', fallback: 0.94 },
+      { code: 'SGD', name: '新加坡幣', flag: '🇸🇬', fallback: 1.34 },
+      { code: 'GBP', name: '英鎊', flag: '🇬🇧', fallback: 0.79 },
+      { code: 'KRW', name: '韓元', flag: '🇰🇷', fallback: 1400 }
+    ];
+    const FX_QUICK_CODES = ['CNY', 'JPY', 'USD', 'VND'];
+    let fxRatesUsdBase = {};
+    FX_CURRENCIES.forEach((c) => { fxRatesUsdBase[c.code] = c.fallback; });
+
+    const fxFromEl = document.getElementById('fx-from');
+    const fxToEl = document.getElementById('fx-to');
+    const fxAmountEl = document.getElementById('fx-amount');
+    const fxStatusEl = document.getElementById('fx-status-badge');
+
+    FX_CURRENCIES.forEach((c) => {
+      const opt1 = document.createElement('option');
+      opt1.value = c.code;
+      opt1.textContent = c.code + ' — ' + c.name;
+      fxFromEl.appendChild(opt1);
+      const opt2 = opt1.cloneNode(true);
+      fxToEl.appendChild(opt2);
+    });
+    fxFromEl.value = 'TWD';
+    fxToEl.value = 'CNY';
+
+    function formatMoney(val, code) {
+      const zeroDec = code === 'VND' || code === 'JPY' || code === 'KRW';
+      return val.toLocaleString('zh-TW', {
+        minimumFractionDigits: zeroDec ? 0 : 2,
+        maximumFractionDigits: zeroDec ? 0 : 2
+      });
+    }
+
+    function getCurrencyMeta(code) {
+      return FX_CURRENCIES.find((c) => c.code === code) || { code, name: code, flag: '' };
+    }
+
+    function updateCurrency() {
+      const amt = Math.max(0, parseFloat(fxAmountEl.value) || 0);
+      const from = fxFromEl.value;
+      const to = fxToEl.value;
+      const rFrom = fxRatesUsdBase[from] || 1;
+      const rTo = fxRatesUsdBase[to] || 1;
+      const rate = rTo / rFrom;
+      const reverse = rFrom / rTo;
+      const converted = amt * rate;
+      const fromMeta = getCurrencyMeta(from);
+      const toMeta = getCurrencyMeta(to);
+
+      document.getElementById('fx-from-line').textContent =
+        amt.toLocaleString('zh-TW', { maximumFractionDigits: 4 }) + ' ' + from + '（' + fromMeta.name + '）=';
+      document.getElementById('fx-result-main').textContent =
+        formatMoney(converted, to) + ' ' + to;
+      document.getElementById('fx-unit-rate').textContent =
+        '1 ' + from + ' = ' + rate.toFixed(rate >= 100 ? 2 : 4) + ' ' + to;
+      document.getElementById('fx-reverse-rate').textContent =
+        '1 ' + to + ' = ' + reverse.toFixed(reverse >= 100 ? 2 : 4) + ' ' + from;
+
+      const grid = document.getElementById('fx-quick-grid');
+      grid.innerHTML = FX_QUICK_CODES.map((code) => {
+        const meta = getCurrencyMeta(code);
+        const unitRate = (fxRatesUsdBase[code] || 1) / rFrom;
+        const val = amt * unitRate;
+        const twdRate = fxRatesUsdBase['TWD'] || 32.5;
+        const foreignRate = fxRatesUsdBase[code] || 1;
+        const rateNote = code === 'VND'
+          ? '1 TWD ≈ ' + Math.round(foreignRate / twdRate).toLocaleString('zh-TW') + ' VND'
+          : '1 ' + meta.code + ' ≈ ' + (twdRate / foreignRate).toFixed(code === 'JPY' ? 4 : 2) + ' TWD';
+        const isCurrent = code === to;
+        return `
+          <button type="button" data-fx-pick="${code}" class="fx-pick-card text-left p-4 rounded-2xl border transition-colors ${isCurrent ? 'border-amber-glow bg-arch-gray/80' : 'border-aluminum/50 bg-arch-gray/40 hover:border-matte-charcoal'}">
+            <p class="text-[11px] font-medium text-amber-glow">${from} &rarr; ${meta.code}（${meta.name}）</p>
+            <p class="text-lg font-semibold text-matte-charcoal mt-1 truncate">${formatMoney(val, code)} ${meta.code}</p>
+            <p class="text-[11px] text-slate-warm mt-1">${rateNote}</p>
+          </button>
+        `;
+      }).join('');
+      grid.querySelectorAll('.fx-pick-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          fxToEl.value = card.dataset.fxPick;
+          updateCurrency();
+        });
+      });
+    }
+
+    function fetchLiveRates() {
+      fxStatusEl.textContent = '更新即時市場匯率中...';
+      if (typeof fetch !== 'function' || window.location.protocol === 'file:') {
+        fxStatusEl.textContent = '離線參考匯率（預覽模式）';
+        updateCurrency();
+        return;
+      }
+      fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-cache' })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data && data.result === 'success' && data.rates) {
+            FX_CURRENCIES.forEach((c) => {
+              if (typeof data.rates[c.code] === 'number') {
+                fxRatesUsdBase[c.code] = data.rates[c.code];
+              }
+            });
+            const dt = data.time_last_update_utc ? new Date(data.time_last_update_utc) : new Date();
+            const label = isNaN(dt.getTime())
+              ? '即時市場匯率已更新'
+              : '即時市場匯率（更新：' + dt.getFullYear() + '/' + String(dt.getMonth() + 1).padStart(2, '0') + '/' + String(dt.getDate()).padStart(2, '0') + '）';
+            fxStatusEl.textContent = label;
+          } else {
+            fxStatusEl.textContent = '離線參考匯率';
+          }
+          updateCurrency();
+        })
+        .catch(() => {
+          fxStatusEl.textContent = '離線參考匯率';
+          updateCurrency();
+        });
+    }
+
+    fxAmountEl.addEventListener('input', updateCurrency);
+    fxFromEl.addEventListener('change', updateCurrency);
+    fxToEl.addEventListener('change', updateCurrency);
+    document.getElementById('fx-swap-btn').addEventListener('click', () => {
+      const tmp = fxFromEl.value;
+      fxFromEl.value = fxToEl.value;
+      fxToEl.value = tmp;
+      updateCurrency();
+    });
+    document.querySelectorAll('.fx-amt-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        fxAmountEl.value = btn.dataset.fxAmt;
+        updateCurrency();
+      });
+    });
+    document.querySelectorAll('.fx-pair-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [f, t] = btn.dataset.fxPair.split(',');
+        fxFromEl.value = f;
+        fxToEl.value = t;
+        updateCurrency();
+      });
+    });
+    document.getElementById('fx-refresh-btn').addEventListener('click', fetchLiveRates);
+    updateCurrency();
+    fetchLiveRates();
       });
     });
     document.querySelectorAll('.led-preset').forEach((btn) => {
@@ -1044,9 +1284,313 @@
         document.getElementById('led-cols').value = c;
         document.getElementById('led-rows').value = r;
         updateLedWall();
+
+    // ==================== TOOL 5: LIVE CURRENCY CONVERTER ====================
+    const FX_CURRENCIES = [
+      { code: 'TWD', name: '新台幣', flag: '🇹🇼', fallback: 32.50 },
+      { code: 'CNY', name: '人民幣', flag: '🇨🇳', fallback: 7.25 },
+      { code: 'JPY', name: '日幣', flag: '🇯🇵', fallback: 155.0 },
+      { code: 'USD', name: '美金', flag: '🇺🇸', fallback: 1.00 },
+      { code: 'HKD', name: '港幣', flag: '🇭🇰', fallback: 7.78 },
+      { code: 'VND', name: '越南盾', flag: '🇻🇳', fallback: 25400 },
+      { code: 'EUR', name: '歐元', flag: '🇪🇺', fallback: 0.94 },
+      { code: 'SGD', name: '新加坡幣', flag: '🇸🇬', fallback: 1.34 },
+      { code: 'GBP', name: '英鎊', flag: '🇬🇧', fallback: 0.79 },
+      { code: 'KRW', name: '韓元', flag: '🇰🇷', fallback: 1400 }
+    ];
+    const FX_QUICK_CODES = ['CNY', 'JPY', 'USD', 'VND'];
+    let fxRatesUsdBase = {};
+    FX_CURRENCIES.forEach((c) => { fxRatesUsdBase[c.code] = c.fallback; });
+
+    const fxFromEl = document.getElementById('fx-from');
+    const fxToEl = document.getElementById('fx-to');
+    const fxAmountEl = document.getElementById('fx-amount');
+    const fxStatusEl = document.getElementById('fx-status-badge');
+
+    FX_CURRENCIES.forEach((c) => {
+      const opt1 = document.createElement('option');
+      opt1.value = c.code;
+      opt1.textContent = c.code + ' — ' + c.name;
+      fxFromEl.appendChild(opt1);
+      const opt2 = opt1.cloneNode(true);
+      fxToEl.appendChild(opt2);
+    });
+    fxFromEl.value = 'TWD';
+    fxToEl.value = 'CNY';
+
+    function formatMoney(val, code) {
+      const zeroDec = code === 'VND' || code === 'JPY' || code === 'KRW';
+      return val.toLocaleString('zh-TW', {
+        minimumFractionDigits: zeroDec ? 0 : 2,
+        maximumFractionDigits: zeroDec ? 0 : 2
+      });
+    }
+
+    function getCurrencyMeta(code) {
+      return FX_CURRENCIES.find((c) => c.code === code) || { code, name: code, flag: '' };
+    }
+
+    function updateCurrency() {
+      const amt = Math.max(0, parseFloat(fxAmountEl.value) || 0);
+      const from = fxFromEl.value;
+      const to = fxToEl.value;
+      const rFrom = fxRatesUsdBase[from] || 1;
+      const rTo = fxRatesUsdBase[to] || 1;
+      const rate = rTo / rFrom;
+      const reverse = rFrom / rTo;
+      const converted = amt * rate;
+      const fromMeta = getCurrencyMeta(from);
+      const toMeta = getCurrencyMeta(to);
+
+      document.getElementById('fx-from-line').textContent =
+        amt.toLocaleString('zh-TW', { maximumFractionDigits: 4 }) + ' ' + from + '（' + fromMeta.name + '）=';
+      document.getElementById('fx-result-main').textContent =
+        formatMoney(converted, to) + ' ' + to;
+      document.getElementById('fx-unit-rate').textContent =
+        '1 ' + from + ' = ' + rate.toFixed(rate >= 100 ? 2 : 4) + ' ' + to;
+      document.getElementById('fx-reverse-rate').textContent =
+        '1 ' + to + ' = ' + reverse.toFixed(reverse >= 100 ? 2 : 4) + ' ' + from;
+
+      const grid = document.getElementById('fx-quick-grid');
+      grid.innerHTML = FX_QUICK_CODES.map((code) => {
+        const meta = getCurrencyMeta(code);
+        const unitRate = (fxRatesUsdBase[code] || 1) / rFrom;
+        const val = amt * unitRate;
+        const twdRate = fxRatesUsdBase['TWD'] || 32.5;
+        const foreignRate = fxRatesUsdBase[code] || 1;
+        const rateNote = code === 'VND'
+          ? '1 TWD ≈ ' + Math.round(foreignRate / twdRate).toLocaleString('zh-TW') + ' VND'
+          : '1 ' + meta.code + ' ≈ ' + (twdRate / foreignRate).toFixed(code === 'JPY' ? 4 : 2) + ' TWD';
+        const isCurrent = code === to;
+        return `
+          <button type="button" data-fx-pick="${code}" class="fx-pick-card text-left p-4 rounded-2xl border transition-colors ${isCurrent ? 'border-amber-glow bg-arch-gray/80' : 'border-aluminum/50 bg-arch-gray/40 hover:border-matte-charcoal'}">
+            <p class="text-[11px] font-medium text-amber-glow">${from} &rarr; ${meta.code}（${meta.name}）</p>
+            <p class="text-lg font-semibold text-matte-charcoal mt-1 truncate">${formatMoney(val, code)} ${meta.code}</p>
+            <p class="text-[11px] text-slate-warm mt-1">${rateNote}</p>
+          </button>
+        `;
+      }).join('');
+      grid.querySelectorAll('.fx-pick-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          fxToEl.value = card.dataset.fxPick;
+          updateCurrency();
+        });
+      });
+    }
+
+    function fetchLiveRates() {
+      fxStatusEl.textContent = '更新即時市場匯率中...';
+      if (typeof fetch !== 'function' || window.location.protocol === 'file:') {
+        fxStatusEl.textContent = '離線參考匯率（預覽模式）';
+        updateCurrency();
+        return;
+      }
+      fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-cache' })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data && data.result === 'success' && data.rates) {
+            FX_CURRENCIES.forEach((c) => {
+              if (typeof data.rates[c.code] === 'number') {
+                fxRatesUsdBase[c.code] = data.rates[c.code];
+              }
+            });
+            const dt = data.time_last_update_utc ? new Date(data.time_last_update_utc) : new Date();
+            const label = isNaN(dt.getTime())
+              ? '即時市場匯率已更新'
+              : '即時市場匯率（更新：' + dt.getFullYear() + '/' + String(dt.getMonth() + 1).padStart(2, '0') + '/' + String(dt.getDate()).padStart(2, '0') + '）';
+            fxStatusEl.textContent = label;
+          } else {
+            fxStatusEl.textContent = '離線參考匯率';
+          }
+          updateCurrency();
+        })
+        .catch(() => {
+          fxStatusEl.textContent = '離線參考匯率';
+          updateCurrency();
+        });
+    }
+
+    fxAmountEl.addEventListener('input', updateCurrency);
+    fxFromEl.addEventListener('change', updateCurrency);
+    fxToEl.addEventListener('change', updateCurrency);
+    document.getElementById('fx-swap-btn').addEventListener('click', () => {
+      const tmp = fxFromEl.value;
+      fxFromEl.value = fxToEl.value;
+      fxToEl.value = tmp;
+      updateCurrency();
+    });
+    document.querySelectorAll('.fx-amt-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        fxAmountEl.value = btn.dataset.fxAmt;
+        updateCurrency();
+      });
+    });
+    document.querySelectorAll('.fx-pair-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [f, t] = btn.dataset.fxPair.split(',');
+        fxFromEl.value = f;
+        fxToEl.value = t;
+        updateCurrency();
+      });
+    });
+    document.getElementById('fx-refresh-btn').addEventListener('click', fetchLiveRates);
+    updateCurrency();
+    fetchLiveRates();
       });
     });
     updateLedWall();
+
+    // ==================== TOOL 5: LIVE CURRENCY CONVERTER ====================
+    const FX_CURRENCIES = [
+      { code: 'TWD', name: '新台幣', flag: '🇹🇼', fallback: 32.50 },
+      { code: 'CNY', name: '人民幣', flag: '🇨🇳', fallback: 7.25 },
+      { code: 'JPY', name: '日幣', flag: '🇯🇵', fallback: 155.0 },
+      { code: 'USD', name: '美金', flag: '🇺🇸', fallback: 1.00 },
+      { code: 'HKD', name: '港幣', flag: '🇭🇰', fallback: 7.78 },
+      { code: 'VND', name: '越南盾', flag: '🇻🇳', fallback: 25400 },
+      { code: 'EUR', name: '歐元', flag: '🇪🇺', fallback: 0.94 },
+      { code: 'SGD', name: '新加坡幣', flag: '🇸🇬', fallback: 1.34 },
+      { code: 'GBP', name: '英鎊', flag: '🇬🇧', fallback: 0.79 },
+      { code: 'KRW', name: '韓元', flag: '🇰🇷', fallback: 1400 }
+    ];
+    const FX_QUICK_CODES = ['CNY', 'JPY', 'USD', 'VND'];
+    let fxRatesUsdBase = {};
+    FX_CURRENCIES.forEach((c) => { fxRatesUsdBase[c.code] = c.fallback; });
+
+    const fxFromEl = document.getElementById('fx-from');
+    const fxToEl = document.getElementById('fx-to');
+    const fxAmountEl = document.getElementById('fx-amount');
+    const fxStatusEl = document.getElementById('fx-status-badge');
+
+    FX_CURRENCIES.forEach((c) => {
+      const opt1 = document.createElement('option');
+      opt1.value = c.code;
+      opt1.textContent = c.code + ' — ' + c.name;
+      fxFromEl.appendChild(opt1);
+      const opt2 = opt1.cloneNode(true);
+      fxToEl.appendChild(opt2);
+    });
+    fxFromEl.value = 'TWD';
+    fxToEl.value = 'CNY';
+
+    function formatMoney(val, code) {
+      const zeroDec = code === 'VND' || code === 'JPY' || code === 'KRW';
+      return val.toLocaleString('zh-TW', {
+        minimumFractionDigits: zeroDec ? 0 : 2,
+        maximumFractionDigits: zeroDec ? 0 : 2
+      });
+    }
+
+    function getCurrencyMeta(code) {
+      return FX_CURRENCIES.find((c) => c.code === code) || { code, name: code, flag: '' };
+    }
+
+    function updateCurrency() {
+      const amt = Math.max(0, parseFloat(fxAmountEl.value) || 0);
+      const from = fxFromEl.value;
+      const to = fxToEl.value;
+      const rFrom = fxRatesUsdBase[from] || 1;
+      const rTo = fxRatesUsdBase[to] || 1;
+      const rate = rTo / rFrom;
+      const reverse = rFrom / rTo;
+      const converted = amt * rate;
+      const fromMeta = getCurrencyMeta(from);
+      const toMeta = getCurrencyMeta(to);
+
+      document.getElementById('fx-from-line').textContent =
+        amt.toLocaleString('zh-TW', { maximumFractionDigits: 4 }) + ' ' + from + '（' + fromMeta.name + '）=';
+      document.getElementById('fx-result-main').textContent =
+        formatMoney(converted, to) + ' ' + to;
+      document.getElementById('fx-unit-rate').textContent =
+        '1 ' + from + ' = ' + rate.toFixed(rate >= 100 ? 2 : 4) + ' ' + to;
+      document.getElementById('fx-reverse-rate').textContent =
+        '1 ' + to + ' = ' + reverse.toFixed(reverse >= 100 ? 2 : 4) + ' ' + from;
+
+      const grid = document.getElementById('fx-quick-grid');
+      grid.innerHTML = FX_QUICK_CODES.map((code) => {
+        const meta = getCurrencyMeta(code);
+        const unitRate = (fxRatesUsdBase[code] || 1) / rFrom;
+        const val = amt * unitRate;
+        const twdRate = fxRatesUsdBase['TWD'] || 32.5;
+        const foreignRate = fxRatesUsdBase[code] || 1;
+        const rateNote = code === 'VND'
+          ? '1 TWD ≈ ' + Math.round(foreignRate / twdRate).toLocaleString('zh-TW') + ' VND'
+          : '1 ' + meta.code + ' ≈ ' + (twdRate / foreignRate).toFixed(code === 'JPY' ? 4 : 2) + ' TWD';
+        const isCurrent = code === to;
+        return `
+          <button type="button" data-fx-pick="${code}" class="fx-pick-card text-left p-4 rounded-2xl border transition-colors ${isCurrent ? 'border-amber-glow bg-arch-gray/80' : 'border-aluminum/50 bg-arch-gray/40 hover:border-matte-charcoal'}">
+            <p class="text-[11px] font-medium text-amber-glow">${from} &rarr; ${meta.code}（${meta.name}）</p>
+            <p class="text-lg font-semibold text-matte-charcoal mt-1 truncate">${formatMoney(val, code)} ${meta.code}</p>
+            <p class="text-[11px] text-slate-warm mt-1">${rateNote}</p>
+          </button>
+        `;
+      }).join('');
+      grid.querySelectorAll('.fx-pick-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          fxToEl.value = card.dataset.fxPick;
+          updateCurrency();
+        });
+      });
+    }
+
+    function fetchLiveRates() {
+      fxStatusEl.textContent = '更新即時市場匯率中...';
+      if (typeof fetch !== 'function' || window.location.protocol === 'file:') {
+        fxStatusEl.textContent = '離線參考匯率（預覽模式）';
+        updateCurrency();
+        return;
+      }
+      fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-cache' })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data && data.result === 'success' && data.rates) {
+            FX_CURRENCIES.forEach((c) => {
+              if (typeof data.rates[c.code] === 'number') {
+                fxRatesUsdBase[c.code] = data.rates[c.code];
+              }
+            });
+            const dt = data.time_last_update_utc ? new Date(data.time_last_update_utc) : new Date();
+            const label = isNaN(dt.getTime())
+              ? '即時市場匯率已更新'
+              : '即時市場匯率（更新：' + dt.getFullYear() + '/' + String(dt.getMonth() + 1).padStart(2, '0') + '/' + String(dt.getDate()).padStart(2, '0') + '）';
+            fxStatusEl.textContent = label;
+          } else {
+            fxStatusEl.textContent = '離線參考匯率';
+          }
+          updateCurrency();
+        })
+        .catch(() => {
+          fxStatusEl.textContent = '離線參考匯率';
+          updateCurrency();
+        });
+    }
+
+    fxAmountEl.addEventListener('input', updateCurrency);
+    fxFromEl.addEventListener('change', updateCurrency);
+    fxToEl.addEventListener('change', updateCurrency);
+    document.getElementById('fx-swap-btn').addEventListener('click', () => {
+      const tmp = fxFromEl.value;
+      fxFromEl.value = fxToEl.value;
+      fxToEl.value = tmp;
+      updateCurrency();
+    });
+    document.querySelectorAll('.fx-amt-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        fxAmountEl.value = btn.dataset.fxAmt;
+        updateCurrency();
+      });
+    });
+    document.querySelectorAll('.fx-pair-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [f, t] = btn.dataset.fxPair.split(',');
+        fxFromEl.value = f;
+        fxToEl.value = t;
+        updateCurrency();
+      });
+    });
+    document.getElementById('fx-refresh-btn').addEventListener('click', fetchLiveRates);
+    updateCurrency();
+    fetchLiveRates();
 
     const mb = document.getElementById('mobile-menu-btn');
     const mm = document.getElementById('mobile-menu');

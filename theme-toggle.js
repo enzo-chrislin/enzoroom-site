@@ -428,6 +428,11 @@
         name: '商用顯示／LED 電視牆換算',
         url: 'tools.html#led-wall',
         description: '點距、箱體尺寸、總解析度與功耗即時計算'
+      },
+      {
+        name: '即時匯率換算（台幣主導）',
+        url: 'tools.html#currency',
+        description: '台幣對人民幣、日幣、美金、越盾即時雙向試算'
       }
     ]
   };
