@@ -323,6 +323,10 @@
           "url": "product-logitech-rally-bar-2.html"
         },
         {
+          "name": "Logitech Rally Board 65 65 吋 4K 觸控智慧互動電子白板暨視訊一體機（NEW）",
+          "url": "product-logitech-rally-board-65.html"
+        },
+        {
           "name": "Logitech Rally Bar 中大型 15× 光學變焦一體機",
           "url": "product-logitech-rally-bar.html"
         },
@@ -404,7 +408,7 @@
         }
       ],
       "hubLink": {
-        "label": "進入 Logitech 品牌專館 (11 款主力總覽)",
+        "label": "進入 Logitech 品牌專館 (12 款主力總覽)",
         "url": "logitech.html"
       },
       "spaces": [
@@ -598,10 +602,14 @@
         {
           "name": "VTech VCS702 ErisStation 類比 2 顆無線麥克風會議電話",
           "url": "product-vtech-vcs702.html"
+        },
+        {
+          "name": "VTech ErisStation 會議電話專用充電電池（BT183642 / BT283642，2.4V 400mAh Ni-MH）",
+          "url": "product-vtech-mic-battery.html"
         }
       ],
       "hubLink": {
-        "label": "進入 VTech 品牌專館 (3 款主力會議電話)",
+        "label": "進入 VTech 品牌專館 (4 款主力與原廠電池)",
         "url": "vtech.html"
       },
       "spaces": [
