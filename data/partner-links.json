@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "label": "友站連結",
+  "heading": "策略合作與友站夥伴",
+  "links": [
+    {
+      "name": "鈞陽系統整合有限公司",
+      "url": "https://www.erpking.com.tw/",
+      "description": "企業 ERP 系統整合與數位轉型夥伴",
+      "category": "合作夥伴"
+    },
+    {
+      "name": "萬甲代書地政士事務所",
+      "url": "https://wanjialand.com/",
+      "description": "不動產過戶、登記與專業代書服務",
+      "category": "合作夥伴"
+    },
+    {
+      "name": "新晶成國際企業有限公司",
+      "url": "https://sgc-system.com.tw/",
+      "description": "LED 顯示屏與商用視聽工程夥伴",
+      "category": "合作夥伴"
+    },
+    {
+      "name": "福站節能科技（上海）有限公司",
+      "url": "https://fuzhan-tech.com/",
+      "description": "智慧節能科技與綠色能源方案夥伴",
+      "category": "合作夥伴"
+    },
+    {
+      "name": "九龍灣通風企業有限公司",
+      "url": "https://www.kolowa.com.tw/",
+      "description": "工業與商用通風降溫系統夥伴",
+      "category": "合作夥伴"
+    }
+  ]
+}

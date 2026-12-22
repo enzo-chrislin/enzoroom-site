@@ -128,6 +128,47 @@ html[data-theme="dark"] header .bg-white a:hover {
   color: var(--dark-accent-hover) !important;
 }
 
+/* Partner / Friendly Links Dropdown (Light & Dark Modes) */
+header nav.has-partner-links {
+  column-gap: 0;
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  header nav.has-partner-links > :not([hidden]) ~ :not([hidden]) {
+    margin-left: 0.95rem !important;
+  }
+}
+
+.partner-nav-dropdown.is-open .partner-dropdown-wrap {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translateY(0) !important;
+}
+
+.partner-nav-dropdown.is-open > button svg {
+  transform: rotate(180deg);
+}
+
+.partner-dropdown-heading {
+  color: #B88A5A;
+}
+
+.partner-link-desc {
+  color: #6E6E73;
+  white-space: normal;
+}
+
+html[data-theme="dark"] .partner-dropdown-heading {
+  color: var(--dark-accent) !important;
+}
+
+html[data-theme="dark"] .partner-link-desc {
+  color: #B4B4C0 !important;
+}
+
+html[data-theme="dark"] .partner-link-item:hover .partner-link-desc {
+  color: #ECECEF !important;
+}
+
 /* Sticky Filter Bar (products.html & Brand Hubs) */
 html[data-theme="dark"] section.sticky {
   background-color: rgba(20, 20, 24, 0.94) !important;
