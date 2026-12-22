@@ -128,6 +128,15 @@ html[data-theme="dark"] header .bg-white a:hover {
   color: var(--dark-accent-hover) !important;
 }
 
+/* Hide legacy top-level 技術支援 link before DOMContentLoaded relocates it into 解決方案 */
+header nav.hidden > a[href="support.html"] {
+  display: none !important;
+}
+
+html[data-theme="dark"] header .solution-support-item {
+  border-color: var(--dark-border) !important;
+}
+
 /* Partner / Friendly Links Dropdown (Light & Dark Modes) */
 header nav.has-partner-links {
   column-gap: 0;
@@ -167,6 +176,18 @@ html[data-theme="dark"] .partner-link-desc {
 
 html[data-theme="dark"] .partner-link-item:hover .partner-link-desc {
   color: #ECECEF !important;
+}
+
+html[data-theme="dark"] .partner-dropdown-footer {
+  border-color: var(--dark-border) !important;
+}
+
+html[data-theme="dark"] header nav a.partner-overview-link {
+  color: var(--dark-accent) !important;
+}
+
+html[data-theme="dark"] header nav a.partner-overview-link:hover {
+  color: var(--dark-accent-hover) !important;
 }
 
 /* Sticky Filter Bar (products.html & Brand Hubs) */

@@ -1,37 +1,107 @@
 {
-  "version": 1,
+  "version": 2,
   "label": "友站連結",
   "heading": "策略合作與友站夥伴",
+  "pageUrl": "partners.html",
+  "pageLabel": "檢視友站完整介紹總覽",
   "links": [
     {
+      "id": "erpking",
       "name": "鈞陽系統整合有限公司",
+      "enName": "ERPKing System Integration",
       "url": "https://www.erpking.com.tw/",
+      "domain": "www.erpking.com.tw",
+      "monogram": "EK",
+      "category": "資訊系統整合",
+      "heritage": "台灣 • 深耕超過 25 年",
       "description": "企業 ERP 系統整合與數位轉型夥伴",
-      "category": "合作夥伴"
+      "summary": "成立於 1998 年，深耕台灣企業資訊化與數位轉型超過 25 年，提供自研 QuickIn（DATAKING / U@QUICK）ERP 系統、電商商城 API 串接、雲端異地備份與企業 IT 委外維運一條龍顧問服務。",
+      "services": [
+        "QuickIn 企業 ERP 系統",
+        "進銷存／生管製造／會計",
+        "電商串接與 WEB POS",
+        "雲端異地備份與 IT 委外"
+      ],
+      "internalLink": {
+        "label": "查看恩左 ERP 解決方案",
+        "url": "erp-solution.html"
+      }
     },
     {
-      "name": "萬甲代書地政士事務所",
-      "url": "https://wanjialand.com/",
-      "description": "不動產過戶、登記與專業代書服務",
-      "category": "合作夥伴"
-    },
-    {
+      "id": "sgc",
       "name": "新晶成國際企業有限公司",
+      "enName": "SGC International Enterprise",
       "url": "https://sgc-system.com.tw/",
+      "domain": "sgc-system.com.tw",
+      "monogram": "SGC",
+      "category": "視聽顯示工程",
+      "heritage": "台中 • 全方位視聽工程整合",
       "description": "LED 顯示屏與商用視聽工程夥伴",
-      "category": "合作夥伴"
+      "summary": "位於台灣台中的專業影音與視聽系統整合團隊，專注於室內小間距與戶外全彩 LED 電視牆（P1.2–P10）、舞台燈光、PA 專業音響與多媒體播控系統之規劃、設計、施工與售後維護。",
+      "services": [
+        "室內小間距／戶外全彩 LED",
+        "專業舞台燈光與 PA 音響",
+        "視聽空間整合設計施工",
+        "企業大廳／會議室／展館顯示"
+      ],
+      "internalLink": {
+        "label": "查看恩左 SGC LED 電視牆專館",
+        "url": "sgc-led.html"
+      }
     },
     {
+      "id": "fuzhan",
       "name": "福站節能科技（上海）有限公司",
+      "enName": "Fuzhan Energy-Saving Tech",
       "url": "https://fuzhan-tech.com/",
-      "description": "智慧節能科技與綠色能源方案夥伴",
-      "category": "合作夥伴"
+      "domain": "fuzhan-tech.com",
+      "monogram": "FZ",
+      "category": "廠房通風節能",
+      "heritage": "上海 • 大型空間通風降溫規劃",
+      "description": "大型廠房通風與節能降溫方案夥伴",
+      "summary": "專注於工業廠房、挑高倉儲物流、科技廠房與農牧場域的通風降溫改善，秉持「先規劃、再選品」理念，提供氣流熱負載評估、HVLS 工業大吊扇、負壓排風、水簾降溫與智能溫濕度聯動整合方案。",
+      "services": [
+        "HVLS 工業大吊扇系統",
+        "高效能負壓排風機",
+        "蒸發式冷風機／水簾降溫",
+        "智能溫濕度聯動節能控制"
+      ]
     },
     {
+      "id": "kolowa",
       "name": "九龍灣通風企業有限公司",
+      "enName": "KOLOWA Ventilation Enterprise",
       "url": "https://www.kolowa.com.tw/",
-      "description": "工業與商用通風降溫系統夥伴",
-      "category": "合作夥伴"
+      "domain": "www.kolowa.com.tw",
+      "monogram": "KLW",
+      "category": "廠房通風節能",
+      "heritage": "台灣 • MIT 深耕超過 40 年",
+      "description": "台灣廠房與畜牧通風降溫領導品牌",
+      "summary": "在地經營超過 40 年的台灣廠房與畜牧通風領導品牌，首創亞洲「喇叭扇」負壓排風機，擁有專利馬達技術與工研院認證，堅持台灣製造，累積國內外逾萬場廠房、溫室與畜牧通風降溫實績。",
+      "services": [
+        "廠房負壓風扇／喇叭扇",
+        "水簾降溫與環保空調",
+        "3.5M 無刷超級大吊扇",
+        "離心風機與農牧溫室環控"
+      ]
+    },
+    {
+      "id": "wanjialand",
+      "name": "萬甲代書地政士事務所",
+      "enName": "Wan Jia Land Administration Office",
+      "url": "https://wanjialand.com/",
+      "domain": "wanjialand.com",
+      "monogram": "WJ",
+      "category": "不動產地政顧問",
+      "heritage": "台灣 • 地政・銀行・稅務三軌整合",
+      "description": "不動產過戶、融資與稅務地政顧問",
+      "summary": "以不動產交易安全、產權法規與節稅規劃為核心的專業地政士團隊，串聯 30+ 家公民營銀行與萬甲房屋資源，提供買賣過戶履約保證、土建融融資、遺贈與房地合一稅規劃及家族資產信託一站式服務。",
+      "services": [
+        "房屋土地買賣過戶與履保",
+        "銀行房貸與建築融資設定",
+        "遺贈／房地合一稅與繼承",
+        "不動產信託與土地測量分割"
+      ]
     }
   ]
 }

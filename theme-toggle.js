@@ -65,36 +65,38 @@
   const DEFAULT_PARTNER_CONFIG = {
     label: '友站連結',
     heading: '策略合作與友站夥伴',
+    pageUrl: 'partners.html',
+    pageLabel: '檢視友站完整介紹總覽',
     links: [
       {
         name: '鈞陽系統整合有限公司',
         url: 'https://www.erpking.com.tw/',
         description: '企業 ERP 系統整合與數位轉型夥伴',
-        category: '合作夥伴'
-      },
-      {
-        name: '萬甲代書地政士事務所',
-        url: 'https://wanjialand.com/',
-        description: '不動產過戶、登記與專業代書服務',
-        category: '合作夥伴'
+        category: '資訊系統整合'
       },
       {
         name: '新晶成國際企業有限公司',
         url: 'https://sgc-system.com.tw/',
         description: 'LED 顯示屏與商用視聽工程夥伴',
-        category: '合作夥伴'
+        category: '視聽顯示工程'
       },
       {
         name: '福站節能科技（上海）有限公司',
         url: 'https://fuzhan-tech.com/',
-        description: '智慧節能科技與綠色能源方案夥伴',
-        category: '合作夥伴'
+        description: '大型廠房通風與節能降溫方案夥伴',
+        category: '廠房通風節能'
       },
       {
         name: '九龍灣通風企業有限公司',
         url: 'https://www.kolowa.com.tw/',
-        description: '工業與商用通風降溫系統夥伴',
-        category: '合作夥伴'
+        description: '台灣廠房與畜牧通風降溫領導品牌',
+        category: '廠房通風節能'
+      },
+      {
+        name: '萬甲代書地政士事務所',
+        url: 'https://wanjialand.com/',
+        description: '不動產過戶、融資與稅務地政顧問',
+        category: '不動產地政顧問'
       }
     ]
   };
@@ -128,14 +130,30 @@
         '</a>'
       );
     }).join('');
+    const pageUrl = escapeHtml(config.pageUrl || 'partners.html');
+    const pageLabel = escapeHtml(config.pageLabel || '檢視友站完整介紹總覽');
+    const overviewHtml =
+      '<div class="partner-dropdown-footer mt-1 pt-1 border-t border-aluminum/40">' +
+        '<a href="' + pageUrl + '" class="partner-overview-link flex items-center justify-between px-5 py-3 text-xs font-medium text-amber-glow hover:bg-arch-gray transition-colors">' +
+          '<span>' + pageLabel + '</span>' +
+          '<span aria-hidden="true">&rarr;</span>' +
+        '</a>' +
+      '</div>';
     container.innerHTML =
       '<div class="partner-dropdown-heading px-5 pt-2.5 pb-1.5 text-[11px] uppercase tracking-[0.14em] font-medium">' + heading + '</div>' +
-      itemsHtml;
+      itemsHtml +
+      overviewHtml;
   }
 
   function renderMobilePartnerItems(container, config) {
     const links = Array.isArray(config.links) ? config.links : [];
-    container.innerHTML = links.map((item) => {
+    const pageUrl = escapeHtml(config.pageUrl || 'partners.html');
+    const pageLabel = escapeHtml(config.pageLabel || '檢視友站完整介紹總覽');
+    const overviewHtml =
+      '<a href="' + pageUrl + '" class="mobile-link block py-1.5 font-medium text-amber-glow hover:underline">' +
+        pageLabel + ' &rarr;' +
+      '</a>';
+    container.innerHTML = overviewHtml + links.map((item) => {
       const name = escapeHtml(item.name);
       const url = escapeHtml(item.url);
       const desc = item.description ? '<span class="partner-link-desc block text-[11px] mt-0.5">' + escapeHtml(item.description) + '</span>' : '';
@@ -163,8 +181,11 @@
       const wrapper = document.createElement('div');
       wrapper.className = 'relative group py-2 partner-nav-dropdown';
       wrapper.setAttribute('data-partner-links', 'desktop');
+      const isPartnersPage = /\/partners(?:\.html)?$/i.test(window.location.pathname || '');
       wrapper.innerHTML =
-        '<button type="button" class="inline-flex items-center gap-1 hover:text-matte-charcoal transition-colors focus:outline-none" aria-haspopup="true" aria-expanded="false">' +
+        '<button type="button" class="inline-flex items-center gap-1 hover:text-matte-charcoal transition-colors focus:outline-none' +
+        (isPartnersPage ? ' text-matte-charcoal font-medium relative py-1 after:content-[\'\'] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1.5px] after:bg-amber-glow' : '') +
+        '" aria-haspopup="true" aria-expanded="false"' + (isPartnersPage ? ' aria-current="page"' : '') + '>' +
           '<span>' + label + '</span>' +
           '<svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">' +
             '<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />' +
@@ -252,9 +273,142 @@
     }
   }
 
+  const SOLUTION_ITEMS = [
+    { name: '視訊會議規劃設計', url: 'video-conferencing-solution.html' },
+    { name: 'MTR視訊會議解決方案', url: 'mtr-solution.html' },
+    { name: '商用顯示器投影機', url: 'display-projection-solution.html' },
+    { name: 'LED電視牆', url: 'led-wall-solution.html' },
+    { name: '無線網路規劃', url: 'wifi-solution.html' },
+    { name: 'IPPBX解決方案', url: 'ippbx-solution.html' },
+    { name: 'ERP解決方案', url: 'erp-solution.html' },
+    { name: '技術支援', url: 'support.html', isSupport: true }
+  ];
+
+  function relocateSupportIntoSolutions(header) {
+    const isSupportPage = /\/support(?:\.html)?$/i.test(window.location.pathname || '');
+    const desktopNav = header.querySelector('nav.hidden');
+
+    if (desktopNav) {
+      let solutionLink = desktopNav.querySelector('a[href="erp-solution.html"], a[href="video-conferencing-solution.html"]');
+      let solutionPanel = solutionLink ? solutionLink.parentElement : null;
+      let solutionGroup = solutionPanel ? solutionPanel.closest('.relative.group') : null;
+
+      if (!solutionPanel) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'relative group py-2';
+        wrapper.innerHTML =
+          '<button type="button" class="inline-flex items-center gap-1 hover:text-matte-charcoal transition-colors focus:outline-none">' +
+            '<span>解決方案</span>' +
+            '<svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">' +
+              '<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />' +
+            '</svg>' +
+          '</button>' +
+          '<div class="absolute left-0 top-full pt-2 w-60 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 z-50">' +
+            '<div class="bg-white/95 backdrop-blur-md border border-aluminum/50 rounded-2xl shadow-lg py-2 overflow-hidden">' +
+              SOLUTION_ITEMS.map((item) =>
+                '<a href="' + item.url + '" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray transition-colors' +
+                (item.isSupport ? ' solution-support-item border-t border-aluminum/40 mt-1 pt-3' : '') + '">' + item.name + '</a>'
+              ).join('') +
+            '</div>' +
+          '</div>';
+        const newsLink = desktopNav.querySelector('a[href="news.html"]');
+        if (newsLink && newsLink.nextSibling) {
+          desktopNav.insertBefore(wrapper, newsLink.nextSibling);
+        } else {
+          desktopNav.insertBefore(wrapper, desktopNav.firstChild);
+        }
+        solutionGroup = wrapper;
+        solutionPanel = wrapper.querySelector('.overflow-hidden');
+      }
+
+      if (solutionPanel && !solutionPanel.querySelector('a[href="support.html"]')) {
+        const supLink = document.createElement('a');
+        supLink.href = 'support.html';
+        supLink.className =
+          'solution-support-item block px-5 py-3 text-sm border-t border-aluminum/40 mt-1 pt-3 transition-colors ' +
+          (isSupportPage
+            ? 'text-matte-charcoal font-medium bg-arch-gray/70'
+            : 'text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray');
+        supLink.textContent = '技術支援';
+        if (isSupportPage) supLink.setAttribute('aria-current', 'page');
+        solutionPanel.appendChild(supLink);
+      }
+
+      if (isSupportPage && solutionGroup) {
+        const solBtn = solutionGroup.querySelector('button');
+        if (solBtn && !solBtn.hasAttribute('aria-current')) {
+          solBtn.setAttribute('aria-current', 'page');
+          solBtn.className =
+            'inline-flex items-center gap-1 text-matte-charcoal font-medium relative py-1 after:content-[\'\'] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1.5px] after:bg-amber-glow focus:outline-none';
+        }
+      }
+
+      Array.from(desktopNav.children).forEach((child) => {
+        if (child.tagName === 'A' && child.getAttribute('href') === 'support.html') {
+          child.remove();
+        }
+      });
+    }
+
+    const mobileNav = header.querySelector('#mobile-menu nav');
+    if (mobileNav) {
+      let mobileSolMenu = mobileNav.querySelector('#mobile-solutions-menu');
+      if (!mobileSolMenu) {
+        const mobileSolWrap = document.createElement('div');
+        mobileSolWrap.setAttribute('data-mobile-solutions', 'injected');
+        mobileSolWrap.innerHTML =
+          '<button type="button" class="w-full flex items-center justify-between py-1.5 hover:text-matte-charcoal transition-colors" aria-expanded="false">' +
+            '<span>解決方案</span>' +
+            '<svg class="mobile-sol-arrow w-4 h-4 text-slate-warm transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">' +
+              '<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />' +
+            '</svg>' +
+          '</button>' +
+          '<div class="mobile-sol-list hidden flex-col pl-4 mt-1 space-y-2 border-l border-aluminum/50 text-[13px]">' +
+            SOLUTION_ITEMS.map((item) =>
+              '<a href="' + item.url + '" class="mobile-link block py-1 hover:text-matte-charcoal transition-colors' +
+              (item.isSupport ? ' solution-support-item border-t border-aluminum/40 mt-1 pt-2' : '') + '">' + item.name + '</a>'
+            ).join('') +
+          '</div>';
+        const solBtn = mobileSolWrap.querySelector('button');
+        const solArrow = mobileSolWrap.querySelector('.mobile-sol-arrow');
+        mobileSolMenu = mobileSolWrap.querySelector('.mobile-sol-list');
+        solBtn.addEventListener('click', () => {
+          const isHidden = mobileSolMenu.classList.toggle('hidden');
+          mobileSolMenu.classList.toggle('flex', !isHidden);
+          solArrow.classList.toggle('rotate-180', !isHidden);
+          solBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+        const mNews = mobileNav.querySelector('a[href="news.html"]');
+        if (mNews && mNews.nextSibling) {
+          mobileNav.insertBefore(mobileSolWrap, mNews.nextSibling);
+        } else {
+          mobileNav.insertBefore(mobileSolWrap, mobileNav.firstChild);
+        }
+      } else if (!mobileSolMenu.querySelector('a[href="support.html"]')) {
+        const mSup = document.createElement('a');
+        mSup.href = 'support.html';
+        mSup.className =
+          'mobile-link solution-support-item block py-1 border-t border-aluminum/40 mt-1 pt-2 transition-colors ' +
+          (isSupportPage ? 'text-matte-charcoal font-medium' : 'hover:text-matte-charcoal');
+        mSup.textContent = '技術支援';
+        if (isSupportPage) mSup.setAttribute('aria-current', 'page');
+        mobileSolMenu.appendChild(mSup);
+      }
+
+      Array.from(mobileNav.children).forEach((child) => {
+        if (child.tagName === 'A' && child.getAttribute('href') === 'support.html') {
+          child.remove();
+        }
+      });
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     const header = document.querySelector('header');
     if (header) {
+      // Move 技術支援 into the bottom of 解決方案 dropdown (desktop + mobile)
+      relocateSupportIntoSolutions(header);
+
       // Desktop nav toggle (next to 線上表單 CTA)
       const desktopNav = header.querySelector('nav.hidden');
       if (desktopNav && !desktopNav.querySelector('[data-theme-toggle="desktop"]')) {
