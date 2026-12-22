@@ -150,25 +150,33 @@ html[data-theme="dark"] main section.bg-enzo-bg {
 }
 
 html[data-theme="dark"] main .bg-white,
+html[data-theme="dark"] main .bg-white\/95,
 html[data-theme="dark"] main .bg-white\/90,
 html[data-theme="dark"] main .bg-white\/85,
+html[data-theme="dark"] main .bg-white\/70,
 html[data-theme="dark"] #product-modal .bg-white,
 html[data-theme="dark"] #brand-modal .bg-white,
 html[data-theme="dark"] #case-modal .bg-white {
   background-color: var(--dark-surface) !important;
 }
 
+html[data-theme="dark"] main .bg-white\/95,
 html[data-theme="dark"] main .bg-white\/90,
 html[data-theme="dark"] main .bg-white\/85 {
-  background-color: rgba(24, 24, 29, 0.88) !important;
+  background-color: rgba(24, 24, 29, 0.92) !important;
   border-color: var(--dark-border-strong) !important;
 }
 
 html[data-theme="dark"] main .bg-arch-gray,
 html[data-theme="dark"] main .bg-arch-gray\/80,
 html[data-theme="dark"] main .bg-arch-gray\/70,
+html[data-theme="dark"] main .bg-arch-gray\/65,
 html[data-theme="dark"] main .bg-arch-gray\/60,
+html[data-theme="dark"] main .bg-arch-gray\/55,
+html[data-theme="dark"] main .bg-arch-gray\/50,
+html[data-theme="dark"] main .bg-arch-gray\/40,
 html[data-theme="dark"] main .bg-enzo-bg,
+html[data-theme="dark"] main .bg-enzo-bg\/95,
 html[data-theme="dark"] main .bg-enzo-bg\/50,
 html[data-theme="dark"] #product-modal .bg-arch-gray,
 html[data-theme="dark"] #brand-modal .bg-enzo-bg,
@@ -183,15 +191,35 @@ html[data-theme="dark"] .bg-neutral-200 {
 
 /* Typography Colors */
 html[data-theme="dark"] .text-matte-charcoal,
-html[data-theme="dark"] .text-enzo-dark {
+html[data-theme="dark"] .text-matte-charcoal\/90,
+html[data-theme="dark"] .text-matte-charcoal\/85,
+html[data-theme="dark"] .text-matte-charcoal\/80,
+html[data-theme="dark"] .text-enzo-dark,
+html[data-theme="dark"] .text-neutral-800 {
   color: var(--dark-text-primary) !important;
 }
 
 html[data-theme="dark"] .text-slate-warm,
 html[data-theme="dark"] .text-enzo-slate,
+html[data-theme="dark"] .text-neutral-600,
 html[data-theme="dark"] .text-slate-warm\/75,
-html[data-theme="dark"] .text-slate-warm\/70 {
+html[data-theme="dark"] .text-slate-warm\/70,
+html[data-theme="dark"] .text-slate-warm\/65,
+html[data-theme="dark"] .text-slate-warm\/60 {
   color: var(--dark-text-secondary) !important;
+}
+
+/* Card Tag Pills & Quick Keyword Pills in Dark Mode */
+html[data-theme="dark"] main article span.rounded-full.bg-arch-gray\/80:not(.text-amber-glow):not(.text-enzo-amber),
+html[data-theme="dark"] main article span.rounded-full.bg-white:not(.text-amber-glow):not(.text-enzo-amber),
+html[data-theme="dark"] main .quick-keyword {
+  color: #F2F2F5 !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+html[data-theme="dark"] main .quick-keyword:hover {
+  border-color: var(--dark-accent) !important;
+  color: var(--dark-accent-hover) !important;
 }
 
 html[data-theme="dark"] .text-amber-glow,
@@ -265,6 +293,7 @@ html[data-theme="dark"] a.bg-enzo-dark,
 html[data-theme="dark"] button.bg-enzo-dark,
 html[data-theme="dark"] .filter-btn.active,
 html[data-theme="dark"] .filter-tab.active,
+html[data-theme="dark"] .news-filter.active,
 html[data-theme="dark"] .case-filter.active,
 html[data-theme="dark"] .res-filter.active,
 html[data-theme="dark"] .service-pill.bg-matte-charcoal {
@@ -284,9 +313,13 @@ html[data-theme="dark"] button.bg-enzo-dark:hover {
 
 html[data-theme="dark"] .filter-btn:not(.active),
 html[data-theme="dark"] .filter-tab:not(.active),
+html[data-theme="dark"] .series-tab:not(.bg-matte-charcoal),
+html[data-theme="dark"] .s-tab:not(.bg-matte-charcoal),
 html[data-theme="dark"] .cat-tab:not(.bg-matte-charcoal),
 html[data-theme="dark"] .room-btn:not(.bg-matte-charcoal),
 html[data-theme="dark"] .host-btn:not(.bg-matte-charcoal),
+html[data-theme="dark"] .size-btn:not(.bg-matte-charcoal),
+html[data-theme="dark"] .news-filter:not(.active),
 html[data-theme="dark"] .case-filter:not(.active),
 html[data-theme="dark"] .res-filter:not(.active),
 html[data-theme="dark"] .service-pill:not(.bg-matte-charcoal) {
@@ -297,9 +330,13 @@ html[data-theme="dark"] .service-pill:not(.bg-matte-charcoal) {
 
 html[data-theme="dark"] .filter-btn:not(.active):hover,
 html[data-theme="dark"] .filter-tab:not(.active):hover,
+html[data-theme="dark"] .series-tab:not(.bg-matte-charcoal):hover,
+html[data-theme="dark"] .s-tab:not(.bg-matte-charcoal):hover,
 html[data-theme="dark"] .cat-tab:not(.bg-matte-charcoal):hover,
 html[data-theme="dark"] .room-btn:not(.bg-matte-charcoal):hover,
 html[data-theme="dark"] .host-btn:not(.bg-matte-charcoal):hover,
+html[data-theme="dark"] .size-btn:not(.bg-matte-charcoal):hover,
+html[data-theme="dark"] .news-filter:not(.active):hover,
 html[data-theme="dark"] .case-filter:not(.active):hover,
 html[data-theme="dark"] .res-filter:not(.active):hover,
 html[data-theme="dark"] .service-pill:not(.bg-matte-charcoal):hover {
