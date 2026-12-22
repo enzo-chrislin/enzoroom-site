@@ -59,9 +59,9 @@ html.theme-ready footer {
 }
 
 html[data-theme="dark"] .theme-toggle-btn {
-  border-color: rgba(255, 255, 255, 0.18);
-  background-color: rgba(38, 38, 44, 0.9);
-  color: #ECECEF;
+  border-color: rgba(255, 255, 255, 0.28);
+  background-color: rgba(38, 38, 44, 0.92);
+  color: #FFFFFF;
 }
 
 html[data-theme="dark"] .theme-toggle-btn:hover {
@@ -94,16 +94,49 @@ html[data-theme="dark"] header #mobile-menu {
   border-color: var(--dark-border) !important;
 }
 
-html[data-theme="dark"] header .bg-white\/95 {
+html[data-theme="dark"] header .bg-white\/95,
+html[data-theme="dark"] header .bg-white {
   background-color: rgba(28, 28, 33, 0.98) !important;
   border-color: var(--dark-border-strong) !important;
   box-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.65) !important;
 }
 
-/* Sticky Filter Bar (products.html) */
+/* High-Contrast White Menu Text in Eye-Friendly Dark Mode */
+html[data-theme="dark"] header nav,
+html[data-theme="dark"] header nav a:not(.bg-matte-charcoal):not(.bg-enzo-dark),
+html[data-theme="dark"] header nav button:not(.bg-matte-charcoal):not(.bg-enzo-dark),
+html[data-theme="dark"] header nav button span,
+html[data-theme="dark"] header nav svg,
+html[data-theme="dark"] header #mobile-menu-btn,
+html[data-theme="dark"] header #mobile-menu a:not(.bg-matte-charcoal):not(.bg-enzo-dark),
+html[data-theme="dark"] header #mobile-menu button:not(.bg-matte-charcoal):not(.bg-enzo-dark),
+html[data-theme="dark"] header #mobile-menu button span,
+html[data-theme="dark"] header #mobile-menu svg {
+  color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] header nav a:not(.bg-matte-charcoal):not(.bg-enzo-dark):hover,
+html[data-theme="dark"] header nav button:not(.bg-matte-charcoal):not(.bg-enzo-dark):hover,
+html[data-theme="dark"] header #mobile-menu a:not(.bg-matte-charcoal):not(.bg-enzo-dark):hover,
+html[data-theme="dark"] header #mobile-menu button:not(.bg-matte-charcoal):not(.bg-enzo-dark):hover {
+  color: var(--dark-accent-hover) !important;
+}
+
+html[data-theme="dark"] header .bg-white\/95 a:hover,
+html[data-theme="dark"] header .bg-white a:hover {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  color: var(--dark-accent-hover) !important;
+}
+
+/* Sticky Filter Bar (products.html & Brand Hubs) */
 html[data-theme="dark"] section.sticky {
   background-color: rgba(20, 20, 24, 0.94) !important;
   border-color: var(--dark-border) !important;
+}
+
+html[data-theme="dark"] section.sticky button:not(.active):not(.bg-matte-charcoal):not(.bg-enzo-dark),
+html[data-theme="dark"] section.sticky a:not(.bg-matte-charcoal):not(.bg-enzo-dark) {
+  color: #FFFFFF !important;
 }
 
 /* Section & Card Surfaces */
@@ -251,21 +284,27 @@ html[data-theme="dark"] button.bg-enzo-dark:hover {
 
 html[data-theme="dark"] .filter-btn:not(.active),
 html[data-theme="dark"] .filter-tab:not(.active),
+html[data-theme="dark"] .cat-tab:not(.bg-matte-charcoal),
+html[data-theme="dark"] .room-btn:not(.bg-matte-charcoal),
+html[data-theme="dark"] .host-btn:not(.bg-matte-charcoal),
 html[data-theme="dark"] .case-filter:not(.active),
 html[data-theme="dark"] .res-filter:not(.active),
 html[data-theme="dark"] .service-pill:not(.bg-matte-charcoal) {
   background-color: var(--dark-surface) !important;
-  color: var(--dark-text-secondary) !important;
-  border-color: var(--dark-border-strong) !important;
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
 }
 
 html[data-theme="dark"] .filter-btn:not(.active):hover,
 html[data-theme="dark"] .filter-tab:not(.active):hover,
+html[data-theme="dark"] .cat-tab:not(.bg-matte-charcoal):hover,
+html[data-theme="dark"] .room-btn:not(.bg-matte-charcoal):hover,
+html[data-theme="dark"] .host-btn:not(.bg-matte-charcoal):hover,
 html[data-theme="dark"] .case-filter:not(.active):hover,
 html[data-theme="dark"] .res-filter:not(.active):hover,
 html[data-theme="dark"] .service-pill:not(.bg-matte-charcoal):hover {
   border-color: var(--dark-accent) !important;
-  color: var(--dark-text-primary) !important;
+  color: var(--dark-accent-hover) !important;
 }
 
 /* Solution Tabs Underline (index.html) */
@@ -276,14 +315,16 @@ html[data-theme="dark"] .tab-btn.active {
   color: var(--dark-text-primary) !important;
 }
 
-/* Form Inputs & Textarea */
+/* Form Inputs, Select & Textarea */
 html[data-theme="dark"] input[type="text"],
 html[data-theme="dark"] input[type="tel"],
 html[data-theme="dark"] input[type="email"],
+html[data-theme="dark"] select,
+html[data-theme="dark"] select option,
 html[data-theme="dark"] textarea {
   background-color: var(--dark-input) !important;
   border-color: var(--dark-border-strong) !important;
-  color: var(--dark-text-primary) !important;
+  color: #FFFFFF !important;
 }
 
 html[data-theme="dark"] input[type="text"]::placeholder,
