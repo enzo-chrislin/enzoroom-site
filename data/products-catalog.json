@@ -889,10 +889,14 @@
         {
           "name": "BenQ SL04 / ST04 Pantone 雙認證與智慧商用顯示器（43\"–86\"）",
           "url": "product-benq-sl04.html"
+        },
+        {
+          "name": "BenQ 原廠專屬配件（TZY31 / WD02AT / DV01K / DVY32 / MT01 / PT01GN）",
+          "url": "product-benq-tzy31.html"
         }
       ],
       "hubLink": {
-        "label": "進入 BenQ 品牌專館 (32 款白板／醫療／商用／投影)",
+        "label": "進入 BenQ 品牌專館 (38 款白板／醫療／商用／投影／配件)",
         "url": "benq.html"
       },
       "spaces": [
