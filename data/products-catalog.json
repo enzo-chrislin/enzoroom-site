@@ -1,1573 +1,1633 @@
 {
-  "version": 1,
-  "updatedAt": "2026-12-23T16:20:00.000Z",
-  "brands": [
-    {
-      "id": "yealink",
-      "name": "Yealink",
-      "category": "video",
-      "categoryLabel": "視訊會議與協作",
-      "brandColor": "#00A870",
-      "logo": "assets/brands/yealink.png",
-      "logoClass": "max-h-7 max-w-[126px]",
-      "shortDesc": "會議視訊與音訊全系列、IP Phone",
-      "fullDesc": "全球領先的企業通訊與協作解決方案供應商，提供通過 Microsoft Teams 與 Zoom 雙認證的一體化視訊機種、分體式會議系統與高音質 IP 話機，部署簡便且穩定可靠。",
-      "products": [
-        {
-          "name": "MeetingBar A10 迷你專注室 4K 一體機",
-          "url": "product-yealink-a10.html"
-        },
-        {
-          "name": "MeetingBar A20 小型會議室 20MP 一體機",
-          "url": "product-yealink-a20.html"
-        },
-        {
-          "name": "MeetingBar A25 151° 三鏡頭 AI 一體機",
-          "url": "product-yealink-a25.html"
-        },
-        {
-          "name": "MeetingBar A30 中型雙鏡頭光學 PTZ 一體機",
-          "url": "product-yealink-a30.html"
-        },
-        {
-          "name": "MeetingBar A40 雙 48MP 無縫拼接一體機",
-          "url": "product-yealink-a40.html"
-        },
-        {
-          "name": "MeetingBar A50 旗艦三鏡頭 50MP AI 一體機",
-          "url": "product-yealink-a50.html"
-        },
-        {
-          "name": "SmartVision 40 雙 48MP 120° AI 一體化 USB 視訊一體機",
-          "url": "product-yealink-smartvision-40.html"
-        },
-        {
-          "name": "MVC S40 中小型雙 48MP Windows MTR",
-          "url": "product-yealink-mvc-s40.html"
-        },
-        {
-          "name": "MVC S50 中大型 3×50MP Windows MTR",
-          "url": "product-yealink-mvc-s50.html"
-        },
-        {
-          "name": "MVC S80 大型四鏡頭 20× 光學 MTR",
-          "url": "product-yealink-mvc-s80.html"
-        },
-        {
-          "name": "MVC S90 超大型雙 UVC86＋AVHub MTR",
-          "url": "product-yealink-mvc-s90.html"
-        },
-        {
-          "name": "MVC S98 頂級 ProAV 3×SV80 MTR",
-          "url": "product-yealink-mvc-s98.html"
-        },
-        {
-          "name": "MVC860 中大型 UVC86 12× 光學 MTR",
-          "url": "product-yealink-mvc860.html"
-        },
-        {
-          "name": "MVC640 中型 UVC84 12× 光學＋MSpeech MTR",
-          "url": "product-yealink-mvc640.html"
-        },
-        {
-          "name": "MeetingBoard 65 吋 4K 視訊白板一體機",
-          "url": "product-yealink-meetingboard-65.html"
-        },
-        {
-          "name": "MeetingBoard 86 吋 4K 視訊白板一體機",
-          "url": "product-yealink-meetingboard-86.html"
-        },
-        {
-          "name": "MeetingBoard Pro 65 吋 150MP 三鏡頭白板",
-          "url": "product-yealink-meetingboard-pro-65.html"
-        },
-        {
-          "name": "MeetingBoard Pro 86 吋 150MP 三鏡頭白板",
-          "url": "product-yealink-meetingboard-pro-86.html"
-        },
-        {
-          "name": "DeskVision A24 23.8 吋桌面協作終端",
-          "url": "product-yealink-deskvision-a24.html"
-        },
-        {
-          "name": "VC200 小型室 4K 103° 六合一 H.323 / SIP 視訊終端",
-          "url": "product-yealink-vc200.html"
-        },
-        {
-          "name": "VC500 中小型 5× 光學 PTZ H.323 / SIP 視訊終端",
-          "url": "product-yealink-vc500.html"
-        },
-        {
-          "name": "VC800 大型 12× 光學內建 24 方 MCU 旗艦終端",
-          "url": "product-yealink-vc800.html"
-        },
-        {
-          "name": "Yealink 配件與高階鏡頭全系列（WPP30、CP50／CPE40、VCM Pro、CM50／CS10、UVC84–86 E2 等 26 款）",
-          "url": "yealink-accessories.html"
-        },
-        {
-          "name": "Yealink 商務耳麥與會議電話專館（BH/WH/UH、CP965/925/935W、CP50/CPE40、SP92/96 共 14 款）",
-          "url": "yealink-headsets.html"
-        },
-        {
-          "name": "Yealink IP Phone 企業話機專館（T31/T33G/T4U、T5W、MP Teams、AX83H/86R、W73P 共 15 款）",
-          "url": "yealink-ip-phones.html"
-        }
-      ],
-      "hubLink": {
-        "label": "進入 Yealink 品牌專館 (22 款搜尋總覽)",
-        "url": "yealink.html"
-      },
-      "spaces": [
-        "專注艙 (1–2 人)",
-        "Huddle Room (2–4 人)",
-        "中型協作室 (6–12 人)",
-        "大型董事會 (12+ 人)"
-      ]
-    },
-    {
-      "id": "poly",
-      "name": "Poly / HP",
-      "category": "video",
-      "categoryLabel": "視訊會議與協作",
-      "brandColor": "#0096D6",
-      "logo": "assets/brands/poly.svg",
-      "logoClass": "max-h-8 max-w-[122px]",
-      "shortDesc": "企業級視訊會議系統、專業耳機與語音設備",
-      "fullDesc": "結合 Poly 數十年專業聲學底蘊與 HP 運算實力，透過獨家 NoiseBlockAI 與 Acoustic Fence 技術，為混合辦公企業打造零干擾的高清視訊與純淨語音體驗。",
-      "products": [
-        {
-          "name": "Poly Studio X32 小型會議室 4K 20MP PoE++ 一體機",
-          "url": "product-poly-x32.html"
-        },
-        {
-          "name": "Poly Studio X52 中型會議室 4K 20MP 低畸變一體機",
-          "url": "product-poly-x52.html"
-        },
-        {
-          "name": "Poly Studio X72 大型董事會雙 4K 20MP 旗艦一體機",
-          "url": "product-poly-x72.html"
-        },
-        {
-          "name": "Poly Studio V12 小型會議室 4K 20MP USB 視訊一體機",
-          "url": "product-poly-v12.html"
-        },
-        {
-          "name": "Poly Studio V52 中型會議室高階 4K USB 視訊一體機",
-          "url": "product-poly-v52.html"
-        },
-        {
-          "name": "Poly Studio V72 大型會議室雙 4K 20MP USB 視訊一體機",
-          "url": "product-poly-v72.html"
-        },
-        {
-          "name": "Poly Studio R30 Huddle Room 精巧 4K USB 視訊一體機",
-          "url": "product-poly-r30.html"
-        },
-        {
-          "name": "HP Poly Studio 5 Room Compute 次世代 Intel Core Ultra 5 Windows MTR 主機",
-          "url": "product-poly-studio-5-compute.html"
-        },
-        {
-          "name": "HP Poly Studio 7 Room Compute 旗艦 Intel Core Ultra 7 Windows MTR / Zoom 主機",
-          "url": "product-poly-studio-7-compute.html"
-        },
-        {
-          "name": "Poly Studio G62 大型／超大型模組化 ProAV 視訊主機",
-          "url": "product-poly-g62.html"
-        },
-        {
-          "name": "Poly G7500 經典大型會議室 4K UHD 模組化視訊主機（H.323 / SIP）",
-          "url": "product-poly-g7500.html"
-        },
-        {
-          "name": "Poly Studio Base Kit G9 Plus Windows MTR 核心套件",
-          "url": "product-poly-g9-plus.html"
-        },
-        {
-          "name": "Polycom RealPresence Group 310 小型會議室精巧型 1080p60 視訊主機",
-          "url": "product-poly-group310.html"
-        },
-        {
-          "name": "Polycom RealPresence Group 500 中大型雙螢幕／6 點多點視訊主機",
-          "url": "product-poly-group500.html"
-        },
-        {
-          "name": "Polycom RealPresence Group 700 大型董事會／禮堂三螢幕 8 點旗艦主機",
-          "url": "product-poly-group700.html"
-        },
-        {
-          "name": "HP Poly Sync 20 個人可攜式智慧會議揚聲器（IP64 / 20h）",
-          "url": "product-poly-sync-20.html"
-        },
-        {
-          "name": "HP Poly Sync 40 中小型會議室無線串聯揚聲器（30h）",
-          "url": "product-poly-sync-40.html"
-        },
-        {
-          "name": "HP Poly Sync 60 中大型旗艦六麥克風揚聲器（支援鏡頭串接）",
-          "url": "product-poly-sync-60.html"
-        },
-        {
-          "name": "Poly Trio 8800 經典三角 6 公尺 360° 智慧會議電話",
-          "url": "product-poly-trio-8800.html"
-        },
-        {
-          "name": "Poly Trio C60 新世代 NoiseBlockAI 原生 Teams／Zoom 會議電話",
-          "url": "product-poly-trio-c60.html"
-        },
-        {
-          "name": "Poly Studio E70 大型會議室雙 4K 20MP 智慧攝影機",
-          "url": "product-poly-e70.html"
-        },
-        {
-          "name": "Poly Studio E60 4K 12× 光學變焦 AI PTZ 攝影機",
-          "url": "product-poly-e60.html"
-        },
-        {
-          "name": "Poly Studio E360 桌面 360° 4K 全景輔助攝影機",
-          "url": "product-poly-e360.html"
-        },
-        {
-          "name": "Poly TC10 10.1 吋一機兩用觸控中控與預約面板",
-          "url": "product-poly-tc10.html"
-        },
-        {
-          "name": "Poly TC8 8 吋精巧型 PoE 會議觸控控制器",
-          "url": "product-poly-tc8.html"
-        },
-        {
-          "name": "Poly Studio A2 次世代模組化桌上型擴充麥克風",
-          "url": "product-poly-a2.html"
-        },
-        {
-          "name": "Poly Studio A2 Audio Bridge 32 通道網路音訊橋接中樞",
-          "url": "product-poly-a2-bridge.html"
-        },
-        {
-          "name": "Poly Studio P15 個人主管室 4K 專業 USB 視訊一體機",
-          "url": "product-poly-p15.html"
-        },
-        {
-          "name": "Poly Voyager Free 60 商務級自適應降噪真無線耳機",
-          "url": "product-poly-voyager-free-60.html"
-        },
-        {
-          "name": "Poly Voyager Focus 2 混合主動降噪頭戴式商務耳麥",
-          "url": "product-poly-voyager-focus-2.html"
-        },
-        {
-          "name": "Poly 商用耳麥全系列專館（Voyager / Savi DECT / Blackwire / EncorePro 10 組系列）",
-          "url": "poly-headsets.html"
-        },
-        {
-          "name": "Poly 配件與高階鏡頭總覽（全系列 15 款配件獨立頁）",
-          "url": "poly-accessories.html"
-        },
-        {
-          "name": "Poly IP Phone 企業話機專館（Edge E / CCX Teams / Edge B / 經典 VVX 共 22 款）",
-          "url": "poly-ip-phones.html"
-        }
-      ],
-      "hubLink": {
-        "label": "進入 Poly 品牌專館 (20 款主力＋耳麥／話機／配件)",
-        "url": "poly.html"
-      },
-      "spaces": [
-        "Huddle Room (2–6 人)",
-        "中型會議室 (6–12 人)",
-        "大型董事會 (12–20 人)",
-        "超大型 ProAV (20+ 人)"
-      ]
-    },
-    {
-      "id": "cisco",
-      "name": "Cisco",
-      "category": "video",
-      "categoryLabel": "視訊會議與協作",
-      "brandColor": "#049FD9",
-      "logo": "assets/brands/cisco.svg",
-      "logoClass": "max-h-9 max-w-[116px]",
-      "shortDesc": "旗艦級視訊會議端點與網路協作系統",
-      "fullDesc": "企業級網路與安全協作的標竿品牌。Cisco RoomOS 視訊端點具備極致的資安防護、工業設計美學與 AI 音影像運算能力，無縫整合 Webex、Teams 與 Zoom。",
-      "products": [
-        {
-          "name": "Cisco Room Bar 小型會議室 4K AI 視訊一體機",
-          "url": "product-cisco-room-bar.html"
-        },
-        {
-          "name": "Cisco Room Bar Pro 中型會議室 96MP 雙鏡頭一體機",
-          "url": "product-cisco-room-bar-pro.html"
-        },
-        {
-          "name": "Cisco Room Kit EQ 大型會議室 Quad Camera 模組系統",
-          "url": "product-cisco-room-kit-eq.html"
-        },
-        {
-          "name": "Cisco Room Kit EQX 旗艦雙螢幕空間音訊系統",
-          "url": "product-cisco-room-kit-eqx.html"
-        },
-        {
-          "name": "Cisco Board Pro 55\" / 75\" 雙 4K 互動協作白板",
-          "url": "product-cisco-board-pro.html"
-        },
-        {
-          "name": "Cisco 配件與鏡頭（PTZ 4K、Room USB、Table Mic Pro）",
-          "url": "cisco-accessories.html"
-        }
-      ],
-      "hubLink": {
-        "label": "進入 Cisco 品牌專館 (5 大旗艦系列)",
-        "url": "cisco.html"
-      },
-      "spaces": [
-        "高階主管室",
-        "中型協作室 (6–12 人)",
-        "跨國企業董事會",
-        "多功能演講廳"
-      ]
-    },
-    {
-      "id": "logitech",
-      "name": "Logitech",
-      "category": "video",
-      "categoryLabel": "視訊會議與協作",
-      "brandColor": "#00B8FC",
-      "logo": "assets/brands/logitech.svg",
-      "logoClass": "max-h-7 max-w-[124px]",
-      "shortDesc": "視訊協作設備、會議攝影機與桌面配件",
-      "fullDesc": "以北歐般簡約直覺的工業設計聞名，Logitech 視訊協作生態系讓每一間會議室都能輕鬆實現一鍵入會、智慧取景與極簡佈線，完美融入現代開放式辦公空間。",
-      "products": [
-        {
-          "name": "Logitech Rally Bar 2 新世代 1 吋感光元件與 MDEP 旗艦一體機（NEW）",
-          "url": "product-logitech-rally-bar-2.html"
-        },
-        {
-          "name": "Logitech Rally Board 65 65 吋 4K 觸控智慧互動電子白板暨視訊一體機（NEW）",
-          "url": "product-logitech-rally-board-65.html"
-        },
-        {
-          "name": "Logitech Rally Bar 中大型 15× 光學變焦一體機",
-          "url": "product-logitech-rally-bar.html"
-        },
-        {
-          "name": "Logitech Rally Bar Mini 小型會議室雙鏡頭一體機",
-          "url": "product-logitech-rally-bar-mini.html"
-        },
-        {
-          "name": "Logitech Rally Bar Huddle 小型專注室 4K 一體機",
-          "url": "product-logitech-rally-bar-huddle.html"
-        },
-        {
-          "name": "Logitech MeetUp 2 次世代小型空間 4K AI USB 視訊一體機",
-          "url": "product-logitech-meetup-2.html"
-        },
-        {
-          "name": "Logitech MeetUp 小型會議室 4K 120° 超廣角 USB 視訊一體機",
-          "url": "product-logitech-meetup.html"
-        },
-        {
-          "name": "Logitech Rally Plus 大型會議室模組化視訊系統",
-          "url": "product-logitech-rally-plus.html"
-        },
-        {
-          "name": "Logitech Rally Camera 獨立 4K 15× HD 電動 PTZ 會議攝影機",
-          "url": "product-logitech-rally-camera.html"
-        },
-        {
-          "name": "Logitech GROUP 14–20 人中大型會議室 10× HD 視訊套組",
-          "url": "product-logitech-group.html"
-        },
-        {
-          "name": "Logitech Sight 桌面 315° 雙鏡頭 AI 輔助攝影機",
-          "url": "product-logitech-sight.html"
-        },
-        {
-          "name": "Logitech RoomMate CollabOS 獨立運算主機",
-          "url": "product-logitech-roommate.html"
-        },
-        {
-          "name": "Logitech Rally Mic Pod 模組化波束成形延伸麥克風（最多串接 7 顆）",
-          "url": "product-logitech-rally-mic-pod.html"
-        },
-        {
-          "name": "Logitech Tap IP 10.1 吋 PoE 網路會議室觸控中控台",
-          "url": "product-logitech-tap-ip.html"
-        },
-        {
-          "name": "Logitech Tap 10.1 吋 USB 會議室觸控中控台（含 HDMI 輸入）",
-          "url": "product-logitech-tap.html"
-        },
-        {
-          "name": "Logitech Tap Scheduler 10.1 吋會議室門口預約排程看板",
-          "url": "product-logitech-tap-scheduler.html"
-        },
-        {
-          "name": "Logitech Scribe AI 智慧實體白板內容攝影機",
-          "url": "product-logitech-scribe.html"
-        },
-        {
-          "name": "Logitech Swytch 筆電單線 BYOD 會議室切換器（60W PD）",
-          "url": "product-logitech-swytch.html"
-        },
-        {
-          "name": "Logitech PTZ Pro 2 10× HD 光學變焦 USB 電動雲台攝影機",
-          "url": "product-logitech-ptz-pro2.html"
-        },
-        {
-          "name": "Logitech C925e 內建實體隱私遮罩 1080p 商務網路攝影機",
-          "url": "product-logitech-c925e.html"
-        },
-        {
-          "name": "Logitech C920e TAA 認證企業大量部署 1080p 商務網路攝影機",
-          "url": "product-logitech-c920e.html"
-        },
-        {
-          "name": "Logitech 配件與中控（Tap IP、Tap Scheduler、Mic Pod、Scribe、PTZ Pro 2 等 11 款）",
-          "url": "logitech-accessories.html"
-        }
-      ],
-      "hubLink": {
-        "label": "進入 Logitech 品牌專館 (12 款主力總覽)",
-        "url": "logitech.html"
-      },
-      "spaces": [
-        "專注艙 (1–2 人)",
-        "Huddle Room (2–4 人)",
-        "中型協作室 (6–12 人)",
-        "大型會議室"
-      ]
-    },
-    {
-      "id": "jabra",
-      "name": "Jabra",
-      "category": "video",
-      "categoryLabel": "視訊會議與協作",
-      "brandColor": "#FFCE00",
-      "logo": "assets/brands/jabra.svg",
-      "logoClass": "max-h-8 max-w-[124px]",
-      "shortDesc": "智慧全景視訊一體機、專業抗噪耳機與揚聲器",
-      "fullDesc": "源自丹麥的聲學與視訊創新品牌。以獨特的 180° 零死角全景拼接攝影技術著稱，即使在極窄的空間內，也能讓每一位與會者完整清晰地入鏡。",
-      "products": [
-        {
-          "name": "Jabra PanaCast 50 180° 4K 三鏡頭全景 USB 視訊一體機",
-          "url": "product-jabra-panacast-50.html"
-        },
-        {
-          "name": "Jabra PanaCast 50 VBS Android 一體化全景系統（含 10.1\" 觸控板）",
-          "url": "product-jabra-panacast-50-vbs.html"
-        },
-        {
-          "name": "Jabra PanaCast 50 Room System Windows MTR 完整套件",
-          "url": "product-jabra-panacast-50-room-system.html"
-        },
-        {
-          "name": "Jabra PanaCast 40 VBS 新一代小型會議室 180° 雙鏡頭一體機",
-          "url": "product-jabra-panacast-40-vbs.html"
-        },
-        {
-          "name": "Jabra PanaCast 20 個人高階 4K Edge AI 智慧攝影機",
-          "url": "product-jabra-panacast-20.html"
-        },
-        {
-          "name": "Jabra Speak2 75 旗艦 65mm 超寬頻全雙工會議揚聲器",
-          "url": "product-jabra-speak2-75.html"
-        },
-        {
-          "name": "Jabra Speak2 55 無線 USB＋藍牙全雙工會議揚聲器",
-          "url": "product-jabra-speak2-55.html"
-        },
-        {
-          "name": "Jabra Speak2 40 有線 USB-C/A 隨插即用會議揚聲器",
-          "url": "product-jabra-speak2-40.html"
-        },
-        {
-          "name": "Jabra Speak 810 大型會議室 15 人 ZoomTalk 5m 旗艦揚聲器",
-          "url": "product-jabra-speak-810.html"
-        },
-        {
-          "name": "Jabra Speak 750 全雙工 Teams 專屬鍵雙機串聯會議揚聲器",
-          "url": "product-jabra-speak-750.html"
-        },
-        {
-          "name": "Jabra Speak 710 HiFi 級雙機無線串聯 15 小時會議揚聲器",
-          "url": "product-jabra-speak-710.html"
-        },
-        {
-          "name": "Jabra Speak 510 經典隨身 USB＋藍牙 15 小時會議揚聲器",
-          "url": "product-jabra-speak-510.html"
-        },
-        {
-          "name": "Jabra Evolve2 85 旗艦包耳式數位混合 ANC 商務耳機",
-          "url": "product-jabra-evolve2-85.html"
-        },
-        {
-          "name": "Jabra Evolve2 65 Flex 獨家折疊便攜混合 ANC 商務耳機",
-          "url": "product-jabra-evolve2-65-flex.html"
-        },
-        {
-          "name": "Jabra Evolve2 65 經典 37 小時長續航無線商務耳機",
-          "url": "product-jabra-evolve2-65.html"
-        },
-        {
-          "name": "Jabra Engage 75 企業高密度 150m DECT 無線客服耳機",
-          "url": "product-jabra-engage-75.html"
-        }
-      ],
-      "hubLink": {
-        "label": "進入 Jabra 品牌專館 (16 款全系列總覽)",
-        "url": "jabra.html"
-      },
-      "spaces": [
-        "個人辦公空間",
-        "小型專注室 (2–4 人)",
-        "寬型協作會議室 (6–10 人)"
-      ]
-    },
-    {
-      "id": "aver",
-      "name": "AVer 圓展",
-      "category": "video",
-      "categoryLabel": "視訊會議與協作",
-      "brandColor": "#D9261C",
-      "logo": "assets/brands/aver.png",
-      "logoClass": "max-h-7 max-w-[122px]",
-      "shortDesc": "AI 自動追蹤攝影機、視訊會議與實物投影機",
-      "fullDesc": "台灣之光、享譽全球的視訊與教育科技品牌。AVer 圓展具備極致精準的 AI 聲音追蹤與人臉偵測技術，廣泛應用於大型演講廳、遠距教學與高階企業會議室。",
-      "products": [
-        {
-          "name": "AVer VB130 / VB150 小型與中小型 4K 視訊一體機",
-          "url": "product-aver-vb150.html"
-        },
-        {
-          "name": "AVer VB350 / VB370A 中大型雙 4K 18× 變焦一體機",
-          "url": "product-aver-vb350.html"
-        },
-        {
-          "name": "AVer CAM570 雙鏡頭 36× 變焦 AI 聽音辨位 PTZ",
-          "url": "product-aver-cam570.html"
-        },
-        {
-          "name": "AVer CAM520 Pro3 / VC520 Pro3 36× 光學視訊系統",
-          "url": "product-aver-vc520-pro3.html"
-        },
-        {
-          "name": "AVer FONE700 天花板吸頂會議音訊系統 / FONE540 擴充音訊",
-          "url": "product-aver-fone700.html"
-        }
-      ],
-      "hubLink": {
-        "label": "進入 AVer 圓展專館 (9 款主力總覽)",
-        "url": "aver.html"
-      },
-      "spaces": [
-        "中型協作室 (6–12 人)",
-        "大型董事會 (12–20 人)",
-        "多功能演講廳 / 階梯教室"
-      ]
-    },
-    {
-      "id": "epos",
-      "name": "EPOS",
-      "category": "audio",
-      "categoryLabel": "專業音訊與通訊",
-      "brandColor": "#1E5BFF",
-      "logo": "assets/brands/epos.svg",
-      "logoClass": "max-h-7 max-w-[120px]",
-      "shortDesc": "高階商務耳機與會議全向麥克風",
-      "fullDesc": "承襲歐洲頂級聲學實驗室血統，專注於透過「大腦音訊科技（BrainAdapt™）」減少長時間會議的聽覺疲勞，提供極致清晰、自然通透的通話品質。",
-      "products": [
-        {
-          "name": "EPOS EXPAND 80T 中大型 6 麥克風可擴充會議揚聲器",
-          "url": "product-epos-expand-80t.html"
-        },
-        {
-          "name": "EPOS EXPAND 40 / 40+ 超薄全雙工便攜會議揚聲器",
-          "url": "product-epos-expand-40.html"
-        },
-        {
-          "name": "EPOS EXPAND SP 30T 經典隨身 Teams 會議揚聲器",
-          "url": "product-epos-expand-30.html"
-        }
-      ],
-      "hubLink": {
-        "label": "進入 EPOS 品牌專館 (會議聲學總覽)",
-        "url": "epos.html"
-      },
-      "spaces": [
-        "個人專注辦公",
-        "Huddle Room (2–4 人)",
-        "開放式協作空間"
-      ]
-    },
-    {
-      "id": "vtech",
-      "name": "VTech",
-      "category": "audio",
-      "categoryLabel": "專業音訊與通訊",
-      "brandColor": "#0066B3",
-      "logo": "assets/brands/vtech.svg",
-      "logoClass": "max-h-7 max-w-[122px]",
-      "shortDesc": "商務會議電話與通訊設備",
-      "fullDesc": "全球領先的商務通訊設備製造商，以高性價比、穩定耐用與清晰的無線擴展會議電話系統著稱，滿足各類型企業會議室與飯店場域的通訊需求。",
-      "products": [
-        {
-          "name": "VTech VCS754A ErisStation SIP 4 顆無線麥克風會議電話",
-          "url": "product-vtech-vcs754a.html"
-        },
-        {
-          "name": "VTech VCS704A ErisStation 類比 4 顆無線麥克風會議電話",
-          "url": "product-vtech-vcs704a.html"
-        },
-        {
-          "name": "VTech VCS702 ErisStation 類比 2 顆無線麥克風會議電話",
-          "url": "product-vtech-vcs702.html"
-        },
-        {
-          "name": "VTech ErisStation 會議電話專用充電電池（BT183642 / BT283642，2.4V 400mAh Ni-MH）",
-          "url": "product-vtech-mic-battery.html"
-        }
-      ],
-      "hubLink": {
-        "label": "進入 VTech 品牌專館 (4 款主力與原廠電池)",
-        "url": "vtech.html"
-      },
-      "spaces": [
-        "中型會議室 (6–12 人)",
-        "長型會議桌空間",
-        "商務飯店與行政中心"
-      ]
-    },
-    {
-      "id": "fanvil",
-      "name": "Fanvil",
-      "category": "audio",
-      "categoryLabel": "專業音訊與通訊",
-      "brandColor": "#005BAC",
-      "logo": "assets/brands/fanvil.svg",
-      "logoClass": "max-h-7 max-w-[122px]",
-      "shortDesc": "X 系列與 V 系列企業級商務 IP 話機、Wi-Fi 6 與觸控視訊話機",
-      "fullDesc": "全球領先的 SIP 音視訊通訊終端品牌。完整涵蓋高性價比 X 系列（X301／X303／X3S／X7C／X7）與全新美學 V 系列（V60 至 V67 旗艦觸控、藍牙無線手柄與 Android 視訊話機），無縫相容主流企業 IP-PBX。",
-      "products": [
-        {
-          "name": "Fanvil X301 / X301P / X301G / X301W 入門企業 IP 話機系列",
-          "url": "product-fanvil-x301.html"
-        },
-        {
-          "name": "Fanvil X303 / X303P / X303G / X303W 2.4 吋彩屏商務主力",
-          "url": "product-fanvil-x303.html"
-        },
-        {
-          "name": "Fanvil X3S / X3SP / X3SW 經典彩屏商務 IP 話機系列",
-          "url": "product-fanvil-x3s.html"
-        },
-        {
-          "name": "Fanvil X7C / X7（5 吋彩屏 60 DSS / 7 吋觸控 127 DSS 旗艦）",
-          "url": "product-fanvil-x7.html"
-        },
-        {
-          "name": "Fanvil V60P/W、V61G/W、V62W/Pro（Wi-Fi 6＋藍牙無線手柄）",
-          "url": "product-fanvil-v62.html"
-        },
-        {
-          "name": "Fanvil V63 / V64 / V65 進階彩屏與可調螢幕主管話機",
-          "url": "product-fanvil-v65.html"
-        },
-        {
-          "name": "Fanvil V66 / V66 Pro（7 吋 IPS 觸控）與 V67 Android 視訊旗艦",
-          "url": "product-fanvil-v67.html"
-        }
-      ],
-      "hubLink": {
-        "label": "進入 Fanvil 品牌專館 (12 系列 / 25 款機型)",
-        "url": "fanvil.html"
-      },
-      "spaces": [
-        "一般辦公席位",
-        "開放無線辦公區",
-        "前台總機調度",
-        "高階主管辦公室"
-      ]
-    },
-    {
-      "id": "samsung",
-      "name": "Samsung",
-      "category": "display",
-      "categoryLabel": "商用顯示與投影",
-      "brandColor": "#1428A0",
-      "logo": "assets/brands/samsung.svg",
-      "logoClass": "max-h-6 max-w-[132px]",
-      "shortDesc": "商用顯示器、超大型 LED 牆與數位看板",
-      "fullDesc": "全球商用顯示技術領導者。以極窄邊框、抗眩光塗層與纖薄機身設計，讓大型顯示器與 MicroLED 電視牆宛如牆面上的現代藝術畫作，提升企業空間質感。",
-      "products": [
-        {
-          "name": "Samsung Flip WMFX 互動電子白板（55\"/65\"/75\"/85\"）",
-          "url": "product-samsung-flip-wmfx.html"
-        },
-        {
-          "name": "Samsung Flip R / A 互動電子白板（55\"/65\"/75\"/85\"）",
-          "url": "product-samsung-flip-ra.html"
-        },
-        {
-          "name": "Samsung QBC 4K 超纖薄商用顯示器（43\"–85\" 共 6 款）",
-          "url": "product-samsung-qbc.html"
-        },
-        {
-          "name": "Samsung QMC 4K 防眩光高亮度商用顯示器（43\"–85\" 共 6 款）",
-          "url": "product-samsung-qmc.html"
-        },
-        {
-          "name": "Samsung QM32C 32 吋精巧專業防眩光商用顯示器",
-          "url": "product-samsung-qm32c.html"
-        }
-      ],
-      "hubLink": {
-        "label": "進入 Samsung 品牌專館 (21 款型號總覽)",
-        "url": "samsung.html"
-      },
-      "spaces": [
-        "企業接待大廳",
-        "大型董事會 (12–20+ 人)",
-        "品牌形象展廳",
-        "中型會議室"
-      ]
-    },
-    {
-      "id": "lg",
-      "name": "LG",
-      "category": "display",
-      "categoryLabel": "商用顯示與投影",
-      "brandColor": "#A50034",
-      "logo": "assets/brands/lg.svg",
-      "logoClass": "max-h-8 max-w-[116px]",
-      "shortDesc": "商用顯示器、CreateBoard 互動電子白板與 105 吋超寬螢幕",
-      "fullDesc": "完整涵蓋 LG CreateBoard Google EDLA 互動電子白板、24/7 500 nits 高亮抗反射商用數位看板，以及專為 Microsoft Teams Front Row 量身打造的 105 吋 21:9 5K 超寬比例螢幕。",
-      "products": [
-        {
-          "name": "LG CreateBoard TR3DQ-B Google EDLA 互動電子白板（65\"/75\"/86\"）",
-          "url": "product-lg-tr3dq.html"
-        },
-        {
-          "name": "LG 105\" 21:9 5K 超寬比例商用／互動顯示器（105BM5N / 105TR5WP）",
-          "url": "product-lg-105bm5n.html"
-        },
-        {
-          "name": "LG UL5Q-M / UH5N / UH5Q 24/7 500 nits 商用顯示器系列",
-          "url": "product-lg-ul5q.html"
-        },
-        {
-          "name": "LG UH5F（最高 98\"）與 UL3J-B 會議室 4K 商用顯示器",
-          "url": "product-lg-ul3j.html"
-        },
-        {
-          "name": "LG ProBeam BU70QGT 4K 7000 流明雷射工程投影機",
-          "url": "product-lg-bu70qgt.html"
-        }
-      ],
-      "hubLink": {
-        "label": "進入 LG 品牌專館 (7 大商顯／白板系列)",
-        "url": "lg.html"
-      },
-      "spaces": [
-        "Front Row 混合會議室",
-        "企業旗艦展廳",
-        "現代建築大廳",
-        "董事會"
-      ]
-    },
-    {
-      "id": "epson",
-      "name": "EPSON",
-      "category": "display",
-      "categoryLabel": "商用顯示與投影",
-      "brandColor": "#003399",
-      "logo": "assets/brands/epson.svg",
-      "logoClass": "max-h-7 max-w-[124px]",
-      "shortDesc": "高亮度雷射工程投影機、3LCD 商務投影",
-      "fullDesc": "採用獨家 3LCD 投影技術，提供極致真實的彩色亮度與細膩畫質。雷射光源具備免維護、長壽命與超短焦設計，是大型演講廳與明亮會議室的首選。",
-      "products": [
-        {
-          "name": "Epson EB-810E / EB-815E 極短焦 4K 5000 流明雷射會議投影",
-          "url": "product-epson-eb-810e.html"
-        },
-        {
-          "name": "Epson EB-L530U / L630U / L690U / L790U 商務主力雷射投影",
-          "url": "product-epson-eb-l530u.html"
-        },
-        {
-          "name": "Epson EB-L690SU / L790SU / L790SE 短焦高亮度雷射投影",
-          "url": "product-epson-eb-l790su.html"
-        },
-        {
-          "name": "Epson EB-L890E / EB-PQ 系列 8000–20000 流明 4K 工程雷射",
-          "url": "product-epson-eb-l890e.html"
-        },
-        {
-          "name": "Epson EB-L260F / EB-FH52 商務標準與輕巧高亮彩投影機",
-          "url": "product-epson-eb-l260f.html"
-        }
-      ],
-      "hubLink": {
-        "label": "進入 EPSON 品牌專館 (7 大商用投影系列)",
-        "url": "epson.html"
-      },
-      "spaces": [
-        "大型演講廳 / 階梯教室",
-        "明亮開放式會議室",
-        "企業培訓中心"
-      ]
-    },
-    {
-      "id": "viewsonic",
-      "name": "ViewSonic",
-      "category": "display",
-      "categoryLabel": "商用顯示與投影",
-      "brandColor": "#9E1B32",
-      "logo": "assets/brands/viewsonic.svg",
-      "logoClass": "max-h-6 max-w-[136px]",
-      "shortDesc": "商用/教育雷射投影機、ViewBoard 互動電子白板",
-      "fullDesc": "深耕視覺科技領域，旗下 ViewBoard Google EDLA 互動電子白板結合 myViewBoard 雲端協作軟體與高亮度無燈泡雷射投影機，讓企業腦力激盪與團隊簡報變得直覺生動、無縫銜接。",
-      "products": [
-        {
-          "name": "ViewBoard IFP53 旗艦 Google EDLA 互動電子白板（65\"–98\"）",
-          "url": "product-viewsonic-ifp53.html"
-        },
-        {
-          "name": "ViewBoard IFP52-2ED 前置音響＋8 陣列麥克風 EDLA 白板",
-          "url": "product-viewsonic-ifp52.html"
-        },
-        {
-          "name": "ViewBoard IFP105S / IFP105UW 105 吋 21:9 5K 互動白板",
-          "url": "product-viewsonic-ifp105s.html"
-        },
-        {
-          "name": "LS740HD / LS832WU 5000 流明無燈泡商務與超短焦雷射投影",
-          "url": "product-viewsonic-ls740hd.html"
-        },
-        {
-          "name": "LS901-4K / LS951WU / LS960WU 4K 與大型工程雷射投影機",
-          "url": "product-viewsonic-ls901-4k.html"
-        }
-      ],
-      "hubLink": {
-        "label": "進入 ViewSonic 品牌專館 (7 大白板／投影系列)",
-        "url": "viewsonic.html"
-      },
-      "spaces": [
-        "腦力激盪協作室",
-        "企業教育訓練室",
-        "大型多功能會議廳"
-      ]
-    },
-    {
-      "id": "benq",
-      "name": "BenQ",
-      "category": "display",
-      "categoryLabel": "商用顯示與投影",
-      "brandColor": "#4F2D7F",
-      "logo": "assets/brands/benq.svg",
-      "logoClass": "max-h-7 max-w-[120px]",
-      "shortDesc": "企業級互動電子白板、護眼顯示器與無線簡報系統",
-      "fullDesc": "結合抗菌護眼面板技術與獨家 InstaShow 無線投影系統，免安裝軟體即可一鍵分享 4K 畫面，大幅消除會議室桌面線材，提升跨裝置協作效率。",
-      "products": [
-        {
-          "name": "BenQ Board RP05 旗艦 AI 互動電子白板（10 TOPS NPU＋Eyesafe 3.0）",
-          "url": "product-benq-rp05.html"
-        },
-        {
-          "name": "BenQ Board RE05AC 新世代 AI 互動電子白板（RE6505AC 50MP AI 鏡頭＋Android 16）",
-          "url": "product-benq-re6505ac.html"
-        },
-        {
-          "name": "BenQ RE7505 / RE8605 商用互動觸控顯示器（75\"／86\" Android 15＋Google EDLA）",
-          "url": "product-benq-re7505.html"
-        },
-        {
-          "name": "BenQ Board RP04 / RM04 / RE04F Google EDLA 互動電子白板",
-          "url": "product-benq-rp04.html"
-        },
-        {
-          "name": "BenQ SE27205 / SE27105 / SE21105 醫療用手術顯示器（DICOM）",
-          "url": "product-benq-se27205.html"
-        },
-        {
-          "name": "BenQ SL04 / ST04 Pantone 雙認證與智慧商用顯示器（43\"–86\"）",
-          "url": "product-benq-sl04.html"
-        },
-        {
-          "name": "BenQ 原廠專屬配件（TZY31 / WD02AT / DV01K / DVY32 / MT01 / PT01GN）",
-          "url": "product-benq-tzy31.html"
-        }
-      ],
-      "hubLink": {
-        "label": "進入 BenQ 品牌專館 (38 款白板／醫療／商用／投影／配件)",
-        "url": "benq.html"
-      },
-      "spaces": [
-        "Huddle Room (2–4 人)",
-        "中型協作會議室 (6–12 人)",
-        "企業培訓中心"
-      ]
-    },
-    {
-      "id": "sony",
-      "name": "Sony",
-      "category": "video",
-      "categoryLabel": "視訊會議與協作",
-      "brandColor": "#1C1C1E",
-      "logo": "assets/brands/sony.svg",
-      "logoClass": "max-h-7 max-w-[120px]",
-      "shortDesc": "AI 自動追蹤 4K PTZ 廣播級與會議室專業攝影機",
-      "fullDesc": "承襲日本 Sony 廣播攝影與 Exmor R/RS 感光工藝，結合內建深度學習 AI 自動取景演算法，涵蓋 BRC-AM7 旗艦 4K60p、BRC-X400、SRG-X40UH 與 SRG-A12／A40 AI 自動追蹤 PTZ 攝影機。",
-      "products": [
-        {
-          "name": "Sony BRC-AM7 1.0 吋 4K60p AI 自動取景旗艦 PTZ 攝影機",
-          "url": "product-sony-brc-am7.html"
-        },
-        {
-          "name": "Sony BRC-X400 4K 30× 清晰變焦廣播級 PTZ 攝影機",
-          "url": "product-sony-brc-x400.html"
-        },
-        {
-          "name": "Sony SRG-X40UH 4K USB／HDMI 40× 會議 PTZ 攝影機",
-          "url": "product-sony-srg-x40uh.html"
-        },
-        {
-          "name": "Sony SRG-A12 內建 AI 自動追蹤 12× 光學 4K PTZ 攝影機",
-          "url": "product-sony-srg-a12.html"
-        },
-        {
-          "name": "Sony SRG-A40 內建 AI 自動追蹤 40× 清晰變焦 4K PTZ 攝影機",
-          "url": "product-sony-srg-a40.html"
-        }
-      ],
-      "hubLink": {
-        "label": "進入 Sony 品牌專館 (5 款 AI PTZ 鏡頭)",
-        "url": "sony.html"
-      },
-      "spaces": [
-        "中大型會議室",
-        "大學階梯教室",
-        "企業禮堂 / 演講廳",
-        "國際發表會"
-      ]
-    },
-    {
-      "id": "crestron",
-      "name": "Crestron 快思聰",
-      "category": "video",
-      "categoryLabel": "視訊會議與協作",
-      "brandColor": "#005596",
-      "logo": "assets/brands/crestron.svg",
-      "logoClass": "max-h-7 max-w-[132px]",
-      "shortDesc": "美國頂級視訊會議系統（Flex／Videobar 70）、中控環控與 DM NVX 影音矩陣",
-      "fullDesc": "創立於 1971 年的美國軍工級穩定視訊會議與智慧空間控制大廠，完整涵蓋 Videobar 70 與 Crestron Flex 原生 Teams／Zoom 會議室套件、Automate VX 多鏡頭 AI 導播、AirMedia 無線簡報、DM NVX 4K 影音矩陣、4-Series CP4N 環控、TSW／TSS 觸控預約看板與 Flex Pods 無線收音系統。",
-      "products": [
-        {
-          "name": "Crestron Videobar 70 旗艦四鏡頭 AI 一體式視訊會議系統（Teams / Zoom）",
-          "url": "product-crestron-videobar-70.html"
-        },
-        {
-          "name": "Crestron Flex UC-MM30-T / UC-B30-T / UC-C100-T 全規模會議室視訊套件",
-          "url": "product-crestron-uc-b30-t.html"
-        },
-        {
-          "name": "Crestron Automate VX（1 Beyond）多鏡頭 AI 語音自動導播追蹤系統",
-          "url": "product-crestron-automate-vx.html"
-        },
-        {
-          "name": "Crestron AirMedia AM-3200 無線簡報與 DM-NVX-360 4K AV-over-IP 矩陣",
-          "url": "product-crestron-airmedia-am3200.html"
-        },
-        {
-          "name": "Crestron CP4N 4-Series 環控主機與 TSW-1070 / TSS-1070 觸控預約看板",
-          "url": "product-crestron-cp4n.html"
-        },
-        {
-          "name": "Crestron Flex Pods 無線會議麥克風與 AUDIO-HUB-DR5 接收中樞",
-          "url": "product-crestron-flex-pods.html"
-        }
-      ],
-      "hubLink": {
-        "label": "進入 Crestron 品牌專館 (12 款視訊／環控／矩陣／音訊)",
-        "url": "crestron.html"
-      },
-      "spaces": [
-        "高階董事會",
-        "跨國企業總部",
-        "可變動桌型培訓室"
-      ]
-    },
-    {
-      "id": "enzo-stands",
-      "name": "Enzo 會議應用",
-      "category": "video",
-      "categoryLabel": "視訊會議與協作",
-      "brandColor": "#B88A5A",
-      "logo": "assets/brands/enzo-logo.png",
-      "logoClass": "max-h-7 max-w-[120px]",
-      "shortDesc": "MR65／MR164W-2P／MR75-B 視訊移動架與四大品牌整合套組",
-      "fullDesc": "恩左科技專為玻璃隔間與彈性辦公空間設計的高承重隱藏走線視訊移動架系列，提供 MR65 通用與 Poly／Yealink／Logitech／Jabra 專屬整合推車、雙柱大屏架與霧黑高承重立架。",
-      "products": [
-        {
-          "name": "Enzo MR65 經典極簡視訊會議移動立架（55\"–75\"）",
-          "url": "product-enzo-mr65.html"
-        },
-        {
-          "name": "Enzo MR65 品牌整合套組（with Poly / Yealink / Logitech / Jabra）",
-          "url": "product-enzo-mr65-kits.html"
-        },
-        {
-          "name": "Enzo MR164W-2P 雙柱重載大屏與電子白板移動架（65\"–100\"）",
-          "url": "product-enzo-mr164w-2p.html"
-        },
-        {
-          "name": "Enzo MR75-B 消光霧黑高承重視訊移動立架（65\"–86\"）",
-          "url": "product-enzo-mr75-b.html"
-        }
-      ],
-      "hubLink": {
-        "label": "進入 Enzo 移動架專館 (7 種整合組態)",
-        "url": "enzo-stands.html"
-      },
-      "spaces": [
-        "玻璃隔間會議室",
-        "開放式彈性協作區",
-        "跨空間行動視訊車"
-      ]
-    },
-    {
-      "id": "yeastar",
-      "name": "Yeastar",
-      "category": "audio",
-      "categoryLabel": "專業音訊與通訊",
-      "brandColor": "#0066B3",
-      "logo": "assets/brands/yeastar.svg",
-      "logoClass": "max-h-7 max-w-[126px]",
-      "shortDesc": "P 系列／S 系列企業級 IP-PBX 通訊總機與全線介面擴充模組",
-      "fullDesc": "全球中小至大型企業首選 IP-PBX 總機品牌，涵蓋 P520–P570 統一通訊旗艦、S20–S300 經典機型與 EX08／EX30／D30／O2／S2／SO／4G LTE 全線模組化擴充卡，支援 20 至 500 分機。",
-      "products": [
-        {
-          "name": "Yeastar P520 / P550 / P560 / P570 旗艦統一通訊 IP-PBX（20–500 分機）",
-          "url": "product-yeastar-p550.html"
-        },
-        {
-          "name": "Yeastar S20 / S50 / S100 / S300 經典企業 IP-PBX 總機",
-          "url": "product-yeastar-s50.html"
-        },
-        {
-          "name": "Yeastar 原廠擴充板與模組全系列（EX08 / EX30 / D30 / O2 / S2 / SO / 4G LTE）",
-          "url": "product-yeastar-modules.html"
-        }
-      ],
-      "hubLink": {
-        "label": "進入 Yeastar 品牌專館 (15 款總機與模組)",
-        "url": "yeastar.html"
-      },
-      "spaces": [
-        "中小企業總機",
-        "多據點集團分點互聯",
-        "客服中心 / 行動分機"
-      ]
-    },
-    {
-      "id": "konftel",
-      "name": "Konftel",
-      "category": "audio",
-      "categoryLabel": "專業音訊與通訊",
-      "brandColor": "#1E88E5",
-      "logo": "assets/brands/konftel.svg",
-      "logoClass": "max-h-7 max-w-[126px]",
-      "shortDesc": "瑞典經典 300 系列類比、SIP、USB 混合與 DECT 無線會議電話",
-      "fullDesc": "源自瑞典、譽為通訊界「瑞典坦克」的專業會議電話品牌，搭載獨家 OmniSound® 高清全雙工聲學與內建 SD 記憶卡錄音，涵蓋 300、300IP、300IPx 與 60 小時超長續航無線 300Wx。",
-      "products": [
-        {
-          "name": "Konftel 300 類比市話＋USB 雙模與 SD 卡錄音會議電話",
-          "url": "product-konftel-300.html"
-        },
-        {
-          "name": "Konftel 300IP / 300IPx Open SIP（＋USB 混合）會議電話",
-          "url": "product-konftel-300ipx.html"
-        },
-        {
-          "name": "Konftel 300Wx DECT 60 小時超長電池無線會議電話",
-          "url": "product-konftel-300wx.html"
-        }
-      ],
-      "hubLink": {
-        "label": "進入 Konftel 品牌專館 (4 款 300 系列)",
-        "url": "konftel.html"
-      },
-      "spaces": [
-        "中大型會議室 (12–20 人)",
-        "無佈線高質感會議桌",
-        "需本機錄音會議空間"
-      ]
-    },
-    {
-      "id": "axtel",
-      "name": "Axtel",
-      "category": "audio",
-      "categoryLabel": "專業音訊與通訊",
-      "brandColor": "#E53935",
-      "logo": "assets/brands/axtel.svg",
-      "logoClass": "max-h-7 max-w-[120px]",
-      "shortDesc": "歐洲波蘭頂級消噪商用耳麥與 USB／藍牙會議揚聲器",
-      "fullDesc": "來自歐洲波蘭的專業聲學品牌，專為呼叫中心、大型企業與遠端辦公打造，提供 AX-100 全向 USB／藍牙會議揚聲器與 AXH-FLOWUCDC 雙耳專業消噪商務耳麥。",
-      "products": [
-        {
-          "name": "Axtel AX-100 USB／藍牙可攜式全向會議麥克風揚聲器",
-          "url": "product-axtel-ax100.html"
-        },
-        {
-          "name": "Axtel AXH-FLOWUCDC 雙耳 USB 頂級消噪商務耳機麥克風",
-          "url": "product-axtel-flowucdc.html"
-        }
-      ],
-      "hubLink": {
-        "label": "進入 Axtel 品牌專館 (2 款歐洲聲學主力)",
-        "url": "axtel.html"
-      },
-      "spaces": [
-        "呼叫中心 / 客服部",
-        "開放式辦公區",
-        "個人行動與居家辦公"
-      ]
-    },
-    {
-      "id": "sharp",
-      "name": "Sharp 夏普",
-      "category": "display",
-      "categoryLabel": "商用顯示與投影",
-      "brandColor": "#E60012",
-      "logo": "assets/brands/sharp.svg",
-      "logoClass": "max-h-7 max-w-[122px]",
-      "shortDesc": "PN-ME 43\"–98\" 4K 商用顯示器、高亮度雷射投影與觸控白板",
-      "fullDesc": "擁有百年歷史的日本電子大廠 SHARP，提供 43\" 至 98\" 全尺寸 PN-ME2 4K 防眩光商用顯示器、6,000–7,400 流明 XP 系列 WUXGA／4K 雷射投影機與 75\"/86\" 觸控電子白板。",
-      "products": [
-        {
-          "name": "SHARP PN-ME432–ME982 全尺寸 43\"–98\" 4K 商用顯示器（7 款）",
-          "url": "product-sharp-pn-me.html"
-        },
-        {
-          "name": "Sharp XP-P621U-W / P721U-W 6500–7400 流明 WUXGA 雷射投影",
-          "url": "product-sharp-xp-p621u-p721u.html"
-        },
-        {
-          "name": "Sharp XP-P601Q-W / P721Q-W 6000–7200 流明 4K 雷射投影",
-          "url": "product-sharp-xp-p601q-p721q.html"
-        },
-        {
-          "name": "Sharp PN-SC751TE01 / PN-SC861TE01（75\"/86\" 觸控電子白板）",
-          "url": "product-sharp-pn-sc-whiteboard.html"
-        }
-      ],
-      "hubLink": {
-        "label": "進入 Sharp 品牌專館 (13 款商顯／投影／白板)",
-        "url": "sharp.html"
-      },
-      "spaces": [
-        "企業會議室與董事會",
-        "大型演講廳與禮堂",
-        "企業大廳數位看板"
-      ]
-    },
-    {
-      "id": "optoma",
-      "name": "Optoma 奧圖碼",
-      "category": "display",
-      "categoryLabel": "商用顯示與投影",
-      "brandColor": "#E31937",
-      "logo": "assets/brands/optoma.svg",
-      "logoClass": "max-h-7 max-w-[126px]",
-      "shortDesc": "全線 18 款 1080p／WUXGA／4K 商務雷射、短焦與超短焦投影機",
-      "fullDesc": "源自台灣中強光電集團的全球 DLP 投影機前三大領導品牌，涵蓋 3,600 至 7,000 流明 DuraCore IP6X 防塵商務雷射、短焦、超短焦 AZH430UST 與 4K 工程旗艦 AZK718T。",
-      "products": [
-        {
-          "name": "Optoma OPZ500H / OPZ460H / OPZ504W 4200–5000lm 商務雷射",
-          "url": "product-optoma-opz500h-460h.html"
-        },
-        {
-          "name": "Optoma ZH521 / ZH521ST / ZH421 / ZH451ST / ZW521 / ZH350 系列",
-          "url": "product-optoma-zh521-series.html"
-        },
-        {
-          "name": "Optoma AZH500 / AZH501 / AZU517ST 與 AZH430UST 超短焦雷射",
-          "url": "product-optoma-azh430ust.html"
-        },
-        {
-          "name": "Optoma ZK507 / ZK521ST 與 AZK618TST / AZK718T 4K 工程雷射",
-          "url": "product-optoma-azk618tst-718t.html"
-        },
-        {
-          "name": "Optoma EH412 4500 流明 1080p 經典商務燈泡投影機",
-          "url": "product-optoma-eh412.html"
-        }
-      ],
-      "hubLink": {
-        "label": "進入 Optoma 品牌專館 (18 款投影機總覽)",
-        "url": "optoma.html"
-      },
-      "spaces": [
-        "標準／大型會議室",
-        "短距模擬室與教室",
-        "大型禮堂 4K 工程"
-      ]
-    },
-    {
-      "id": "boxlight",
-      "name": "Boxlight",
-      "category": "display",
-      "categoryLabel": "商用顯示與投影",
-      "brandColor": "#F57C00",
-      "logo": "assets/brands/boxlight.svg",
-      "logoClass": "max-h-7 max-w-[132px]",
-      "shortDesc": "美國納斯達克上市品牌 5,200–8,200 流明 WUXGA 商用雷射投影",
-      "fullDesc": "創立於 1985 年的美國投影與教育科技大廠（NASDAQ: BOXL），提供 AYU520 (5200lm)、AYU620 (6200lm)、KVU700 (7200lm) 與 KVU800 (8200lm) 全線 WUXGA 高亮度商用雷射投影機。",
-      "products": [
-        {
-          "name": "Boxlight AYU520 / AYU620（5,200–6,200 流明 WUXGA 商務雷射）",
-          "url": "product-boxlight-ayu520.html"
-        },
-        {
-          "name": "Boxlight KVU700（7,200 流明 WUXGA 工程雷射＋HDBaseT）",
-          "url": "product-boxlight-kvu700.html"
-        },
-        {
-          "name": "Boxlight KVU800 / KV800（8,200 流明 WUXGA 旗艦工程雷射）",
-          "url": "product-boxlight-kvu800.html"
-        }
-      ],
-      "hubLink": {
-        "label": "進入 Boxlight 品牌專館 (4 款高亮度雷射)",
-        "url": "boxlight.html"
-      },
-      "spaces": [
-        "中大型明亮會議室",
-        "大學階梯教室",
-        "企業禮堂與國際演講廳"
-      ]
-    },
-    {
-      "id": "sgc-led",
-      "name": "SGC-LED 電視牆",
-      "category": "display",
-      "categoryLabel": "商用顯示與投影",
-      "brandColor": "#1C1C1E",
-      "logo": "assets/brands/sgc-led.svg",
-      "logoClass": "max-h-7 max-w-[134px]",
-      "shortDesc": "P0.9–P2.5 小間距 100% 無縫 COB／GOB 室內 LED 電視牆整合",
-      "fullDesc": "恩左科技專業規劃建置之室內無縫小間距 LED 電視牆方案，涵蓋 P0.9／P1.25 COB 旗艦會議戰情室與 P1.56–P2.5 GOB 企業大廳巨幕，支援 3840Hz 抗水波紋、正面磁吸快拆與 Teams 21:9 Front Row。",
-      "products": [
-        {
-          "name": "SGC-LED P0.9 / P1.25 COB 旗艦小間距會議與戰情室電視牆",
-          "url": "product-sgc-cob-fine-pitch.html"
-        },
-        {
-          "name": "SGC-LED P1.56 / P1.87 / P2.5 GOB 企業大廳與禮堂無縫電視牆",
-          "url": "product-sgc-gob-commercial.html"
-        }
-      ],
-      "hubLink": {
-        "label": "進入 SGC-LED 電視牆規劃專館",
-        "url": "sgc-led.html"
-      },
-      "spaces": [
-        "集團戰情室與董事會",
-        "Teams 21:9 Front Row",
-        "企業總部大廳與禮堂"
-      ]
-    },
-    {
-      "id": "tplink",
-      "name": "TP-Link",
-      "category": "network",
-      "categoryLabel": "網路與無線簡報",
-      "brandColor": "#4ACBD6",
-      "logo": "assets/brands/tplink.svg",
-      "logoClass": "max-h-7 max-w-[126px]",
-      "shortDesc": "Omada SDN 企業 2.5G 路由器、控制器、PoE+ 交換器與 Wi-Fi 6",
-      "fullDesc": "完整導入 TP-Link Omada SDN 雲端企業網通生態系，整合 ER707-M2 雙 2.5G VPN 路由器、OC200 硬體雲端控制器、SG2428P 24 埠 PoE+ 交換器與 EAP610 吸頂式 Wi-Fi 6 無線基地台。",
-      "products": [
-        {
-          "name": "TP-Link ER707-M2 Omada 雙 2.5G 多 WAN 企業 VPN 路由器",
-          "url": "product-tplink-er707-m2.html"
-        },
-        {
-          "name": "TP-Link OC200 Omada 硬體雲端控制器（免費納管 100 台）",
-          "url": "product-tplink-oc200.html"
-        },
-        {
-          "name": "TP-Link SG2428P 24 埠 Gigabit PoE+ (250W)＋4 SFP 網管交換器",
-          "url": "product-tplink-sg2428p.html"
-        },
-        {
-          "name": "TP-Link EAP610 AX1800 超薄吸頂式 Wi-Fi 6 無線基地台",
-          "url": "product-tplink-eap610.html"
-        }
-      ],
-      "hubLink": {
-        "label": "進入 TP-Link Omada 專館 (4 款企業網通)",
-        "url": "tplink.html"
-      },
-      "spaces": [
-        "企業樓層機櫃核心",
-        "會議室高密度 Wi-Fi 6",
-        "跨據點 VPN 網路"
-      ]
-    },
-    {
-      "id": "zyxel",
-      "name": "Zyxel",
-      "category": "network",
-      "categoryLabel": "網路與無線簡報",
-      "brandColor": "#005BAC",
-      "logo": "assets/brands/zyxel.svg",
-      "logoClass": "max-h-7 max-w-[122px]",
-      "shortDesc": "台灣製造 Wi-Fi 7／Wi-Fi 6 基地台、PoE 交換器與雲端資安防火牆",
-      "fullDesc": "源自新竹科學園區的台灣網通領導品牌，全線主打台灣製造（MIT）高資安可靠度與 Nebula 雲端管理，涵蓋 Wi-Fi 7 三頻 WBE510D／WBE630S、24 埠 375W PoE 交換器與 USG FLEX 100H 防火牆。",
-      "products": [
-        {
-          "name": "Zyxel WBE510D / WBE630S（台灣製 Wi-Fi 7 三頻無線基地台）",
-          "url": "product-zyxel-wbe630s.html"
-        },
-        {
-          "name": "Zyxel NWA90AX PRO（台灣製 AX3000 2.5G Wi-Fi 6 基地台）",
-          "url": "product-zyxel-nwa90ax-pro.html"
-        },
-        {
-          "name": "Zyxel GS1350-26HP / GS1920-24HP（台灣製 24 埠 375W PoE+ 交換器）",
-          "url": "product-zyxel-gs1920-24hp.html"
-        },
-        {
-          "name": "Zyxel USG FLEX 100H（台灣製次世代雲端資安防火牆）",
-          "url": "product-zyxel-usg-flex100h.html"
-        }
-      ],
-      "hubLink": {
-        "label": "進入 Zyxel 品牌專館 (6 款 MIT 網通資安)",
-        "url": "zyxel.html"
-      },
-      "spaces": [
-        "強調 MIT 資安之企業總部",
-        "高密度 Wi-Fi 7 辦公區",
-        "企業核心機房與防火牆"
-      ]
-    },
-    {
-      "id": "px",
-      "name": "大通 PX",
-      "category": "network",
-      "categoryLabel": "網路與無線簡報",
-      "brandColor": "#0068B7",
-      "logo": "assets/brands/px.svg",
-      "logoClass": "max-h-7 max-w-[122px]",
-      "shortDesc": "WTR-5600H／5600C／5500 免裝軟體一鍵無線會議簡報傳輸器",
-      "fullDesc": "台灣影音傳輸大廠大通電子（PX）專為企業會議室打造的純硬體點對點無線投影系統，免安裝軟體、免連公司 Wi-Fi，提供 HDMI 與 Type-C 雙介面並支援多人按鈕一鍵交棒切換。",
-      "products": [
-        {
-          "name": "PX WTR-5600H HDMI 無線會議簡報傳輸系統套組",
-          "url": "product-px-wtr5600h.html"
-        },
-        {
-          "name": "PX WTR-5600C USB Type-C 無線會議簡報傳輸系統套組",
-          "url": "product-px-wtr5600c.html"
-        },
-        {
-          "name": "PX WTR-5500 經典預配對 HDMI 無線會議簡報系統",
-          "url": "product-px-wtr5500.html"
-        },
-        {
-          "name": "PX WTR-5601H WTR-5600 系列多人擴充無線傳送器",
-          "url": "product-px-wtr5601h.html"
-        }
-      ],
-      "hubLink": {
-        "label": "進入大通 PX 專館 (4 款無線會議傳輸器)",
-        "url": "px.html"
-      },
-      "spaces": [
-        "中小型會議室",
-        "MacBook／輕薄筆電簡報",
-        "訪客零設定無線投影"
-      ]
-    },
-    {
-      "id": "northvision",
-      "name": "NorthVision",
-      "category": "network",
-      "categoryLabel": "網路與無線簡報",
-      "brandColor": "#0077B6",
-      "logo": "assets/brands/northvision.svg",
-      "logoClass": "max-h-7 max-w-[136px]",
-      "shortDesc": "VisionShare Air50／60／70 與 60GHz 無壓縮 AD2／AD20／AD4／AD40 無線簡報",
-      "fullDesc": "100% 台灣研發製造、純硬體免驅動無線簡報領導品牌。涵蓋 60GHz 零延遲無壓縮 AD2／AD20／AD4／AD40（HDMI＋Type-C）與支援 BYOD＋BYOM 視訊會議及白板批註的 Air50／Air60／Air70 全系列。",
-      "products": [
-        {
-          "name": "NorthVision VisionShare Air60 4K 無線投影＋BYOM 視訊會議系統",
-          "url": "product-northvision-air60.html"
-        },
-        {
-          "name": "NorthVision VisionShare AD40 60GHz 真 4K HDMI＋Type-C 旗艦套組",
-          "url": "product-northvision-ad40.html"
-        },
-        {
-          "name": "NorthVision VisionShare AD4 60GHz 無壓縮真 4K HDMI 無線簡報",
-          "url": "product-northvision-ad4.html"
-        },
-        {
-          "name": "NorthVision VisionShare AD20 60GHz 1080P HDMI＋Type-C 企業套組",
-          "url": "product-northvision-ad20.html"
-        },
-        {
-          "name": "NorthVision VisionShare AD2 60GHz 無壓縮 1080P HDMI 無線簡報",
-          "url": "product-northvision-ad2.html"
-        },
-        {
-          "name": "NorthVision VisionShare Air50 免軟體純硬體無線投影系統",
-          "url": "product-northvision-air50.html"
-        },
-        {
-          "name": "NorthVision VisionShare Air70 旗艦 4K 無線投影與 BYOM 系統",
-          "url": "product-northvision-air70.html"
-        }
-      ],
-      "hubLink": {
-        "label": "進入 NorthVision 專館 (全系列 7 款機型)",
-        "url": "northvision.html"
-      },
-      "spaces": [
-        "零線材現代會議室",
-        "無線 BYOM 視訊空間",
-        "LED 電視牆高階簡報廳"
-      ]
-    },
-    {
-      "id": "redishow",
-      "name": "rediShow",
-      "category": "network",
-      "categoryLabel": "網路與無線簡報",
-      "brandColor": "#7CB342",
-      "logo": "assets/brands/redishow.png",
-      "logoClass": "max-h-7 max-w-[136px]",
-      "shortDesc": "OD002T／OD006／OD008 4K 無線簡報、動態多分割與 BYOM 視訊會議系統",
-      "fullDesc": "主打簡約設計與即插即用免安裝體驗的企業無線簡報系統，全系列支援 HDMI／Type-C／Type-A 傳送按鍵、30 米長距離傳輸與四大系統 BYOD 無線鏡射；旗艦 OD002T 更具備 BYOM 無線整合視訊攝影機與動態多分割畫面投影。",
-      "products": [
-        {
-          "name": "rediShow OD002T (OD-002T) 4K BYOM 無線視訊會議暨動態多分割簡報系統",
-          "url": "product-redishow-od002t.html"
-        },
-        {
-          "name": "rediShow OD006 (OD-006) 4K 動態雙分割畫面無線簡報與 BYOD 協同系統",
-          "url": "product-redishow-od006.html"
-        },
-        {
-          "name": "rediShow OD008 (MS OD-008) 1080P 精巧無線簡報與 BYOD 協同系統",
-          "url": "product-redishow-od008.html"
-        }
-      ],
-      "hubLink": {
-        "label": "進入 rediShow 專館 (OD002T / OD006 / OD008)",
-        "url": "redishow.html"
-      },
-      "spaces": [
-        "無線 BYOM 混合視訊會議室",
-        "雙分割／多分割專案簡報室",
-        "中小型零線材洽談室"
-      ]
-    },
-    {
-      "id": "screenbeam",
-      "name": "ScreenBeam",
-      "category": "network",
-      "categoryLabel": "網路與無線簡報",
-      "brandColor": "#0072CE",
-      "logo": "assets/brands/screenbeam.svg",
-      "logoClass": "max-h-7 max-w-[144px]",
-      "shortDesc": "1000 EDU Gen 2／1100 Plus／FLEX／Signage Player 免 App 無線投影與看板套組",
-      "fullDesc": "全球免 App 原生無線投影與智慧教學領導品牌，支援 Miracast／AirPlay／Google Cast 原生 4K 投影、ScreenBeam Conference 無線 BYOM 視訊、Ghost Inking 觸控與 3 年 Signage+／Message Manager／Alert+ 雲端管理套組。",
-      "products": [
-        {
-          "name": "ScreenBeam 1000 EDU Gen 2 Bundle 智慧教室無線投影＋教學管理套組",
-          "url": "product-screenbeam-1000-edu-gen2.html"
-        },
-        {
-          "name": "ScreenBeam 1100 Plus Bundle 企業旗艦 4K BYOM 無線簡報套組",
-          "url": "product-screenbeam-1100-plus.html"
-        },
-        {
-          "name": "ScreenBeam FLEX Bundle 彈性空間 4K 無線簡報與多網段資安套組",
-          "url": "product-screenbeam-flex.html"
-        },
-        {
-          "name": "ScreenBeam Signage Player Bundle 24/7 4K 數位看板播放器套組",
-          "url": "product-screenbeam-signage-player.html"
-        }
-      ],
-      "hubLink": {
-        "label": "進入 ScreenBeam 專館 (4 大套組系列)",
-        "url": "screenbeam.html"
-      },
-      "spaces": [
-        "企業免 App BYOM 會議室",
-        "K-12 與大專智慧教室",
-        "企業大廳與校園 4K 數位看板"
-      ]
-    },
-    {
-      "id": "quickin",
-      "name": "QuickIn 鈞陽系統",
-      "category": "erp",
-      "categoryLabel": "企業 ERP 系統",
-      "brandColor": "#005BAC",
-      "logo": "assets/brands/quickin.png",
-      "logoClass": "max-h-8 max-w-[136px]",
-      "shortDesc": "DATAKING / U@QUICK ERP 進銷存、生管看板、會計總帳、AI 雲特助與越南跨國版",
-      "fullDesc": "成立於 1998 年、深耕台灣企業資訊化逾 25 年的 ERP 領導品牌。提供模組化進銷存訂單採購、BOM 生產製造與四大即時看板、多公司會計總帳、人資薪資、AI 雲特助與行動 APP、WEB POS 電商電子發票、WMS×TMS 智慧倉配，以及越南跨國版與產業專屬客製系統。",
-      "products": [
-        {
-          "name": "鈞陽 QuickIn 進銷存與訂單採購管理系統",
-          "url": "product-quickin-inventory.html"
-        },
-        {
-          "name": "鈞陽 QuickIn 生產製造（生管）與即時看板系統",
-          "url": "product-quickin-manufacturing.html"
-        },
-        {
-          "name": "鈞陽 QuickIn 會計總帳與票據資金管理系統",
-          "url": "product-quickin-accounting.html"
-        },
-        {
-          "name": "鈞陽 QuickIn 人力資源與薪資出勤管理系統",
-          "url": "product-quickin-hr.html"
-        },
-        {
-          "name": "鈞陽 QuickIn AI 雲特助（B2B / B2C）與行動 APP 系統",
-          "url": "product-quickin-ai-cloud.html"
-        },
-        {
-          "name": "鈞陽 QuickIn 網購電商 ERP、WEB POS 與電子發票整合系統",
-          "url": "product-quickin-pos-einvoice.html"
-        },
-        {
-          "name": "鈞陽 QuickIn WMS 智慧倉儲 × TMS 動態派車物流系統",
-          "url": "product-quickin-wms-tms.html"
-        },
-        {
-          "name": "鈞陽 QuickIn 越南跨國版與產業專屬客製 ERP 系統",
-          "url": "product-quickin-vietnam-erp.html"
-        }
-      ],
-      "hubLink": {
-        "label": "進入 QuickIn 鈞陽專館 (8 大 ERP 產品)",
-        "url": "quickin.html"
-      },
-      "spaces": [
-        "製造工廠與戰情看板",
-        "批發貿易與多倉流通",
-        "連鎖零售／電商總部",
-        "越南跨國台商據點"
-      ]
-    }
-  ]
+    "version":  1,
+    "updatedAt":  "2026-12-23T16:20:00.000Z",
+    "brands":  [
+                   {
+                       "id":  "yealink",
+                       "name":  "Yealink",
+                       "category":  "video",
+                       "categoryLabel":  "視訊會議與協作",
+                       "brandColor":  "#00A870",
+                       "logo":  "assets/brands/yealink.png",
+                       "logoClass":  "max-h-7 max-w-[126px]",
+                       "shortDesc":  "會議視訊與音訊全系列、IP Phone",
+                       "fullDesc":  "全球領先的企業通訊與協作解決方案供應商，提供通過 Microsoft Teams 與 Zoom 雙認證的一體化視訊機種、分體式會議系統與高音質 IP 話機，部署簡便且穩定可靠。",
+                       "products":  [
+                                        {
+                                            "name":  "MeetingBar A10 迷你專注室 4K 一體機",
+                                            "url":  "product-yealink-a10.html"
+                                        },
+                                        {
+                                            "name":  "MeetingBar A20 小型會議室 20MP 一體機",
+                                            "url":  "product-yealink-a20.html"
+                                        },
+                                        {
+                                            "name":  "MeetingBar A25 151° 三鏡頭 AI 一體機",
+                                            "url":  "product-yealink-a25.html"
+                                        },
+                                        {
+                                            "name":  "MeetingBar A30 中型雙鏡頭光學 PTZ 一體機",
+                                            "url":  "product-yealink-a30.html"
+                                        },
+                                        {
+                                            "name":  "MeetingBar A40 雙 48MP 無縫拼接一體機",
+                                            "url":  "product-yealink-a40.html"
+                                        },
+                                        {
+                                            "name":  "MeetingBar A50 旗艦三鏡頭 50MP AI 一體機",
+                                            "url":  "product-yealink-a50.html"
+                                        },
+                                        {
+                                            "name":  "SmartVision 40 雙 48MP 120° AI 一體化 USB 視訊一體機",
+                                            "url":  "product-yealink-smartvision-40.html"
+                                        },
+                                        {
+                                            "name":  "MVC S40 中小型雙 48MP Windows MTR",
+                                            "url":  "product-yealink-mvc-s40.html"
+                                        },
+                                        {
+                                            "name":  "MVC S50 中大型 3×50MP Windows MTR",
+                                            "url":  "product-yealink-mvc-s50.html"
+                                        },
+                                        {
+                                            "name":  "MVC S80 大型四鏡頭 20× 光學 MTR",
+                                            "url":  "product-yealink-mvc-s80.html"
+                                        },
+                                        {
+                                            "name":  "MVC S90 超大型雙 UVC86＋AVHub MTR",
+                                            "url":  "product-yealink-mvc-s90.html"
+                                        },
+                                        {
+                                            "name":  "MVC S98 頂級 ProAV 3×SV80 MTR",
+                                            "url":  "product-yealink-mvc-s98.html"
+                                        },
+                                        {
+                                            "name":  "MVC860 中大型 UVC86 12× 光學 MTR",
+                                            "url":  "product-yealink-mvc860.html"
+                                        },
+                                        {
+                                            "name":  "MVC640 中型 UVC84 12× 光學＋MSpeech MTR",
+                                            "url":  "product-yealink-mvc640.html"
+                                        },
+                                        {
+                                            "name":  "MeetingBoard 65 吋 4K 視訊白板一體機",
+                                            "url":  "product-yealink-meetingboard-65.html"
+                                        },
+                                        {
+                                            "name":  "MeetingBoard 86 吋 4K 視訊白板一體機",
+                                            "url":  "product-yealink-meetingboard-86.html"
+                                        },
+                                        {
+                                            "name":  "MeetingBoard Pro 65 吋 150MP 三鏡頭白板",
+                                            "url":  "product-yealink-meetingboard-pro-65.html"
+                                        },
+                                        {
+                                            "name":  "MeetingBoard Pro 86 吋 150MP 三鏡頭白板",
+                                            "url":  "product-yealink-meetingboard-pro-86.html"
+                                        },
+                                        {
+                                            "name":  "DeskVision A24 23.8 吋桌面協作終端",
+                                            "url":  "product-yealink-deskvision-a24.html"
+                                        },
+                                        {
+                                            "name":  "VC200 小型室 4K 103° 六合一 H.323 / SIP 視訊終端",
+                                            "url":  "product-yealink-vc200.html"
+                                        },
+                                        {
+                                            "name":  "VC500 中小型 5× 光學 PTZ H.323 / SIP 視訊終端",
+                                            "url":  "product-yealink-vc500.html"
+                                        },
+                                        {
+                                            "name":  "VC800 大型 12× 光學內建 24 方 MCU 旗艦終端",
+                                            "url":  "product-yealink-vc800.html"
+                                        },
+                                        {
+                                            "name":  "Yealink 配件與高階鏡頭全系列（WPP30、CP50／CPE40、VCM Pro、CM50／CS10、UVC84–86 E2 等 26 款）",
+                                            "url":  "yealink-accessories.html"
+                                        },
+                                        {
+                                            "name":  "Yealink 商務耳麥與會議電話專館（BH76 Plus/74/71/70、WH68/66/64/62/63、UH48/37/34、CP/SP 共 19 款）",
+                                            "url":  "yealink-headsets.html"
+                                        },
+                                        {
+                                            "name":  "Yealink IP Phone 企業話機專館（T31/T33G/T4U、T5W、MP Teams、AX83H/86R、W73P 共 15 款）",
+                                            "url":  "yealink-ip-phones.html"
+                                        }
+                                    ],
+                       "hubLink":  {
+                                       "label":  "進入 Yealink 品牌專館 (22 款搜尋總覽)",
+                                       "url":  "yealink.html"
+                                   },
+                       "spaces":  [
+                                      "專注艙 (1–2 人)",
+                                      "Huddle Room (2–4 人)",
+                                      "中型協作室 (6–12 人)",
+                                      "大型董事會 (12+ 人)"
+                                  ]
+                   },
+                   {
+                       "id":  "poly",
+                       "name":  "Poly / HP",
+                       "category":  "video",
+                       "categoryLabel":  "視訊會議與協作",
+                       "brandColor":  "#0096D6",
+                       "logo":  "assets/brands/poly.svg",
+                       "logoClass":  "max-h-8 max-w-[122px]",
+                       "shortDesc":  "企業級視訊會議系統、專業耳機與語音設備",
+                       "fullDesc":  "結合 Poly 數十年專業聲學底蘊與 HP 運算實力，透過獨家 NoiseBlockAI 與 Acoustic Fence 技術，為混合辦公企業打造零干擾的高清視訊與純淨語音體驗。",
+                       "products":  [
+                                        {
+                                            "name":  "Poly Studio X32 小型會議室 4K 20MP PoE++ 一體機",
+                                            "url":  "product-poly-x32.html"
+                                        },
+                                        {
+                                            "name":  "Poly Studio X52 中型會議室 4K 20MP 低畸變一體機",
+                                            "url":  "product-poly-x52.html"
+                                        },
+                                        {
+                                            "name":  "Poly Studio X72 大型董事會雙 4K 20MP 旗艦一體機",
+                                            "url":  "product-poly-x72.html"
+                                        },
+                                        {
+                                            "name":  "Poly Studio V12 小型會議室 4K 20MP USB 視訊一體機",
+                                            "url":  "product-poly-v12.html"
+                                        },
+                                        {
+                                            "name":  "Poly Studio V52 中型會議室高階 4K USB 視訊一體機",
+                                            "url":  "product-poly-v52.html"
+                                        },
+                                        {
+                                            "name":  "Poly Studio V72 大型會議室雙 4K 20MP USB 視訊一體機",
+                                            "url":  "product-poly-v72.html"
+                                        },
+                                        {
+                                            "name":  "Poly Studio R30 Huddle Room 精巧 4K USB 視訊一體機",
+                                            "url":  "product-poly-r30.html"
+                                        },
+                                        {
+                                            "name":  "HP Poly Studio 5 Room Compute 次世代 Intel Core Ultra 5 Windows MTR 主機",
+                                            "url":  "product-poly-studio-5-compute.html"
+                                        },
+                                        {
+                                            "name":  "HP Poly Studio 7 Room Compute 旗艦 Intel Core Ultra 7 Windows MTR / Zoom 主機",
+                                            "url":  "product-poly-studio-7-compute.html"
+                                        },
+                                        {
+                                            "name":  "Poly Studio G62 大型／超大型模組化 ProAV 視訊主機",
+                                            "url":  "product-poly-g62.html"
+                                        },
+                                        {
+                                            "name":  "Poly G7500 經典大型會議室 4K UHD 模組化視訊主機（H.323 / SIP）",
+                                            "url":  "product-poly-g7500.html"
+                                        },
+                                        {
+                                            "name":  "Poly Studio Base Kit G9 Plus Windows MTR 核心套件",
+                                            "url":  "product-poly-g9-plus.html"
+                                        },
+                                        {
+                                            "name":  "Polycom RealPresence Group 310 小型會議室精巧型 1080p60 視訊主機",
+                                            "url":  "product-poly-group310.html"
+                                        },
+                                        {
+                                            "name":  "Polycom RealPresence Group 500 中大型雙螢幕／6 點多點視訊主機",
+                                            "url":  "product-poly-group500.html"
+                                        },
+                                        {
+                                            "name":  "Polycom RealPresence Group 700 大型董事會／禮堂三螢幕 8 點旗艦主機",
+                                            "url":  "product-poly-group700.html"
+                                        },
+                                        {
+                                            "name":  "HP Poly Sync 20 個人可攜式智慧會議揚聲器（IP64 / 20h）",
+                                            "url":  "product-poly-sync-20.html"
+                                        },
+                                        {
+                                            "name":  "HP Poly Sync 40 中小型會議室無線串聯揚聲器（30h）",
+                                            "url":  "product-poly-sync-40.html"
+                                        },
+                                        {
+                                            "name":  "HP Poly Sync 60 中大型旗艦六麥克風揚聲器（支援鏡頭串接）",
+                                            "url":  "product-poly-sync-60.html"
+                                        },
+                                        {
+                                            "name":  "Poly Trio 8800 經典三角 6 公尺 360° 智慧會議電話",
+                                            "url":  "product-poly-trio-8800.html"
+                                        },
+                                        {
+                                            "name":  "Poly Trio C60 新世代 NoiseBlockAI 原生 Teams／Zoom 會議電話",
+                                            "url":  "product-poly-trio-c60.html"
+                                        },
+                                        {
+                                            "name":  "Poly Studio E70 大型會議室雙 4K 20MP 智慧攝影機",
+                                            "url":  "product-poly-e70.html"
+                                        },
+                                        {
+                                            "name":  "Poly Studio E60 4K 12× 光學變焦 AI PTZ 攝影機",
+                                            "url":  "product-poly-e60.html"
+                                        },
+                                        {
+                                            "name":  "Poly Studio E360 桌面 360° 4K 全景輔助攝影機",
+                                            "url":  "product-poly-e360.html"
+                                        },
+                                        {
+                                            "name":  "Poly TC10 10.1 吋一機兩用觸控中控與預約面板",
+                                            "url":  "product-poly-tc10.html"
+                                        },
+                                        {
+                                            "name":  "Poly TC8 8 吋精巧型 PoE 會議觸控控制器",
+                                            "url":  "product-poly-tc8.html"
+                                        },
+                                        {
+                                            "name":  "Poly Studio A2 次世代模組化桌上型擴充麥克風",
+                                            "url":  "product-poly-a2.html"
+                                        },
+                                        {
+                                            "name":  "Poly Studio A2 Audio Bridge 32 通道網路音訊橋接中樞",
+                                            "url":  "product-poly-a2-bridge.html"
+                                        },
+                                        {
+                                            "name":  "Poly Studio P15 個人主管室 4K 專業 USB 視訊一體機",
+                                            "url":  "product-poly-p15.html"
+                                        },
+                                        {
+                                            "name":  "Poly Voyager Free 60 商務級自適應降噪真無線耳機",
+                                            "url":  "product-poly-voyager-free-60.html"
+                                        },
+                                        {
+                                            "name":  "Poly Voyager Focus 2 混合主動降噪頭戴式商務耳麥",
+                                            "url":  "product-poly-voyager-focus-2.html"
+                                        },
+                                        {
+                                            "name":  "Poly 商用耳麥全系列專館（Voyager / Savi DECT / Blackwire / EncorePro 10 組系列）",
+                                            "url":  "poly-headsets.html"
+                                        },
+                                        {
+                                            "name":  "Poly 配件與高階鏡頭總覽（全系列 15 款配件獨立頁）",
+                                            "url":  "poly-accessories.html"
+                                        },
+                                        {
+                                            "name":  "Poly IP Phone 企業話機專館（Edge E / CCX Teams / Edge B / 經典 VVX 共 22 款）",
+                                            "url":  "poly-ip-phones.html"
+                                        }
+                                    ],
+                       "hubLink":  {
+                                       "label":  "進入 Poly 品牌專館 (20 款主力＋耳麥／話機／配件)",
+                                       "url":  "poly.html"
+                                   },
+                       "spaces":  [
+                                      "Huddle Room (2–6 人)",
+                                      "中型會議室 (6–12 人)",
+                                      "大型董事會 (12–20 人)",
+                                      "超大型 ProAV (20+ 人)"
+                                  ]
+                   },
+                   {
+                       "id":  "cisco",
+                       "name":  "Cisco",
+                       "category":  "video",
+                       "categoryLabel":  "視訊會議與協作",
+                       "brandColor":  "#049FD9",
+                       "logo":  "assets/brands/cisco.svg",
+                       "logoClass":  "max-h-9 max-w-[116px]",
+                       "shortDesc":  "旗艦級視訊會議端點與網路協作系統",
+                       "fullDesc":  "企業級網路與安全協作的標竿品牌。Cisco RoomOS 視訊端點具備極致的資安防護、工業設計美學與 AI 音影像運算能力，無縫整合 Webex、Teams 與 Zoom。",
+                       "products":  [
+                                        {
+                                            "name":  "Cisco Room Bar 小型會議室 4K AI 視訊一體機",
+                                            "url":  "product-cisco-room-bar.html"
+                                        },
+                                        {
+                                            "name":  "Cisco Room Bar Pro 中型會議室 96MP 雙鏡頭一體機",
+                                            "url":  "product-cisco-room-bar-pro.html"
+                                        },
+                                        {
+                                            "name":  "Cisco Room Kit EQ 大型會議室 Quad Camera 模組系統",
+                                            "url":  "product-cisco-room-kit-eq.html"
+                                        },
+                                        {
+                                            "name":  "Cisco Room Kit EQX 旗艦雙螢幕空間音訊系統",
+                                            "url":  "product-cisco-room-kit-eqx.html"
+                                        },
+                                        {
+                                            "name":  "Cisco Board Pro 55\" / 75\" 雙 4K 互動協作白板",
+                                            "url":  "product-cisco-board-pro.html"
+                                        },
+                                        {
+                                            "name":  "Cisco 配件與鏡頭（PTZ 4K、Room USB、Table Mic Pro）",
+                                            "url":  "cisco-accessories.html"
+                                        }
+                                    ],
+                       "hubLink":  {
+                                       "label":  "進入 Cisco 品牌專館 (5 大旗艦系列)",
+                                       "url":  "cisco.html"
+                                   },
+                       "spaces":  [
+                                      "高階主管室",
+                                      "中型協作室 (6–12 人)",
+                                      "跨國企業董事會",
+                                      "多功能演講廳"
+                                  ]
+                   },
+                   {
+                       "id":  "logitech",
+                       "name":  "Logitech",
+                       "category":  "video",
+                       "categoryLabel":  "視訊會議與協作",
+                       "brandColor":  "#00B8FC",
+                       "logo":  "assets/brands/logitech.svg",
+                       "logoClass":  "max-h-7 max-w-[124px]",
+                       "shortDesc":  "視訊協作設備、會議攝影機與桌面配件",
+                       "fullDesc":  "以北歐般簡約直覺的工業設計聞名，Logitech 視訊協作生態系讓每一間會議室都能輕鬆實現一鍵入會、智慧取景與極簡佈線，完美融入現代開放式辦公空間。",
+                       "products":  [
+                                        {
+                                            "name":  "Logitech Rally Bar 2 新世代 1 吋感光元件與 MDEP 旗艦一體機（NEW）",
+                                            "url":  "product-logitech-rally-bar-2.html"
+                                        },
+                                        {
+                                            "name":  "Logitech Rally Board 65 65 吋 4K 觸控智慧互動電子白板暨視訊一體機（NEW）",
+                                            "url":  "product-logitech-rally-board-65.html"
+                                        },
+                                        {
+                                            "name":  "Logitech Rally Bar 中大型 15× 光學變焦一體機",
+                                            "url":  "product-logitech-rally-bar.html"
+                                        },
+                                        {
+                                            "name":  "Logitech Rally Bar Mini 小型會議室雙鏡頭一體機",
+                                            "url":  "product-logitech-rally-bar-mini.html"
+                                        },
+                                        {
+                                            "name":  "Logitech Rally Bar Huddle 小型專注室 4K 一體機",
+                                            "url":  "product-logitech-rally-bar-huddle.html"
+                                        },
+                                        {
+                                            "name":  "Logitech MeetUp 2 次世代小型空間 4K AI USB 視訊一體機",
+                                            "url":  "product-logitech-meetup-2.html"
+                                        },
+                                        {
+                                            "name":  "Logitech MeetUp 小型會議室 4K 120° 超廣角 USB 視訊一體機",
+                                            "url":  "product-logitech-meetup.html"
+                                        },
+                                        {
+                                            "name":  "Logitech Rally Plus 大型會議室模組化視訊系統",
+                                            "url":  "product-logitech-rally-plus.html"
+                                        },
+                                        {
+                                            "name":  "Logitech Rally Camera 獨立 4K 15× HD 電動 PTZ 會議攝影機",
+                                            "url":  "product-logitech-rally-camera.html"
+                                        },
+                                        {
+                                            "name":  "Logitech GROUP 14–20 人中大型會議室 10× HD 視訊套組",
+                                            "url":  "product-logitech-group.html"
+                                        },
+                                        {
+                                            "name":  "Logitech Sight 桌面 315° 雙鏡頭 AI 輔助攝影機",
+                                            "url":  "product-logitech-sight.html"
+                                        },
+                                        {
+                                            "name":  "Logitech RoomMate CollabOS 獨立運算主機",
+                                            "url":  "product-logitech-roommate.html"
+                                        },
+                                        {
+                                            "name":  "Logitech Rally Mic Pod 模組化波束成形延伸麥克風（最多串接 7 顆）",
+                                            "url":  "product-logitech-rally-mic-pod.html"
+                                        },
+                                        {
+                                            "name":  "Logitech Tap IP 10.1 吋 PoE 網路會議室觸控中控台",
+                                            "url":  "product-logitech-tap-ip.html"
+                                        },
+                                        {
+                                            "name":  "Logitech Tap 10.1 吋 USB 會議室觸控中控台（含 HDMI 輸入）",
+                                            "url":  "product-logitech-tap.html"
+                                        },
+                                        {
+                                            "name":  "Logitech Tap Scheduler 10.1 吋會議室門口預約排程看板",
+                                            "url":  "product-logitech-tap-scheduler.html"
+                                        },
+                                        {
+                                            "name":  "Logitech Scribe AI 智慧實體白板內容攝影機",
+                                            "url":  "product-logitech-scribe.html"
+                                        },
+                                        {
+                                            "name":  "Logitech Swytch 筆電單線 BYOD 會議室切換器（60W PD）",
+                                            "url":  "product-logitech-swytch.html"
+                                        },
+                                        {
+                                            "name":  "Logitech PTZ Pro 2 10× HD 光學變焦 USB 電動雲台攝影機",
+                                            "url":  "product-logitech-ptz-pro2.html"
+                                        },
+                                        {
+                                            "name":  "Logitech C925e 內建實體隱私遮罩 1080p 商務網路攝影機",
+                                            "url":  "product-logitech-c925e.html"
+                                        },
+                                        {
+                                            "name":  "Logitech C920e TAA 認證企業大量部署 1080p 商務網路攝影機",
+                                            "url":  "product-logitech-c920e.html"
+                                        },
+                                        {
+                                            "name":  "Logitech 配件與中控（Tap IP、Tap Scheduler、Mic Pod、Scribe、PTZ Pro 2 等 11 款）",
+                                            "url":  "logitech-accessories.html"
+                                        }
+                                    ],
+                       "hubLink":  {
+                                       "label":  "進入 Logitech 品牌專館 (12 款主力總覽)",
+                                       "url":  "logitech.html"
+                                   },
+                       "spaces":  [
+                                      "專注艙 (1–2 人)",
+                                      "Huddle Room (2–4 人)",
+                                      "中型協作室 (6–12 人)",
+                                      "大型會議室"
+                                  ]
+                   },
+                   {
+                       "id":  "jabra",
+                       "name":  "Jabra",
+                       "category":  "video",
+                       "categoryLabel":  "視訊會議與協作",
+                       "brandColor":  "#FFCE00",
+                       "logo":  "assets/brands/jabra.svg",
+                       "logoClass":  "max-h-8 max-w-[124px]",
+                       "shortDesc":  "智慧全景視訊一體機、專業抗噪耳機與揚聲器",
+                       "fullDesc":  "源自丹麥的聲學與視訊創新品牌。以獨特的 180° 零死角全景拼接攝影技術著稱，即使在極窄的空間內，也能讓每一位與會者完整清晰地入鏡。",
+                       "products":  [
+                                        {
+                                            "name":  "Jabra PanaCast 50 180° 4K 三鏡頭全景 USB 視訊一體機",
+                                            "url":  "product-jabra-panacast-50.html"
+                                        },
+                                        {
+                                            "name":  "Jabra PanaCast 50 VBS Android 一體化全景系統（含 10.1\" 觸控板）",
+                                            "url":  "product-jabra-panacast-50-vbs.html"
+                                        },
+                                        {
+                                            "name":  "Jabra PanaCast 50 Room System Windows MTR 完整套件",
+                                            "url":  "product-jabra-panacast-50-room-system.html"
+                                        },
+                                        {
+                                            "name":  "Jabra PanaCast 40 VBS 新一代小型會議室 180° 雙鏡頭一體機",
+                                            "url":  "product-jabra-panacast-40-vbs.html"
+                                        },
+                                        {
+                                            "name":  "Jabra PanaCast 20 個人高階 4K Edge AI 智慧攝影機",
+                                            "url":  "product-jabra-panacast-20.html"
+                                        },
+                                        {
+                                            "name":  "Jabra Speak2 75 旗艦 65mm 超寬頻全雙工會議揚聲器",
+                                            "url":  "product-jabra-speak2-75.html"
+                                        },
+                                        {
+                                            "name":  "Jabra Speak2 55 無線 USB＋藍牙全雙工會議揚聲器",
+                                            "url":  "product-jabra-speak2-55.html"
+                                        },
+                                        {
+                                            "name":  "Jabra Speak2 40 有線 USB-C/A 隨插即用會議揚聲器",
+                                            "url":  "product-jabra-speak2-40.html"
+                                        },
+                                        {
+                                            "name":  "Jabra Speak 810 大型會議室 15 人 ZoomTalk 5m 旗艦揚聲器",
+                                            "url":  "product-jabra-speak-810.html"
+                                        },
+                                        {
+                                            "name":  "Jabra Speak 750 全雙工 Teams 專屬鍵雙機串聯會議揚聲器",
+                                            "url":  "product-jabra-speak-750.html"
+                                        },
+                                        {
+                                            "name":  "Jabra Speak 710 HiFi 級雙機無線串聯 15 小時會議揚聲器",
+                                            "url":  "product-jabra-speak-710.html"
+                                        },
+                                        {
+                                            "name":  "Jabra Speak 510 經典隨身 USB＋藍牙 15 小時會議揚聲器",
+                                            "url":  "product-jabra-speak-510.html"
+                                        },
+                                        {
+                                            "name":  "Jabra Evolve2 85 旗艦包耳式數位混合 ANC 商務耳機",
+                                            "url":  "product-jabra-evolve2-85.html"
+                                        },
+                                        {
+                                            "name":  "Jabra Evolve2 65 Flex 獨家折疊便攜混合 ANC 商務耳機",
+                                            "url":  "product-jabra-evolve2-65-flex.html"
+                                        },
+                                        {
+                                            "name":  "Jabra Evolve2 65 經典 37 小時長續航無線商務耳機",
+                                            "url":  "product-jabra-evolve2-65.html"
+                                        },
+                                        {
+                                            "name":  "Jabra Engage 75 企業高密度 150m DECT 無線客服耳機",
+                                            "url":  "product-jabra-engage-75.html"
+                                        },
+                                        {
+                                            "name":  "Jabra Evolve2 75 商務旗艦 8 麥克風 Advanced ANC 無線耳機",
+                                            "url":  "product-jabra-evolve2-75.html"
+                                        },
+                                        {
+                                            "name":  "Jabra Evolve2 55 Air Comfort 減壓頭帶無線主動降噪耳麥",
+                                            "url":  "product-jabra-evolve2-55.html"
+                                        },
+                                        {
+                                            "name":  "Jabra Evolve2 50 有線 USB 主動降噪商務耳麥（可雙連手機）",
+                                            "url":  "product-jabra-evolve2-50.html"
+                                        },
+                                        {
+                                            "name":  "Jabra Evolve2 40 SE / 30 SE 企業標準採購 USB 有線耳麥",
+                                            "url":  "product-jabra-evolve2-40-30-se.html"
+                                        },
+                                        {
+                                            "name":  "Jabra Evolve2 Buds 骨傳導降噪真無線商務耳機（附 Link 390）",
+                                            "url":  "product-jabra-evolve2-buds.html"
+                                        },
+                                        {
+                                            "name":  "Jabra Engage 55 / 65 軍規 Level C 加密 150m DECT 無線耳麥",
+                                            "url":  "product-jabra-engage-55-65.html"
+                                        },
+                                        {
+                                            "name":  "Jabra Engage 50 II 超輕量化 3 麥數位有線客服中心旗艦",
+                                            "url":  "product-jabra-engage-50-ii.html"
+                                        }
+                                    ],
+                       "hubLink":  {
+                                       "label":  "進入 Jabra 品牌專館 (23 款全系列總覽)",
+                                       "url":  "jabra.html"
+                                   },
+                       "spaces":  [
+                                      "個人辦公空間",
+                                      "小型專注室 (2–4 人)",
+                                      "寬型協作會議室 (6–10 人)"
+                                  ]
+                   },
+                   {
+                       "id":  "aver",
+                       "name":  "AVer 圓展",
+                       "category":  "video",
+                       "categoryLabel":  "視訊會議與協作",
+                       "brandColor":  "#D9261C",
+                       "logo":  "assets/brands/aver.png",
+                       "logoClass":  "max-h-7 max-w-[122px]",
+                       "shortDesc":  "AI 自動追蹤攝影機、視訊會議與實物投影機",
+                       "fullDesc":  "台灣之光、享譽全球的視訊與教育科技品牌。AVer 圓展具備極致精準的 AI 聲音追蹤與人臉偵測技術，廣泛應用於大型演講廳、遠距教學與高階企業會議室。",
+                       "products":  [
+                                        {
+                                            "name":  "AVer VB130 / VB150 小型與中小型 4K 視訊一體機",
+                                            "url":  "product-aver-vb150.html"
+                                        },
+                                        {
+                                            "name":  "AVer VB350 / VB370A 中大型雙 4K 18× 變焦一體機",
+                                            "url":  "product-aver-vb350.html"
+                                        },
+                                        {
+                                            "name":  "AVer CAM570 雙鏡頭 36× 變焦 AI 聽音辨位 PTZ",
+                                            "url":  "product-aver-cam570.html"
+                                        },
+                                        {
+                                            "name":  "AVer CAM520 Pro3 / VC520 Pro3 36× 光學視訊系統",
+                                            "url":  "product-aver-vc520-pro3.html"
+                                        },
+                                        {
+                                            "name":  "AVer FONE700 天花板吸頂會議音訊系統 / FONE540 擴充音訊",
+                                            "url":  "product-aver-fone700.html"
+                                        }
+                                    ],
+                       "hubLink":  {
+                                       "label":  "進入 AVer 圓展專館 (9 款主力總覽)",
+                                       "url":  "aver.html"
+                                   },
+                       "spaces":  [
+                                      "中型協作室 (6–12 人)",
+                                      "大型董事會 (12–20 人)",
+                                      "多功能演講廳 / 階梯教室"
+                                  ]
+                   },
+                   {
+                       "id":  "epos",
+                       "name":  "EPOS",
+                       "category":  "audio",
+                       "categoryLabel":  "專業音訊與通訊",
+                       "brandColor":  "#1E5BFF",
+                       "logo":  "assets/brands/epos.svg",
+                       "logoClass":  "max-h-7 max-w-[120px]",
+                       "shortDesc":  "高階商務耳機與會議全向麥克風",
+                       "fullDesc":  "承襲歐洲頂級聲學實驗室血統，專注於透過「大腦音訊科技（BrainAdapt™）」減少長時間會議的聽覺疲勞，提供極致清晰、自然通透的通話品質。",
+                       "products":  [
+                                        {
+                                            "name":  "EPOS IMPACT 1000 開放辦公室旗艦 AI 藍牙 ANC 商用耳麥",
+                                            "url":  "product-epos-impact-1000.html"
+                                        },
+                                        {
+                                            "name":  "EPOS IMPACT 800 開放辦公有線 USB-C 旗艦自適應 ANC 耳麥",
+                                            "url":  "product-epos-impact-800.html"
+                                        },
+                                        {
+                                            "name":  "EPOS IMPACT 700 專業客服中心 3 麥 MEMS 超寬頻 USB 耳麥",
+                                            "url":  "product-epos-impact-700.html"
+                                        },
+                                        {
+                                            "name":  "EPOS IMPACT 5000 企業級 180m DECT 三機整合無線耳麥系統",
+                                            "url":  "product-epos-impact-5000.html"
+                                        },
+                                        {
+                                            "name":  "EPOS IMPACT 600（SC 660 / 630）鋁合金重載有線客服耳麥",
+                                            "url":  "product-epos-impact-600.html"
+                                        },
+                                        {
+                                            "name":  "EPOS ADAPT 660 旗艦無麥克風桿包耳式 AI 自適應 ANC 耳機",
+                                            "url":  "product-epos-adapt-660.html"
+                                        },
+                                        {
+                                            "name":  "EPOS ADAPT 560 II 二代折疊式隱藏麥克風桿 41h 藍牙 ANC 耳麥",
+                                            "url":  "product-epos-adapt-560-ii.html"
+                                        },
+                                        {
+                                            "name":  "EPOS ADAPT 360 / 260 / 160 企業混合辦公藍牙與 USB 全系列",
+                                            "url":  "product-epos-adapt-360-260-160.html"
+                                        },
+                                        {
+                                            "name":  "EPOS EXPAND 80T 中大型 6 麥克風可擴充會議揚聲器",
+                                            "url":  "product-epos-expand-80t.html"
+                                        },
+                                        {
+                                            "name":  "EPOS EXPAND 40 / 40+ 超薄全雙工便攜會議揚聲器",
+                                            "url":  "product-epos-expand-40.html"
+                                        },
+                                        {
+                                            "name":  "EPOS EXPAND SP 30T 經典隨身 Teams 會議揚聲器",
+                                            "url":  "product-epos-expand-30.html"
+                                        }
+                                    ],
+                       "hubLink":  {
+                                       "label":  "進入 EPOS 品牌專館 (11 組耳麥與會議聲學總覽)",
+                                       "url":  "epos.html"
+                                   },
+                       "spaces":  [
+                                      "個人專注辦公",
+                                      "Huddle Room (2–4 人)",
+                                      "開放式協作空間"
+                                  ]
+                   },
+                   {
+                       "id":  "vtech",
+                       "name":  "VTech",
+                       "category":  "audio",
+                       "categoryLabel":  "專業音訊與通訊",
+                       "brandColor":  "#0066B3",
+                       "logo":  "assets/brands/vtech.svg",
+                       "logoClass":  "max-h-7 max-w-[122px]",
+                       "shortDesc":  "商務會議電話與通訊設備",
+                       "fullDesc":  "全球領先的商務通訊設備製造商，以高性價比、穩定耐用與清晰的無線擴展會議電話系統著稱，滿足各類型企業會議室與飯店場域的通訊需求。",
+                       "products":  [
+                                        {
+                                            "name":  "VTech VCS754A ErisStation SIP 4 顆無線麥克風會議電話",
+                                            "url":  "product-vtech-vcs754a.html"
+                                        },
+                                        {
+                                            "name":  "VTech VCS704A ErisStation 類比 4 顆無線麥克風會議電話",
+                                            "url":  "product-vtech-vcs704a.html"
+                                        },
+                                        {
+                                            "name":  "VTech VCS702 ErisStation 類比 2 顆無線麥克風會議電話",
+                                            "url":  "product-vtech-vcs702.html"
+                                        },
+                                        {
+                                            "name":  "VTech ErisStation 會議電話專用充電電池（BT183642 / BT283642，2.4V 400mAh Ni-MH）",
+                                            "url":  "product-vtech-mic-battery.html"
+                                        }
+                                    ],
+                       "hubLink":  {
+                                       "label":  "進入 VTech 品牌專館 (4 款主力與原廠電池)",
+                                       "url":  "vtech.html"
+                                   },
+                       "spaces":  [
+                                      "中型會議室 (6–12 人)",
+                                      "長型會議桌空間",
+                                      "商務飯店與行政中心"
+                                  ]
+                   },
+                   {
+                       "id":  "fanvil",
+                       "name":  "Fanvil",
+                       "category":  "audio",
+                       "categoryLabel":  "專業音訊與通訊",
+                       "brandColor":  "#005BAC",
+                       "logo":  "assets/brands/fanvil.svg",
+                       "logoClass":  "max-h-7 max-w-[122px]",
+                       "shortDesc":  "X 系列與 V 系列企業級商務 IP 話機、Wi-Fi 6 與觸控視訊話機",
+                       "fullDesc":  "全球領先的 SIP 音視訊通訊終端品牌。完整涵蓋高性價比 X 系列（X301／X303／X3S／X7C／X7）與全新美學 V 系列（V60 至 V67 旗艦觸控、藍牙無線手柄與 Android 視訊話機），無縫相容主流企業 IP-PBX。",
+                       "products":  [
+                                        {
+                                            "name":  "Fanvil X301 / X301P / X301G / X301W 入門企業 IP 話機系列",
+                                            "url":  "product-fanvil-x301.html"
+                                        },
+                                        {
+                                            "name":  "Fanvil X303 / X303P / X303G / X303W 2.4 吋彩屏商務主力",
+                                            "url":  "product-fanvil-x303.html"
+                                        },
+                                        {
+                                            "name":  "Fanvil X3S / X3SP / X3SW 經典彩屏商務 IP 話機系列",
+                                            "url":  "product-fanvil-x3s.html"
+                                        },
+                                        {
+                                            "name":  "Fanvil X7C / X7（5 吋彩屏 60 DSS / 7 吋觸控 127 DSS 旗艦）",
+                                            "url":  "product-fanvil-x7.html"
+                                        },
+                                        {
+                                            "name":  "Fanvil V60P/W、V61G/W、V62W/Pro（Wi-Fi 6＋藍牙無線手柄）",
+                                            "url":  "product-fanvil-v62.html"
+                                        },
+                                        {
+                                            "name":  "Fanvil V63 / V64 / V65 進階彩屏與可調螢幕主管話機",
+                                            "url":  "product-fanvil-v65.html"
+                                        },
+                                        {
+                                            "name":  "Fanvil V66 / V66 Pro（7 吋 IPS 觸控）與 V67 Android 視訊旗艦",
+                                            "url":  "product-fanvil-v67.html"
+                                        }
+                                    ],
+                       "hubLink":  {
+                                       "label":  "進入 Fanvil 品牌專館 (12 系列 / 25 款機型)",
+                                       "url":  "fanvil.html"
+                                   },
+                       "spaces":  [
+                                      "一般辦公席位",
+                                      "開放無線辦公區",
+                                      "前台總機調度",
+                                      "高階主管辦公室"
+                                  ]
+                   },
+                   {
+                       "id":  "samsung",
+                       "name":  "Samsung",
+                       "category":  "display",
+                       "categoryLabel":  "商用顯示與投影",
+                       "brandColor":  "#1428A0",
+                       "logo":  "assets/brands/samsung.svg",
+                       "logoClass":  "max-h-6 max-w-[132px]",
+                       "shortDesc":  "商用顯示器、超大型 LED 牆與數位看板",
+                       "fullDesc":  "全球商用顯示技術領導者。以極窄邊框、抗眩光塗層與纖薄機身設計，讓大型顯示器與 MicroLED 電視牆宛如牆面上的現代藝術畫作，提升企業空間質感。",
+                       "products":  [
+                                        {
+                                            "name":  "Samsung Flip WMFX 互動電子白板（55\"/65\"/75\"/85\"）",
+                                            "url":  "product-samsung-flip-wmfx.html"
+                                        },
+                                        {
+                                            "name":  "Samsung Flip R / A 互動電子白板（55\"/65\"/75\"/85\"）",
+                                            "url":  "product-samsung-flip-ra.html"
+                                        },
+                                        {
+                                            "name":  "Samsung QBC 4K 超纖薄商用顯示器（43\"–85\" 共 6 款）",
+                                            "url":  "product-samsung-qbc.html"
+                                        },
+                                        {
+                                            "name":  "Samsung QMC 4K 防眩光高亮度商用顯示器（43\"–85\" 共 6 款）",
+                                            "url":  "product-samsung-qmc.html"
+                                        },
+                                        {
+                                            "name":  "Samsung QM32C 32 吋精巧專業防眩光商用顯示器",
+                                            "url":  "product-samsung-qm32c.html"
+                                        }
+                                    ],
+                       "hubLink":  {
+                                       "label":  "進入 Samsung 品牌專館 (21 款型號總覽)",
+                                       "url":  "samsung.html"
+                                   },
+                       "spaces":  [
+                                      "企業接待大廳",
+                                      "大型董事會 (12–20+ 人)",
+                                      "品牌形象展廳",
+                                      "中型會議室"
+                                  ]
+                   },
+                   {
+                       "id":  "lg",
+                       "name":  "LG",
+                       "category":  "display",
+                       "categoryLabel":  "商用顯示與投影",
+                       "brandColor":  "#A50034",
+                       "logo":  "assets/brands/lg.svg",
+                       "logoClass":  "max-h-8 max-w-[116px]",
+                       "shortDesc":  "商用顯示器、CreateBoard 互動電子白板與 105 吋超寬螢幕",
+                       "fullDesc":  "完整涵蓋 LG CreateBoard Google EDLA 互動電子白板、24/7 500 nits 高亮抗反射商用數位看板，以及專為 Microsoft Teams Front Row 量身打造的 105 吋 21:9 5K 超寬比例螢幕。",
+                       "products":  [
+                                        {
+                                            "name":  "LG CreateBoard TR3DQ-B Google EDLA 互動電子白板（65\"/75\"/86\"）",
+                                            "url":  "product-lg-tr3dq.html"
+                                        },
+                                        {
+                                            "name":  "LG 105\" 21:9 5K 超寬比例商用／互動顯示器（105BM5N / 105TR5WP）",
+                                            "url":  "product-lg-105bm5n.html"
+                                        },
+                                        {
+                                            "name":  "LG UL5Q-M / UH5N / UH5Q 24/7 500 nits 商用顯示器系列",
+                                            "url":  "product-lg-ul5q.html"
+                                        },
+                                        {
+                                            "name":  "LG UH5F（最高 98\"）與 UL3J-B 會議室 4K 商用顯示器",
+                                            "url":  "product-lg-ul3j.html"
+                                        },
+                                        {
+                                            "name":  "LG ProBeam BU70QGT 4K 7000 流明雷射工程投影機",
+                                            "url":  "product-lg-bu70qgt.html"
+                                        }
+                                    ],
+                       "hubLink":  {
+                                       "label":  "進入 LG 品牌專館 (7 大商顯／白板系列)",
+                                       "url":  "lg.html"
+                                   },
+                       "spaces":  [
+                                      "Front Row 混合會議室",
+                                      "企業旗艦展廳",
+                                      "現代建築大廳",
+                                      "董事會"
+                                  ]
+                   },
+                   {
+                       "id":  "epson",
+                       "name":  "EPSON",
+                       "category":  "display",
+                       "categoryLabel":  "商用顯示與投影",
+                       "brandColor":  "#003399",
+                       "logo":  "assets/brands/epson.svg",
+                       "logoClass":  "max-h-7 max-w-[124px]",
+                       "shortDesc":  "高亮度雷射工程投影機、3LCD 商務投影",
+                       "fullDesc":  "採用獨家 3LCD 投影技術，提供極致真實的彩色亮度與細膩畫質。雷射光源具備免維護、長壽命與超短焦設計，是大型演講廳與明亮會議室的首選。",
+                       "products":  [
+                                        {
+                                            "name":  "Epson EB-810E / EB-815E 極短焦 4K 5000 流明雷射會議投影",
+                                            "url":  "product-epson-eb-810e.html"
+                                        },
+                                        {
+                                            "name":  "Epson EB-L530U / L630U / L690U / L790U 商務主力雷射投影",
+                                            "url":  "product-epson-eb-l530u.html"
+                                        },
+                                        {
+                                            "name":  "Epson EB-L690SU / L790SU / L790SE 短焦高亮度雷射投影",
+                                            "url":  "product-epson-eb-l790su.html"
+                                        },
+                                        {
+                                            "name":  "Epson EB-L890E / EB-PQ 系列 8000–20000 流明 4K 工程雷射",
+                                            "url":  "product-epson-eb-l890e.html"
+                                        },
+                                        {
+                                            "name":  "Epson EB-L260F / EB-FH52 商務標準與輕巧高亮彩投影機",
+                                            "url":  "product-epson-eb-l260f.html"
+                                        }
+                                    ],
+                       "hubLink":  {
+                                       "label":  "進入 EPSON 品牌專館 (7 大商用投影系列)",
+                                       "url":  "epson.html"
+                                   },
+                       "spaces":  [
+                                      "大型演講廳 / 階梯教室",
+                                      "明亮開放式會議室",
+                                      "企業培訓中心"
+                                  ]
+                   },
+                   {
+                       "id":  "viewsonic",
+                       "name":  "ViewSonic",
+                       "category":  "display",
+                       "categoryLabel":  "商用顯示與投影",
+                       "brandColor":  "#9E1B32",
+                       "logo":  "assets/brands/viewsonic.svg",
+                       "logoClass":  "max-h-6 max-w-[136px]",
+                       "shortDesc":  "商用/教育雷射投影機、ViewBoard 互動電子白板",
+                       "fullDesc":  "深耕視覺科技領域，旗下 ViewBoard Google EDLA 互動電子白板結合 myViewBoard 雲端協作軟體與高亮度無燈泡雷射投影機，讓企業腦力激盪與團隊簡報變得直覺生動、無縫銜接。",
+                       "products":  [
+                                        {
+                                            "name":  "ViewBoard IFP53 旗艦 Google EDLA 互動電子白板（65\"–98\"）",
+                                            "url":  "product-viewsonic-ifp53.html"
+                                        },
+                                        {
+                                            "name":  "ViewBoard IFP52-2ED 前置音響＋8 陣列麥克風 EDLA 白板",
+                                            "url":  "product-viewsonic-ifp52.html"
+                                        },
+                                        {
+                                            "name":  "ViewBoard IFP105S / IFP105UW 105 吋 21:9 5K 互動白板",
+                                            "url":  "product-viewsonic-ifp105s.html"
+                                        },
+                                        {
+                                            "name":  "LS740HD / LS832WU 5000 流明無燈泡商務與超短焦雷射投影",
+                                            "url":  "product-viewsonic-ls740hd.html"
+                                        },
+                                        {
+                                            "name":  "LS901-4K / LS951WU / LS960WU 4K 與大型工程雷射投影機",
+                                            "url":  "product-viewsonic-ls901-4k.html"
+                                        }
+                                    ],
+                       "hubLink":  {
+                                       "label":  "進入 ViewSonic 品牌專館 (7 大白板／投影系列)",
+                                       "url":  "viewsonic.html"
+                                   },
+                       "spaces":  [
+                                      "腦力激盪協作室",
+                                      "企業教育訓練室",
+                                      "大型多功能會議廳"
+                                  ]
+                   },
+                   {
+                       "id":  "benq",
+                       "name":  "BenQ",
+                       "category":  "display",
+                       "categoryLabel":  "商用顯示與投影",
+                       "brandColor":  "#4F2D7F",
+                       "logo":  "assets/brands/benq.svg",
+                       "logoClass":  "max-h-7 max-w-[120px]",
+                       "shortDesc":  "企業級互動電子白板、護眼顯示器與無線簡報系統",
+                       "fullDesc":  "結合抗菌護眼面板技術與獨家 InstaShow 無線投影系統，免安裝軟體即可一鍵分享 4K 畫面，大幅消除會議室桌面線材，提升跨裝置協作效率。",
+                       "products":  [
+                                        {
+                                            "name":  "BenQ Board RP05 旗艦 AI 互動電子白板（10 TOPS NPU＋Eyesafe 3.0）",
+                                            "url":  "product-benq-rp05.html"
+                                        },
+                                        {
+                                            "name":  "BenQ Board RE05AC 新世代 AI 互動電子白板（RE6505AC 50MP AI 鏡頭＋Android 16）",
+                                            "url":  "product-benq-re6505ac.html"
+                                        },
+                                        {
+                                            "name":  "BenQ RE7505 / RE8605 商用互動觸控顯示器（75\"／86\" Android 15＋Google EDLA）",
+                                            "url":  "product-benq-re7505.html"
+                                        },
+                                        {
+                                            "name":  "BenQ Board RP04 / RM04 / RE04F Google EDLA 互動電子白板",
+                                            "url":  "product-benq-rp04.html"
+                                        },
+                                        {
+                                            "name":  "BenQ SE27205 / SE27105 / SE21105 醫療用手術顯示器（DICOM）",
+                                            "url":  "product-benq-se27205.html"
+                                        },
+                                        {
+                                            "name":  "BenQ SL04 / ST04 Pantone 雙認證與智慧商用顯示器（43\"–86\"）",
+                                            "url":  "product-benq-sl04.html"
+                                        },
+                                        {
+                                            "name":  "BenQ 原廠專屬配件（TZY31 / WD02AT / DV01K / DVY32 / MT01 / PT01GN）",
+                                            "url":  "product-benq-tzy31.html"
+                                        }
+                                    ],
+                       "hubLink":  {
+                                       "label":  "進入 BenQ 品牌專館 (38 款白板／醫療／商用／投影／配件)",
+                                       "url":  "benq.html"
+                                   },
+                       "spaces":  [
+                                      "Huddle Room (2–4 人)",
+                                      "中型協作會議室 (6–12 人)",
+                                      "企業培訓中心"
+                                  ]
+                   },
+                   {
+                       "id":  "sony",
+                       "name":  "Sony",
+                       "category":  "video",
+                       "categoryLabel":  "視訊會議與協作",
+                       "brandColor":  "#1C1C1E",
+                       "logo":  "assets/brands/sony.svg",
+                       "logoClass":  "max-h-7 max-w-[120px]",
+                       "shortDesc":  "AI 自動追蹤 4K PTZ 廣播級與會議室專業攝影機",
+                       "fullDesc":  "承襲日本 Sony 廣播攝影與 Exmor R/RS 感光工藝，結合內建深度學習 AI 自動取景演算法，涵蓋 BRC-AM7 旗艦 4K60p、BRC-X400、SRG-X40UH 與 SRG-A12／A40 AI 自動追蹤 PTZ 攝影機。",
+                       "products":  [
+                                        {
+                                            "name":  "Sony BRC-AM7 1.0 吋 4K60p AI 自動取景旗艦 PTZ 攝影機",
+                                            "url":  "product-sony-brc-am7.html"
+                                        },
+                                        {
+                                            "name":  "Sony BRC-X400 4K 30× 清晰變焦廣播級 PTZ 攝影機",
+                                            "url":  "product-sony-brc-x400.html"
+                                        },
+                                        {
+                                            "name":  "Sony SRG-X40UH 4K USB／HDMI 40× 會議 PTZ 攝影機",
+                                            "url":  "product-sony-srg-x40uh.html"
+                                        },
+                                        {
+                                            "name":  "Sony SRG-A12 內建 AI 自動追蹤 12× 光學 4K PTZ 攝影機",
+                                            "url":  "product-sony-srg-a12.html"
+                                        },
+                                        {
+                                            "name":  "Sony SRG-A40 內建 AI 自動追蹤 40× 清晰變焦 4K PTZ 攝影機",
+                                            "url":  "product-sony-srg-a40.html"
+                                        }
+                                    ],
+                       "hubLink":  {
+                                       "label":  "進入 Sony 品牌專館 (5 款 AI PTZ 鏡頭)",
+                                       "url":  "sony.html"
+                                   },
+                       "spaces":  [
+                                      "中大型會議室",
+                                      "大學階梯教室",
+                                      "企業禮堂 / 演講廳",
+                                      "國際發表會"
+                                  ]
+                   },
+                   {
+                       "id":  "crestron",
+                       "name":  "Crestron 快思聰",
+                       "category":  "video",
+                       "categoryLabel":  "視訊會議與協作",
+                       "brandColor":  "#005596",
+                       "logo":  "assets/brands/crestron.svg",
+                       "logoClass":  "max-h-7 max-w-[132px]",
+                       "shortDesc":  "美國頂級視訊會議系統（Flex／Videobar 70）、中控環控與 DM NVX 影音矩陣",
+                       "fullDesc":  "創立於 1971 年的美國軍工級穩定視訊會議與智慧空間控制大廠，完整涵蓋 Videobar 70 與 Crestron Flex 原生 Teams／Zoom 會議室套件、Automate VX 多鏡頭 AI 導播、AirMedia 無線簡報、DM NVX 4K 影音矩陣、4-Series CP4N 環控、TSW／TSS 觸控預約看板與 Flex Pods 無線收音系統。",
+                       "products":  [
+                                        {
+                                            "name":  "Crestron Videobar 70 旗艦四鏡頭 AI 一體式視訊會議系統（Teams / Zoom）",
+                                            "url":  "product-crestron-videobar-70.html"
+                                        },
+                                        {
+                                            "name":  "Crestron Flex UC-MM30-T / UC-B30-T / UC-C100-T 全規模會議室視訊套件",
+                                            "url":  "product-crestron-uc-b30-t.html"
+                                        },
+                                        {
+                                            "name":  "Crestron Automate VX（1 Beyond）多鏡頭 AI 語音自動導播追蹤系統",
+                                            "url":  "product-crestron-automate-vx.html"
+                                        },
+                                        {
+                                            "name":  "Crestron AirMedia AM-3200 無線簡報與 DM-NVX-360 4K AV-over-IP 矩陣",
+                                            "url":  "product-crestron-airmedia-am3200.html"
+                                        },
+                                        {
+                                            "name":  "Crestron CP4N 4-Series 環控主機與 TSW-1070 / TSS-1070 觸控預約看板",
+                                            "url":  "product-crestron-cp4n.html"
+                                        },
+                                        {
+                                            "name":  "Crestron Flex Pods 無線會議麥克風與 AUDIO-HUB-DR5 接收中樞",
+                                            "url":  "product-crestron-flex-pods.html"
+                                        }
+                                    ],
+                       "hubLink":  {
+                                       "label":  "進入 Crestron 品牌專館 (12 款視訊／環控／矩陣／音訊)",
+                                       "url":  "crestron.html"
+                                   },
+                       "spaces":  [
+                                      "高階董事會",
+                                      "跨國企業總部",
+                                      "可變動桌型培訓室"
+                                  ]
+                   },
+                   {
+                       "id":  "enzo-stands",
+                       "name":  "Enzo 會議應用",
+                       "category":  "video",
+                       "categoryLabel":  "視訊會議與協作",
+                       "brandColor":  "#B88A5A",
+                       "logo":  "assets/brands/enzo-logo.png",
+                       "logoClass":  "max-h-7 max-w-[120px]",
+                       "shortDesc":  "MR65／MR164W-2P／MR75-B 視訊移動架與四大品牌整合套組",
+                       "fullDesc":  "恩左科技專為玻璃隔間與彈性辦公空間設計的高承重隱藏走線視訊移動架系列，提供 MR65 通用與 Poly／Yealink／Logitech／Jabra 專屬整合推車、雙柱大屏架與霧黑高承重立架。",
+                       "products":  [
+                                        {
+                                            "name":  "Enzo MR65 經典極簡視訊會議移動立架（55\"–75\"）",
+                                            "url":  "product-enzo-mr65.html"
+                                        },
+                                        {
+                                            "name":  "Enzo MR65 品牌整合套組（with Poly / Yealink / Logitech / Jabra）",
+                                            "url":  "product-enzo-mr65-kits.html"
+                                        },
+                                        {
+                                            "name":  "Enzo MR164W-2P 雙柱重載大屏與電子白板移動架（65\"–100\"）",
+                                            "url":  "product-enzo-mr164w-2p.html"
+                                        },
+                                        {
+                                            "name":  "Enzo MR75-B 消光霧黑高承重視訊移動立架（65\"–86\"）",
+                                            "url":  "product-enzo-mr75-b.html"
+                                        }
+                                    ],
+                       "hubLink":  {
+                                       "label":  "進入 Enzo 移動架專館 (7 種整合組態)",
+                                       "url":  "enzo-stands.html"
+                                   },
+                       "spaces":  [
+                                      "玻璃隔間會議室",
+                                      "開放式彈性協作區",
+                                      "跨空間行動視訊車"
+                                  ]
+                   },
+                   {
+                       "id":  "yeastar",
+                       "name":  "Yeastar",
+                       "category":  "audio",
+                       "categoryLabel":  "專業音訊與通訊",
+                       "brandColor":  "#0066B3",
+                       "logo":  "assets/brands/yeastar.svg",
+                       "logoClass":  "max-h-7 max-w-[126px]",
+                       "shortDesc":  "P 系列／S 系列企業級 IP-PBX 通訊總機與全線介面擴充模組",
+                       "fullDesc":  "全球中小至大型企業首選 IP-PBX 總機品牌，涵蓋 P520–P570 統一通訊旗艦、S20–S300 經典機型與 EX08／EX30／D30／O2／S2／SO／4G LTE 全線模組化擴充卡，支援 20 至 500 分機。",
+                       "products":  [
+                                        {
+                                            "name":  "Yeastar P520 / P550 / P560 / P570 旗艦統一通訊 IP-PBX（20–500 分機）",
+                                            "url":  "product-yeastar-p550.html"
+                                        },
+                                        {
+                                            "name":  "Yeastar S20 / S50 / S100 / S300 經典企業 IP-PBX 總機",
+                                            "url":  "product-yeastar-s50.html"
+                                        },
+                                        {
+                                            "name":  "Yeastar 原廠擴充板與模組全系列（EX08 / EX30 / D30 / O2 / S2 / SO / 4G LTE）",
+                                            "url":  "product-yeastar-modules.html"
+                                        }
+                                    ],
+                       "hubLink":  {
+                                       "label":  "進入 Yeastar 品牌專館 (15 款總機與模組)",
+                                       "url":  "yeastar.html"
+                                   },
+                       "spaces":  [
+                                      "中小企業總機",
+                                      "多據點集團分點互聯",
+                                      "客服中心 / 行動分機"
+                                  ]
+                   },
+                   {
+                       "id":  "konftel",
+                       "name":  "Konftel",
+                       "category":  "audio",
+                       "categoryLabel":  "專業音訊與通訊",
+                       "brandColor":  "#1E88E5",
+                       "logo":  "assets/brands/konftel.svg",
+                       "logoClass":  "max-h-7 max-w-[126px]",
+                       "shortDesc":  "瑞典經典 300 系列類比、SIP、USB 混合與 DECT 無線會議電話",
+                       "fullDesc":  "源自瑞典、譽為通訊界「瑞典坦克」的專業會議電話品牌，搭載獨家 OmniSound® 高清全雙工聲學與內建 SD 記憶卡錄音，涵蓋 300、300IP、300IPx 與 60 小時超長續航無線 300Wx。",
+                       "products":  [
+                                        {
+                                            "name":  "Konftel 300 類比市話＋USB 雙模與 SD 卡錄音會議電話",
+                                            "url":  "product-konftel-300.html"
+                                        },
+                                        {
+                                            "name":  "Konftel 300IP / 300IPx Open SIP（＋USB 混合）會議電話",
+                                            "url":  "product-konftel-300ipx.html"
+                                        },
+                                        {
+                                            "name":  "Konftel 300Wx DECT 60 小時超長電池無線會議電話",
+                                            "url":  "product-konftel-300wx.html"
+                                        }
+                                    ],
+                       "hubLink":  {
+                                       "label":  "進入 Konftel 品牌專館 (4 款 300 系列)",
+                                       "url":  "konftel.html"
+                                   },
+                       "spaces":  [
+                                      "中大型會議室 (12–20 人)",
+                                      "無佈線高質感會議桌",
+                                      "需本機錄音會議空間"
+                                  ]
+                   },
+                   {
+                       "id":  "axtel",
+                       "name":  "Axtel",
+                       "category":  "audio",
+                       "categoryLabel":  "專業音訊與通訊",
+                       "brandColor":  "#E53935",
+                       "logo":  "assets/brands/axtel.svg",
+                       "logoClass":  "max-h-7 max-w-[120px]",
+                       "shortDesc":  "歐洲波蘭頂級消噪商用耳麥與 USB／藍牙會議揚聲器",
+                       "fullDesc":  "來自歐洲波蘭的專業聲學品牌，專為呼叫中心、大型企業與遠端辦公打造，提供 AX-100 全向 USB／藍牙會議揚聲器與 AXH-FLOWUCDC 雙耳專業消噪商務耳麥。",
+                       "products":  [
+                                        {
+                                            "name":  "Axtel AX-100 USB／藍牙可攜式全向會議麥克風揚聲器",
+                                            "url":  "product-axtel-ax100.html"
+                                        },
+                                        {
+                                            "name":  "Axtel AXH-FLOWUCDC 雙耳 USB 頂級消噪商務耳機麥克風",
+                                            "url":  "product-axtel-flowucdc.html"
+                                        }
+                                    ],
+                       "hubLink":  {
+                                       "label":  "進入 Axtel 品牌專館 (2 款歐洲聲學主力)",
+                                       "url":  "axtel.html"
+                                   },
+                       "spaces":  [
+                                      "呼叫中心 / 客服部",
+                                      "開放式辦公區",
+                                      "個人行動與居家辦公"
+                                  ]
+                   },
+                   {
+                       "id":  "sharp",
+                       "name":  "Sharp 夏普",
+                       "category":  "display",
+                       "categoryLabel":  "商用顯示與投影",
+                       "brandColor":  "#E60012",
+                       "logo":  "assets/brands/sharp.svg",
+                       "logoClass":  "max-h-7 max-w-[122px]",
+                       "shortDesc":  "PN-ME 43\"–98\" 4K 商用顯示器、高亮度雷射投影與觸控白板",
+                       "fullDesc":  "擁有百年歷史的日本電子大廠 SHARP，提供 43\" 至 98\" 全尺寸 PN-ME2 4K 防眩光商用顯示器、6,000–7,400 流明 XP 系列 WUXGA／4K 雷射投影機與 75\"/86\" 觸控電子白板。",
+                       "products":  [
+                                        {
+                                            "name":  "SHARP PN-ME432–ME982 全尺寸 43\"–98\" 4K 商用顯示器（7 款）",
+                                            "url":  "product-sharp-pn-me.html"
+                                        },
+                                        {
+                                            "name":  "Sharp XP-P621U-W / P721U-W 6500–7400 流明 WUXGA 雷射投影",
+                                            "url":  "product-sharp-xp-p621u-p721u.html"
+                                        },
+                                        {
+                                            "name":  "Sharp XP-P601Q-W / P721Q-W 6000–7200 流明 4K 雷射投影",
+                                            "url":  "product-sharp-xp-p601q-p721q.html"
+                                        },
+                                        {
+                                            "name":  "Sharp PN-SC751TE01 / PN-SC861TE01（75\"/86\" 觸控電子白板）",
+                                            "url":  "product-sharp-pn-sc-whiteboard.html"
+                                        }
+                                    ],
+                       "hubLink":  {
+                                       "label":  "進入 Sharp 品牌專館 (13 款商顯／投影／白板)",
+                                       "url":  "sharp.html"
+                                   },
+                       "spaces":  [
+                                      "企業會議室與董事會",
+                                      "大型演講廳與禮堂",
+                                      "企業大廳數位看板"
+                                  ]
+                   },
+                   {
+                       "id":  "optoma",
+                       "name":  "Optoma 奧圖碼",
+                       "category":  "display",
+                       "categoryLabel":  "商用顯示與投影",
+                       "brandColor":  "#E31937",
+                       "logo":  "assets/brands/optoma.svg",
+                       "logoClass":  "max-h-7 max-w-[126px]",
+                       "shortDesc":  "全線 18 款 1080p／WUXGA／4K 商務雷射、短焦與超短焦投影機",
+                       "fullDesc":  "源自台灣中強光電集團的全球 DLP 投影機前三大領導品牌，涵蓋 3,600 至 7,000 流明 DuraCore IP6X 防塵商務雷射、短焦、超短焦 AZH430UST 與 4K 工程旗艦 AZK718T。",
+                       "products":  [
+                                        {
+                                            "name":  "Optoma OPZ500H / OPZ460H / OPZ504W 4200–5000lm 商務雷射",
+                                            "url":  "product-optoma-opz500h-460h.html"
+                                        },
+                                        {
+                                            "name":  "Optoma ZH521 / ZH521ST / ZH421 / ZH451ST / ZW521 / ZH350 系列",
+                                            "url":  "product-optoma-zh521-series.html"
+                                        },
+                                        {
+                                            "name":  "Optoma AZH500 / AZH501 / AZU517ST 與 AZH430UST 超短焦雷射",
+                                            "url":  "product-optoma-azh430ust.html"
+                                        },
+                                        {
+                                            "name":  "Optoma ZK507 / ZK521ST 與 AZK618TST / AZK718T 4K 工程雷射",
+                                            "url":  "product-optoma-azk618tst-718t.html"
+                                        },
+                                        {
+                                            "name":  "Optoma EH412 4500 流明 1080p 經典商務燈泡投影機",
+                                            "url":  "product-optoma-eh412.html"
+                                        }
+                                    ],
+                       "hubLink":  {
+                                       "label":  "進入 Optoma 品牌專館 (18 款投影機總覽)",
+                                       "url":  "optoma.html"
+                                   },
+                       "spaces":  [
+                                      "標準／大型會議室",
+                                      "短距模擬室與教室",
+                                      "大型禮堂 4K 工程"
+                                  ]
+                   },
+                   {
+                       "id":  "boxlight",
+                       "name":  "Boxlight",
+                       "category":  "display",
+                       "categoryLabel":  "商用顯示與投影",
+                       "brandColor":  "#F57C00",
+                       "logo":  "assets/brands/boxlight.svg",
+                       "logoClass":  "max-h-7 max-w-[132px]",
+                       "shortDesc":  "美國納斯達克上市品牌 5,200–8,200 流明 WUXGA 商用雷射投影",
+                       "fullDesc":  "創立於 1985 年的美國投影與教育科技大廠（NASDAQ: BOXL），提供 AYU520 (5200lm)、AYU620 (6200lm)、KVU700 (7200lm) 與 KVU800 (8200lm) 全線 WUXGA 高亮度商用雷射投影機。",
+                       "products":  [
+                                        {
+                                            "name":  "Boxlight AYU520 / AYU620（5,200–6,200 流明 WUXGA 商務雷射）",
+                                            "url":  "product-boxlight-ayu520.html"
+                                        },
+                                        {
+                                            "name":  "Boxlight KVU700（7,200 流明 WUXGA 工程雷射＋HDBaseT）",
+                                            "url":  "product-boxlight-kvu700.html"
+                                        },
+                                        {
+                                            "name":  "Boxlight KVU800 / KV800（8,200 流明 WUXGA 旗艦工程雷射）",
+                                            "url":  "product-boxlight-kvu800.html"
+                                        }
+                                    ],
+                       "hubLink":  {
+                                       "label":  "進入 Boxlight 品牌專館 (4 款高亮度雷射)",
+                                       "url":  "boxlight.html"
+                                   },
+                       "spaces":  [
+                                      "中大型明亮會議室",
+                                      "大學階梯教室",
+                                      "企業禮堂與國際演講廳"
+                                  ]
+                   },
+                   {
+                       "id":  "sgc-led",
+                       "name":  "SGC-LED 電視牆",
+                       "category":  "display",
+                       "categoryLabel":  "商用顯示與投影",
+                       "brandColor":  "#1C1C1E",
+                       "logo":  "assets/brands/sgc-led.svg",
+                       "logoClass":  "max-h-7 max-w-[134px]",
+                       "shortDesc":  "P0.9–P2.5 小間距 100% 無縫 COB／GOB 室內 LED 電視牆整合",
+                       "fullDesc":  "恩左科技專業規劃建置之室內無縫小間距 LED 電視牆方案，涵蓋 P0.9／P1.25 COB 旗艦會議戰情室與 P1.56–P2.5 GOB 企業大廳巨幕，支援 3840Hz 抗水波紋、正面磁吸快拆與 Teams 21:9 Front Row。",
+                       "products":  [
+                                        {
+                                            "name":  "SGC-LED P0.9 / P1.25 COB 旗艦小間距會議與戰情室電視牆",
+                                            "url":  "product-sgc-cob-fine-pitch.html"
+                                        },
+                                        {
+                                            "name":  "SGC-LED P1.56 / P1.87 / P2.5 GOB 企業大廳與禮堂無縫電視牆",
+                                            "url":  "product-sgc-gob-commercial.html"
+                                        }
+                                    ],
+                       "hubLink":  {
+                                       "label":  "進入 SGC-LED 電視牆規劃專館",
+                                       "url":  "sgc-led.html"
+                                   },
+                       "spaces":  [
+                                      "集團戰情室與董事會",
+                                      "Teams 21:9 Front Row",
+                                      "企業總部大廳與禮堂"
+                                  ]
+                   },
+                   {
+                       "id":  "tplink",
+                       "name":  "TP-Link",
+                       "category":  "network",
+                       "categoryLabel":  "網路與無線簡報",
+                       "brandColor":  "#4ACBD6",
+                       "logo":  "assets/brands/tplink.svg",
+                       "logoClass":  "max-h-7 max-w-[126px]",
+                       "shortDesc":  "Omada SDN 企業 2.5G 路由器、控制器、PoE+ 交換器與 Wi-Fi 6",
+                       "fullDesc":  "完整導入 TP-Link Omada SDN 雲端企業網通生態系，整合 ER707-M2 雙 2.5G VPN 路由器、OC200 硬體雲端控制器、SG2428P 24 埠 PoE+ 交換器與 EAP610 吸頂式 Wi-Fi 6 無線基地台。",
+                       "products":  [
+                                        {
+                                            "name":  "TP-Link ER707-M2 Omada 雙 2.5G 多 WAN 企業 VPN 路由器",
+                                            "url":  "product-tplink-er707-m2.html"
+                                        },
+                                        {
+                                            "name":  "TP-Link OC200 Omada 硬體雲端控制器（免費納管 100 台）",
+                                            "url":  "product-tplink-oc200.html"
+                                        },
+                                        {
+                                            "name":  "TP-Link SG2428P 24 埠 Gigabit PoE+ (250W)＋4 SFP 網管交換器",
+                                            "url":  "product-tplink-sg2428p.html"
+                                        },
+                                        {
+                                            "name":  "TP-Link EAP610 AX1800 超薄吸頂式 Wi-Fi 6 無線基地台",
+                                            "url":  "product-tplink-eap610.html"
+                                        }
+                                    ],
+                       "hubLink":  {
+                                       "label":  "進入 TP-Link Omada 專館 (4 款企業網通)",
+                                       "url":  "tplink.html"
+                                   },
+                       "spaces":  [
+                                      "企業樓層機櫃核心",
+                                      "會議室高密度 Wi-Fi 6",
+                                      "跨據點 VPN 網路"
+                                  ]
+                   },
+                   {
+                       "id":  "zyxel",
+                       "name":  "Zyxel",
+                       "category":  "network",
+                       "categoryLabel":  "網路與無線簡報",
+                       "brandColor":  "#005BAC",
+                       "logo":  "assets/brands/zyxel.svg",
+                       "logoClass":  "max-h-7 max-w-[122px]",
+                       "shortDesc":  "台灣製造 Wi-Fi 7／Wi-Fi 6 基地台、PoE 交換器與雲端資安防火牆",
+                       "fullDesc":  "源自新竹科學園區的台灣網通領導品牌，全線主打台灣製造（MIT）高資安可靠度與 Nebula 雲端管理，涵蓋 Wi-Fi 7 三頻 WBE510D／WBE630S、24 埠 375W PoE 交換器與 USG FLEX 100H 防火牆。",
+                       "products":  [
+                                        {
+                                            "name":  "Zyxel WBE510D / WBE630S（台灣製 Wi-Fi 7 三頻無線基地台）",
+                                            "url":  "product-zyxel-wbe630s.html"
+                                        },
+                                        {
+                                            "name":  "Zyxel NWA90AX PRO（台灣製 AX3000 2.5G Wi-Fi 6 基地台）",
+                                            "url":  "product-zyxel-nwa90ax-pro.html"
+                                        },
+                                        {
+                                            "name":  "Zyxel GS1350-26HP / GS1920-24HP（台灣製 24 埠 375W PoE+ 交換器）",
+                                            "url":  "product-zyxel-gs1920-24hp.html"
+                                        },
+                                        {
+                                            "name":  "Zyxel USG FLEX 100H（台灣製次世代雲端資安防火牆）",
+                                            "url":  "product-zyxel-usg-flex100h.html"
+                                        }
+                                    ],
+                       "hubLink":  {
+                                       "label":  "進入 Zyxel 品牌專館 (6 款 MIT 網通資安)",
+                                       "url":  "zyxel.html"
+                                   },
+                       "spaces":  [
+                                      "強調 MIT 資安之企業總部",
+                                      "高密度 Wi-Fi 7 辦公區",
+                                      "企業核心機房與防火牆"
+                                  ]
+                   },
+                   {
+                       "id":  "px",
+                       "name":  "大通 PX",
+                       "category":  "network",
+                       "categoryLabel":  "網路與無線簡報",
+                       "brandColor":  "#0068B7",
+                       "logo":  "assets/brands/px.svg",
+                       "logoClass":  "max-h-7 max-w-[122px]",
+                       "shortDesc":  "WTR-5600H／5600C／5500 免裝軟體一鍵無線會議簡報傳輸器",
+                       "fullDesc":  "台灣影音傳輸大廠大通電子（PX）專為企業會議室打造的純硬體點對點無線投影系統，免安裝軟體、免連公司 Wi-Fi，提供 HDMI 與 Type-C 雙介面並支援多人按鈕一鍵交棒切換。",
+                       "products":  [
+                                        {
+                                            "name":  "PX WTR-5600H HDMI 無線會議簡報傳輸系統套組",
+                                            "url":  "product-px-wtr5600h.html"
+                                        },
+                                        {
+                                            "name":  "PX WTR-5600C USB Type-C 無線會議簡報傳輸系統套組",
+                                            "url":  "product-px-wtr5600c.html"
+                                        },
+                                        {
+                                            "name":  "PX WTR-5500 經典預配對 HDMI 無線會議簡報系統",
+                                            "url":  "product-px-wtr5500.html"
+                                        },
+                                        {
+                                            "name":  "PX WTR-5601H WTR-5600 系列多人擴充無線傳送器",
+                                            "url":  "product-px-wtr5601h.html"
+                                        }
+                                    ],
+                       "hubLink":  {
+                                       "label":  "進入大通 PX 專館 (4 款無線會議傳輸器)",
+                                       "url":  "px.html"
+                                   },
+                       "spaces":  [
+                                      "中小型會議室",
+                                      "MacBook／輕薄筆電簡報",
+                                      "訪客零設定無線投影"
+                                  ]
+                   },
+                   {
+                       "id":  "northvision",
+                       "name":  "NorthVision",
+                       "category":  "network",
+                       "categoryLabel":  "網路與無線簡報",
+                       "brandColor":  "#0077B6",
+                       "logo":  "assets/brands/northvision.svg",
+                       "logoClass":  "max-h-7 max-w-[136px]",
+                       "shortDesc":  "VisionShare Air50／60／70 與 60GHz 無壓縮 AD2／AD20／AD4／AD40 無線簡報",
+                       "fullDesc":  "100% 台灣研發製造、純硬體免驅動無線簡報領導品牌。涵蓋 60GHz 零延遲無壓縮 AD2／AD20／AD4／AD40（HDMI＋Type-C）與支援 BYOD＋BYOM 視訊會議及白板批註的 Air50／Air60／Air70 全系列。",
+                       "products":  [
+                                        {
+                                            "name":  "NorthVision VisionShare Air60 4K 無線投影＋BYOM 視訊會議系統",
+                                            "url":  "product-northvision-air60.html"
+                                        },
+                                        {
+                                            "name":  "NorthVision VisionShare AD40 60GHz 真 4K HDMI＋Type-C 旗艦套組",
+                                            "url":  "product-northvision-ad40.html"
+                                        },
+                                        {
+                                            "name":  "NorthVision VisionShare AD4 60GHz 無壓縮真 4K HDMI 無線簡報",
+                                            "url":  "product-northvision-ad4.html"
+                                        },
+                                        {
+                                            "name":  "NorthVision VisionShare AD20 60GHz 1080P HDMI＋Type-C 企業套組",
+                                            "url":  "product-northvision-ad20.html"
+                                        },
+                                        {
+                                            "name":  "NorthVision VisionShare AD2 60GHz 無壓縮 1080P HDMI 無線簡報",
+                                            "url":  "product-northvision-ad2.html"
+                                        },
+                                        {
+                                            "name":  "NorthVision VisionShare Air50 免軟體純硬體無線投影系統",
+                                            "url":  "product-northvision-air50.html"
+                                        },
+                                        {
+                                            "name":  "NorthVision VisionShare Air70 旗艦 4K 無線投影與 BYOM 系統",
+                                            "url":  "product-northvision-air70.html"
+                                        }
+                                    ],
+                       "hubLink":  {
+                                       "label":  "進入 NorthVision 專館 (全系列 7 款機型)",
+                                       "url":  "northvision.html"
+                                   },
+                       "spaces":  [
+                                      "零線材現代會議室",
+                                      "無線 BYOM 視訊空間",
+                                      "LED 電視牆高階簡報廳"
+                                  ]
+                   },
+                   {
+                       "id":  "redishow",
+                       "name":  "rediShow",
+                       "category":  "network",
+                       "categoryLabel":  "網路與無線簡報",
+                       "brandColor":  "#7CB342",
+                       "logo":  "assets/brands/redishow.png",
+                       "logoClass":  "max-h-7 max-w-[136px]",
+                       "shortDesc":  "OD002T／OD006／OD008 4K 無線簡報、動態多分割與 BYOM 視訊會議系統",
+                       "fullDesc":  "主打簡約設計與即插即用免安裝體驗的企業無線簡報系統，全系列支援 HDMI／Type-C／Type-A 傳送按鍵、30 米長距離傳輸與四大系統 BYOD 無線鏡射；旗艦 OD002T 更具備 BYOM 無線整合視訊攝影機與動態多分割畫面投影。",
+                       "products":  [
+                                        {
+                                            "name":  "rediShow OD002T (OD-002T) 4K BYOM 無線視訊會議暨動態多分割簡報系統",
+                                            "url":  "product-redishow-od002t.html"
+                                        },
+                                        {
+                                            "name":  "rediShow OD006 (OD-006) 4K 動態雙分割畫面無線簡報與 BYOD 協同系統",
+                                            "url":  "product-redishow-od006.html"
+                                        },
+                                        {
+                                            "name":  "rediShow OD008 (MS OD-008) 1080P 精巧無線簡報與 BYOD 協同系統",
+                                            "url":  "product-redishow-od008.html"
+                                        }
+                                    ],
+                       "hubLink":  {
+                                       "label":  "進入 rediShow 專館 (OD002T / OD006 / OD008)",
+                                       "url":  "redishow.html"
+                                   },
+                       "spaces":  [
+                                      "無線 BYOM 混合視訊會議室",
+                                      "雙分割／多分割專案簡報室",
+                                      "中小型零線材洽談室"
+                                  ]
+                   },
+                   {
+                       "id":  "screenbeam",
+                       "name":  "ScreenBeam",
+                       "category":  "network",
+                       "categoryLabel":  "網路與無線簡報",
+                       "brandColor":  "#0072CE",
+                       "logo":  "assets/brands/screenbeam.svg",
+                       "logoClass":  "max-h-7 max-w-[144px]",
+                       "shortDesc":  "1000 EDU Gen 2／1100 Plus／FLEX／Signage Player 免 App 無線投影與看板套組",
+                       "fullDesc":  "全球免 App 原生無線投影與智慧教學領導品牌，支援 Miracast／AirPlay／Google Cast 原生 4K 投影、ScreenBeam Conference 無線 BYOM 視訊、Ghost Inking 觸控與 3 年 Signage+／Message Manager／Alert+ 雲端管理套組。",
+                       "products":  [
+                                        {
+                                            "name":  "ScreenBeam 1000 EDU Gen 2 Bundle 智慧教室無線投影＋教學管理套組",
+                                            "url":  "product-screenbeam-1000-edu-gen2.html"
+                                        },
+                                        {
+                                            "name":  "ScreenBeam 1100 Plus Bundle 企業旗艦 4K BYOM 無線簡報套組",
+                                            "url":  "product-screenbeam-1100-plus.html"
+                                        },
+                                        {
+                                            "name":  "ScreenBeam FLEX Bundle 彈性空間 4K 無線簡報與多網段資安套組",
+                                            "url":  "product-screenbeam-flex.html"
+                                        },
+                                        {
+                                            "name":  "ScreenBeam Signage Player Bundle 24/7 4K 數位看板播放器套組",
+                                            "url":  "product-screenbeam-signage-player.html"
+                                        }
+                                    ],
+                       "hubLink":  {
+                                       "label":  "進入 ScreenBeam 專館 (4 大套組系列)",
+                                       "url":  "screenbeam.html"
+                                   },
+                       "spaces":  [
+                                      "企業免 App BYOM 會議室",
+                                      "K-12 與大專智慧教室",
+                                      "企業大廳與校園 4K 數位看板"
+                                  ]
+                   },
+                   {
+                       "id":  "quickin",
+                       "name":  "QuickIn 鈞陽系統",
+                       "category":  "erp",
+                       "categoryLabel":  "企業 ERP 系統",
+                       "brandColor":  "#005BAC",
+                       "logo":  "assets/brands/quickin.png",
+                       "logoClass":  "max-h-8 max-w-[136px]",
+                       "shortDesc":  "DATAKING / U@QUICK ERP 進銷存、生管看板、會計總帳、AI 雲特助與越南跨國版",
+                       "fullDesc":  "成立於 1998 年、深耕台灣企業資訊化逾 25 年的 ERP 領導品牌。提供模組化進銷存訂單採購、BOM 生產製造與四大即時看板、多公司會計總帳、人資薪資、AI 雲特助與行動 APP、WEB POS 電商電子發票、WMS×TMS 智慧倉配，以及越南跨國版與產業專屬客製系統。",
+                       "products":  [
+                                        {
+                                            "name":  "鈞陽 QuickIn 進銷存與訂單採購管理系統",
+                                            "url":  "product-quickin-inventory.html"
+                                        },
+                                        {
+                                            "name":  "鈞陽 QuickIn 生產製造（生管）與即時看板系統",
+                                            "url":  "product-quickin-manufacturing.html"
+                                        },
+                                        {
+                                            "name":  "鈞陽 QuickIn 會計總帳與票據資金管理系統",
+                                            "url":  "product-quickin-accounting.html"
+                                        },
+                                        {
+                                            "name":  "鈞陽 QuickIn 人力資源與薪資出勤管理系統",
+                                            "url":  "product-quickin-hr.html"
+                                        },
+                                        {
+                                            "name":  "鈞陽 QuickIn AI 雲特助（B2B / B2C）與行動 APP 系統",
+                                            "url":  "product-quickin-ai-cloud.html"
+                                        },
+                                        {
+                                            "name":  "鈞陽 QuickIn 網購電商 ERP、WEB POS 與電子發票整合系統",
+                                            "url":  "product-quickin-pos-einvoice.html"
+                                        },
+                                        {
+                                            "name":  "鈞陽 QuickIn WMS 智慧倉儲 × TMS 動態派車物流系統",
+                                            "url":  "product-quickin-wms-tms.html"
+                                        },
+                                        {
+                                            "name":  "鈞陽 QuickIn 越南跨國版與產業專屬客製 ERP 系統",
+                                            "url":  "product-quickin-vietnam-erp.html"
+                                        }
+                                    ],
+                       "hubLink":  {
+                                       "label":  "進入 QuickIn 鈞陽專館 (8 大 ERP 產品)",
+                                       "url":  "quickin.html"
+                                   },
+                       "spaces":  [
+                                      "製造工廠與戰情看板",
+                                      "批發貿易與多倉流通",
+                                      "連鎖零售／電商總部",
+                                      "越南跨國台商據點"
+                                  ]
+                   }
+               ]
 }
