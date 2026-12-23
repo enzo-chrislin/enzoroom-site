@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T16:15:00.000Z",
+  "updatedAt": "2026-12-23T16:20:00.000Z",
   "brands": [
     {
       "id": "yealink",
@@ -165,8 +165,20 @@
           "url": "product-poly-r30.html"
         },
         {
+          "name": "HP Poly Studio 5 Room Compute 次世代 Intel Core Ultra 5 Windows MTR 主機",
+          "url": "product-poly-studio-5-compute.html"
+        },
+        {
+          "name": "HP Poly Studio 7 Room Compute 旗艦 Intel Core Ultra 7 Windows MTR / Zoom 主機",
+          "url": "product-poly-studio-7-compute.html"
+        },
+        {
           "name": "Poly Studio G62 大型／超大型模組化 ProAV 視訊主機",
           "url": "product-poly-g62.html"
+        },
+        {
+          "name": "Poly G7500 經典大型會議室 4K UHD 模組化視訊主機（H.323 / SIP）",
+          "url": "product-poly-g7500.html"
         },
         {
           "name": "Poly Studio Base Kit G9 Plus Windows MTR 核心套件",
