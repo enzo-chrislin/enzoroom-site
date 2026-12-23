@@ -234,6 +234,20 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://enzo.com.tw/poly-headsets</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url><loc>https://enzo.com.tw/product-poly-voyager-surround-80</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://enzo.com.tw/product-poly-voyager-4300</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://enzo.com.tw/product-poly-voyager-5200</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://enzo.com.tw/product-poly-savi-8400-8200</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://enzo.com.tw/product-poly-savi-7400-7300</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://enzo.com.tw/product-poly-blackwire-8225</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://enzo.com.tw/product-poly-blackwire-5200-3300</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://enzo.com.tw/product-poly-encorepro-series</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url>
     <loc>https://enzo.com.tw/product-poly-edge-e100-e220</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
