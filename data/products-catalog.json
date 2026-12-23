@@ -956,24 +956,36 @@
       "brandColor": "#005596",
       "logo": "assets/brands/crestron.svg",
       "logoClass": "max-h-7 max-w-[132px]",
-      "shortDesc": "美國頂級影音環控、AirMedia 無線簡報與 Flex Pods 無線音訊",
-      "fullDesc": "創立於 1971 年的美國軍工級穩定中控與協作大廠，提供 AirMedia AM-3200 企業 4K 無線簡報／BYOM 處理器與 Flex Pods DECT 抗干擾無線會議麥克風揚聲器系統。",
+      "shortDesc": "美國頂級視訊會議系統（Flex／Videobar 70）、中控環控與 DM NVX 影音矩陣",
+      "fullDesc": "創立於 1971 年的美國軍工級穩定視訊會議與智慧空間控制大廠，完整涵蓋 Videobar 70 與 Crestron Flex 原生 Teams／Zoom 會議室套件、Automate VX 多鏡頭 AI 導播、AirMedia 無線簡報、DM NVX 4K 影音矩陣、4-Series CP4N 環控、TSW／TSS 觸控預約看板與 Flex Pods 無線收音系統。",
       "products": [
         {
-          "name": "Crestron AirMedia AM-3200 企業級 4K 無線簡報與 BYOM 處理器",
+          "name": "Crestron Videobar 70 旗艦四鏡頭 AI 一體式視訊會議系統（Teams / Zoom）",
+          "url": "product-crestron-videobar-70.html"
+        },
+        {
+          "name": "Crestron Flex UC-MM30-T / UC-B30-T / UC-C100-T 全規模會議室視訊套件",
+          "url": "product-crestron-uc-b30-t.html"
+        },
+        {
+          "name": "Crestron Automate VX（1 Beyond）多鏡頭 AI 語音自動導播追蹤系統",
+          "url": "product-crestron-automate-vx.html"
+        },
+        {
+          "name": "Crestron AirMedia AM-3200 無線簡報與 DM-NVX-360 4K AV-over-IP 矩陣",
           "url": "product-crestron-airmedia-am3200.html"
         },
         {
-          "name": "Crestron Flex Pods DECT 無線會議麥克風與揚聲器",
-          "url": "product-crestron-flex-pods.html"
+          "name": "Crestron CP4N 4-Series 環控主機與 TSW-1070 / TSS-1070 觸控預約看板",
+          "url": "product-crestron-cp4n.html"
         },
         {
-          "name": "Crestron AUDIO-HUB-DR5 快思聰無線音訊接收中樞",
-          "url": "product-crestron-audio-hub-dr5.html"
+          "name": "Crestron Flex Pods 無線會議麥克風與 AUDIO-HUB-DR5 接收中樞",
+          "url": "product-crestron-flex-pods.html"
         }
       ],
       "hubLink": {
-        "label": "進入 Crestron 品牌專館 (3 款核心設備)",
+        "label": "進入 Crestron 品牌專館 (12 款視訊／環控／矩陣／音訊)",
         "url": "crestron.html"
       },
       "spaces": [

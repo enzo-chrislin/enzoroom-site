@@ -1340,10 +1340,19 @@
   </url>
   <url>
     <loc>https://enzo.com.tw/crestron</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
+  <url><loc>https://enzo.com.tw/product-crestron-videobar-70</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://enzo.com.tw/product-crestron-uc-mm30-t</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://enzo.com.tw/product-crestron-uc-b30-t</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://enzo.com.tw/product-crestron-uc-c100-t</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://enzo.com.tw/product-crestron-automate-vx</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://enzo.com.tw/product-crestron-dm-nvx-360</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://enzo.com.tw/product-crestron-cp4n</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://enzo.com.tw/product-crestron-tsw-1070</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://enzo.com.tw/product-crestron-tss-1070</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url>
     <loc>https://enzo.com.tw/product-crestron-airmedia-am3200</loc>
     <lastmod>2026-12-20</lastmod>
