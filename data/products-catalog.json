@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T17:45:01.642Z",
+  "updatedAt": "2026-12-23T10:30:00.000Z",
   "brands": [
     {
       "id": "yealink",
@@ -1388,6 +1388,40 @@
         "零線材現代會議室",
         "無線 BYOM 視訊空間",
         "LED 電視牆高階簡報廳"
+      ]
+    },
+    {
+      "id": "redishow",
+      "name": "rediShow",
+      "category": "network",
+      "categoryLabel": "網路與無線簡報",
+      "brandColor": "#7CB342",
+      "logo": "assets/brands/redishow.png",
+      "logoClass": "max-h-7 max-w-[136px]",
+      "shortDesc": "OD002T／OD006／OD008 4K 無線簡報、動態多分割與 BYOM 視訊會議系統",
+      "fullDesc": "主打簡約設計與即插即用免安裝體驗的企業無線簡報系統，全系列支援 HDMI／Type-C／Type-A 傳送按鍵、30 米長距離傳輸與四大系統 BYOD 無線鏡射；旗艦 OD002T 更具備 BYOM 無線整合視訊攝影機與動態多分割畫面投影。",
+      "products": [
+        {
+          "name": "rediShow OD002T (OD-002T) 4K BYOM 無線視訊會議暨動態多分割簡報系統",
+          "url": "product-redishow-od002t.html"
+        },
+        {
+          "name": "rediShow OD006 (OD-006) 4K 動態雙分割畫面無線簡報與 BYOD 協同系統",
+          "url": "product-redishow-od006.html"
+        },
+        {
+          "name": "rediShow OD008 (MS OD-008) 1080P 精巧無線簡報與 BYOD 協同系統",
+          "url": "product-redishow-od008.html"
+        }
+      ],
+      "hubLink": {
+        "label": "進入 rediShow 專館 (OD002T / OD006 / OD008)",
+        "url": "redishow.html"
+      },
+      "spaces": [
+        "無線 BYOM 混合視訊會議室",
+        "雙分割／多分割專案簡報室",
+        "中小型零線材洽談室"
       ]
     },
     {
