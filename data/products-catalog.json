@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T16:00:00.000Z",
+  "updatedAt": "2026-12-23T16:15:00.000Z",
   "brands": [
     {
       "id": "yealink",
@@ -1438,6 +1438,44 @@
         "無線 BYOM 混合視訊會議室",
         "雙分割／多分割專案簡報室",
         "中小型零線材洽談室"
+      ]
+    },
+    {
+      "id": "screenbeam",
+      "name": "ScreenBeam",
+      "category": "network",
+      "categoryLabel": "網路與無線簡報",
+      "brandColor": "#0072CE",
+      "logo": "assets/brands/screenbeam.svg",
+      "logoClass": "max-h-7 max-w-[144px]",
+      "shortDesc": "1000 EDU Gen 2／1100 Plus／FLEX／Signage Player 免 App 無線投影與看板套組",
+      "fullDesc": "全球免 App 原生無線投影與智慧教學領導品牌，支援 Miracast／AirPlay／Google Cast 原生 4K 投影、ScreenBeam Conference 無線 BYOM 視訊、Ghost Inking 觸控與 3 年 Signage+／Message Manager／Alert+ 雲端管理套組。",
+      "products": [
+        {
+          "name": "ScreenBeam 1000 EDU Gen 2 Bundle 智慧教室無線投影＋教學管理套組",
+          "url": "product-screenbeam-1000-edu-gen2.html"
+        },
+        {
+          "name": "ScreenBeam 1100 Plus Bundle 企業旗艦 4K BYOM 無線簡報套組",
+          "url": "product-screenbeam-1100-plus.html"
+        },
+        {
+          "name": "ScreenBeam FLEX Bundle 彈性空間 4K 無線簡報與多網段資安套組",
+          "url": "product-screenbeam-flex.html"
+        },
+        {
+          "name": "ScreenBeam Signage Player Bundle 24/7 4K 數位看板播放器套組",
+          "url": "product-screenbeam-signage-player.html"
+        }
+      ],
+      "hubLink": {
+        "label": "進入 ScreenBeam 專館 (4 大套組系列)",
+        "url": "screenbeam.html"
+      },
+      "spaces": [
+        "企業免 App BYOM 會議室",
+        "K-12 與大專智慧教室",
+        "企業大廳與校園 4K 數位看板"
       ]
     },
     {

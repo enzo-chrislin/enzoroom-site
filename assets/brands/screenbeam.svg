@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 40" fill="none">
+  <g transform="translate(2, 6)">
+    <rect x="0" y="2" width="24" height="24" rx="6" fill="#0072CE"/>
+    <path d="M7.5 18.5C7.5 13.8 11.3 10 16 10" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M11 18.5C11 15.7 13.2 13.5 16 13.5" stroke="#8CE0FF" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="15.8" cy="18.2" r="1.8" fill="#FFFFFF"/>
+  </g>
+  <text x="34" y="27" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.02em" fill="#1C2E4A">Screen<tspan fill="#0072CE">Beam</tspan></text>
+</svg>
