@@ -217,14 +217,8 @@
         }
       });
 
-      const ctaLink = desktopNav.querySelector('a.rounded-full, a.bg-matte-charcoal, a.bg-enzo-dark');
-      const themeBtn = desktopNav.querySelector('[data-theme-toggle="desktop"]');
-      const insertBeforeEl = ctaLink || themeBtn || null;
-      if (insertBeforeEl) {
-        desktopNav.insertBefore(wrapper, insertBeforeEl);
-      } else {
-        desktopNav.appendChild(wrapper);
-      }
+      // Place at the far right of the top navigation bar (to the right of 實用小工具)
+      desktopNav.appendChild(wrapper);
     }
 
     const mobileNav = header.querySelector('#mobile-menu nav');
@@ -553,11 +547,11 @@
         desktopNav.appendChild(desktopBtn);
       }
 
-      // Partner / friendly site links dropdown (desktop + mobile)
-      injectPartnerLinks(header, DEFAULT_PARTNER_CONFIG);
-
-      // Utility tools dropdown on the far right of navigation (desktop + mobile)
+      // Utility tools dropdown (desktop + mobile)
       injectUtilitiesMenu(header, UTILITY_TOOLS_CONFIG);
+
+      // Partner / friendly site links dropdown at the far right, after 實用小工具 (desktop + mobile)
+      injectPartnerLinks(header, DEFAULT_PARTNER_CONFIG);
 
       // Mobile bar toggle (next to hamburger button)
       const mobileMenuBtn = document.getElementById('mobile-menu-btn');
