@@ -564,28 +564,44 @@
                        "fullDesc":  "台灣之光、享譽全球的視訊與教育科技品牌。AVer 圓展具備極致精準的 AI 聲音追蹤與人臉偵測技術，廣泛應用於大型演講廳、遠距教學與高階企業會議室。",
                        "products":  [
                                         {
-                                            "name":  "AVer VB130 / VB150 小型與中小型 4K 視訊一體機",
-                                            "url":  "product-aver-vb150.html"
-                                        },
-                                        {
-                                            "name":  "AVer VB350 / VB370A 中大型雙 4K 18× 變焦一體機",
+                                            "name":  "AVer VB370A / VB350 / VB342 Pro / VB150 / VB130 一體式視訊攝影機",
                                             "url":  "product-aver-vb350.html"
                                         },
                                         {
-                                            "name":  "AVer CAM570 雙鏡頭 36× 變焦 AI 聽音辨位 PTZ",
+                                            "name":  "AVer CAM570 / CAM550 / CAM540 / CAM520 Pro3 / CAM130 會議攝影機",
                                             "url":  "product-aver-cam570.html"
                                         },
                                         {
-                                            "name":  "AVer CAM520 Pro3 / VC520 Pro3 36× 光學視訊系統",
-                                            "url":  "product-aver-vc520-pro3.html"
+                                            "name":  "AVer VC550 / VC540 / VC520 Pro3 攝影機＋喇叭麥克風會議套件",
+                                            "url":  "product-aver-vc550.html"
                                         },
                                         {
-                                            "name":  "AVer FONE700 天花板吸頂會議音訊系統 / FONE540 擴充音訊",
-                                            "url":  "product-aver-fone700.html"
+                                            "name":  "AVer FONE700+ / FONE700 吸頂麥克風與 FONE540 會議揚聲器",
+                                            "url":  "product-aver-fone700-plus.html"
+                                        },
+                                        {
+                                            "name":  "AVer CP10 G2 觸控控制器與 Google Meet Rooms 認證會議室方案",
+                                            "url":  "product-aver-cp10-g2.html"
+                                        },
+                                        {
+                                            "name":  "AVer TR615 / TR535 / TR335 / TR322 / TR315 / TR211 AI 自動追蹤攝影機",
+                                            "url":  "product-aver-tr615.html"
+                                        },
+                                        {
+                                            "name":  "AVer PTZ330UV2 / PTZ310UV2 / PTZ231 / PTZ211（NDI® / Dante AV-H）",
+                                            "url":  "product-aver-ptz330uv2-ptz310uv2.html"
+                                        },
+                                        {
+                                            "name":  "AVer MT500 / MT300N / MT300 / MT100 影音追蹤控制盒系列",
+                                            "url":  "product-aver-mt-series.html"
+                                        },
+                                        {
+                                            "name":  "AVer HUB30 / HUB35-EXT35 4K USB/HDMI BYOM 矩陣切換器",
+                                            "url":  "product-aver-hub-series.html"
                                         }
                                     ],
                        "hubLink":  {
-                                       "label":  "進入 AVer 圓展專館 (9 款主力總覽)",
+                                       "label":  "進入 AVer 圓展專館 (25 組視訊與 Pro AV 總覽)",
                                        "url":  "aver.html"
                                    },
                        "spaces":  [
