@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1DP50S83RT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-1DP50S83RT');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="../assets/brands/enzo-logo.png" />
+  <title>News Center — Enzo Technology</title>
+  <meta name="description" content="Enzo Technology News Center: Stay informed on enterprise video conferencing, Microsoft Teams Rooms (MTR), AI smart meeting rooms, commercial displays, and surgical imaging product launches, industry insights, and deployment guides." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://enzo.com.tw/en/news" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/news" />
+  <link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/news" />
+  <link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/news" />
+  <!-- Open Graph & Twitter -->
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Enzo Technology" />
+  <meta property="og:title" content="News Center — Enzo Technology" />
+  <meta property="og:description" content="Stay up to date on enterprise video conferencing, MTR solutions, flagship international brand launches, and smart meeting space design." />
+  <meta property="og:url" content="https://enzo.com.tw/en/news" />
+  <meta property="og:image" content="https://enzo.com.tw/assets/products/yealink-a50-hero.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="News Center — Enzo Technology" />
+  <meta name="twitter:description" content="Industry insights, flagship product launches, and solution guides for enterprise video conferencing, MTR collaboration, and commercial AV." />
+  <meta name="twitter:image" content="https://enzo.com.tw/assets/products/yealink-a50-hero.webp" />
+  <!-- Structured Data (CollectionPage + BreadcrumbList) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "name": "News Center — Enzo Technology",
+        "description": "Latest news, product launches, and deployment guides for enterprise video conferencing, MTR smart meeting rooms, and commercial AV systems from Enzo Technology.",
+        "url": "https://enzo.com.tw/en/news",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://enzo.com.tw/en/" },
+          { "@type": "ListItem", "position": 2, "name": "News Center", "item": "https://enzo.com.tw/en/news" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'arch-gray': '#F6F6F4',
+            'matte-charcoal': '#1C1C1E',
+            'slate-warm': '#6E6E73',
+            'aluminum': '#C7C7CC',
+            'amber-glow': '#B88A5A',
+          },
+          fontFamily: {
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          letterSpacing: {
+            'logo': '0.18em',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #1C1C1E;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .news-filter-btn[data-active="true"] {
+      background-color: #1C1C1E;
+      color: #FFFFFF;
+      border-color: #1C1C1E;
+    }
+    html[data-theme="dark"] .news-filter-btn[data-active="true"] {
+      background-color: #F6F6F4;
+      color: #1C1C1E;
+      border-color: #F6F6F4;
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+  <link rel="stylesheet" href="../dark-theme.css" />
+  <script src="../theme-toggle.js"></script>
+</head>
+<body class="bg-white text-matte-charcoal font-sans overflow-x-hidden flex flex-col min-h-screen">
+
+  <!-- ==================== HEADER ==================== -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-40 bg-white/90 backdrop-blur-md border-b border-aluminum/40 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 group" aria-label="Enzo Technology Home">
+        <img src="../assets/brands/enzo-logo.png" alt="Enzo" class="h-8 md:h-9 w-auto object-contain shrink-0 transition-opacity group-hover:opacity-80" />
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center space-x-5 xl:space-x-7 text-sm text-slate-warm whitespace-nowrap">
+        <a href="about.html" class="hover:text-matte-charcoal transition-colors">About Us</a>
+        <!-- News Center (Active) -->
+        <a href="news.html" aria-current="page" class="text-matte-charcoal font-medium relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1.5px] after:bg-amber-glow">
+          News Center
+        </a>
+
+        <!-- Solutions Dropdown -->
+        <div class="relative group py-2">
+          <button type="button" class="inline-flex items-center gap-1 hover:text-matte-charcoal transition-colors focus:outline-none">
+            <span>Solutions</span>
+            <svg class="w-3.5 h-3.5 text-slate-warm transition-transform duration-200 group-hover:rotate-180 group-hover:text-matte-charcoal" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <div class="absolute left-0 top-full pt-2 w-64 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 z-50">
+            <div class="bg-white/95 backdrop-blur-md border border-aluminum/50 rounded-2xl shadow-[0_18px_40px_-12px_rgba(28,28,30,0.12)] py-2 overflow-hidden">
+              <a href="video-conferencing-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray transition-colors">Video Conferencing Design</a>
+              <a href="mtr-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray transition-colors">MTR Room Solutions</a>
+              <a href="display-projection-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray transition-colors">Commercial Displays &amp; Projectors</a>
+              <a href="led-wall-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray transition-colors">LED Video Walls</a>
+              <a href="wifi-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray transition-colors">Enterprise Wi-Fi Planning</a>
+              <a href="ippbx-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray transition-colors">IP-PBX Solutions</a>
+              <a href="erp-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray transition-colors">ERP Solutions</a>
+            </div>
+          </div>
+        </div>
+
+        <a href="products.html" class="hover:text-matte-charcoal transition-colors">Products</a>
+        <a href="showcase.html" class="hover:text-matte-charcoal transition-colors">Showcase</a>
+        <a href="support.html" class="hover:text-matte-charcoal transition-colors">Support</a>
+        <a href="contact.html" class="hover:text-matte-charcoal transition-colors">Contact</a>
+        <a href="contact.html" class="ml-2 px-5 py-2.5 bg-matte-charcoal text-white rounded-full text-xs font-medium tracking-wide hover:bg-neutral-800 transition-colors">
+          Consult Now
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg text-matte-charcoal hover:bg-arch-gray transition-colors" aria-label="Open menu" aria-expanded="false">
+        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Panel -->
+    <div id="mobile-menu" class="lg:hidden hidden bg-white border-b border-aluminum/40 px-6 pb-6 pt-2">
+      <nav class="flex flex-col space-y-4 text-sm text-slate-warm">
+        <a href="about.html" class="mobile-link py-1.5 hover:text-matte-charcoal transition-colors">About Us</a>
+        <a href="news.html" aria-current="page" class="mobile-link py-1.5 text-matte-charcoal font-medium flex items-center justify-between">
+          <span>News Center</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-glow"></span>
+        </a>
+
+        <!-- Mobile Solutions Accordion -->
+        <div>
+          <button id="mobile-solutions-btn" type="button" class="w-full flex items-center justify-between py-1.5 hover:text-matte-charcoal transition-colors" aria-expanded="false">
+            <span>Solutions</span>
+            <svg id="mobile-solutions-arrow" class="w-4 h-4 text-slate-warm transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="mobile-solutions-menu" class="hidden flex-col pl-4 mt-1 space-y-2.5 border-l border-aluminum/50 text-[13px]">
+            <a href="video-conferencing-solution.html" class="mobile-link block py-1 hover:text-matte-charcoal transition-colors">Video Conferencing Design</a>
+            <a href="mtr-solution.html" class="mobile-link block py-1 hover:text-matte-charcoal transition-colors">MTR Room Solutions</a>
+            <a href="display-projection-solution.html" class="mobile-link block py-1 hover:text-matte-charcoal transition-colors">Commercial Displays &amp; Projectors</a>
+            <a href="led-wall-solution.html" class="mobile-link block py-1 hover:text-matte-charcoal transition-colors">LED Video Walls</a>
+            <a href="wifi-solution.html" class="mobile-link block py-1 hover:text-matte-charcoal transition-colors">Enterprise Wi-Fi Planning</a>
+            <a href="ippbx-solution.html" class="mobile-link block py-1 hover:text-matte-charcoal transition-colors">IP-PBX Solutions</a>
+            <a href="erp-solution.html" class="mobile-link block py-1 hover:text-matte-charcoal transition-colors">ERP Solutions</a>
+          </div>
+        </div>
+
+        <a href="products.html" class="mobile-link py-1.5 hover:text-matte-charcoal transition-colors">Products</a>
+        <a href="showcase.html" class="mobile-link py-1.5 hover:text-matte-charcoal transition-colors">Showcase</a>
+        <a href="support.html" class="mobile-link py-1.5 hover:text-matte-charcoal transition-colors">Support</a>
+        <a href="contact.html" class="mobile-link py-1.5 hover:text-matte-charcoal transition-colors">Contact</a>
+        <a href="contact.html" class="mobile-link mt-2 text-center px-5 py-3 bg-matte-charcoal text-white rounded-full text-xs font-medium tracking-wide">
+          Consult Now
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 pt-20">
+    <!-- ==================== HERO ==================== -->
+    <section class="bg-arch-gray/60 border-b border-aluminum/30">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 py-16 md:py-24">
+        <div class="max-w-3xl">
+          <p class="text-xs uppercase tracking-[0.22em] text-amber-glow font-medium mb-3">News Center</p>
+          <h1 class="text-3xl md:text-5xl font-light tracking-tight text-matte-charcoal leading-tight">
+            News Center
+          </h1>
+          <p class="mt-5 text-base md:text-lg text-slate-warm font-light leading-relaxed">
+            Stay updated on Enzo Technology's latest brand introductions, AI smart meeting room trends, Microsoft Teams Rooms upgrade roadmaps, and practical enterprise AV design guides.
+          </p>
+        </div>
+
+        <!-- Category Filter & Search Toolbar -->
+        <div class="mt-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div id="news-category-bar" class="flex flex-wrap items-center gap-2">
+            <button type="button" class="news-filter-btn px-4 py-2 rounded-full text-xs font-medium border border-aluminum/60 bg-white text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors" data-category="all" data-active="true">All News</button>
+            <button type="button" class="news-filter-btn px-4 py-2 rounded-full text-xs font-medium border border-aluminum/60 bg-white text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors" data-category="Industry Insights" data-active="false">Industry Insights</button>
+            <button type="button" class="news-filter-btn px-4 py-2 rounded-full text-xs font-medium border border-aluminum/60 bg-white text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors" data-category="Product Launch" data-active="false">Product Launch</button>
+            <button type="button" class="news-filter-btn px-4 py-2 rounded-full text-xs font-medium border border-aluminum/60 bg-white text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors" data-category="Solution Guide" data-active="false">Solution Guide</button>
+            <button type="button" class="news-filter-btn px-4 py-2 rounded-full text-xs font-medium border border-aluminum/60 bg-white text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors" data-category="Press Release" data-active="false">Press Release</button>
+          </div>
+
+          <div class="relative w-full lg:w-72">
+            <svg class="w-4 h-4 text-slate-warm absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+            </svg>
+            <input id="news-search-input" type="search" placeholder="Search keywords (e.g., MTR, BenQ, AI)" class="w-full pl-10 pr-4 py-2.5 text-sm bg-white border border-aluminum/60 rounded-full text-matte-charcoal placeholder:text-slate-warm/70 focus:outline-none focus:border-amber-glow transition-colors" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FEATURED SPOTLIGHT ==================== -->
+    <section id="featured-section" class="max-w-7xl mx-auto px-6 md:px-10 pt-14 md:pt-16">
+      <div id="featured-article-slot"></div>
+    </section>
+
+    <!-- ==================== ARTICLES GRID ==================== -->
+    <section class="max-w-7xl mx-auto px-6 md:px-10 py-14 md:py-16">
+      <div class="flex items-center justify-between mb-8">
+        <h2 class="text-xl md:text-2xl font-medium text-matte-charcoal">Latest News &amp; Featured Articles</h2>
+        <span id="news-count-label" class="text-xs text-slate-warm"></span>
+      </div>
+
+      <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+
+      <div id="news-empty" class="hidden text-center py-20 bg-arch-gray/50 rounded-2xl border border-aluminum/30">
+        <p class="text-base font-medium text-matte-charcoal">No matching articles found</p>
+        <p class="text-sm text-slate-warm mt-2">Try switching category filters or entering a different keyword.</p>
+        <button id="news-reset-btn" type="button" class="mt-5 px-5 py-2.5 bg-matte-charcoal text-white rounded-full text-xs font-medium hover:bg-neutral-800 transition-colors">
+          Show All News
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== CTA SECTION ==================== -->
+    <section class="bg-arch-gray/60 border-t border-aluminum/30">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 py-16 md:py-20">
+        <div class="rounded-3xl bg-matte-charcoal text-white p-8 md:p-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <div class="max-w-2xl">
+            <p class="text-xs uppercase tracking-[0.2em] text-amber-glow font-medium mb-3">Enterprise Consultation</p>
+            <h2 class="text-2xl md:text-3xl font-light tracking-tight">Ready to explore flagship models and conference room upgrade options?</h2>
+            <p class="mt-3 text-sm md:text-base text-white/70 font-light">
+              Schedule a complimentary site survey, live product demo, and tailored spatial architecture consultation with Enzo Technology's AV specialists.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 shrink-0">
+            <a href="contact.html" class="px-7 py-3.5 bg-white text-matte-charcoal rounded-full text-sm font-medium hover:bg-arch-gray transition-colors">
+              Book Online Consultation
+            </a>
+            <a href="products.html" class="px-7 py-3.5 border border-white/25 text-white rounded-full text-sm font-medium hover:bg-white/10 transition-colors">
+              Explore Brand Hubs
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ARTICLE READER MODAL ==================== -->
+  <div id="news-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 md:p-8 bg-black/65 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-article-title">
+    <div id="news-modal-panel" class="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-white rounded-3xl shadow-2xl border border-aluminum/40">
+      <button id="news-modal-close" type="button" aria-label="Close article" class="sticky top-4 float-right mr-4 mt-4 z-10 w-10 h-10 rounded-full bg-white/90 border border-aluminum/50 text-matte-charcoal flex items-center justify-center hover:bg-arch-gray transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div id="news-modal-body" class="p-6 md:p-10 clear-both"></div>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-matte-charcoal text-white py-16 md:py-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <div class="md:col-span-5 space-y-4">
+          <a href="index.html" class="inline-flex items-center gap-2.5" aria-label="Enzo Technology Home">
+            <img src="../assets/brands/enzo-logo.png" alt="Enzo" class="h-7 w-auto object-contain shrink-0" />
+          </a>
+          <p class="text-sm text-white/60 max-w-sm">
+            Video Conferencing &amp; Spatial Acoustic System Integrators. Technology blends seamlessly into the space, letting conversation take center stage.
+          </p>
+        </div>
+
+        <div class="md:col-span-4 space-y-3">
+          <p class="text-xs uppercase tracking-widest text-white/40">Quick Links</p>
+          <div class="grid grid-cols-2 gap-y-2.5 text-sm text-white/75">
+            <a href="about.html" class="hover:text-white transition-colors">About Us</a>
+            <a href="news.html" class="text-white font-medium">News Center</a>
+            <a href="index.html#solutions" class="hover:text-white transition-colors">Solutions</a>
+            <a href="products.html" class="hover:text-white transition-colors">Products</a>
+            <a href="showcase.html" class="hover:text-white transition-colors">Showcase</a>
+            <a href="support.html" class="hover:text-white transition-colors">Support</a>
+            <a href="contact.html" class="hover:text-white transition-colors">Contact</a>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 space-y-3">
+          <p class="text-xs uppercase tracking-widest text-white/40">Contact</p>
+          <p class="text-sm text-white/80">
+            <a href="tel:0227202377" class="hover:underline">02-27202377</a>
+          </p>
+          <p class="text-sm text-white/80">
+            <a href="mailto:sales@enzo.com.tw" class="hover:underline">sales@enzo.com.tw</a>
+          </p>
+          <p class="text-xs text-white/50">LINE ID: linchris | Tax ID: 83440172</p>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-white/40">
+        <p>&copy; 2027 Enzo Technology Co., Ltd. All rights reserved.</p>
+        <p>enzo.com.tw</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    let NEWS_ARTICLES = [
+      {
+        id: 'gemini-transcribe-2026',
+        featured: true,
+        date: '2026-12-18',
+        category: 'Industry Insights',
+        title: 'Google Unveils Gemini Transcribe: Next-Generation Real-Time Transcription & AI Collaboration for Enterprise Meetings',
+        summary: 'The new Gemini Transcribe Live 1 and Gemini Transcribe 1 models dramatically improve speech accuracy in noisy environments and 8-hour multinational meetings—performing at their best when paired with beamforming array microphones.',
+        image: '../assets/products/yealink-a50-hero.webp',
+        imageAlt: 'Enterprise AI conference room and smart voice pickup system',
+        tags: ['AI Transcription', 'Smart Meeting Room', 'Acoustic Pickup'],
+        relatedLabel: 'Explore Yealink AI Video Conferencing Series',
+        relatedUrl: 'yealink.html',
+        paragraphs: [
+          'As generative AI becomes embedded in everyday enterprise collaboration, real-time transcription and automated meeting summaries have turned into essential productivity pillars for global teams. Google\'s newly unveiled Gemini Transcribe Live 1 (ultra-low-latency streaming) and Gemini Transcribe 1 (high-precision long-form transcription) deliver breakthrough accuracy across contact centers, overlapping multi-speaker discussions, and 8-hour executive sessions.',
+          'Yet in real-world boardrooms, an AI model\'s ability to accurately distinguish every speaker still hinges on front-end hardware audio quality. High room reverberation, HVAC low-frequency hum, or overlapping speech directly degrades live captions and AI meeting summaries.',
+          'Enzo Technology recommends pairing AI-ready meeting spaces with enterprise beamforming array microphones featuring hardware AI noise cancellation, dereverberation, and speaker separation—such as the Yealink MeetingBar A50, Poly Studio X72, or ceiling beamforming arrays—so pristine room audio and cloud AI models work in harmony.'
+        ],
+        highlights: [
+          'Supports real-time streaming and ultra-long meeting transcription, cutting manual note-taking overhead.',
+          'Combines hardware AI noise cancellation with beamforming pickup to boost multi-speaker and terminology accuracy.',
+          'Integrates seamlessly with Microsoft Teams Copilot, Zoom AI Companion, and Google Meet AI ecosystems.'
+        ]
+      },
+      {
+        id: 'four-brands-hub-launch',
+        date: '2026-12-12',
+        category: 'Product Launch',
+        title: 'Four New International Brand Hubs Now Live: BenQ Medical & Interactive Boards, EPOS, VTech, and AVer',
+        summary: 'Enzo Technology expands its online catalog with dedicated brand hubs for BenQ interactive whiteboards & surgical displays, EPOS speakerphones, VTech wireless conference phones, and AVer pro cameras for one-stop spec comparisons.',
+        image: '../assets/products/benq-rp04.jpg',
+        imageAlt: 'BenQ RP04 flagship smart interactive display',
+        tags: ['BenQ', 'EPOS', 'AVer', 'VTech'],
+        relatedLabel: 'Visit the BenQ Brand Hub',
+        relatedUrl: 'benq.html',
+        paragraphs: [
+          'To serve enterprise clients across Taiwan and Asia-Pacific with diverse room integration needs, Enzo Technology has launched four dedicated international brand hubs—BenQ, EPOS, VTech, and AVer—complete with full product catalogs and individual specification pages.',
+          'The BenQ hub covers Google EDLA-certified RP04, RM04, and RE04F interactive displays, SE27205 / SE27105 / SE21105 4K surgical and clinical displays, alongside SL04 / ST04 digital signage and high-brightness laser projectors.',
+          'In audio and pro cameras, we now feature Danish acoustic brand EPOS EXPAND 80T / 40 / 30 speakerphones, VTech VCS754A / 704A / 702 conference phones, and AVer VB130–VB370A video bars plus CAM520 Pro3 / CAM570 dual-lens tracking cameras—making room sizing and interface comparison effortless for IT and facilities teams.'
+        ],
+        highlights: [
+          'BenQ: Full lineup spanning interactive boards, 4K surgical displays, commercial signage, and laser projectors.',
+          'EPOS & VTech: From portable USB/Bluetooth speakerphones to large-room DECT wireless conference phones.',
+          'AVer: Taiwan-engineered AI auto-tracking cameras and all-in-one video conferencing systems with fast local support.'
+        ]
+      },
+      {
+        id: 'm365-outage-byod-guide',
+        date: '2026-11-24',
+        category: 'Solution Guide',
+        title: 'Microsoft 365 Outage Continuity Guide: One-Touch BYOD Switching & Local Wireless Presentation Backup',
+        summary: 'How do executive meetings keep running during unexpected cloud service disruptions? Explore dual-mode BYOD switching, local peer-to-peer wireless presentation, and resilient cross-platform conference room design.',
+        image: '../assets/products/poly-g62-hero.jpg',
+        imageAlt: 'Poly Studio G62 modular conference room system',
+        tags: ['MTR Failover', 'BYOD Mode', 'Business Continuity'],
+        relatedLabel: 'Explore Poly Video Conferencing Solutions',
+        relatedUrl: 'poly.html',
+        paragraphs: [
+          'Modern enterprises rely heavily on Microsoft Teams, Exchange Online, and SharePoint. When regional or global cloud connectivity falters, single-platform locked meeting rooms can leave teams unable to start calls or even share slides.',
+          'When designing enterprise Microsoft Teams Rooms (MTR), Enzo Technology prioritizes high-resilience failover architecture: deploying video systems with single-cable USB-C BYOD switching—such as Yealink MeetingBar / MVC, Poly Studio G62 / X Series, or Logitech Rally Bar—so users can plug in a laptop and take over the room\'s 4K camera, ceiling mics, and speakers within 5 seconds to continue on Zoom, Google Meet, or Webex.',
+          'Paired with local peer-to-peer wireless presentation systems that operate completely independent of external cloud servers, in-room slide sharing stays smooth and uninterrupted even during internet outages.'
+        ],
+        highlights: [
+          'One-touch BYOD switching lets any laptop instantly harness the room\'s full pro AV system.',
+          'Built-in hardware HDMI ingest and local wireless casting keep presentations running even offline.',
+          'Cross-platform certified hardware protects long-term IT investments across multi-vendor client calls.'
+        ]
+      },
+      {
+        id: 'yealink-android15-mdep',
+        date: '2026-10-18',
+        category: 'Industry Insights',
+        title: 'Yealink Android 15 & Microsoft MDEP Roadmap: Enterprise Security Upgrade for MeetingBar A50 & MeetingBoard Pro',
+        summary: 'A deep dive into how Microsoft Device Ecosystem Platform (MDEP) elevates OS security, extended lifecycle support, and centralized fleet management for enterprise conference rooms.',
+        image: '../assets/products/yealink-mb-pro-hero.webp',
+        imageAlt: 'Yealink MeetingBoard Pro smart collaboration display',
+        tags: ['Yealink', 'Android 15', 'MDEP Security'],
+        relatedLabel: 'Explore Yealink Flagship Lineup',
+        relatedUrl: 'yealink.html',
+        paragraphs: [
+          'For financial institutions, semiconductor leaders, and multinational enterprises deploying Android-based video endpoints, operating system lifecycle longevity and cybersecurity compliance are top priorities.',
+          'Yealink is advancing its Microsoft Device Ecosystem Platform (MDEP) foundation and Android 15 upgrade roadmap across flagship hardware including MeetingBar A25 / A40 / A50, MeetingBoard Pro interactive displays, and the CTP25 touch console.',
+          'With Microsoft-backed security patches, hardware-level key protection, and deep Microsoft Intune integration, IT teams can govern every conference room across Taiwan and overseas branches under unified security policies—reducing audit risk and operational workload.'
+        ],
+        highlights: [
+          'Microsoft MDEP enterprise security foundation strengthens verified boot, encryption, and access governance.',
+          'Centralized monitoring and automated OTA updates via Microsoft Teams Admin Center (TAC) and YMCS.',
+          'Extended platform compatibility ensures long-term access to the latest AI meeting capabilities.'
+        ]
+      },
+      {
+        id: 'poly-studio-x72-g62-launch',
+        date: '2026-09-28',
+        category: 'Product Launch',
+        title: 'HP Poly Studio X72 / V72 & Modular G62 Arrive in Taiwan: Dual 4K 20MP Lenses Redefine Executive Boardrooms',
+        summary: 'Combining Poly DirectorAI multi-mode framing with NoiseBlockAI and Acoustic Fence technologies to deliver cinema-grade presence for large and divisible conference halls.',
+        image: '../assets/products/poly-x72-hero.jpg',
+        imageAlt: 'HP Poly Studio X72 flagship dual-lens video bar',
+        tags: ['HP Poly', 'Studio X72', 'DirectorAI'],
+        relatedLabel: 'Visit the HP Poly Brand Hub',
+        relatedUrl: 'poly.html',
+        paragraphs: [
+          'Built for large boardrooms and executive briefing centers, HP Poly introduces the next-generation Studio X72 all-in-one video bar, Studio V72 USB video system, and the modular Studio G62 conferencing engine for complex custom rooms.',
+          'The Studio X72 pairs dual 20MP 4K wide-angle and telephoto lenses with Poly DirectorAI to smoothly execute speaker framing, group framing, and people framing—ensuring remote attendees see crisp facial expressions even for participants seated 7 to 8 meters away.',
+          'Meanwhile, the modular Studio G62 simplifies rack integration with single PoE+ cabling to connect Poly Studio E70 / E60 / E360 cameras, TC10 touch controllers, and third-party pro DSP audio systems.'
+        ],
+        highlights: [
+          'Dual 20MP 4K lenses transition seamlessly between wide and telephoto views with zero digital blur.',
+          'Proprietary Acoustic Fence technology blocks hallway and glass-partition ambient noise.',
+          'Magnetic modular Studio G62 supports dual displays and full third-party room control integration.'
+        ]
+      },
+      {
+        id: 'benq-medical-displays-guide',
+        date: '2026-09-10',
+        category: 'Product Launch',
+        title: 'New Standard for Smart Operating Rooms: BenQ SE27205 / SE27105 4K Surgical Display Deployment Guide',
+        summary: 'Engineered for minimally invasive endoscopic surgery and multidisciplinary clinical consultations with medical color calibration, zero-latency 12G-SDI transmission, and IP-rated dust/splash protection.',
+        image: '../assets/products/benq-se27205.jpg',
+        imageAlt: 'BenQ SE27205 27-inch 4K surgical imaging display',
+        tags: ['Smart Healthcare', 'BenQ SE Series', '4K Operating Room'],
+        relatedLabel: 'View BenQ SE27205 Surgical Display Specs',
+        relatedUrl: 'product-benq-se27205.html',
+        paragraphs: [
+          'In modern smart operating rooms and telemedicine consultation centers, color fidelity, dark tissue detail reproduction, and zero-latency video signals directly impact surgical precision.',
+          'The BenQ SE Series surgical displays (SE27205, SE27105, SE21105) meet stringent medical safety standards, featuring tuned red and deep-tissue tonal accuracy plus high-brightness anti-reflective optically bonded glass that stays crystal clear under intense surgical lighting.',
+          'Beyond corporate boardrooms, Enzo Technology partners with leading medical centers and specialty hospitals to integrate 4K live surgical teaching broadcasts, cross-campus MDT video consultation suites, and clinical handover display systems.'
+        ],
+        highlights: [
+          'Multi-input 12G-SDI, HDMI 2.0, and DisplayPort connectivity for ultra-low-latency surgical imaging.',
+          'Flush antimicrobial splash-proof front bezel and fanless cooling designed for sterile OR cleaning.',
+          'Pairs with 4K video codecs and recording systems for cross-hospital remote teaching and MDT consults.'
+        ]
+      },
+      {
+        id: 'led-wall-front-row-guide',
+        date: '2026-08-15',
+        category: 'Solution Guide',
+        title: 'Large Boardroom LED Video Wall & Teams Rooms Playbook: Building Immersive Microsoft Front Row Suites',
+        summary: 'From pixel pitch sizing formulas and 21:9 ultrawide layouts to dual-4K camera tracking and ceiling microphone arrays, master every detail of flagship executive AV room design.',
+        image: '../assets/products/yealink-mvc-s98-hero.png',
+        imageAlt: 'Large conference room Teams Rooms multi-camera and large display setup',
+        tags: ['LED Video Wall', 'Front Row', 'Large Boardroom'],
+        relatedLabel: 'Explore Samsung Commercial Displays Hub',
+        relatedUrl: 'samsung.html',
+        paragraphs: [
+          'In executive boardrooms and command centers seating 16 to 40+ participants, a single 85-inch display often leaves back-row seats straining to read slides, while projectors lose contrast with the lights on. Fine-pitch seamless LED video walls and 21:9 ultrawide commercial displays have therefore become the gold standard.',
+          'When sizing an LED wall, a reliable rule of thumb is: Minimum Viewing Distance (meters) \u2248 Pixel Pitch (mm) \u00d7 2 to 2.5. Most flagship boardrooms adopt P0.9 to P1.25 COB LED modules for impact resistance, ultra-low glare, and deep contrast.',
+          'Combined with Microsoft Teams Rooms Front Row layout—positioning remote attendees at eye level along the bottom while dedicating separate zones to content and live chat—plus Yealink MVC S98 or Cisco Room Kit EQX multi-camera tracking, global meetings feel truly face-to-face.'
+        ],
+        highlights: [
+          'Precise pixel-pitch calculation (P0.9 / P1.25 / P1.5) balances visual sharpness with project budget.',
+          'Native 21:9 and 32:9 ultrawide formats unlock the full visual potential of Microsoft Teams Front Row.',
+          'Turnkey coordination covering steel framing, power distribution, thermal ventilation, acoustics, and control.'
+        ]
+      },
+      {
+        id: 'yealink-deskvision-a24-news',
+        date: '2026-06-22',
+        category: 'Press Release',
+        title: '[Press Release] Minimalist Executive Desk Revolution: Microsoft-Certified Yealink DeskVision A24 Personal Collaboration Hub',
+        summary: 'Enzo Technology introduces the flagship DeskVision A24, combining a 23.8-inch touchscreen, motorized pop-up 4K camera, and 90W single-cable USB-C docking station in one sleek centerpiece.',
+        image: '../assets/products/yealink-a24-hero.jpg',
+        imageAlt: 'Yealink DeskVision A24 flagship executive desktop collaboration terminal',
+        tags: ['Press Release', 'DeskVision A24', 'Executive Office'],
+        relatedLabel: 'View DeskVision A24 Product Details',
+        relatedUrl: 'product-yealink-deskvision-a24.html',
+        paragraphs: [
+          'For C-suite executives moving nonstop between global video calls and decision briefings, cluttered clip-on webcams, tangled external microphones, and finicky call controls drain valuable focus.',
+          'Enzo Technology brings the Red Dot Award-winning, Microsoft Teams-certified Yealink DeskVision A24 to Taiwan—blending minimalist Scandinavian design with a 23.8-inch IPS touchscreen, motorized pop-up 4K wide-angle camera, stereo speakers, and an integrated Qi wireless charging base.',
+          'Connect a laptop via a single USB-C cable for 90W power delivery and extended display functionality, or switch with one touch into a standalone native Teams endpoint. When a call ends, the camera retracts automatically for complete executive privacy.'
+        ],
+        highlights: [
+          'Seamless dual-mode operation: standalone native Microsoft Teams endpoint plus 90W USB-C laptop dock.',
+          'Motorized retractable 4K camera with smart auto-framing safeguards privacy when offline.',
+          'Built-in array microphones and rich stereo speakers deliver crystal-clear hands-free calls without a headset.'
+        ]
+      },
+      {
+        id: 'conference-mic-selection-guide',
+        date: '2026-05-14',
+        category: 'Solution Guide',
+        title: 'Enterprise Conference Microphone Selection Guide: From Huddle Speakerphones to Ceiling Beamforming Arrays',
+        summary: 'Participants may forgive a brief video stutter, but choppy audio or echo halts collaboration immediately. Learn how to choose the ideal microphone architecture by room size, table material, and seating capacity.',
+        image: '../assets/products/epos-expand-80.jpg',
+        imageAlt: 'EPOS EXPAND 80 enterprise conference speakerphone',
+        tags: ['Conference Mics', 'Acoustic Design', 'EPOS'],
+        relatedLabel: 'Explore EPOS Pro Conference Audio Hub',
+        relatedUrl: 'epos.html',
+        paragraphs: [
+          'Across hundreds of enterprise AV troubleshooting visits, over 70% of complaints stem from muffled speech, room echo, or paper and keyboard noise drowning out speakers. Choosing the right microphone architecture delivers far greater meeting impact than simply upgrading camera resolution.',
+          'For 1–6 person huddle rooms and mobile executives, plug-and-play full-duplex speakerphones like the EPOS EXPAND 30 / 40 or Poly Sync series deliver effortless clarity. For 6–14 person conference tables, add expansion mics to EPOS EXPAND 80 or deploy VTech DECT wireless tabletop mics to eliminate cable clutter.',
+          'For rooms seating 15+ participants, long glass or hardwood tables, or reconfigurable training halls, ceiling beamforming microphone arrays (such as Yealink CM20 / CM50 or Shure MXA) paired with acoustic tuning keep tables 100% cable-free while focusing pickup zones with pinpoint precision.'
+        ],
+        highlights: [
+          'Small Spaces (1–6 people): Plug-and-play full-duplex speakerphones for agility and crisp pickup.',
+          'Medium Rooms (6–14 people): Expansion or DECT wireless tabletop mics eliminate far-end dead zones.',
+          'Large & Multipurpose Halls (15+ people): Ceiling beamforming arrays deliver zero-cable tables and zoned voice capture.'
+        ]
+      }
+    ];
+
+    let activeCategory = 'all';
+    let searchKeyword = '';
+
+    const featuredSection = document.getElementById('featured-section');
+    const featuredSlot = document.getElementById('featured-article-slot');
+    const newsGrid = document.getElementById('news-grid');
+    const newsEmpty = document.getElementById('news-empty');
+    const countLabel = document.getElementById('news-count-label');
+    const searchInput = document.getElementById('news-search-input');
+    const filterButtons = document.querySelectorAll('.news-filter-btn');
+    const resetBtn = document.getElementById('news-reset-btn');
+
+    const modal = document.getElementById('news-modal');
+    const modalBody = document.getElementById('news-modal-body');
+    const modalClose = document.getElementById('news-modal-close');
+
+    function formatDate(isoDate) {
+      return isoDate.replace(/-/g, '.');
+    }
+
+    function openArticleModal(articleId) {
+      const article = NEWS_ARTICLES.find((a) => a.id === articleId);
+      if (!article) return;
+
+      const tagsHtml = article.tags.map((t) =>
+        `<span class="px-2.5 py-1 text-[11px] font-medium rounded-full bg-arch-gray text-slate-warm border border-aluminum/40">#${t}</span>`
+      ).join('');
+
+      const paragraphsHtml = article.paragraphs.map((p) =>
+        `<p class="text-[15px] md:text-base text-matte-charcoal/90 leading-relaxed">${p}</p>`
+      ).join('');
+
+      const highlightsHtml = article.highlights.map((h) =>
+        `<li class="flex items-start gap-2.5 text-sm text-matte-charcoal/90">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-glow mt-2 shrink-0"></span>
+          <span>${h}</span>
+        </li>`
+      ).join('');
+
+      modalBody.innerHTML = `
+        <div class="flex flex-wrap items-center gap-3 text-xs text-slate-warm mb-4">
+          <span class="px-3 py-1 rounded-full bg-matte-charcoal text-white font-medium">${article.category}</span>
+          <time datetime="${article.date}">${formatDate(article.date)}</time>
+        </div>
+        <h2 id="modal-article-title" class="text-2xl md:text-3xl font-medium text-matte-charcoal leading-snug">
+          ${article.title}
+        </h2>
+        <div class="mt-4 flex flex-wrap gap-2">${tagsHtml}</div>
+
+        <div class="mt-7 rounded-2xl overflow-hidden bg-arch-gray border border-aluminum/30 aspect-[16/9] flex items-center justify-center">
+          <img src="${article.image}" alt="${article.imageAlt}" class="w-full h-full object-cover" />
+        </div>
+
+        <div class="mt-8 space-y-5">${paragraphsHtml}</div>
+
+        <div class="mt-8 p-6 rounded-2xl bg-arch-gray/70 border border-aluminum/40">
+          <p class="text-xs uppercase tracking-widest text-amber-glow font-medium mb-3">Key Takeaways</p>
+          <ul class="space-y-2.5">${highlightsHtml}</ul>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-aluminum/40 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <a href="${article.relatedUrl}" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-matte-charcoal/25 text-sm font-medium text-matte-charcoal hover:bg-arch-gray transition-colors">
+            <span>${article.relatedLabel}</span>
+            <span>&rarr;</span>
+          </a>
+          <a href="contact.html" class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-matte-charcoal text-white text-sm font-medium hover:bg-neutral-800 transition-colors">
+            Book Free Consultation
+          </a>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      if (window.location.hash !== '#' + article.id) {
+        history.replaceState(null, '', '#' + article.id);
+      }
+    }
+
+    function closeArticleModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    }
+
+    function renderNews() {
+      const kw = searchKeyword.trim().toLowerCase();
+      const filtered = NEWS_ARTICLES.filter((a) => {
+        const matchCat = activeCategory === 'all' || a.category === activeCategory;
+        if (!matchCat) return false;
+        if (!kw) return true;
+        const haystack = [a.title, a.summary, a.category, ...a.tags, ...a.paragraphs].join(' ').toLowerCase();
+        return haystack.includes(kw);
+      });
+
+      const showFeatured = activeCategory === 'all' && !kw && filtered.length > 0 && filtered[0].featured;
+      const featured = showFeatured ? filtered[0] : null;
+      const gridItems = showFeatured ? filtered.slice(1) : filtered;
+
+      if (featured) {
+        featuredSection.classList.remove('hidden');
+        featuredSlot.innerHTML = `
+          <article data-article-id="${featured.id}" class="news-card-trigger group cursor-pointer rounded-3xl overflow-hidden bg-white border border-aluminum/45 hover:border-amber-glow/60 hover:shadow-[0_24px_60px_-24px_rgba(28,28,30,0.18)] transition-all duration-300 grid grid-cols-1 lg:grid-cols-12">
+            <div class="lg:col-span-7 bg-arch-gray overflow-hidden aspect-[16/10] lg:aspect-auto">
+              <img src="${featured.image}" alt="${featured.imageAlt}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
+            </div>
+            <div class="lg:col-span-5 p-7 md:p-10 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-3 text-xs text-slate-warm mb-4">
+                  <span class="px-3 py-1 rounded-full bg-amber-glow/15 text-amber-glow font-medium">Featured</span>
+                  <span class="px-2.5 py-1 rounded-full bg-arch-gray text-matte-charcoal font-medium">${featured.category}</span>
+                  <time datetime="${featured.date}">${formatDate(featured.date)}</time>
+                </div>
+                <h2 class="text-xl md:text-2xl font-medium text-matte-charcoal leading-snug group-hover:text-amber-glow transition-colors">
+                  ${featured.title}
+                </h2>
+                <p class="mt-4 text-sm text-slate-warm leading-relaxed line-clamp-3">
+                  ${featured.summary}
+                </p>
+              </div>
+              <div class="mt-7 pt-5 border-t border-aluminum/30 flex items-center justify-between">
+                <div class="flex flex-wrap gap-1.5">
+                  ${featured.tags.slice(0, 2).map((t) => `<span class="text-[11px] px-2.5 py-1 rounded-full bg-arch-gray text-slate-warm">${t}</span>`).join('')}
+                </div>
+                <span class="text-xs font-medium text-matte-charcoal group-hover:text-amber-glow transition-colors shrink-0">
+                  Read More &rarr;
+                </span>
+              </div>
+            </div>
+          </article>
+        `;
+      } else {
+        featuredSection.classList.add('hidden');
+        featuredSlot.innerHTML = '';
+      }
+
+      countLabel.textContent = `${filtered.length} ${filtered.length === 1 ? 'article' : 'articles'}`;
+
+      if (filtered.length === 0) {
+        newsGrid.innerHTML = '';
+        newsEmpty.classList.remove('hidden');
+      } else {
+        newsEmpty.classList.add('hidden');
+        newsGrid.innerHTML = gridItems.map((article) => `
+          <article data-article-id="${article.id}" class="news-card-trigger group cursor-pointer flex flex-col rounded-2xl overflow-hidden bg-white border border-aluminum/45 hover:border-amber-glow/60 hover:shadow-[0_20px_50px_-22px_rgba(28,28,30,0.16)] transition-all duration-300">
+            <div class="aspect-[16/10] bg-arch-gray overflow-hidden relative">
+              <img src="${article.image}" alt="${article.imageAlt}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[11px] font-medium bg-white/95 text-matte-charcoal shadow-sm">${article.category}</span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <time datetime="${article.date}" class="text-xs text-slate-warm">${formatDate(article.date)}</time>
+                <h3 class="mt-2 text-lg font-medium text-matte-charcoal leading-snug line-clamp-2 group-hover:text-amber-glow transition-colors">
+                  ${article.title}
+                </h3>
+                <p class="mt-3 text-sm text-slate-warm leading-relaxed line-clamp-3">
+                  ${article.summary}
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-aluminum/30 flex items-center justify-between gap-2">
+                <div class="flex flex-wrap gap-1.5">
+                  ${article.tags.slice(0, 2).map((t) => `<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-arch-gray text-slate-warm">${t}</span>`).join('')}
+                </div>
+                <span class="text-xs font-medium text-matte-charcoal group-hover:text-amber-glow transition-colors shrink-0">
+                  Read More &rarr;
+                </span>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      document.querySelectorAll('.news-card-trigger').forEach((card) => {
+        card.addEventListener('click', () => {
+          openArticleModal(card.getAttribute('data-article-id'));
+        });
+      });
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.getAttribute('data-category');
+        filterButtons.forEach((b) => b.setAttribute('data-active', String(b === btn)));
+        renderNews();
+      });
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      searchKeyword = e.target.value;
+      renderNews();
+    });
+
+    resetBtn.addEventListener('click', () => {
+      activeCategory = 'all';
+      searchKeyword = '';
+      searchInput.value = '';
+      filterButtons.forEach((b) => b.setAttribute('data-active', String(b.getAttribute('data-category') === 'all')));
+      renderNews();
+    });
+
+    modalClose.addEventListener('click', closeArticleModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeArticleModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeArticleModal();
+      }
+    });
+
+    renderNews();
+    function openHashArticle() {
+      if (window.location.hash) {
+        const initialId = window.location.hash.slice(1);
+        if (NEWS_ARTICLES.some((a) => a.id === initialId)) {
+          openArticleModal(initialId);
+        }
+      }
+    }
+    openHashArticle();
+
+    fetch('../data/en/news.json', { cache: 'no-cache' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((payload) => {
+        if (payload && Array.isArray(payload.articles)) {
+          NEWS_ARTICLES = payload.articles;
+          renderNews();
+          if (modal.classList.contains('hidden')) openHashArticle();
+        }
+      })
+      .catch(() => {});
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', isHidden);
+      iconClose.classList.toggle('hidden', !isHidden);
+      mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+    });
+
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    const mobileSolutionsBtn = document.getElementById('mobile-solutions-btn');
+    const mobileSolutionsMenu = document.getElementById('mobile-solutions-menu');
+    const mobileSolutionsArrow = document.getElementById('mobile-solutions-arrow');
+
+    if (mobileSolutionsBtn && mobileSolutionsMenu) {
+      mobileSolutionsBtn.addEventListener('click', () => {
+        const isHidden = mobileSolutionsMenu.classList.contains('hidden');
+        mobileSolutionsMenu.classList.toggle('hidden');
+        mobileSolutionsMenu.classList.toggle('flex', isHidden);
+        mobileSolutionsArrow.classList.toggle('rotate-180', isHidden);
+        mobileSolutionsBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+    }
+  </script>
+</body>
+</html>

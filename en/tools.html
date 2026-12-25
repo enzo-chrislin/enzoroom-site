@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1DP50S83RT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-1DP50S83RT');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="../assets/brands/enzo-logo.png" />
+  <title>AV Planning Tools — Screen Size, Throw Ratio, Room Selector, LED Wall &amp; FX Converter | Enzo Technology</title>
+  <meta name="description" content="Free engineering utilities built by Enzo Technology for enterprise IT and regional procurement: AVIXA screen size & viewing distance calculator, projector throw ratio calculator, meeting room VC selector, LED wall sizer, and live currency converter (TWD / USD / CNY / HKD / VND / JPY)." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://enzo.com.tw/en/tools" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/tools" />
+  <link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/tools" />
+  <link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/tools" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Enzo Technology" />
+  <meta property="og:title" content="AV Planning Tools — Conference Room &amp; Display Calculators | Enzo Technology" />
+  <meta property="og:description" content="Five free interactive AV planning utilities: screen size & viewing distance, projector throw ratio, room capacity VC selector, LED wall sizing, and live FX converter." />
+  <meta property="og:url" content="https://enzo.com.tw/en/tools" />
+  <meta property="og:image" content="https://enzo.com.tw/assets/brands/enzo-logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Enzo Technology AV & Conference Room Planning Utilities",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "url": "https://enzo.com.tw/en/tools",
+        "inLanguage": "en",
+        "description": "Suite of free enterprise AV engineering tools: AVIXA screen size & viewing distance calculator, projector throw ratio calculator, meeting room VC equipment selector, LED wall dimension & resolution sizer, and live currency converter.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Enzo Technology Co., Ltd.",
+          "url": "https://enzo.com.tw/en/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://enzo.com.tw/en/" },
+          { "@type": "ListItem", "position": 2, "name": "AV Planning Tools", "item": "https://enzo.com.tw/en/tools" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'arch-gray': '#F6F6F4',
+            'matte-charcoal': '#1C1C1E',
+            'slate-warm': '#6E6E73',
+            'aluminum': '#C7C7CC',
+            'amber-glow': '#B88A5A'
+          },
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #FFFFFF; color: #1C1C1E; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    .tool-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 9999px;
+      background: #E2E2DE;
+      outline: none;
+    }
+    .tool-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #B88A5A;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(28, 28, 30, 0.25);
+      cursor: pointer;
+    }
+    .tool-range::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #B88A5A;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(28, 28, 30, 0.25);
+      cursor: pointer;
+    }
+    html[data-theme="dark"] .tool-range {
+      background: #32323A;
+    }
+    html[data-theme="dark"] .tool-range::-webkit-slider-thumb {
+      background: #D8AE7D;
+      border-color: #1F1F24;
+    }
+    html[data-theme="dark"] .tool-range::-moz-range-thumb {
+      background: #D8AE7D;
+      border-color: #1F1F24;
+    }
+    .blueprint-box {
+      background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #F2F2EE 100%);
+    }
+    html[data-theme="dark"] .blueprint-box {
+      background: radial-gradient(circle at 50% 45%, #23232A 0%, #17171C 100%) !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
+    }
+    .tool-tab-btn.active {
+      background-color: #1C1C1E;
+      color: #FFFFFF;
+      border-color: #1C1C1E;
+    }
+    html[data-theme="dark"] .tool-tab-btn.active {
+      background-color: #C99B68 !important;
+      color: #141416 !important;
+      border-color: #C99B68 !important;
+    }
+    .seg-btn.active {
+      background-color: #1C1C1E;
+      color: #FFFFFF;
+      border-color: #1C1C1E;
+    }
+    html[data-theme="dark"] .seg-btn.active {
+      background-color: #C99B68 !important;
+      color: #141416 !important;
+      border-color: #C99B68 !important;
+    }
+  </style>
+  <link rel="stylesheet" href="../dark-theme.css" />
+  <script src="../theme-toggle.js"></script>
+</head>
+<body class="bg-white text-matte-charcoal font-sans overflow-x-hidden flex flex-col min-h-screen">
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-40 bg-white/90 backdrop-blur-md border-b border-aluminum/40">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 group" aria-label="Enzo Technology Home"><img src="../assets/brands/enzo-logo.png" alt="Enzo" class="h-8 md:h-9 w-auto object-contain shrink-0 transition-opacity group-hover:opacity-80" /></a>
+      <nav class="hidden lg:flex items-center space-x-5 xl:space-x-7 text-sm text-slate-warm whitespace-nowrap">
+        <a href="about.html" class="hover:text-matte-charcoal">About Us</a>
+        <a href="news.html" class="hover:text-matte-charcoal">Newsroom</a>
+        <div class="relative group py-2">
+          <button type="button" class="inline-flex items-center gap-1 hover:text-matte-charcoal"><span>Solutions</span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg></button>
+          <div class="absolute left-0 top-full pt-2 w-64 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 z-50"><div class="bg-white/95 backdrop-blur-md border border-aluminum/50 rounded-2xl shadow-lg py-2 overflow-hidden"><a href="video-conferencing-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray">Video Conferencing Design</a><a href="mtr-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray">Microsoft Teams Rooms</a><a href="display-projection-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray">Commercial Displays &amp; Projectors</a><a href="led-wall-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray">LED Video Walls</a><a href="wifi-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray">Enterprise Wi-Fi Planning</a><a href="ippbx-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray">IP-PBX Solutions</a><a href="erp-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray">ERP Solutions</a><a href="support.html" class="solution-support-item block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray border-t border-aluminum/40 mt-1 pt-3">Technical Support</a></div></div>
+        </div>
+        <a href="products.html" class="hover:text-matte-charcoal">Products</a>
+        <a href="showcase.html" class="hover:text-matte-charcoal">Case Studies</a>
+        <a href="contact.html" class="hover:text-matte-charcoal">Contact Us</a>
+        <a href="contact.html" class="ml-2 px-5 py-2.5 bg-matte-charcoal text-white rounded-full text-xs font-medium">Book Consultation</a>
+      </nav>
+      <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg text-matte-charcoal" aria-label="Open menu"><svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" /></svg><svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg></button>
+    </div>
+    <div id="mobile-menu" class="lg:hidden hidden bg-white border-b border-aluminum/40 px-6 pb-6 pt-2">
+      <nav class="flex flex-col space-y-4 text-sm text-slate-warm">
+        <a href="about.html" class="mobile-link py-1.5">About Us</a>
+        <a href="news.html" class="mobile-link py-1.5">Newsroom</a>
+        <a href="products.html" class="mobile-link py-1.5">Products</a>
+        <a href="showcase.html" class="mobile-link py-1.5">Case Studies</a>
+        <a href="contact.html" class="mobile-link py-1.5">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-grow pt-20">
+    <!-- Hero -->
+    <section class="bg-arch-gray border-b border-aluminum/40 pt-8 pb-12 sm:pt-12 sm:pb-14">
+      <div class="max-w-7xl mx-auto px-6 md:px-10">
+        <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs text-slate-warm mb-6">
+          <a href="index.html" class="hover:text-matte-charcoal">Home</a><span class="opacity-50">/</span>
+          <span class="text-matte-charcoal font-medium">AV Planning Tools</span>
+        </nav>
+        <div class="max-w-3xl space-y-4">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="text-[11px] uppercase tracking-[0.2em] px-3.5 py-1 rounded-full bg-white border border-aluminum/60 text-amber-glow font-medium">AV Planning Utilities &bull; 5 Tools</span>
+            <span class="text-xs px-3 py-1 rounded-full bg-white border border-aluminum/60 text-slate-warm">AVIXA Engineering Standards</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-medium tracking-tight text-matte-charcoal leading-[1.22]">Meeting Room &amp; AV Engineering Calculators</h1>
+          <p class="text-sm sm:text-[15px] text-slate-warm leading-relaxed">
+            Five complimentary instant planning calculators built for enterprise IT leads, procurement managers, and interior designers: calculate <strong>screen size &amp; optimal viewing distance</strong>, <strong>projector throw distance</strong>, <strong>room capacity &amp; VC hardware sizing</strong>, <strong>LED wall dimensions &amp; resolution</strong>, and <strong>live cross-border FX rates</strong> on the spot.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky Tool Tabs -->
+    <section class="sticky top-20 z-30 bg-white/95 backdrop-blur-md border-b border-aluminum/45">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 py-3.5">
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Select AV Planning Tool">
+          <button type="button" role="tab" data-tool-tab="screen-size" class="tool-tab-btn active whitespace-nowrap px-4 py-2 rounded-full text-xs font-medium border border-aluminum bg-white text-slate-warm hover:border-matte-charcoal transition-colors">1. Screen Size &amp; Viewing Distance</button>
+          <button type="button" role="tab" data-tool-tab="projector-throw" class="tool-tab-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-medium border border-aluminum bg-white text-slate-warm hover:border-matte-charcoal transition-colors">2. Projector Throw Ratio</button>
+          <button type="button" role="tab" data-tool-tab="room-advisor" class="tool-tab-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-medium border border-aluminum bg-white text-slate-warm hover:border-matte-charcoal transition-colors">3. Room Capacity &amp; VC Selector</button>
+          <button type="button" role="tab" data-tool-tab="led-wall" class="tool-tab-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-medium border border-aluminum bg-white text-slate-warm hover:border-matte-charcoal transition-colors">4. Commercial Display &amp; LED Wall</button>
+          <button type="button" role="tab" data-tool-tab="currency" class="tool-tab-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-medium border border-aluminum bg-white text-slate-warm hover:border-matte-charcoal transition-colors">5. Live TWD Currency Converter</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TOOL 1: SCREEN SIZE & VIEWING DISTANCE ==================== -->
+    <section id="panel-screen-size" data-tool-panel="screen-size" class="py-12 sm:py-16 bg-arch-gray/50 border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium mb-1.5">Tool 01 &bull; AVIXA DISCAS Standard</p>
+            <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal">Screen Size &amp; Optimal Viewing Distance Calculator</h2>
+          </div>
+          <div class="inline-flex rounded-full bg-white border border-aluminum/70 p-1 text-xs">
+            <button type="button" id="ss-mode-dist" class="seg-btn active px-4 py-1.5 rounded-full font-medium transition-colors">Calculate Size by Distance</button>
+            <button type="button" id="ss-mode-inch" class="seg-btn px-4 py-1.5 rounded-full font-medium text-slate-warm transition-colors">Calculate Distance by Inches</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+          <!-- Controls -->
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-aluminum/55 p-6 sm:p-8 space-y-6">
+            <!-- Distance Input (Mode A) -->
+            <div id="ss-dist-box" class="space-y-3">
+              <div class="flex items-center justify-between">
+                <label for="ss-dist-range" class="text-sm font-medium text-matte-charcoal">Farthest Seat to Display Wall</label>
+                <span class="text-lg font-semibold text-amber-glow"><span id="ss-dist-val">4.5</span> m</span>
+              </div>
+              <input id="ss-dist-range" type="range" min="1.5" max="12" step="0.1" value="4.5" class="tool-range" />
+              <div class="flex justify-between text-[11px] text-slate-warm"><span>1.5 m (Focus Room)</span><span>6 m (Med-Large)</span><span>12 m (Auditorium)</span></div>
+            </div>
+
+            <!-- Inch Input (Mode B) -->
+            <div id="ss-inch-box" class="hidden space-y-3">
+              <div class="flex items-center justify-between">
+                <label for="ss-inch-range" class="text-sm font-medium text-matte-charcoal">Display Diagonal Size</label>
+                <span class="text-lg font-semibold text-amber-glow"><span id="ss-inch-val">75</span>&quot;</span>
+              </div>
+              <input id="ss-inch-range" type="range" min="43" max="180" step="1" value="75" class="tool-range" />
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <button type="button" data-ss-preset="55" class="ss-preset px-2.5 py-1 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">55"</button>
+                <button type="button" data-ss-preset="65" class="ss-preset px-2.5 py-1 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">65"</button>
+                <button type="button" data-ss-preset="75" class="ss-preset px-2.5 py-1 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">75"</button>
+                <button type="button" data-ss-preset="85" class="ss-preset px-2.5 py-1 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">85"</button>
+                <button type="button" data-ss-preset="98" class="ss-preset px-2.5 py-1 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">98"</button>
+                <button type="button" data-ss-preset="105" class="ss-preset px-2.5 py-1 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">105" (21:9)</button>
+                <button type="button" data-ss-preset="136" class="ss-preset px-2.5 py-1 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">136" LED</button>
+              </div>
+            </div>
+
+            <!-- Aspect Ratio -->
+            <div class="space-y-2.5">
+              <p class="text-sm font-medium text-matte-charcoal">Aspect Ratio</p>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" data-ss-ratio="16:9" class="ss-ratio-btn seg-btn active py-2.5 px-3 rounded-xl text-xs font-medium border border-aluminum text-center transition-colors">16:9 Widescreen</button>
+                <button type="button" data-ss-ratio="21:9" class="ss-ratio-btn seg-btn py-2.5 px-3 rounded-xl text-xs font-medium border border-aluminum text-slate-warm text-center transition-colors">21:9 Ultrawide (Front Row)</button>
+              </div>
+            </div>
+
+            <!-- Content Type (AVIXA 4/6/8 Rule) -->
+            <div class="space-y-2.5">
+              <p class="text-sm font-medium text-matte-charcoal">Primary Viewing Content (AVIXA 4 / 6 / 8 Rule)</p>
+              <div class="space-y-2">
+                <button type="button" data-ss-factor="4" class="ss-factor-btn w-full text-left p-3 rounded-xl border border-aluminum/70 hover:border-matte-charcoal transition-colors flex items-center justify-between gap-2">
+                  <span><strong class="block text-xs text-matte-charcoal">Analytical / Fine Detail (4&times; Image Height)</strong><span class="text-[11px] text-slate-warm">Ideal for CAD drawings, dense spreadsheets, and code</span></span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-full bg-arch-gray text-amber-glow font-medium shrink-0">Finest Detail</span>
+                </button>
+                <button type="button" data-ss-factor="6" class="ss-factor-btn active-factor w-full text-left p-3 rounded-xl border-2 border-amber-glow bg-arch-gray/50 transition-colors flex items-center justify-between gap-2">
+                  <span><strong class="block text-xs text-matte-charcoal">Standard Conferencing (6&times; Image Height, Recommended)</strong><span class="text-[11px] text-slate-warm">Ideal for slide decks, Teams &amp; Zoom video meetings</span></span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-glow text-white font-medium shrink-0">Standard</span>
+                </button>
+                <button type="button" data-ss-factor="8" class="ss-factor-btn w-full text-left p-3 rounded-xl border border-aluminum/70 hover:border-matte-charcoal transition-colors flex items-center justify-between gap-2">
+                  <span><strong class="block text-xs text-matte-charcoal">Passive Signage &amp; Broadcast (8&times; Image Height)</strong><span class="text-[11px] text-slate-warm">Ideal for lobby brand videos, digital signage, and town halls</span></span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-full bg-arch-gray text-slate-warm font-medium shrink-0">Signage</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Results & Live Blueprint -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="bg-white rounded-3xl border border-aluminum/55 p-6 sm:p-8 space-y-6">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p class="text-[11px] uppercase tracking-[0.18em] text-amber-glow font-medium">Recommended Display Size</p>
+                  <h3 id="ss-result-headline" class="text-2xl sm:text-3xl font-medium text-matte-charcoal mt-1">Recommended: 65"–75" Commercial Display</h3>
+                </div>
+                <a id="ss-consult-link" href="contact.html" class="px-5 py-2.5 bg-matte-charcoal text-white rounded-full text-xs font-medium hover:bg-amber-glow transition-colors">Send Specs to Engineer &rarr;</a>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+                <div class="p-4 rounded-2xl bg-arch-gray/80 border border-aluminum/45">
+                  <p class="text-[11px] text-slate-warm">Standard Display Size</p>
+                  <p id="ss-stat-inch" class="text-xl font-semibold text-matte-charcoal mt-0.5">65"</p>
+                  <p id="ss-stat-exact" class="text-[11px] text-slate-warm mt-0.5">Calculated min 61"</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-arch-gray/80 border border-aluminum/45">
+                  <p class="text-[11px] text-slate-warm">Active Screen W &times; H</p>
+                  <p id="ss-stat-dim" class="text-xl font-semibold text-matte-charcoal mt-0.5">144 &times; 81</p>
+                  <p class="text-[11px] text-slate-warm mt-0.5">cm</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-arch-gray/80 border border-aluminum/45">
+                  <p class="text-[11px] text-slate-warm">Optimal Viewing Range</p>
+                  <p id="ss-stat-dist" class="text-xl font-semibold text-matte-charcoal mt-0.5">1.6–4.9 m</p>
+                  <p id="ss-stat-factor-label" class="text-[11px] text-slate-warm mt-0.5">AVIXA 6&times; Rule</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-arch-gray/80 border border-aluminum/45">
+                  <p class="text-[11px] text-slate-warm">Bottom Bezel Clearance</p>
+                  <p id="ss-stat-mount" class="text-xl font-semibold text-matte-charcoal mt-0.5">85–95 cm</p>
+                  <p class="text-[11px] text-slate-warm mt-0.5">Clearance for Video Bar</p>
+                </div>
+              </div>
+
+              <!-- Dynamic Architectural SVG Schematic -->
+              <div class="blueprint-box rounded-2xl border border-aluminum/50 p-5">
+                <svg id="ss-svg" viewBox="0 0 640 220" class="w-full h-auto" role="img" aria-label="Display size and viewing distance elevation diagram">
+                  <rect x="20" y="184" width="600" height="2" fill="currentColor" opacity="0.25" />
+                  <text x="30" y="204" font-size="11" fill="currentColor" opacity="0.6">Finished Floor Line (0 cm)</text>
+                  <!-- Screen front elevation -->
+                  <g id="ss-svg-screen">
+                    <rect id="ss-svg-bezel" x="55" y="42" width="190" height="106" rx="6" fill="none" stroke="#B88A5A" stroke-width="2.5" />
+                    <rect id="ss-svg-inner" x="61" y="48" width="178" height="94" rx="2" fill="#B88A5A" opacity="0.14" />
+                    <text id="ss-svg-inch-txt" x="150" y="96" text-anchor="middle" font-size="18" font-weight="600" fill="currentColor">75" (16:9)</text>
+                    <text id="ss-svg-dim-txt" x="150" y="116" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.72">166 × 93 cm</text>
+                  </g>
+                  <!-- Height arrow -->
+                  <line x1="38" y1="42" x2="38" y2="148" stroke="#B88A5A" stroke-width="1.4" stroke-dasharray="3 3" />
+                  <line x1="150" y1="148" x2="150" y2="184" stroke="currentColor" stroke-width="1.2" opacity="0.4" stroke-dasharray="3 3" />
+                  <text id="ss-svg-floor-txt" x="160" y="170" font-size="10.5" fill="currentColor" opacity="0.68">Bottom edge ~85 cm</text>
+                  <!-- Side viewing cone -->
+                  <line x1="290" y1="95" x2="575" y2="95" stroke="#B88A5A" stroke-width="1.6" stroke-dasharray="5 4" />
+                  <polygon points="290,95 575,52 575,138" fill="#B88A5A" opacity="0.1" />
+                  <circle cx="575" cy="95" r="7" fill="#B88A5A" />
+                  <text x="575" y="156" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.75">Farthest Seat</text>
+                  <rect x="380" y="76" width="110" height="24" rx="12" fill="#B88A5A" />
+                  <text id="ss-svg-dist-txt" x="435" y="92" text-anchor="middle" font-size="11.5" font-weight="600" fill="#FFFFFF">Dist 4.5 m</text>
+                  <text x="435" y="42" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.65">Recommended Eye-Level Center: 125–135 cm</text>
+                </svg>
+              </div>
+
+              <!-- Recommended Enzo Products -->
+              <div class="space-y-3">
+                <p class="text-xs font-medium text-matte-charcoal">Recommended Enzo Authorized Solutions for This Size:</p>
+                <div id="ss-rec-links" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TOOL 2: PROJECTOR THROW RATIO ==================== -->
+    <section id="panel-projector-throw" data-tool-panel="projector-throw" class="hidden py-12 sm:py-16 bg-arch-gray/50 border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-10">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium mb-1.5">Tool 02 &bull; Optical Projection Calculator</p>
+          <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal">Projector Throw Ratio &amp; Mounting Distance Calculator</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-aluminum/55 p-6 sm:p-8 space-y-6">
+            <div class="space-y-2.5">
+              <p class="text-sm font-medium text-matte-charcoal">Quick Lens Presets</p>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-pj-preset="0.25,0.28,120" class="pj-preset py-2 px-2.5 rounded-xl text-xs border border-aluminum/70 hover:border-matte-charcoal bg-arch-gray/60 text-matte-charcoal">Ultra-Short (0.25)</button>
+                <button type="button" data-pj-preset="0.50,0.65,120" class="pj-preset py-2 px-2.5 rounded-xl text-xs border border-aluminum/70 hover:border-matte-charcoal bg-arch-gray/60 text-matte-charcoal">Short Throw (0.50)</button>
+                <button type="button" data-pj-preset="1.35,2.20,150" class="pj-preset py-2 px-2.5 rounded-xl text-xs border border-aluminum/70 hover:border-matte-charcoal bg-arch-gray/60 text-matte-charcoal">Standard (1.35–2.2)</button>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <label for="pj-inch" class="text-sm font-medium text-matte-charcoal">Target Screen Diagonal</label>
+                <span class="text-lg font-semibold text-amber-glow"><span id="pj-inch-val">120</span>&quot;</span>
+              </div>
+              <input id="pj-inch" type="range" min="60" max="300" step="5" value="120" class="tool-range" />
+              <div class="flex justify-between text-[11px] text-slate-warm"><span>60"</span><span>150" (Boardroom)</span><span>300" (Auditorium)</span></div>
+            </div>
+
+            <div class="space-y-2.5">
+              <p class="text-sm font-medium text-matte-charcoal">Projection Aspect Ratio</p>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" data-pj-ratio="16:9" class="pj-ratio-btn seg-btn active py-2.5 rounded-xl text-xs font-medium border border-aluminum">16:9 (Full HD / 4K)</button>
+                <button type="button" data-pj-ratio="16:10" class="pj-ratio-btn seg-btn py-2.5 rounded-xl text-xs font-medium border border-aluminum text-slate-warm">16:10 (WUXGA Pro)</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div class="space-y-1.5">
+                <label for="pj-tr-min" class="text-xs font-medium text-matte-charcoal">Min Throw Ratio (Wide)</label>
+                <input id="pj-tr-min" type="number" step="0.01" min="0.15" max="5" value="1.35" class="w-full px-3.5 py-2.5 text-sm bg-arch-gray/60 border border-aluminum/70 rounded-xl text-matte-charcoal" />
+              </div>
+              <div class="space-y-1.5">
+                <label for="pj-tr-max" class="text-xs font-medium text-matte-charcoal">Max Throw Ratio (Tele)</label>
+                <input id="pj-tr-max" type="number" step="0.01" min="0.15" max="5" value="2.20" class="w-full px-3.5 py-2.5 text-sm bg-arch-gray/60 border border-aluminum/70 rounded-xl text-matte-charcoal" />
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-warm">Formula: <strong>Throw Distance = Image Width &times; Throw Ratio</strong>. For fixed-lens projectors, set both Min and Max Throw Ratio to the same value.</p>
+          </div>
+
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-aluminum/55 p-6 sm:p-8 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.18em] text-amber-glow font-medium">Calculated Throw Distance</p>
+                <h3 id="pj-headline" class="text-2xl sm:text-3xl font-medium text-matte-charcoal mt-1">Recommended Mount Distance: 3.59 – 5.85 m</h3>
+              </div>
+              <a id="pj-consult-link" href="contact.html" class="px-5 py-2.5 bg-matte-charcoal text-white rounded-full text-xs font-medium hover:bg-amber-glow transition-colors">Book Projection Site Survey &rarr;</a>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+              <div class="p-4 rounded-2xl bg-arch-gray/80 border border-aluminum/45">
+                <p class="text-[11px] text-slate-warm">Min Throw Distance</p>
+                <p id="pj-stat-min" class="text-xl font-semibold text-matte-charcoal mt-0.5">3.59 m</p>
+                <p class="text-[11px] text-slate-warm mt-0.5">Lens to Screen</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-arch-gray/80 border border-aluminum/45">
+                <p class="text-[11px] text-slate-warm">Max Throw Distance</p>
+                <p id="pj-stat-max" class="text-xl font-semibold text-matte-charcoal mt-0.5">5.85 m</p>
+                <p class="text-[11px] text-slate-warm mt-0.5">Optical Zoom Limit</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-arch-gray/80 border border-aluminum/45">
+                <p class="text-[11px] text-slate-warm">Image Width &times; Height</p>
+                <p id="pj-stat-dim" class="text-xl font-semibold text-matte-charcoal mt-0.5">266 &times; 149</p>
+                <p class="text-[11px] text-slate-warm mt-0.5">cm</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-arch-gray/80 border border-aluminum/45">
+                <p class="text-[11px] text-slate-warm">Suggested Brightness</p>
+                <p id="pj-stat-lumen" class="text-xl font-semibold text-matte-charcoal mt-0.5">5,000+ lm</p>
+                <p class="text-[11px] text-slate-warm mt-0.5">Lit Conference Room</p>
+              </div>
+            </div>
+
+            <div class="blueprint-box rounded-2xl border border-aluminum/50 p-5">
+              <svg viewBox="0 0 640 190" class="w-full h-auto" role="img" aria-label="Projector throw distance side elevation schematic">
+                <line x1="28" y1="26" x2="612" y2="26" stroke="currentColor" stroke-width="1.5" opacity="0.25" />
+                <text x="36" y="18" font-size="10.5" fill="currentColor" opacity="0.6">Ceiling Mount Plane</text>
+                <!-- Screen on left -->
+                <rect x="48" y="34" width="10" height="122" rx="3" fill="#B88A5A" />
+                <text id="pj-svg-screen" x="68" y="168" font-size="11" fill="currentColor" opacity="0.75">Screen 120" (266 × 149 cm)</text>
+                <!-- Projection cone -->
+                <polygon points="58,42 465,54 58,150" fill="#B88A5A" opacity="0.13" />
+                <!-- Projector body -->
+                <line x1="482" y1="26" x2="482" y2="44" stroke="currentColor" stroke-width="2" opacity="0.55" />
+                <rect x="456" y="44" width="54" height="22" rx="6" fill="#1C1C1E" stroke="#B88A5A" stroke-width="1.8" />
+                <circle cx="462" cy="55" r="4" fill="#B88A5A" />
+                <text x="483" y="84" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.75">Laser Projector</text>
+                <!-- Distance dimension bar -->
+                <line x1="58" y1="115" x2="456" y2="115" stroke="#B88A5A" stroke-width="1.8" stroke-dasharray="5 4" />
+                <rect x="195" y="102" width="140" height="26" rx="13" fill="#B88A5A" />
+                <text id="pj-svg-dist" x="265" y="119" text-anchor="middle" font-size="11.5" font-weight="600" fill="#FFFFFF">3.59 – 5.85 m</text>
+              </svg>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <a href="epson.html" class="p-4 rounded-2xl border border-aluminum/55 hover:border-amber-glow transition-colors flex items-center justify-between">
+                <div><p class="text-sm font-medium text-matte-charcoal">Epson Laser Projector Hub</p><p class="text-xs text-slate-warm">3LCD Ultra-Short-Throw EB-810E to high-lumen installation models</p></div>
+                <span class="text-amber-glow font-medium">&rarr;</span>
+              </a>
+              <a href="optoma.html" class="p-4 rounded-2xl border border-aluminum/55 hover:border-amber-glow transition-colors flex items-center justify-between">
+                <div><p class="text-sm font-medium text-matte-charcoal">Optoma / BenQ / ViewSonic Projectors</p><p class="text-xs text-slate-warm">4K laser short-throw and bright multi-venue projection systems</p></div>
+                <span class="text-amber-glow font-medium">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TOOL 3: MEETING ROOM EQUIPMENT ADVISOR ==================== -->
+    <section id="panel-room-advisor" data-tool-panel="room-advisor" class="hidden py-12 sm:py-16 bg-arch-gray/50 border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-10">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium mb-1.5">Tool 03 &bull; Smart Meeting Room Sizer</p>
+          <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal">Room Capacity &amp; Video Conferencing Selector</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-aluminum/55 p-6 sm:p-8 space-y-6">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <label for="rm-people" class="text-sm font-medium text-matte-charcoal">Seating Capacity</label>
+                <span class="text-lg font-semibold text-amber-glow"><span id="rm-people-val">10</span> seats</span>
+              </div>
+              <input id="rm-people" type="range" min="2" max="40" step="1" value="10" class="tool-range" />
+              <div class="flex justify-between text-[11px] text-slate-warm"><span>2–5 Huddle</span><span>8–14 Medium</span><span>20–40 Boardroom</span></div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <label for="rm-depth" class="text-sm font-medium text-matte-charcoal">Room Depth (Display Wall to Farthest Seat)</label>
+                <span class="text-lg font-semibold text-amber-glow"><span id="rm-depth-val">5.5</span> m</span>
+              </div>
+              <input id="rm-depth" type="range" min="2.5" max="15" step="0.5" value="5.5" class="tool-range" />
+            </div>
+
+            <div class="space-y-2.5">
+              <p class="text-sm font-medium text-matte-charcoal">Primary Platform / Collaboration Mode</p>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-rm-mode="mtr" class="rm-mode-btn seg-btn active py-2.5 px-2 rounded-xl text-xs font-medium border border-aluminum">Teams / Zoom Native</button>
+                <button type="button" data-rm-mode="byod" class="rm-mode-btn seg-btn py-2.5 px-2 rounded-xl text-xs font-medium border border-aluminum text-slate-warm">Laptop BYOD USB</button>
+                <button type="button" data-rm-mode="board" class="rm-mode-btn seg-btn py-2.5 px-2 rounded-xl text-xs font-medium border border-aluminum text-slate-warm">Interactive Whiteboard</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-aluminum/55 p-6 sm:p-8 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p id="rm-tier-badge" class="text-[11px] uppercase tracking-[0.18em] text-amber-glow font-medium">Medium Conference Room</p>
+                <h3 id="rm-headline" class="text-2xl sm:text-3xl font-medium text-matte-charcoal mt-1">Medium–Large Room Standard Architecture</h3>
+              </div>
+              <a id="rm-consult-link" href="contact.html" class="px-5 py-2.5 bg-matte-charcoal text-white rounded-full text-xs font-medium hover:bg-amber-glow transition-colors">Request Room Quote &rarr;</a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <div class="p-4 rounded-2xl bg-arch-gray/80 border border-aluminum/45">
+                <p class="text-[11px] text-slate-warm">Recommended Display</p>
+                <p id="rm-stat-display" class="text-base font-semibold text-matte-charcoal mt-1">Single 75"–85" or Dual 65"</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-arch-gray/80 border border-aluminum/45">
+                <p class="text-[11px] text-slate-warm">Recommended Optics</p>
+                <p id="rm-stat-cam" class="text-base font-semibold text-matte-charcoal mt-1">Dual-Lens AI / 5&times; Optical</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-arch-gray/80 border border-aluminum/45">
+                <p class="text-[11px] text-slate-warm">Audio Pickup Expansion</p>
+                <p id="rm-stat-mic" class="text-base font-semibold text-matte-charcoal mt-1">1–2 Expansion Mics</p>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <p class="text-xs font-medium text-matte-charcoal">Curated Enzo Authorized Room Systems:</p>
+              <div id="rm-rec-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TOOL 4: COMMERCIAL DISPLAY / LED WALL SIZER ==================== -->
+    <section id="panel-led-wall" data-tool-panel="led-wall" class="hidden py-12 sm:py-16 bg-arch-gray/50 border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-10">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium mb-1.5">Tool 04 &bull; LED Wall &amp; Signage Dimension Estimator</p>
+          <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal">Commercial Display &amp; LED Wall Dimension / Resolution Sizer</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-aluminum/55 p-6 sm:p-8 space-y-6">
+            <div class="space-y-2.5">
+              <p class="text-sm font-medium text-matte-charcoal">Select LED Pixel Pitch</p>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-led-pitch="0.93" class="led-pitch-btn seg-btn py-2 rounded-xl text-xs font-medium border border-aluminum text-slate-warm">P0.93 (COB)</button>
+                <button type="button" data-led-pitch="1.25" class="led-pitch-btn seg-btn active py-2 rounded-xl text-xs font-medium border border-aluminum">P1.25 (Meeting)</button>
+                <button type="button" data-led-pitch="1.56" class="led-pitch-btn seg-btn py-2 rounded-xl text-xs font-medium border border-aluminum text-slate-warm">P1.56 (Lobby)</button>
+                <button type="button" data-led-pitch="1.86" class="led-pitch-btn seg-btn py-2 rounded-xl text-xs font-medium border border-aluminum text-slate-warm">P1.86 (Hall)</button>
+                <button type="button" data-led-pitch="2.50" class="led-pitch-btn seg-btn py-2 rounded-xl text-xs font-medium border border-aluminum text-slate-warm">P2.5 (Auditorium)</button>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <label for="led-cols" class="text-sm font-medium text-matte-charcoal">Horizontal Cabinets (600 &times; 337.5 mm, 16:9)</label>
+                <span class="text-lg font-semibold text-amber-glow"><span id="led-cols-val">5</span> cols</span>
+              </div>
+              <input id="led-cols" type="range" min="2" max="12" step="1" value="5" class="tool-range" />
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <label for="led-rows" class="text-sm font-medium text-matte-charcoal">Vertical Cabinets (Match cols for native 16:9)</label>
+                <span class="text-lg font-semibold text-amber-glow"><span id="led-rows-val">5</span> rows</span>
+              </div>
+              <input id="led-rows" type="range" min="2" max="10" step="1" value="5" class="tool-range" />
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-led-preset="4,4" class="led-preset px-3 py-1.5 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">108" (4&times;4)</button>
+              <button type="button" data-led-preset="5,5" class="led-preset px-3 py-1.5 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">136" (5&times;5)</button>
+              <button type="button" data-led-preset="6,6" class="led-preset px-3 py-1.5 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">163" (6&times;6)</button>
+              <button type="button" data-led-preset="8,8" class="led-preset px-3 py-1.5 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">217" (8&times;8)</button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-aluminum/55 p-6 sm:p-8 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.18em] text-amber-glow font-medium">LED Wall Specifications</p>
+                <h3 id="led-headline" class="text-2xl sm:text-3xl font-medium text-matte-charcoal mt-1">Approx. 136" (300 &times; 169 cm) LED Wall</h3>
+              </div>
+              <a id="led-consult-link" href="contact.html" class="px-5 py-2.5 bg-matte-charcoal text-white rounded-full text-xs font-medium hover:bg-amber-glow transition-colors">Request LED Wall Quote &rarr;</a>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+              <div class="p-4 rounded-2xl bg-arch-gray/80 border border-aluminum/45">
+                <p class="text-[11px] text-slate-warm">Total W &times; H (cm)</p>
+                <p id="led-stat-size" class="text-lg font-semibold text-matte-charcoal mt-0.5">300 &times; 169</p>
+                <p id="led-stat-area" class="text-[11px] text-slate-warm mt-0.5">Area 5.06 m&sup2;</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-arch-gray/80 border border-aluminum/45">
+                <p class="text-[11px] text-slate-warm">Total Pixel Resolution</p>
+                <p id="led-stat-res" class="text-lg font-semibold text-matte-charcoal mt-0.5">2400 &times; 1350</p>
+                <p id="led-stat-tier" class="text-[11px] text-slate-warm mt-0.5">Exceeds Full HD</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-arch-gray/80 border border-aluminum/45">
+                <p class="text-[11px] text-slate-warm">Min Viewing Distance</p>
+                <p id="led-stat-view" class="text-lg font-semibold text-matte-charcoal mt-0.5">1.9–3.1 m</p>
+                <p class="text-[11px] text-slate-warm mt-0.5">Pixel-free clarity</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-arch-gray/80 border border-aluminum/45">
+                <p class="text-[11px] text-slate-warm">Est. Avg / Max Power</p>
+                <p id="led-stat-power" class="text-lg font-semibold text-matte-charcoal mt-0.5">0.9 / 2.5 kW</p>
+                <p class="text-[11px] text-slate-warm mt-0.5">Electrical Planning</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <a href="led-wall-solution.html" class="p-4 rounded-2xl border border-aluminum/55 hover:border-amber-glow transition-colors flex items-center justify-between">
+                <div><p class="text-sm font-medium text-matte-charcoal">LED Video Wall Solutions</p><p class="text-xs text-slate-warm">COB / GOB fine-pitch indoor and executive lobby displays</p></div>
+                <span class="text-amber-glow font-medium">&rarr;</span>
+              </a>
+              <a href="sgc-led.html" class="p-4 rounded-2xl border border-aluminum/55 hover:border-amber-glow transition-colors flex items-center justify-between">
+                <div><p class="text-sm font-medium text-matte-charcoal">SGC LED Display Hub</p><p class="text-xs text-slate-warm">Inspect COB micro-pitch and commercial LED specifications</p></div>
+                <span class="text-amber-glow font-medium">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TOOL 5: LIVE CURRENCY CONVERTER ==================== -->
+    <section id="panel-currency" data-tool-panel="currency" class="hidden py-12 sm:py-16 bg-arch-gray/50 border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium mb-1.5">Tool 05 &bull; Cross-Border FX Converter</p>
+            <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal">Live TWD Currency Converter (TWD to CNY / JPY / USD / VND)</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 text-xs">
+            <span id="fx-status-badge" class="px-3 py-1.5 rounded-full bg-white border border-aluminum/60 text-slate-warm">Loading live FX rates...</span>
+            <button type="button" id="fx-refresh-btn" class="px-4 py-1.5 rounded-full bg-white border border-aluminum/70 text-matte-charcoal hover:border-matte-charcoal transition-colors">Refresh Rates</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+          <!-- Converter Controls -->
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-aluminum/55 p-6 sm:p-8 space-y-6">
+            <div class="space-y-2">
+              <label for="fx-amount" class="block text-sm font-medium text-matte-charcoal">Amount to Convert</label>
+              <input id="fx-amount" type="number" min="0" step="any" value="10000" class="w-full px-4 py-3 text-lg font-semibold bg-arch-gray/60 border border-aluminum/80 rounded-2xl text-matte-charcoal focus:outline-none focus:border-matte-charcoal" />
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <button type="button" data-fx-amt="1000" class="fx-amt-btn px-3 py-1 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">1,000</button>
+                <button type="button" data-fx-amt="10000" class="fx-amt-btn px-3 py-1 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">10,000</button>
+                <button type="button" data-fx-amt="50000" class="fx-amt-btn px-3 py-1 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">50,000</button>
+                <button type="button" data-fx-amt="100000" class="fx-amt-btn px-3 py-1 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">100,000</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-11 gap-3 items-end">
+              <div class="sm:col-span-5 space-y-1.5">
+                <label for="fx-from" class="block text-xs font-medium text-matte-charcoal">From Currency</label>
+                <select id="fx-from" class="w-full px-3.5 py-3 text-sm bg-arch-gray/60 border border-aluminum/80 rounded-xl text-matte-charcoal focus:outline-none focus:border-matte-charcoal"></select>
+              </div>
+              <div class="sm:col-span-1 flex justify-center">
+                <button type="button" id="fx-swap-btn" title="Swap currencies" aria-label="Swap currencies" class="w-10 h-10 rounded-full bg-arch-gray border border-aluminum/70 hover:border-amber-glow hover:text-amber-glow flex items-center justify-center transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4" /></svg>
+                </button>
+              </div>
+              <div class="sm:col-span-5 space-y-1.5">
+                <label for="fx-to" class="block text-xs font-medium text-matte-charcoal">To Currency</label>
+                <select id="fx-to" class="w-full px-3.5 py-3 text-sm bg-arch-gray/60 border border-aluminum/80 rounded-xl text-matte-charcoal focus:outline-none focus:border-matte-charcoal"></select>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <p class="text-xs font-medium text-matte-charcoal">Quick Regional Pairs (TWD Base)</p>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-fx-pair="TWD,CNY" class="fx-pair-btn px-3 py-1.5 rounded-full text-xs bg-arch-gray border border-amber-glow/70 text-matte-charcoal font-medium hover:border-matte-charcoal">TWD &rarr; CNY</button>
+                <button type="button" data-fx-pair="TWD,JPY" class="fx-pair-btn px-3 py-1.5 rounded-full text-xs bg-arch-gray border border-amber-glow/70 text-matte-charcoal font-medium hover:border-matte-charcoal">TWD &rarr; JPY</button>
+                <button type="button" data-fx-pair="TWD,USD" class="fx-pair-btn px-3 py-1.5 rounded-full text-xs bg-arch-gray border border-amber-glow/70 text-matte-charcoal font-medium hover:border-matte-charcoal">TWD &rarr; USD</button>
+                <button type="button" data-fx-pair="TWD,VND" class="fx-pair-btn px-3 py-1.5 rounded-full text-xs bg-arch-gray border border-amber-glow/70 text-matte-charcoal font-medium hover:border-matte-charcoal">TWD &rarr; VND</button>
+                <button type="button" data-fx-pair="CNY,TWD" class="fx-pair-btn px-3 py-1.5 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">CNY &rarr; TWD</button>
+                <button type="button" data-fx-pair="JPY,TWD" class="fx-pair-btn px-3 py-1.5 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">JPY &rarr; TWD</button>
+                <button type="button" data-fx-pair="USD,TWD" class="fx-pair-btn px-3 py-1.5 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">USD &rarr; TWD</button>
+                <button type="button" data-fx-pair="VND,TWD" class="fx-pair-btn px-3 py-1.5 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">VND &rarr; TWD</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Conversion Result & Multi-Currency Matrix -->
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-aluminum/55 p-6 sm:p-8 space-y-6">
+            <div class="p-6 rounded-2xl bg-arch-gray/80 border border-aluminum/50 space-y-2">
+              <p id="fx-from-line" class="text-xs text-slate-warm">1,000 USD (US Dollar) =</p>
+              <p id="fx-result-main" class="text-3xl sm:text-4xl font-semibold tracking-tight text-matte-charcoal">32,500.00 TWD</p>
+              <div class="flex flex-wrap items-center gap-4 pt-1 text-xs text-slate-warm">
+                <span id="fx-unit-rate">1 USD = 32.5000 TWD</span>
+                <span class="opacity-40">|</span>
+                <span id="fx-reverse-rate">1 TWD = 0.0308 USD</span>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-medium text-matte-charcoal">Four Key APAC Currencies (Click to Select Target)</p>
+                <span class="text-[11px] text-slate-warm">CNY / JPY / USD / VND</span>
+              </div>
+              <div id="fx-quick-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            </div>
+
+            <p class="text-[11px] text-slate-warm leading-relaxed">
+              Note: Connected to public international mid-market FX feeds for cross-border procurement, regional APAC branch quoting, and budgeting estimates. Please confirm exact settlement rates with your bank.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Reference Table -->
+    <section class="py-16 sm:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-6">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium mb-1.5">Quick Reference Matrix</p>
+          <h2 class="text-xl sm:text-2xl font-medium text-matte-charcoal">Standard Commercial Display Sizing &amp; Viewing Distance Matrix</h2>
+        </div>
+        <div class="overflow-x-auto rounded-2xl border border-aluminum/55 bg-white">
+          <table class="w-full text-left border-collapse min-w-[700px] text-sm">
+            <thead>
+              <tr class="bg-arch-gray/80 border-b border-aluminum/50 text-xs text-slate-warm">
+                <th class="py-3.5 px-5 font-medium">Screen Size</th>
+                <th class="py-3.5 px-5 font-medium">Active W &times; H (cm)</th>
+                <th class="py-3.5 px-5 font-medium">Detail Max (4&times;H)</th>
+                <th class="py-3.5 px-5 font-medium">Meeting Max (6&times;H)</th>
+                <th class="py-3.5 px-5 font-medium">Recommended Room &amp; Enzo Models</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-aluminum/40">
+              <tr><td class="py-3.5 px-5 font-medium text-matte-charcoal">55" (16:9)</td><td class="py-3.5 px-5 text-slate-warm">121.8 &times; 68.5 cm</td><td class="py-3.5 px-5 text-slate-warm">2.7 m</td><td class="py-3.5 px-5 text-slate-warm">4.1 m</td><td class="py-3.5 px-5 text-slate-warm">2–5 Person Focus Room (<a href="product-samsung-qm55c.html" class="text-amber-glow hover:underline">Samsung QM55C</a> / <a href="product-benq-sl5504.html" class="text-amber-glow hover:underline">BenQ SL5504</a>)</td></tr>
+              <tr><td class="py-3.5 px-5 font-medium text-matte-charcoal">65" (16:9)</td><td class="py-3.5 px-5 text-slate-warm">143.9 &times; 80.9 cm</td><td class="py-3.5 px-5 text-slate-warm">3.2 m</td><td class="py-3.5 px-5 text-slate-warm">4.9 m</td><td class="py-3.5 px-5 text-slate-warm">4–8 Person Small Room (<a href="product-logitech-rally-board-65.html" class="text-amber-glow hover:underline">Rally Board 65</a> / <a href="product-yealink-meetingboard-65.html" class="text-amber-glow hover:underline">MeetingBoard 65</a>)</td></tr>
+              <tr><td class="py-3.5 px-5 font-medium text-matte-charcoal">75" (16:9)</td><td class="py-3.5 px-5 text-slate-warm">166.0 &times; 93.4 cm</td><td class="py-3.5 px-5 text-slate-warm">3.7 m</td><td class="py-3.5 px-5 text-slate-warm">5.6 m</td><td class="py-3.5 px-5 text-slate-warm">6–12 Person Medium Room (<a href="product-samsung-qm75c.html" class="text-amber-glow hover:underline">Samsung QM75C</a> / <a href="product-benq-rp7505.html" class="text-amber-glow hover:underline">BenQ RP7505</a>)</td></tr>
+              <tr><td class="py-3.5 px-5 font-medium text-matte-charcoal">85" / 86" (16:9)</td><td class="py-3.5 px-5 text-slate-warm">188.2 &times; 105.8 cm</td><td class="py-3.5 px-5 text-slate-warm">4.2 m</td><td class="py-3.5 px-5 text-slate-warm">6.3 m</td><td class="py-3.5 px-5 text-slate-warm">10–16 Person Med-Large Room (<a href="product-samsung-qm85c.html" class="text-amber-glow hover:underline">Samsung QM85C</a> / <a href="product-yealink-meetingboard-pro-86.html" class="text-amber-glow hover:underline">MeetingBoard Pro 86</a>)</td></tr>
+              <tr><td class="py-3.5 px-5 font-medium text-matte-charcoal">105" (21:9)</td><td class="py-3.5 px-5 text-slate-warm">245.5 &times; 105.2 cm</td><td class="py-3.5 px-5 text-slate-warm">4.2 m</td><td class="py-3.5 px-5 text-slate-warm">6.3 m</td><td class="py-3.5 px-5 text-slate-warm">Teams Front Row Ultrawide (<a href="product-lg-105bm5n.html" class="text-amber-glow hover:underline">LG 105BM5N</a> / <a href="product-viewsonic-ifp105s.html" class="text-amber-glow hover:underline">ViewSonic IFP105S</a>)</td></tr>
+              <tr><td class="py-3.5 px-5 font-medium text-matte-charcoal">136"+ LED (16:9)</td><td class="py-3.5 px-5 text-slate-warm">300.0 &times; 168.8 cm</td><td class="py-3.5 px-5 text-slate-warm">6.8 m</td><td class="py-3.5 px-5 text-slate-warm">10.1 m</td><td class="py-3.5 px-5 text-slate-warm">Executive Boardroom &amp; Auditorium (<a href="sgc-led.html" class="text-amber-glow hover:underline">SGC COB / GOB LED Wall</a>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-matte-charcoal text-white py-16">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-white/50">
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="index.html" class="inline-flex items-center" aria-label="Enzo Technology Home"><img src="../assets/brands/enzo-logo.png" alt="Enzo" class="h-6 w-auto object-contain shrink-0" /></a>
+        <p>&copy; 2027 Enzo Technology Co., Ltd. All rights reserved.</p>
+      </div>
+      <div class="flex gap-5">
+        <a href="products.html" class="hover:text-white">Products</a>
+        <a href="partners.html" class="hover:text-white">Partners</a>
+        <a href="tools.html" class="text-white font-medium">AV Tools</a>
+        <a href="contact.html" class="hover:text-white">Contact Us</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ==================== TAB SWITCHING + HASH DEEP-LINK ====================
+    const VALID_TABS = ['screen-size', 'projector-throw', 'room-advisor', 'led-wall', 'currency'];
+    function activateTool(tabId, updateHash) {
+      if (!VALID_TABS.includes(tabId)) tabId = 'screen-size';
+      document.querySelectorAll('[data-tool-tab]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.toolTab === tabId);
+      });
+      document.querySelectorAll('[data-tool-panel]').forEach((panel) => {
+        panel.classList.toggle('hidden', panel.dataset.toolPanel !== tabId);
+      });
+      if (updateHash) {
+        try { history.replaceState(null, '', '#' + tabId); } catch (e) {}
+      }
+    }
+    document.querySelectorAll('[data-tool-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => activateTool(btn.dataset.toolTab, true));
+    });
+    function syncFromHash() {
+      const h = (window.location.hash || '').replace(/^#/, '');
+      if (VALID_TABS.includes(h)) activateTool(h, false);
+    }
+    window.addEventListener('hashchange', syncFromHash);
+    syncFromHash();
+
+    // ==================== TOOL 1: SCREEN SIZE & VIEWING DISTANCE ====================
+    let ssMode = 'dist';
+    let ssRatio = '16:9';
+    let ssFactor = 6;
+    const STANDARD_INCHES_169 = [43, 55, 65, 75, 85, 98, 110, 136, 163];
+    const STANDARD_INCHES_219 = [92, 105, 138];
+
+    function ratioFactors(ratio) {
+      const parts = ratio.split(':').map(Number);
+      const diag = Math.hypot(parts[0], parts[1]);
+      return { wRatio: parts[0] / diag, hRatio: parts[1] / diag };
+    }
+
+    function updateScreenSize() {
+      const { wRatio, hRatio } = ratioFactors(ssRatio);
+      const distInput = parseFloat(document.getElementById('ss-dist-range').value);
+      const inchInput = parseInt(document.getElementById('ss-inch-range').value, 10);
+      document.getElementById('ss-dist-val').textContent = distInput.toFixed(1);
+      document.getElementById('ss-inch-val').textContent = String(inchInput);
+
+      let displayInch, exactInch, maxDistM;
+      if (ssMode === 'dist') {
+        const minHeightCm = (distInput * 100) / ssFactor;
+        exactInch = Math.round(minHeightCm / (2.54 * hRatio));
+        const pool = ssRatio === '21:9' ? STANDARD_INCHES_219 : STANDARD_INCHES_169;
+        displayInch = pool.find((sz) => sz >= exactInch) || Math.max(exactInch, pool[pool.length - 1]);
+        maxDistM = distInput;
+      } else {
+        displayInch = inchInput;
+        exactInch = inchInput;
+        const hCm = displayInch * 2.54 * hRatio;
+        maxDistM = (hCm * ssFactor) / 100;
+      }
+
+      const wCm = displayInch * 2.54 * wRatio;
+      const hCm = displayInch * 2.54 * hRatio;
+      const minDistM = Math.max(1.2, (hCm * 1.8) / 100);
+      const optMaxM = (hCm * ssFactor) / 100;
+      const bottomCm = Math.max(70, Math.round(128 - hCm / 2));
+
+      document.getElementById('ss-stat-inch').textContent = displayInch + '"';
+      document.getElementById('ss-stat-exact').textContent = ssMode === 'dist' ? ('Calculated min ' + exactInch + '"') : (ssRatio + ' Ratio');
+      document.getElementById('ss-stat-dim').textContent = Math.round(wCm) + ' × ' + Math.round(hCm);
+      document.getElementById('ss-stat-dist').textContent = minDistM.toFixed(1) + '–' + optMaxM.toFixed(1) + ' m';
+      document.getElementById('ss-stat-factor-label').textContent = 'AVIXA ' + ssFactor + '× Rule';
+      document.getElementById('ss-stat-mount').textContent = bottomCm + '–' + (bottomCm + 10) + ' cm';
+
+      const headline = displayInch >= 110
+        ? 'Recommended: ' + displayInch + '"+ LED Wall or High-Lumen Laser Projection'
+        : 'Recommended: ' + displayInch + '" ' + (ssRatio === '21:9' ? 'Ultrawide Commercial Display' : '4K Commercial Display / Smart Board');
+      document.getElementById('ss-result-headline').textContent = headline;
+
+      // Update SVG schematic
+      const scaleW = Math.min(200, Math.max(120, Math.round(wCm * 0.72)));
+      const scaleH = Math.min(118, Math.max(66, Math.round(scaleW * (hRatio / wRatio))));
+      const bx = 150 - Math.round(scaleW / 2);
+      const by = 148 - scaleH;
+      document.getElementById('ss-svg-bezel').setAttribute('x', bx);
+      document.getElementById('ss-svg-bezel').setAttribute('y', by);
+      document.getElementById('ss-svg-bezel').setAttribute('width', scaleW);
+      document.getElementById('ss-svg-bezel').setAttribute('height', scaleH);
+      document.getElementById('ss-svg-inner').setAttribute('x', bx + 6);
+      document.getElementById('ss-svg-inner').setAttribute('y', by + 6);
+      document.getElementById('ss-svg-inner').setAttribute('width', scaleW - 12);
+      document.getElementById('ss-svg-inner').setAttribute('height', scaleH - 12);
+      document.getElementById('ss-svg-inch-txt').setAttribute('y', by + Math.round(scaleH * 0.48));
+      document.getElementById('ss-svg-inch-txt').textContent = displayInch + '" (' + ssRatio + ')';
+      document.getElementById('ss-svg-dim-txt').setAttribute('y', by + Math.round(scaleH * 0.68));
+      document.getElementById('ss-svg-dim-txt').textContent = Math.round(wCm) + ' × ' + Math.round(hCm) + ' cm';
+      document.getElementById('ss-svg-floor-txt').textContent = 'Bottom edge ~' + bottomCm + ' cm';
+      document.getElementById('ss-svg-dist-txt').textContent = 'Dist ' + maxDistM.toFixed(1) + ' m';
+
+      document.getElementById('ss-consult-link').href =
+        'contact.html?brand=' + encodeURIComponent('Display Planning (' + displayInch + '" ' + ssRatio + ')') +
+        '&item=' + encodeURIComponent('Max viewing distance ' + maxDistM.toFixed(1) + 'm / AVIXA ' + ssFactor + 'x');
+
+      // Recommendations
+      let recs = [];
+      if (ssRatio === '21:9') {
+        recs = [
+          { name: 'LG 105BM5N 105" 21:9 5K Display', desc: '21:9 ultrawide flagship display engineered for Teams Front Row', url: 'product-lg-105bm5n.html' },
+          { name: 'ViewSonic IFP105S 105" 21:9 Interactive Board', desc: '5K ultrawide multi-touch interactive display for large spaces', url: 'product-viewsonic-ifp105s.html' }
+        ];
+      } else if (displayInch <= 65) {
+        recs = [
+          { name: 'Logitech Rally Board 65 Interactive Board', desc: '65" 4K touch display with 1-inch sensor AI camera all-in-one', url: 'product-logitech-rally-board-65.html' },
+          { name: 'Samsung QM65C / BenQ SL6504 Commercial Display', desc: 'Ultra-slim high-brightness 4K commercial signage built for 24/7 use', url: 'product-samsung-qm65c.html' }
+        ];
+      } else if (displayInch <= 86) {
+        recs = [
+          { name: 'Samsung QM75C / QM85C Commercial Display', desc: '4K non-glare slim-bezel large display for medium & large rooms', url: displayInch >= 85 ? 'product-samsung-qm85c.html' : 'product-samsung-qm75c.html' },
+          { name: 'Yealink MeetingBoard Pro 86 / BenQ RP05', desc: '86" 4K interactive video conferencing board with integrated audio', url: 'product-yealink-meetingboard-pro-86.html' }
+        ];
+      } else if (displayInch <= 105) {
+        recs = [
+          { name: 'Large Commercial Display & Laser Projection', desc: 'Turnkey 98" commercial signage or 4K laser projection integration', url: 'display-projection-solution.html' },
+          { name: 'SGC Fine-Pitch LED Video Wall', desc: 'Seamless high-contrast display unaffected by bright ambient lighting', url: 'sgc-led.html' }
+        ];
+      } else {
+        recs = [
+          { name: 'SGC COB Micro-Pitch LED Video Wall', desc: '136"–220" seamless high-brightness cinema-grade canvas', url: 'product-sgc-cob-fine-pitch.html' },
+          { name: 'Turnkey LED Video Wall Integration', desc: 'Includes steel framing, power distribution, thermal & room control', url: 'led-wall-solution.html' }
+        ];
+      }
+      document.getElementById('ss-rec-links').innerHTML = recs.map((r) =>
+        `<a href="${r.url}" class="p-4 rounded-2xl border border-aluminum/55 hover:border-amber-glow transition-colors flex items-center justify-between gap-3"><div><p class="text-sm font-medium text-matte-charcoal">${r.name}</p><p class="text-xs text-slate-warm mt-0.5">${r.desc}</p></div><span class="text-amber-glow font-medium shrink-0">&rarr;</span></a>`
+      ).join('');
+    }
+
+    document.getElementById('ss-mode-dist').addEventListener('click', () => {
+      ssMode = 'dist';
+      document.getElementById('ss-mode-dist').classList.add('active');
+      document.getElementById('ss-mode-inch').classList.remove('active');
+      document.getElementById('ss-dist-box').classList.remove('hidden');
+      document.getElementById('ss-inch-box').classList.add('hidden');
+      updateScreenSize();
+    });
+    document.getElementById('ss-mode-inch').addEventListener('click', () => {
+      ssMode = 'inch';
+      document.getElementById('ss-mode-inch').classList.add('active');
+      document.getElementById('ss-mode-dist').classList.remove('active');
+      document.getElementById('ss-inch-box').classList.remove('hidden');
+      document.getElementById('ss-dist-box').classList.add('hidden');
+      updateScreenSize();
+    });
+    document.getElementById('ss-dist-range').addEventListener('input', updateScreenSize);
+    document.getElementById('ss-inch-range').addEventListener('input', updateScreenSize);
+    document.querySelectorAll('.ss-preset').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = parseInt(btn.dataset.ssPreset, 10);
+        document.getElementById('ss-inch-range').value = val;
+        if (val === 105) {
+          ssRatio = '21:9';
+          document.querySelectorAll('.ss-ratio-btn').forEach((b) => b.classList.toggle('active', b.dataset.ssRatio === '21:9'));
+        }
+        updateScreenSize();
+      });
+    });
+    document.querySelectorAll('.ss-ratio-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ssRatio = btn.dataset.ssRatio;
+        document.querySelectorAll('.ss-ratio-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        updateScreenSize();
+      });
+    });
+    document.querySelectorAll('.ss-factor-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ssFactor = parseInt(btn.dataset.ssFactor, 10);
+        document.querySelectorAll('.ss-factor-btn').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('border-2', active);
+          b.classList.toggle('border-amber-glow', active);
+          b.classList.toggle('bg-arch-gray/50', active);
+          b.classList.toggle('border-aluminum/70', !active);
+        });
+        updateScreenSize();
+      });
+    });
+    updateScreenSize();
+
+    // ==================== TOOL 2: PROJECTOR THROW RATIO ====================
+    let pjRatio = '16:9';
+    function updateProjector() {
+      const inch = parseInt(document.getElementById('pj-inch').value, 10);
+      const trMin = Math.max(0.15, parseFloat(document.getElementById('pj-tr-min').value) || 1.35);
+      const trMax = Math.max(trMin, parseFloat(document.getElementById('pj-tr-max').value) || trMin);
+      document.getElementById('pj-inch-val').textContent = String(inch);
+
+      const { wRatio, hRatio } = ratioFactors(pjRatio);
+      const wM = (inch * 2.54 * wRatio) / 100;
+      const hM = (inch * 2.54 * hRatio) / 100;
+      const dMin = wM * trMin;
+      const dMax = wM * trMax;
+      const areaM2 = wM * hM;
+      const lumen = areaM2 < 2.8 ? '4,000+ lm' : areaM2 < 5.5 ? '5,000–6,000 lm' : areaM2 < 9 ? '7,000–8,000 lm' : '10,000+ lm';
+
+      const distText = Math.abs(dMax - dMin) < 0.02 ? (dMin.toFixed(2) + ' m') : (dMin.toFixed(2) + ' – ' + dMax.toFixed(2) + ' m');
+      document.getElementById('pj-headline').textContent = 'Recommended Mount Distance: ' + distText;
+      document.getElementById('pj-stat-min').textContent = dMin.toFixed(2) + ' m';
+      document.getElementById('pj-stat-max').textContent = dMax.toFixed(2) + ' m';
+      document.getElementById('pj-stat-dim').textContent = Math.round(wM * 100) + ' × ' + Math.round(hM * 100);
+      document.getElementById('pj-stat-lumen').textContent = lumen;
+      document.getElementById('pj-svg-screen').textContent = 'Screen ' + inch + '" (' + Math.round(wM * 100) + ' × ' + Math.round(hM * 100) + ' cm)';
+      document.getElementById('pj-svg-dist').textContent = distText;
+      document.getElementById('pj-consult-link').href =
+        'contact.html?brand=' + encodeURIComponent('Projector Planning (' + inch + '" / Throw Ratio ' + trMin + '-' + trMax + ')') +
+        '&item=' + encodeURIComponent('Est. mount distance ' + distText);
+    }
+    document.getElementById('pj-inch').addEventListener('input', updateProjector);
+    document.getElementById('pj-tr-min').addEventListener('input', updateProjector);
+    document.getElementById('pj-tr-max').addEventListener('input', updateProjector);
+    document.querySelectorAll('.pj-ratio-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        pjRatio = btn.dataset.pjRatio;
+        document.querySelectorAll('.pj-ratio-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        updateProjector();
+      });
+    });
+    document.querySelectorAll('.pj-preset').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [mn, mx, inc] = btn.dataset.pjPreset.split(',');
+        document.getElementById('pj-tr-min').value = mn;
+        document.getElementById('pj-tr-max').value = mx;
+        document.getElementById('pj-inch').value = inc;
+        updateProjector();
+      });
+    });
+    updateProjector();
+
+    // ==================== TOOL 3: MEETING ROOM ADVISOR ====================
+    let rmMode = 'mtr';
+    function updateRoomAdvisor() {
+      const people = parseInt(document.getElementById('rm-people').value, 10);
+      const depth = parseFloat(document.getElementById('rm-depth').value);
+      document.getElementById('rm-people-val').textContent = String(people);
+      document.getElementById('rm-depth-val').textContent = depth.toFixed(1);
+
+      let tier, headline, display, cam, mic, recs;
+      if (rmMode === 'board') {
+        tier = people <= 10 ? 'Interactive Collaboration Room' : 'Large Interactive Boardroom';
+        headline = people <= 10 ? 'Small–Medium Interactive Whiteboard Room' : '86" Dual-Mode Interactive Boardroom';
+        display = people <= 10 ? '65" 4K Interactive VC Board' : '86" 4K Flagship VC Board';
+        cam = people <= 10 ? 'Built-in 1-inch / 4K AI Camera' : '150MP Triple-Lens AI Tracking';
+        mic = depth > 6 ? 'Optional 1–2 Wireless Expansion Mics' : 'Built-in Beamforming Array (6–7m)';
+        recs = [
+          { name: 'Logitech Rally Board 65', desc: '65" 4K touchscreen + 1-inch sensor camera with mobile cart support', url: 'product-logitech-rally-board-65.html' },
+          { name: 'Yealink MeetingBoard Pro 86', desc: '86" 4K touch display + triple 50MP AI cameras for larger rooms', url: 'product-yealink-meetingboard-pro-86.html' }
+        ];
+      } else if (people <= 6 && depth <= 4.5) {
+        tier = 'Huddle / Small Room (2–6 Seats)';
+        headline = 'Focus Booth & Compact All-in-One Bar Setup';
+        display = '55"–65" 4K Commercial Display';
+        cam = '120°–180° Ultra-Wide 4K Lens';
+        mic = 'Built-in 6–8 Mic Array (No Ext. Mic Needed)';
+        recs = rmMode === 'byod'
+          ? [
+              { name: 'Logitech MeetUp 2', desc: 'Single USB-C BYOD + RightSight 2 AI auto-framing', url: 'product-logitech-meetup-2.html' },
+              { name: 'Jabra PanaCast 50 / Yealink SmartVision 40', desc: '180° panoramic or dual 48MP ultra-wide USB video bar', url: 'product-jabra-panacast-50.html' }
+            ]
+          : [
+              { name: 'Logitech Rally Bar Huddle', desc: 'Native CollabOS for Teams & Zoom, rapid deployment', url: 'product-logitech-rally-bar-huddle.html' },
+              { name: 'Yealink MeetingBar A40 / Poly Studio X32', desc: 'Dual 48MP AI video bar paired with 10.1" touch console', url: 'product-yealink-a40.html' }
+            ];
+      } else if (people <= 16 && depth <= 8.5) {
+        tier = 'Medium–Large Room (7–16 Seats)';
+        headline = 'Medium–Large Room Flagship AI Video Bar Setup';
+        display = 'Single 75"–85" or Dual 65"–75"';
+        cam = 'Dual-Lens / 1-inch Sensor + Optical Zoom';
+        mic = 'Add 1–2 Expansion Mics or Tabletop Sight';
+        recs = [
+          { name: 'Logitech Rally Bar 2 + Sight', desc: '1-inch sensor + MDEP security, paired with 315° tabletop Sight', url: 'product-logitech-rally-bar-2.html' },
+          { name: 'Yealink MeetingBar A50 / MVC S50', desc: 'Triple 50MP AI tracking supporting Android or Windows MTR', url: 'product-yealink-a50.html' },
+          { name: 'Poly Studio X72 / Cisco Room Bar Pro', desc: 'Dual 4K optics with enterprise-grade acoustic noise blocking', url: 'product-poly-x72.html' },
+          { name: 'AVer VB350 / CAM570 VC System', desc: 'Made-in-Taiwan 18× optical zoom and audio-tracking camera', url: 'product-aver-vb350.html' }
+        ];
+      } else {
+        tier = 'Executive Boardroom / Auditorium (16–40 Seats)';
+        headline = 'Executive Boardroom / Auditorium Modular ProAV';
+        display = 'Dual 85"–98" or 136"+ LED Wall';
+        cam = '12×–20× Optical PTZ Dual/Triple Switching';
+        mic = 'Ceiling Array Mics (CM50) or 4–7 Mic Pods';
+        recs = [
+          { name: 'Logitech Rally Plus + RoomMate', desc: '4K 15× PTZ expandable up to 7 ceiling or tabletop Mic Pods', url: 'product-logitech-rally-plus.html' },
+          { name: 'Yealink MVC S90 / MVC S98 ProAV', desc: 'Multi-camera auto-switching + ceiling mics & DSP Pro Audio', url: 'product-yealink-mvc-s90.html' },
+          { name: 'Cisco Room Kit EQ / EQX', desc: 'NVIDIA AI compute engine with global HQ security compliance', url: 'product-cisco-room-kit-eq.html' },
+          { name: 'SGC COB Fine-Pitch LED Video Wall', desc: '136"–200" seamless high-brightness display integration', url: 'sgc-led.html' }
+        ];
+      }
+
+      document.getElementById('rm-tier-badge').textContent = tier;
+      document.getElementById('rm-headline').textContent = headline;
+      document.getElementById('rm-stat-display').textContent = display;
+      document.getElementById('rm-stat-cam').textContent = cam;
+      document.getElementById('rm-stat-mic').textContent = mic;
+      document.getElementById('rm-consult-link').href =
+        'contact.html?brand=' + encodeURIComponent('Room Sizer (' + people + ' seats / depth ' + depth + 'm)') +
+        '&item=' + encodeURIComponent(headline);
+      document.getElementById('rm-rec-list').innerHTML = recs.map((r) =>
+        `<a href="${r.url}" class="p-4 rounded-2xl border border-aluminum/55 hover:border-amber-glow transition-colors flex items-center justify-between gap-3"><div><p class="text-sm font-medium text-matte-charcoal">${r.name}</p><p class="text-xs text-slate-warm mt-0.5">${r.desc}</p></div><span class="text-amber-glow font-medium shrink-0">&rarr;</span></a>`
+      ).join('');
+    }
+    document.getElementById('rm-people').addEventListener('input', updateRoomAdvisor);
+    document.getElementById('rm-depth').addEventListener('input', updateRoomAdvisor);
+    document.querySelectorAll('.rm-mode-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        rmMode = btn.dataset.rmMode;
+        document.querySelectorAll('.rm-mode-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        updateRoomAdvisor();
+      });
+    });
+    updateRoomAdvisor();
+
+    // ==================== TOOL 4: LED WALL DIMENSION & RESOLUTION ====================
+    let ledPitch = 1.25;
+    function updateLedWall() {
+      const cols = parseInt(document.getElementById('led-cols').value, 10);
+      const rows = parseInt(document.getElementById('led-rows').value, 10);
+      document.getElementById('led-cols-val').textContent = String(cols);
+      document.getElementById('led-rows-val').textContent = String(rows);
+
+      const wMm = cols * 600;
+      const hMm = rows * 337.5;
+      const diagInch = Math.round(Math.hypot(wMm, hMm) / 25.4);
+      const areaM2 = (wMm / 1000) * (hMm / 1000);
+      const pxW = Math.round(wMm / ledPitch);
+      const pxH = Math.round(hMm / ledPitch);
+      const resTier = pxW >= 3840 ? '4K Ultra HD Class' : pxW >= 1920 ? 'Full HD+ Class' : 'Large Lobby Signage';
+      const minViewM = (ledPitch * 1.5).toFixed(1);
+      const optViewM = (ledPitch * 2.5).toFixed(1);
+      const avgKw = (areaM2 * 0.18).toFixed(1);
+      const maxKw = (areaM2 * 0.50).toFixed(1);
+
+      document.getElementById('led-headline').textContent = 'Approx. ' + diagInch + '" (' + Math.round(wMm / 10) + ' × ' + Math.round(hMm / 10) + ' cm) P' + ledPitch + ' LED Wall';
+      document.getElementById('led-stat-size').textContent = Math.round(wMm / 10) + ' × ' + Math.round(hMm / 10);
+      document.getElementById('led-stat-area').textContent = 'Area ' + areaM2.toFixed(2) + ' m² (' + (cols * rows) + ' cabinets)';
+      document.getElementById('led-stat-res').textContent = pxW + ' × ' + pxH;
+      document.getElementById('led-stat-tier').textContent = resTier;
+      document.getElementById('led-stat-view').textContent = minViewM + '–' + optViewM + ' m';
+      document.getElementById('led-stat-power').textContent = avgKw + ' / ' + maxKw + ' kW';
+      document.getElementById('led-consult-link').href =
+        'contact.html?brand=' + encodeURIComponent('LED Video Wall P' + ledPitch + ' (' + diagInch + '")') +
+        '&item=' + encodeURIComponent(Math.round(wMm / 10) + 'x' + Math.round(hMm / 10) + 'cm / ' + pxW + 'x' + pxH);
+    }
+    document.getElementById('led-cols').addEventListener('input', updateLedWall);
+    document.getElementById('led-rows').addEventListener('input', updateLedWall);
+    document.querySelectorAll('.led-pitch-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ledPitch = parseFloat(btn.dataset.ledPitch);
+        document.querySelectorAll('.led-pitch-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        updateLedWall();
+      });
+    });
+    document.querySelectorAll('.led-preset').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [c, r] = btn.dataset.ledPreset.split(',');
+        document.getElementById('led-cols').value = c;
+        document.getElementById('led-rows').value = r;
+        updateLedWall();
+      });
+    });
+    updateLedWall();
+
+    // ==================== TOOL 5: LIVE CURRENCY CONVERTER ====================
+    const FX_CURRENCIES = [
+      { code: 'TWD', name: 'New Taiwan Dollar', flag: '🇹🇼', fallback: 32.50 },
+      { code: 'CNY', name: 'Chinese Yuan', flag: '🇨🇳', fallback: 7.25 },
+      { code: 'JPY', name: 'Japanese Yen', flag: '🇯🇵', fallback: 155.0 },
+      { code: 'USD', name: 'US Dollar', flag: '🇺🇸', fallback: 1.00 },
+      { code: 'HKD', name: 'Hong Kong Dollar', flag: '🇭🇰', fallback: 7.78 },
+      { code: 'VND', name: 'Vietnamese Dong', flag: '🇻🇳', fallback: 25400 },
+      { code: 'EUR', name: 'Euro', flag: '🇪🇺', fallback: 0.94 },
+      { code: 'SGD', name: 'Singapore Dollar', flag: '🇸🇬', fallback: 1.34 },
+      { code: 'GBP', name: 'British Pound', flag: '🇬🇧', fallback: 0.79 },
+      { code: 'KRW', name: 'South Korean Won', flag: '🇰🇷', fallback: 1400 }
+    ];
+    const FX_QUICK_CODES = ['CNY', 'JPY', 'USD', 'VND'];
+    let fxRatesUsdBase = {};
+    FX_CURRENCIES.forEach((c) => { fxRatesUsdBase[c.code] = c.fallback; });
+
+    const fxFromEl = document.getElementById('fx-from');
+    const fxToEl = document.getElementById('fx-to');
+    const fxAmountEl = document.getElementById('fx-amount');
+    const fxStatusEl = document.getElementById('fx-status-badge');
+
+    FX_CURRENCIES.forEach((c) => {
+      const opt1 = document.createElement('option');
+      opt1.value = c.code;
+      opt1.textContent = c.code + ' — ' + c.name;
+      fxFromEl.appendChild(opt1);
+      const opt2 = opt1.cloneNode(true);
+      fxToEl.appendChild(opt2);
+    });
+    fxFromEl.value = 'TWD';
+    fxToEl.value = 'CNY';
+
+    function formatMoney(val, code) {
+      const zeroDec = code === 'VND' || code === 'JPY' || code === 'KRW';
+      return val.toLocaleString('en-US', {
+        minimumFractionDigits: zeroDec ? 0 : 2,
+        maximumFractionDigits: zeroDec ? 0 : 2
+      });
+    }
+
+    function getCurrencyMeta(code) {
+      return FX_CURRENCIES.find((c) => c.code === code) || { code, name: code, flag: '' };
+    }
+
+    function updateCurrency() {
+      const amt = Math.max(0, parseFloat(fxAmountEl.value) || 0);
+      const from = fxFromEl.value;
+      const to = fxToEl.value;
+      const rFrom = fxRatesUsdBase[from] || 1;
+      const rTo = fxRatesUsdBase[to] || 1;
+      const rate = rTo / rFrom;
+      const reverse = rFrom / rTo;
+      const converted = amt * rate;
+      const fromMeta = getCurrencyMeta(from);
+
+      document.getElementById('fx-from-line').textContent =
+        amt.toLocaleString('en-US', { maximumFractionDigits: 4 }) + ' ' + from + ' (' + fromMeta.name + ') =';
+      document.getElementById('fx-result-main').textContent =
+        formatMoney(converted, to) + ' ' + to;
+      document.getElementById('fx-unit-rate').textContent =
+        '1 ' + from + ' = ' + rate.toFixed(rate >= 100 ? 2 : 4) + ' ' + to;
+      document.getElementById('fx-reverse-rate').textContent =
+        '1 ' + to + ' = ' + reverse.toFixed(reverse >= 100 ? 2 : 4) + ' ' + from;
+
+      const grid = document.getElementById('fx-quick-grid');
+      grid.innerHTML = FX_QUICK_CODES.map((code) => {
+        const meta = getCurrencyMeta(code);
+        const unitRate = (fxRatesUsdBase[code] || 1) / rFrom;
+        const val = amt * unitRate;
+        const twdRate = fxRatesUsdBase['TWD'] || 32.5;
+        const foreignRate = fxRatesUsdBase[code] || 1;
+        const rateNote = code === 'VND'
+          ? '1 TWD ≈ ' + Math.round(foreignRate / twdRate).toLocaleString('en-US') + ' VND'
+          : '1 ' + meta.code + ' ≈ ' + (twdRate / foreignRate).toFixed(code === 'JPY' ? 4 : 2) + ' TWD';
+        const isCurrent = code === to;
+        return `
+          <button type="button" data-fx-pick="${code}" class="fx-pick-card text-left p-4 rounded-2xl border transition-colors ${isCurrent ? 'border-amber-glow bg-arch-gray/80' : 'border-aluminum/50 bg-arch-gray/40 hover:border-matte-charcoal'}">
+            <p class="text-[11px] font-medium text-amber-glow">${from} &rarr; ${meta.code} (${meta.name})</p>
+            <p class="text-lg font-semibold text-matte-charcoal mt-1 truncate">${formatMoney(val, code)} ${meta.code}</p>
+            <p class="text-[11px] text-slate-warm mt-1">${rateNote}</p>
+          </button>
+        `;
+      }).join('');
+      grid.querySelectorAll('.fx-pick-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          fxToEl.value = card.dataset.fxPick;
+          updateCurrency();
+        });
+      });
+    }
+
+    function fetchLiveRates() {
+      fxStatusEl.textContent = 'Updating live market FX rates...';
+      if (typeof fetch !== 'function' || window.location.protocol === 'file:') {
+        fxStatusEl.textContent = 'Offline reference rates (preview mode)';
+        updateCurrency();
+        return;
+      }
+      fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-cache' })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data && data.result === 'success' && data.rates) {
+            FX_CURRENCIES.forEach((c) => {
+              if (typeof data.rates[c.code] === 'number') {
+                fxRatesUsdBase[c.code] = data.rates[c.code];
+              }
+            });
+            const dt = data.time_last_update_utc ? new Date(data.time_last_update_utc) : new Date();
+            const label = isNaN(dt.getTime())
+              ? 'Live market rates updated'
+              : 'Live market rates (Updated: ' + dt.getFullYear() + '/' + String(dt.getMonth() + 1).padStart(2, '0') + '/' + String(dt.getDate()).padStart(2, '0') + ')';
+            fxStatusEl.textContent = label;
+          } else {
+            fxStatusEl.textContent = 'Offline reference rates';
+          }
+          updateCurrency();
+        })
+        .catch(() => {
+          fxStatusEl.textContent = 'Offline reference rates';
+          updateCurrency();
+        });
+    }
+
+    fxAmountEl.addEventListener('input', updateCurrency);
+    fxFromEl.addEventListener('change', updateCurrency);
+    fxToEl.addEventListener('change', updateCurrency);
+    document.getElementById('fx-swap-btn').addEventListener('click', () => {
+      const tmp = fxFromEl.value;
+      fxFromEl.value = fxToEl.value;
+      fxToEl.value = tmp;
+      updateCurrency();
+    });
+    document.querySelectorAll('.fx-amt-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        fxAmountEl.value = btn.dataset.fxAmt;
+        updateCurrency();
+      });
+    });
+    document.querySelectorAll('.fx-pair-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [f, t] = btn.dataset.fxPair.split(',');
+        fxFromEl.value = f;
+        fxToEl.value = t;
+        updateCurrency();
+      });
+    });
+    document.getElementById('fx-refresh-btn').addEventListener('click', fetchLiveRates);
+    updateCurrency();
+    fetchLiveRates();
+
+    const mb = document.getElementById('mobile-menu-btn');
+    const mm = document.getElementById('mobile-menu');
+    const io = document.getElementById('menu-icon-open');
+    const ic = document.getElementById('menu-icon-close');
+    if (mb) {
+      mb.addEventListener('click', () => {
+        const h = mm.classList.contains('hidden');
+        mm.classList.toggle('hidden');
+        io.classList.toggle('hidden', h);
+        ic.classList.toggle('hidden', !h);
+      });
+    }
+  </script>
+</body>
+</html>

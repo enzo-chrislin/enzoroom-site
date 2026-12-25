@@ -1,0 +1,107 @@
+{
+  "version": 2,
+  "label": "Partners",
+  "heading": "Strategic & Ecosystem Partners",
+  "pageUrl": "partners.html",
+  "pageLabel": "View All Strategic Partners",
+  "links": [
+    {
+      "id": "erpking",
+      "name": "ERPKing System Integration Co., Ltd.",
+      "enName": "ERPKing System Integration",
+      "url": "https://www.erpking.com.tw/",
+      "domain": "www.erpking.com.tw",
+      "monogram": "EK",
+      "category": "IT & ERP Integration",
+      "heritage": "Taiwan • Over 25 Years of Excellence",
+      "description": "Enterprise ERP Integration & Digital Transformation Partner",
+      "summary": "Founded in 1998 with over 25 years of experience powering enterprise digital transformation in Taiwan, offering proprietary QuickIn (DATAKING / U@QUICK) ERP systems, e-commerce API integration, cloud off-site backup, and turnkey IT managed services.",
+      "services": [
+        "QuickIn Enterprise ERP System",
+        "Inventory, Manufacturing & Accounting",
+        "E-Commerce API & WEB POS",
+        "Cloud Off-Site Backup & Managed IT"
+      ],
+      "internalLink": {
+        "label": "Explore Enzo ERP Solutions",
+        "url": "erp-solution.html"
+      }
+    },
+    {
+      "id": "sgc",
+      "name": "SGC International Enterprise Co., Ltd.",
+      "enName": "SGC International Enterprise",
+      "url": "https://sgc-system.com.tw/",
+      "domain": "sgc-system.com.tw",
+      "monogram": "SGC",
+      "category": "AV & Display Engineering",
+      "heritage": "Taichung • Full-Scope AV Engineering",
+      "description": "LED Video Wall & Commercial AV Engineering Partner",
+      "summary": "A Taichung-based professional audiovisual and display engineering specialist delivering indoor fine-pitch and outdoor full-color LED video walls (P1.2–P10), stage lighting, pro PA sound systems, and multimedia control integration from design to maintenance.",
+      "services": [
+        "Indoor Fine-Pitch & Outdoor Full-Color LED",
+        "Stage Lighting & Professional PA Audio",
+        "Turnkey AV Space Design & Installation",
+        "Lobby, Boardroom & Exhibition Displays"
+      ],
+      "internalLink": {
+        "label": "Explore Enzo SGC LED Video Wall Hub",
+        "url": "sgc-led.html"
+      }
+    },
+    {
+      "id": "fuzhan",
+      "name": "Fuzhan Energy-Saving Technology (Shanghai) Co., Ltd.",
+      "enName": "Fuzhan Energy-Saving Tech",
+      "url": "https://fuzhan-tech.com/",
+      "domain": "fuzhan-tech.com",
+      "monogram": "FZ",
+      "category": "Industrial Ventilation",
+      "heritage": "Shanghai • Large-Space Cooling Solutions",
+      "description": "Industrial Ventilation & Energy-Saving Cooling Partner",
+      "summary": "Specializing in ventilation and thermal comfort for industrial plants, high-bay logistics warehouses, tech factories, and agricultural facilities with a plan-first methodology covering airflow modeling, HVLS fans, negative-pressure exhaust, evaporative cooling, and smart HVAC controls.",
+      "services": [
+        "HVLS Industrial Ceiling Fan Systems",
+        "High-Efficiency Negative-Pressure Exhaust Fans",
+        "Evaporative Air Coolers & Cooling Pads",
+        "Smart Temperature & Humidity Control"
+      ]
+    },
+    {
+      "id": "kolowa",
+      "name": "KOLOWA Ventilation Enterprise Co., Ltd.",
+      "enName": "KOLOWA Ventilation Enterprise",
+      "url": "https://www.kolowa.com.tw/",
+      "domain": "www.kolowa.com.tw",
+      "monogram": "KLW",
+      "category": "Industrial Ventilation",
+      "heritage": "Taiwan • Over 40 Years Made in Taiwan",
+      "description": "Leading Taiwan Industrial & Agricultural Ventilation Brand",
+      "summary": "A premier Made-in-Taiwan ventilation brand with over 40 years of heritage, creator of Asia's first fiberglass cone exhaust fan with patented motor engineering and ITRI certification, backed by 10,000+ factory, greenhouse, and agricultural installations worldwide.",
+      "services": [
+        "Industrial Exhaust & Cone Fans",
+        "Cooling Pads & Evaporative Climate Systems",
+        "3.5m Brushless Super Ceiling Fans",
+        "Centrifugal Blowers & Greenhouse Controls"
+      ]
+    },
+    {
+      "id": "wanjialand",
+      "name": "Wan Jia Land Administration Office",
+      "enName": "Wan Jia Land Administration Office",
+      "url": "https://wanjialand.com/",
+      "domain": "wanjialand.com",
+      "monogram": "WJ",
+      "category": "Real Estate & Tax Advisory",
+      "heritage": "Taiwan • Land, Banking & Tax Advisory",
+      "description": "Real Estate Conveyancing, Financing & Tax Advisory Partner",
+      "summary": "A dedicated land administration and real estate advisory team connected with 30+ major banks, delivering one-stop property transfer escrow, mortgage and construction financing, estate and real-property tax planning, and family asset trust services.",
+      "services": [
+        "Property Transfer & Escrow Protection",
+        "Mortgage & Construction Financing Setup",
+        "Estate, Gift & Real Estate Tax Planning",
+        "Real Estate Trusts & Land Subdivision"
+      ]
+    }
+  ]
+}

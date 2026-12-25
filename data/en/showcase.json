@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-22T00:25:00.000Z",
+  "cases": [
+    {
+      "id": "c1",
+      "region": "north",
+      "regionLabel": "Taipei | U.S. Global Electronics Manufacturer",
+      "scale": "10–14 Person Global Boardroom",
+      "title": "U.S. Global Electronics Enterprise — Poly Studio X52 All-in-One Integration",
+      "summary": "Deployed Poly Studio X52 with concealed in-wall cabling for PC-free, one-touch HD international video conferencing.",
+      "before": "Cluttered tabletop dongles and camera cables required tedious AV troubleshooting before every call.",
+      "after": "A single all-in-one 4K AI video bar with noise blocking delivers zero-clutter tables and 30-second call starts.",
+      "brands": ["Poly Studio X52", "Concealed Cabling"],
+      "specs": [
+        "Poly Studio X52 all-in-one 4K video conferencing bar",
+        "Poly DirectorAI intelligent speaker tracking and group framing",
+        "NoiseBlockAI ambient and keyboard noise suppression",
+        "Concealed wall-mount cabling integrated with corporate network"
+      ],
+      "img": "../assets/products/poly-x52-hero.jpg",
+      "fallbackImg": "../assets/products/poly-x52-hero.jpg"
+    },
+    {
+      "id": "c2",
+      "region": "north",
+      "regionLabel": "Xinyi, Taipei | Financial Holding Headquarters",
+      "scale": "92 m² Executive Boardroom",
+      "title": "Zero-Exposed-Cable Global Decision Center in Stone & Wood Architecture",
+      "summary": "Integrated recessed ceiling beamforming microphones with a flagship dual-lens video system, preserving the architect's minimalist ceiling while delivering pristine 360° voice pickup.",
+      "before": "Expansive stone and glass surfaces created heavy reverberation, leaving corner speakers unclear to remote executives.",
+      "after": "Dynamic ceiling beamforming paired with DSP acoustic tuning delivers face-to-face vocal clarity for all 20 seats.",
+      "brands": ["Cisco RoomOS", "Ceiling Array Mics", "DSP Acoustics"],
+      "specs": [
+        "Flagship dual-camera auto-tracking video conferencing system",
+        "Flush-mounted ceiling beamforming microphone array",
+        "Digital signal processor (DSP) echo cancellation and reverb tuning",
+        "Minimalist 10.1-inch tabletop touch controller for one-tap join"
+      ],
+      "img": "../assets/products/poly-x72-hero.jpg",
+      "fallbackImg": "../assets/products/poly-x72-hero.jpg"
+    },
+    {
+      "id": "c3",
+      "region": "global",
+      "regionLabel": "Designer Collaboration | Architectural Studio",
+      "scale": "40 m² Architectural Concrete Collaboration Room",
+      "title": "Cable-Free Wireless Presentation Under Natural Daylight & Raw Concrete",
+      "summary": "Collaborated early with interior architects on MEP drawings, integrating an anti-glare commercial 4K display and one-click wireless casting with zero tabletop wires.",
+      "before": "Floor-to-ceiling windows caused severe screen glare and visiting clients constantly struggled with laptop adapters.",
+      "after": "Anti-glare 4K commercial panel and driver-free wireless casting keep architectural drawings crisp in bright daylight.",
+      "brands": ["Logitech", "Anti-Glare Display", "Wireless Casting"],
+      "specs": [
+        "4K anti-glare slim-bezel commercial display (ultra-flush wall mount)",
+        "Cross-OS 4K low-latency wireless presentation system",
+        "AI auto-framing conference camera with concealed wall bracket",
+        "Early-stage CAD & low-voltage coordination with interior designers"
+      ],
+      "img": "../assets/products/yealink-a40-hero.webp",
+      "fallbackImg": "../assets/products/yealink-a40-hero.webp"
+    },
+    {
+      "id": "c4",
+      "region": "central",
+      "regionLabel": "CTSP, Taichung | Precision Tech Headquarters",
+      "scale": "16-Person Microsoft Teams Hub",
+      "title": "Native Dual-Screen MTR Suite with Enterprise Security Architecture",
+      "summary": "Built native Microsoft Teams Rooms with dual commercial displays to support high-frequency multi-department collaboration at Taichung Science Park.",
+      "before": "Staff had to borrow personal laptops for every meeting, causing frequent disconnects and audio routing errors.",
+      "after": "Dedicated MTR compute unit and tabletop touch panel allow instant one-tap calendar meeting join.",
+      "brands": ["Yealink MVC", "MTR Certified", "Dual-Display Setup"],
+      "specs": [
+        "Yealink MVC Series Microsoft Teams Rooms system",
+        "Dual commercial displays separating remote participants and shared content",
+        "Multi-zone expansion microphones with enterprise VLAN security isolation",
+        "Local Taichung engineering survey, installation, and IT handoff training"
+      ],
+      "img": "../assets/products/poly-v72-hero.jpg",
+      "fallbackImg": "../assets/products/poly-v72-hero.jpg"
+    },
+    {
+      "id": "c5",
+      "region": "south",
+      "regionLabel": "Asia New Bay, Kaohsiung | Manufacturing Group HQ",
+      "scale": "60-Seat Multipurpose Auditorium",
+      "title": "Seamless LED Video Wall & High-Density Enterprise Wi-Fi Integration",
+      "summary": "Combined a front-serviceable seamless LED video wall, wireless handheld/lavalier sound reinforcement, and high-density Wi-Fi for town halls and cross-factory broadcasts.",
+      "before": "Dim legacy projectors forced lights-off presentations while high-density Wi-Fi lagged during full-house events.",
+      "after": "High-brightness seamless LED stays vivid with full room lighting alongside rock-solid wireless casting and streaming.",
+      "brands": ["LED Video Wall", "DSP Audio", "Enterprise Wi-Fi"],
+      "specs": [
+        "High-contrast seamless LED video wall (front-service modular cabinets)",
+        "Multi-zone auditorium sound reinforcement with feedback suppression",
+        "On-site RF heatmap simulation and high-density enterprise Wi-Fi deployment",
+        "Dedicated southern Taiwan engineering team for commissioning and SLA care"
+      ],
+      "img": "../assets/products/sgc-led-cob.jpg",
+      "fallbackImg": "../assets/products/sgc-led-cob.jpg"
+    },
+    {
+      "id": "c6",
+      "region": "global",
+      "regionLabel": "Cross-Border Rollout | Taipei • Shanghai • Vietnam",
+      "scale": "12 Standardized Multi-Site Meeting Rooms",
+      "title": "Unified Cross-Border Video Conferencing & IP-PBX Communications",
+      "summary": "Leveraging Enzo Technology's cross-regional service offices, standardized meeting rooms and unified voice infrastructure across Taipei HQ, Shanghai, and Ho Chi Minh City plants.",
+      "before": "Fragmented hardware brands across countries prevented remote IT diagnostics and confused traveling executives.",
+      "after": "Unified conference UI and cloud fleet management sharply reduced international maintenance and long-distance call costs.",
+      "brands": ["HP / Poly", "IP-PBX", "Cross-Region Support"],
+      "specs": [
+        "Standardized meeting room user experience across Taipei, Shanghai, and Vietnam",
+        "Centralized cloud device monitoring and remote firmware management",
+        "Cross-site IP-PBX extension dialing and mobile softphone integration",
+        "Single Taiwan PM point-of-contact with synchronized local installation teams"
+      ],
+      "img": "../assets/products/poly-g62-hero.jpg",
+      "fallbackImg": "../assets/products/poly-g62-hero.jpg"
+    }
+  ]
+}

@@ -9,3 +9,5 @@ server/**
 README.md
 backups
 backups/**
+scripts
+scripts/**

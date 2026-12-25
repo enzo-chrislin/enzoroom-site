@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-22T00:25:00.000Z",
+  "resources": [
+    {
+      "category": "it",
+      "tag": "PDF · 2027 Edition",
+      "audience": "Enterprise IT & Procurement",
+      "title": "Enzo Technology Smart Space Integration Catalog",
+      "desc": "Comprehensive portfolio covering 13+ authorized global brands and standardized blueprints from focus booths and medium rooms to boardrooms and auditoriums.",
+      "ctaText": "Request HD Catalog",
+      "presetItem": "Enterprise Procurement Inquiry",
+      "presetName": "Enzo Technology Smart Space Integration Catalog (PDF)"
+    },
+    {
+      "category": "designer",
+      "tag": "DWG / PDF · Spec Sheets",
+      "audience": "Architects & Interior Designers",
+      "title": "Architect & Designer CAD / Dimensional Library",
+      "desc": "Includes ceiling beamforming mic cutout dimensions, video bar mounting heights, recessed display niche depths, and concealed conduit reservation guides.",
+      "ctaText": "Request CAD Library",
+      "presetItem": "Architect & Designer Collaboration",
+      "presetName": "Architect & Designer CAD / Dimensional Library"
+    },
+    {
+      "category": "it",
+      "tag": "PDF · IT Checklist",
+      "audience": "Enterprise IT Teams",
+      "title": "Microsoft Teams Rooms (MTR) Deployment Checklist",
+      "desc": "Covers MTR resource licensing, firewall port whitelisting, dual-display and Front Row ultrawide layouts, plus centralized cloud management setup.",
+      "ctaText": "Request Checklist",
+      "presetItem": "New Meeting Room Planning",
+      "presetName": "Microsoft Teams Rooms (MTR) Deployment Checklist"
+    },
+    {
+      "category": "designer",
+      "tag": "PDF · Mounting Guide",
+      "audience": "Designers & Contractors",
+      "title": "Four Commercial Display & TV Mounting Modes Explained",
+      "desc": "Detailed structural load and service guides for 2–3cm ultra-slim fixed mounts, pull-out service brackets, recessed wall niches, and dual-screen mobile carts.",
+      "ctaText": "Request Mounting Guide",
+      "presetItem": "Architect & Designer Collaboration",
+      "presetName": "Four Commercial Display & TV Mounting Modes Explained"
+    },
+    {
+      "category": "it",
+      "tag": "PDF / DWG · MEP Templates",
+      "audience": "Enterprise IT & MEP",
+      "title": "Conference Room Acoustics & Low-Voltage MEP Templates",
+      "desc": "Standardized pre-construction drawings addressing glass-wall reverberation, PoE network drops, under-table cubbies, and AV rack ventilation.",
+      "ctaText": "Request MEP Templates",
+      "presetItem": "New Meeting Room Planning",
+      "presetName": "Conference Room Acoustics & Low-Voltage MEP Templates"
+    },
+    {
+      "category": "ops",
+      "tag": "Contract Clients · Ops Guide",
+      "audience": "Existing Contract Clients",
+      "title": "Firmware Updates & Authorized Warranty Support Guide",
+      "desc": "Official firmware upgrade recommendations, remote fleet management guides, and RMA warranty workflows for Yealink, Poly, Logitech, Cisco, and more.",
+      "ctaText": "Contact Engineers",
+      "presetItem": "Other Inquiry",
+      "presetName": "Firmware Updates & Technical Maintenance Support"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Our conference room has glass partitions or stone walls causing heavy echo—how can we fix it?",
+      "answer": "Hard glass and stone surfaces create excessive reverberation (high RT60). We perform on-site acoustic measurements and pair ceiling beamforming array microphones featuring advanced AEC and AI noise cancellation with a digital signal processor (DSP). Where needed, we also recommend discreet acoustic panels to deliver crystal-clear speech without compromising interior aesthetics."
+    },
+    {
+      "question": "What is the difference between Microsoft Teams Rooms (MTR) and BYOD video conferencing?",
+      "answer": "MTR (native room systems) uses a dedicated certified compute unit and tabletop touch console—walk in and tap once to join calendar meetings with zero laptop required, managed centrally via Teams Admin Center. BYOD connects any personal laptop via a single USB-C cable to run Teams, Zoom, or Google Meet flexibly. We frequently deploy hybrid 'MTR Primary + One-Cable BYOD Failover' rooms."
+    },
+    {
+      "question": "Our meeting room interior is already finished—can we still upgrade to a zero-cable tabletop?",
+      "answer": "Yes! For completed interiors, we deploy all-in-one AI video bars (such as Poly Studio X Series or Yealink MeetingBar) combined with wireless presentation systems or single-cable PoE architectures, routing discreetly through existing conduits and ceiling access panels to minimize disruption."
+    },
+    {
+      "question": "What commercial display mounting options exist, and what wall reinforcement is required?",
+      "answer": "Common options include ultra-slim fixed wall mounts (2–3cm clearance), pull-out service cantilever brackets, recessed flush wall niches, and heavy-duty mobile carts. For 75–98 inch commercial displays, our engineers inspect partition walls during site survey and specify plywood backing or steel framing reinforcement for long-term safety."
+    },
+    {
+      "question": "How do branch offices in Taichung, Tainan, Kaohsiung, Shanghai, or Vietnam receive support?",
+      "answer": "Enzo Technology operates service locations in Taipei, Taichung, Tainan, Kaohsiung, Hong Kong, Shanghai, Shenzhen, and Ho Chi Minh City. Enterprises work with one dedicated Taiwan window for unified design and procurement while local engineering teams handle site surveys, installation, commissioning, and authorized warranty care."
+    },
+    {
+      "question": "How can we contact your engineering team for troubleshooting, firmware upgrades, or RMA support?",
+      "answer": "Email support@enzo.com.tw, call +886-2-2720-2377 (Monday–Friday, 09:30–18:00 GMT+8), or message us on LINE (ID: linchris) with your product model and issue details. Maintenance contract clients receive priority remote diagnostics and on-site dispatch."
+    }
+  ]
+}

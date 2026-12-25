@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1DP50S83RT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-1DP50S83RT');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monthly Work Whiteboard — Daily Tasks & Google Calendar / Tasks Sync Board</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" href="../assets/brands/enzo-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    :root {
+      --background: #F6F6F4;
+      --card: #FFFFFF;
+      --border: #E2E2E6;
+      --foreground: #1C1C1E;
+      --muted-foreground: #6E6E73;
+      --placeholder: #9A9AA0;
+      --primary: #1C1C1E;
+      --primary-foreground: #FFFFFF;
+      --secondary: #EFEFED;
+      --chart-1: #2563EB;
+      --chart-2: #0D9488;
+      --chart-3: #D97706;
+      --chart-4: #7C3AED;
+      --success: #16A34A;
+      --warning: #D97706;
+      --error: #DC2626;
+    }
+    html[data-theme="dark"] {
+      --background: #121214;
+      --card: #1C1C1F;
+      --border: #2E2E33;
+      --foreground: #F4F4F5;
+      --muted-foreground: #A1A1AA;
+      --placeholder: #71717A;
+      --primary: #E4B27D;
+      --primary-foreground: #141416;
+      --secondary: #27272B;
+      --chart-1: #60A5FA;
+      --chart-2: #2DD4BF;
+      --chart-3: #FBBF24;
+      --chart-4: #A78BFA;
+      --success: #4ADE80;
+      --warning: #FBBF24;
+      --error: #F87171;
+    }
+    body {
+      font-family: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+    }
+    .whiteboard-grid-bg {
+      background-image: radial-gradient(color-mix(in srgb, var(--border) 70%, transparent) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .day-cell {
+      transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+    }
+    .day-cell.drag-over {
+      border-color: var(--primary) !important;
+      background-color: color-mix(in srgb, var(--primary) 10%, var(--card)) !important;
+      box-shadow: inset 0 0 0 1.5px var(--primary);
+    }
+    .task-pill {
+      transition: transform 120ms ease, opacity 120ms ease;
+    }
+    .task-pill:active {
+      transform: scale(0.98);
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; color: #111111 !important; }
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem('work_whiteboard_theme');
+        if (saved === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="canonical" href="https://enzo.com.tw/en/work-whiteboard" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/work-whiteboard" />
+  <link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/work-whiteboard" />
+  <link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/work-whiteboard" />
+<link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/work-whiteboard" />
+</head>
+<body class="antialiased m-0 p-0 min-h-screen">
+  <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
+
+    <!-- Top Whiteboard Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="17" rx="2.5"></rect>
+              <path d="M16 2v4M8 2v4M3 10h18"></path>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-lg font-semibold tracking-tight truncate">Monthly Work Whiteboard</h1>
+            <p class="text-xs text-[var(--muted-foreground)] truncate">Supports local storage and two-way Google Calendar / Google Tasks sync with drag-and-drop rescheduling</p>
+          </div>
+        </div>
+
+        <!-- Month Switcher & Theme Toggle -->
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <button id="btn-prev" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-medium cursor-pointer" title="Previous Month">&lsaquo; Prev</button>
+          <div id="month-label" class="min-w-[116px] text-center text-sm sm:text-base font-semibold tabular-nums px-2"></div>
+          <button id="btn-next" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-medium cursor-pointer" title="Next Month">Next &rsaquo;</button>
+          <button id="btn-today" type="button" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium cursor-pointer hover:opacity-90">Today</button>
+          <button id="btn-theme" type="button" class="no-print px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-medium cursor-pointer" title="Toggle Standard / Eye Care Mode">Eye Care</button>
+        </div>
+      </div>
+
+      <!-- Google Calendar & Google Tasks Bidirectional Sync Bar -->
+      <div class="no-print flex flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)]">
+        <div class="flex flex-wrap items-center gap-2.5 text-xs min-w-0">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.54-5.17 3.54-8.87z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.91l-3.88-3c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.27v3.1A12 12 0 0 0 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.29A7.22 7.22 0 0 1 4.9 12c0-.79.14-1.56.38-2.29V6.61H1.27A12 12 0 0 0 0 12c0 1.94.46 3.77 1.27 5.39l4.01-3.1z"/>
+            <path fill="#EA4335" d="M12 4.76c1.76 0 3.34.61 4.59 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.27 6.61l4.01 3.1C6.23 6.87 8.88 4.76 12 4.76z"/>
+          </svg>
+          <span class="font-semibold">Google 2-Way Sync</span>
+          <span id="google-status-pill" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] bg-[var(--secondary)] text-[var(--muted-foreground)]">
+            <span id="google-status-dot" class="w-1.5 h-1.5 rounded-full bg-[var(--muted-foreground)]"></span>
+            <span id="google-status-text">Not connected (connect at right or configure Client ID)</span>
+          </span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="btn-google-connect" type="button" class="px-3 py-1.5 rounded-lg bg-[var(--chart-1)] text-white text-xs font-medium cursor-pointer hover:opacity-90">Connect Google Account</button>
+          <button id="btn-google-sync" type="button" class="hidden px-3 py-1.5 rounded-lg bg-[var(--chart-2)] text-white text-xs font-medium cursor-pointer hover:opacity-90">Sync Now</button>
+          <button id="btn-google-disconnect" type="button" class="hidden px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-xs cursor-pointer">Disconnect</button>
+          <button id="btn-google-settings" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-xs cursor-pointer">Sync Settings</button>
+          <button id="btn-export-ics" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-xs cursor-pointer" title="Export this month's events as .ics for Google / Apple Calendar without OAuth sign-in">Export .ics</button>
+        </div>
+      </div>
+
+      <!-- Stats & Controls Row -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--border)] no-print">
+        <div class="flex flex-wrap items-center gap-3 text-xs">
+          <div class="flex items-center gap-2">
+            <span class="text-[var(--muted-foreground)]">Monthly Progress</span>
+            <div class="w-24 sm:w-32 h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
+              <div id="progress-bar" class="h-full rounded-full transition-all duration-300" style="width:0%; background-color: var(--success);"></div>
+            </div>
+            <span id="stats-text" class="font-medium tabular-nums">0 / 0 Done</span>
+          </div>
+          <div class="flex items-center gap-1 rounded-lg border border-[var(--border)] p-0.5 bg-[var(--background)]">
+            <button type="button" data-view="grid" class="view-btn px-2.5 py-1 rounded-md text-xs font-medium cursor-pointer">Calendar Board</button>
+            <button type="button" data-view="list" class="view-btn px-2.5 py-1 rounded-md text-xs font-medium cursor-pointer">Daily List</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <div class="relative flex-1 sm:flex-initial sm:w-48">
+            <input id="search-input" type="text" placeholder="Search tasks..." class="w-full pl-3 pr-7 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+            <button id="clear-search" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">&times;</button>
+          </div>
+          <select id="filter-category" class="px-2.5 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer">
+            <option value="all">All Categories</option>
+            <option value="meeting">Client Meeting</option>
+            <option value="project">Project Progress</option>
+            <option value="onsite">Site Survey / Install</option>
+            <option value="admin">Admin / Quoting</option>
+            <option value="urgent">Urgent Priority</option>
+          </select>
+          <select id="filter-status" class="px-2.5 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer">
+            <option value="all">All Statuses</option>
+            <option value="todo">Pending</option>
+            <option value="done">Completed</option>
+          </select>
+          <button id="btn-export" type="button" class="px-2.5 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] cursor-pointer">Export Backup</button>
+          <label class="px-2.5 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] cursor-pointer">
+            Import
+            <input id="input-import" type="file" accept="application/json" class="hidden" />
+          </label>
+          <button id="btn-print" type="button" class="hidden sm:inline-flex px-2.5 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] cursor-pointer">Print</button>
+        </div>
+      </div>
+
+      <!-- Category & Sync Legend -->
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[var(--muted-foreground)]">
+        <span class="font-medium text-[var(--foreground)]">Color Legend:</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--chart-1);"></span>Client Meeting</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--chart-2);"></span>Project Progress</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--chart-3);"></span>Site Survey / Install</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--chart-4);"></span>Admin / Quoting</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--error);"></span>Urgent Priority</span>
+        <span class="hidden sm:inline opacity-40">|</span>
+        <span class="inline-flex items-center gap-1"><span class="px-1.5 py-0.2 rounded text-[10px] font-semibold" style="background: color-mix(in srgb, var(--chart-1) 18%, transparent); color: var(--chart-1);">GCal</span>Google Calendar</span>
+        <span class="inline-flex items-center gap-1"><span class="px-1.5 py-0.2 rounded text-[10px] font-semibold" style="background: color-mix(in srgb, var(--chart-2) 18%, transparent); color: var(--chart-2);">GTask</span>Google Tasks</span>
+      </div>
+    </header>
+
+    <!-- Monthly Pinned Memo Strip -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-sm">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full" style="background: var(--warning);"></span>
+          <h2 class="text-xs font-semibold tracking-wide">Monthly Key Goals & Freeform Notes (saved separately per month)</h2>
+        </div>
+        <span id="memo-saved-badge" class="text-xs text-[var(--muted-foreground)]"></span>
+      </div>
+      <textarea id="monthly-memo" rows="2" placeholder="Jot down this month's key goals, follow-up checklists, or reminders here..." class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)] resize-y"></textarea>
+    </section>
+
+    <!-- Main Whiteboard Calendar Grid -->
+    <section id="grid-container" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 sm:p-4 whiteboard-grid-bg overflow-x-auto shadow-sm">
+      <div class="min-w-[680px]">
+        <div class="grid grid-cols-7 gap-2 mb-2 text-center text-xs font-semibold text-[var(--muted-foreground)]">
+          <div class="py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">Mon</div>
+          <div class="py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">Tue</div>
+          <div class="py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">Wed</div>
+          <div class="py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">Thu</div>
+          <div class="py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">Fri</div>
+          <div class="py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]" style="color: var(--chart-1);">Sat</div>
+          <div class="py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]" style="color: var(--error);">Sun</div>
+        </div>
+        <div id="calendar-grid" class="grid grid-cols-7 gap-2"></div>
+      </div>
+    </section>
+
+    <!-- List View -->
+    <section id="list-container" class="hidden space-y-2.5"></section>
+
+  </div>
+
+  <!-- Day Detail Modal -->
+  <div id="day-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6" style="background: rgba(0,0,0,0.45);">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-[var(--border)] flex items-center justify-between gap-3">
+        <div>
+          <p class="text-xs text-[var(--muted-foreground)]">Daily Work Whiteboard</p>
+          <h3 id="modal-date-title" class="text-base font-semibold"></h3>
+        </div>
+        <button id="modal-close" type="button" class="w-8 h-8 rounded-lg border border-[var(--border)] flex items-center justify-center text-sm hover:bg-[var(--secondary)] cursor-pointer">&times;</button>
+      </div>
+
+      <form id="task-form" class="p-5 border-b border-[var(--border)] space-y-3 bg-[var(--background)]">
+        <input id="editing-task-id" type="hidden" value="" />
+        <div class="space-y-1.5">
+          <label for="task-title" class="block text-xs font-medium">Task Description</label>
+          <input id="task-title" type="text" required placeholder="e.g., 10:00 Client room site survey, send quotation..." class="w-full px-3 py-2 text-sm rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div class="space-y-1">
+            <label for="task-time" class="block text-xs text-[var(--muted-foreground)]">Time (Optional)</label>
+            <input id="task-time" type="time" class="w-full px-2.5 py-1.5 text-xs rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]" />
+          </div>
+          <div class="space-y-1">
+            <label for="task-category" class="block text-xs text-[var(--muted-foreground)]">Category Color</label>
+            <select id="task-category" class="w-full px-2.5 py-1.5 text-xs rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">
+              <option value="meeting">Client Meeting</option>
+              <option value="project">Project Progress</option>
+              <option value="onsite">Site Survey / Install</option>
+              <option value="admin">Admin / Quoting</option>
+              <option value="urgent">Urgent Priority</option>
+            </select>
+          </div>
+          <div class="space-y-1">
+            <label for="task-sync-target" class="block text-xs text-[var(--muted-foreground)]">Google Sync</label>
+            <select id="task-sync-target" class="w-full px-2.5 py-1.5 text-xs rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">
+              <option value="tasks">Google Tasks</option>
+              <option value="calendar">Google Calendar</option>
+              <option value="none">Local Only</option>
+            </select>
+          </div>
+        </div>
+        <div class="space-y-1">
+          <label for="task-note" class="block text-xs text-[var(--muted-foreground)]">Additional Notes (Optional)</label>
+          <textarea id="task-note" rows="2" placeholder="Contact person, location, action details..." class="w-full px-3 py-1.5 text-xs rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]"></textarea>
+        </div>
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <span id="form-sync-hint" class="text-[11px] text-[var(--muted-foreground)]"></span>
+          <div class="flex items-center gap-2">
+            <button id="btn-cancel-edit" type="button" class="hidden px-3 py-1.5 text-xs rounded-lg border border-[var(--border)] hover:bg-[var(--secondary)] cursor-pointer">Cancel Edit</button>
+            <button id="btn-submit-task" type="submit" class="px-4 py-2 text-xs font-medium rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">+ Add Task</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="p-5 overflow-y-auto space-y-2.5 flex-1">
+        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+          <span>Day Task List</span>
+          <span id="modal-day-count" class="tabular-nums"></span>
+        </div>
+        <div id="modal-task-list" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Google Sync Settings Modal -->
+  <div id="google-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6" style="background: rgba(0,0,0,0.45);">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-[var(--border)] flex items-center justify-between gap-3">
+        <div>
+          <p class="text-xs text-[var(--muted-foreground)]">Direct Browser OAuth 2.0 (No Backend Server Required)</p>
+          <h3 class="text-base font-semibold">Google Calendar &amp; Tasks Two-Way Sync Settings</h3>
+        </div>
+        <button id="google-modal-close" type="button" class="w-8 h-8 rounded-lg border border-[var(--border)] flex items-center justify-center text-sm hover:bg-[var(--secondary)] cursor-pointer">&times;</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 text-xs">
+        <div class="space-y-1.5">
+          <label for="input-google-client-id" class="block font-semibold text-sm">Google OAuth Client ID</label>
+          <input id="input-google-client-id" type="text" placeholder="e.g., 1234567890-abcdefg.apps.googleusercontent.com" class="w-full px-3 py-2 text-xs font-mono rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+          <p class="text-[11px] text-[var(--muted-foreground)]">Your Client ID is stored locally in your browser only; access tokens communicate directly between your browser and official Google APIs.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <label class="flex items-center gap-2 p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] cursor-pointer">
+            <input id="chk-sync-calendar" type="checkbox" checked class="cursor-pointer" />
+            <div>
+              <p class="font-medium">Sync Google Calendar</p>
+              <p class="text-[11px] text-[var(--muted-foreground)]">Two-way read/write on primary calendar events</p>
+            </div>
+          </label>
+          <label class="flex items-center gap-2 p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] cursor-pointer">
+            <input id="chk-sync-tasks" type="checkbox" checked class="cursor-pointer" />
+            <div>
+              <p class="font-medium">Sync Google Tasks</p>
+              <p class="text-[11px] text-[var(--muted-foreground)]">Two-way read/write on to-do items and completion status</p>
+            </div>
+          </label>
+        </div>
+
+        <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2.5 leading-relaxed">
+          <p class="font-semibold text-[var(--foreground)]">3-Minute Setup for a Free Google OAuth Client ID:</p>
+          <ol class="list-decimal list-inside space-y-1.5 text-[var(--muted-foreground)]">
+            <li>Open <a href="https://console.cloud.google.com/apis/library" target="_blank" rel="noopener noreferrer" class="underline font-medium" style="color: var(--chart-1);">Google Cloud Console</a>and create or select a project.</li>
+            <li>Under APIs &amp; Services &rarr; Library, enable <strong>Google Calendar API</strong> and <strong>Google Tasks API</strong>。</li>
+            <li>Under OAuth consent screen, add your Google account as a test user (or choose Internal).</li>
+            <li>Under Credentials &rarr; Create Credentials &rarr; OAuth client ID &rarr; Web application, enter this under Authorized JavaScript origins:
+              <div class="mt-1.5 flex items-center gap-2">
+                <code id="origin-code" class="px-2 py-1 rounded bg-[var(--card)] border border-[var(--border)] font-mono text-[11px] text-[var(--foreground)]">https://enzo.com.tw</code>
+                <button id="btn-copy-origin" type="button" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-[11px] cursor-pointer">Copy URL</button>
+              </div>
+            </li>
+            <li>Paste the generated Client ID above and click Save &amp; Connect Google to start two-way sync!</li>
+          </ol>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button id="btn-save-google-only" type="button" class="px-3.5 py-2 rounded-xl border border-[var(--border)] hover:bg-[var(--secondary)] cursor-pointer">Save Settings Only</button>
+          <button id="btn-save-google-connect" type="button" class="px-4 py-2 rounded-xl bg-[var(--chart-1)] text-white font-medium hover:opacity-90 cursor-pointer">Save &amp; Connect Google</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="wb-toast" class="no-print fixed bottom-5 right-5 z-50 max-w-sm px-4 py-3 rounded-xl text-xs font-medium shadow-xl transition-all duration-300 opacity-0 translate-y-4 pointer-events-none" style="background: var(--primary); color: var(--primary-foreground);"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'enzo_monthly_whiteboard_v1';
+      const GOOGLE_CFG_KEY = 'enzo_wb_google_cfg_v1';
+      const DEFAULT_GOOGLE_CLIENT_ID = '';
+      const GOOGLE_SCOPES = 'https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/tasks';
+
+      const CATEGORIES = {
+        meeting: { label: 'Client Meeting', color: 'var(--chart-1)' },
+        project: { label: 'Project Progress', color: 'var(--chart-2)' },
+        onsite:  { label: 'Site Survey / Install', color: 'var(--chart-3)' },
+        admin:   { label: 'Admin / Quoting', color: 'var(--chart-4)' },
+        urgent:  { label: 'Urgent Priority', color: 'var(--error)' }
+      };
+      const WEEKDAYS_ZH = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+      const today = new Date();
+      let currentYear = today.getFullYear();
+      let currentMonth = today.getMonth();
+      let currentView = window.innerWidth < 640 ? 'list' : 'grid';
+      let selectedDateKey = null;
+      let draggedTask = null;
+
+      // Google OAuth Runtime State
+      let googleAccessToken = null;
+      let googleTokenExpiry = 0;
+      let tokenClient = null;
+      let isSyncing = false;
+      let lastSyncTimeStr = '';
+
+      function pad(n) { return String(n).padStart(2, '0'); }
+      function dateKey(y, m, d) { return `${y}-${pad(m + 1)}-${pad(d)}`; }
+      function monthKey(y, m) { return `${y}-${pad(m + 1)}`; }
+      const todayKey = dateKey(today.getFullYear(), today.getMonth(), today.getDate());
+
+      // Toast helper
+      let toastTimer = null;
+      function showToast(msg, isError) {
+        const el = document.getElementById('wb-toast');
+        el.textContent = msg;
+        el.style.background = isError ? 'var(--error)' : 'var(--primary)';
+        el.style.color = isError ? '#FFFFFF' : 'var(--primary-foreground)';
+        el.classList.remove('opacity-0', 'translate-y-4');
+        el.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.add('opacity-0', 'translate-y-4');
+          el.classList.remove('opacity-100', 'translate-y-0');
+        }, 3800);
+      }
+
+      // Theme Toggle
+      const themeBtn = document.getElementById('btn-theme');
+      function syncThemeLabel() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        themeBtn.textContent = isDark ? 'Standard' : 'Eye Care';
+      }
+      themeBtn.addEventListener('click', () => {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          document.documentElement.removeAttribute('data-theme');
+          try { localStorage.setItem('work_whiteboard_theme', 'light'); } catch (e) {}
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          try { localStorage.setItem('work_whiteboard_theme', 'dark'); } catch (e) {}
+        }
+        syncThemeLabel();
+      });
+      syncThemeLabel();
+
+      // Google Config Load / Save
+      function loadGoogleCfg() {
+        try {
+          const raw = localStorage.getItem(GOOGLE_CFG_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            return {
+              clientId: p.clientId || DEFAULT_GOOGLE_CLIENT_ID,
+              syncCalendar: p.syncCalendar !== false,
+              syncTasks: p.syncTasks !== false
+            };
+          }
+        } catch (e) {}
+        return { clientId: DEFAULT_GOOGLE_CLIENT_ID, syncCalendar: true, syncTasks: true };
+      }
+      let googleCfg = loadGoogleCfg();
+      function saveGoogleCfg() {
+        try { localStorage.setItem(GOOGLE_CFG_KEY, JSON.stringify(googleCfg)); } catch (e) {}
+      }
+
+      function isGoogleConnected() {
+        return !!(googleAccessToken && Date.now() < googleTokenExpiry);
+      }
+
+      function updateGoogleUI(customStatus) {
+        const dot = document.getElementById('google-status-dot');
+        const txt = document.getElementById('google-status-text');
+        const btnConnect = document.getElementById('btn-google-connect');
+        const btnSync = document.getElementById('btn-google-sync');
+        const btnDisc = document.getElementById('btn-google-disconnect');
+        const formHint = document.getElementById('form-sync-hint');
+
+        const connected = isGoogleConnected();
+        btnConnect.classList.toggle('hidden', connected);
+        btnSync.classList.toggle('hidden', !connected);
+        btnDisc.classList.toggle('hidden', !connected);
+        btnSync.disabled = isSyncing;
+        btnSync.textContent = isSyncing ? 'Syncing...' : 'Sync Now';
+
+        if (customStatus) {
+          txt.textContent = customStatus;
+        } else if (isSyncing) {
+          dot.style.backgroundColor = 'var(--warning)';
+          txt.textContent = 'Syncing two-way with Google...';
+        } else if (connected) {
+          dot.style.backgroundColor = 'var(--success)';
+          txt.textContent = lastSyncTimeStr ? `Connected to Google (Last sync ${lastSyncTimeStr})` : 'Connected to Google Calendar &amp; Tasks';
+        } else if (googleCfg.clientId) {
+          dot.style.backgroundColor = 'var(--muted-foreground)';
+          txt.textContent = 'Client ID configured — click Connect Google Account to enable two-way sync';
+        } else {
+          dot.style.backgroundColor = 'var(--muted-foreground)';
+          txt.textContent = 'Not connected (open Sync Settings to enter Client ID, or use Export .ics)';
+        }
+
+        if (formHint) {
+          formHint.textContent = connected
+            ? 'Connected: saving will automatically sync to selected Google services'
+            : 'Not connected: saved locally only (click +GCal on a card to send)';
+        }
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            return { tasks: parsed.tasks || {}, memos: parsed.memos || {} };
+          }
+        } catch (e) {}
+        return { tasks: {}, memos: {} };
+      }
+
+      let state = loadState();
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, c => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[c]));
+      }
+
+      // Build Zero-Setup Google Calendar Template URL
+      function buildGoogleCalTemplateUrl(dKey, t) {
+        const ymd = dKey.replace(/-/g, '');
+        let datesParam = '';
+        if (t.time && /^\d{2}:\d{2}$/.test(t.time)) {
+          const [hh, mm] = t.time.split(':').map(Number);
+          const startDt = new Date(Number(dKey.slice(0, 4)), Number(dKey.slice(5, 7)) - 1, Number(dKey.slice(8, 10)), hh, mm);
+          const endDt = new Date(startDt.getTime() + 60 * 60 * 1000);
+          const fmt = dt => `${dt.getFullYear()}${pad(dt.getMonth() + 1)}${pad(dt.getDate())}T${pad(dt.getHours())}${pad(dt.getMinutes())}00`;
+          datesParam = `${fmt(startDt)}/${fmt(endDt)}`;
+        } else {
+          const nextDt = new Date(Number(dKey.slice(0, 4)), Number(dKey.slice(5, 7)) - 1, Number(dKey.slice(8, 10)) + 1);
+          const nextYmd = `${nextDt.getFullYear()}${pad(nextDt.getMonth() + 1)}${pad(nextDt.getDate())}`;
+          datesParam = `${ymd}/${nextYmd}`;
+        }
+        const params = new URLSearchParams({
+          action: 'TEMPLATE',
+          text: t.title,
+          dates: datesParam,
+          details: t.note || 'Created by Enzo Technology Monthly Work Whiteboard'
+        });
+        return `https://calendar.google.com/calendar/render?${params.toString()}`;
+      }
+
+      // ==================== GOOGLE OAUTH & API LAYER ====================
+      async function googleFetch(url, options) {
+        if (!isGoogleConnected()) throw new Error('Google account not connected or authorization timed out');
+        const opts = Object.assign({}, options || {});
+        opts.headers = Object.assign({
+          'Authorization': 'Bearer ' + googleAccessToken,
+          'Content-Type': 'application/json'
+        }, opts.headers || {});
+        const resp = await fetch(url, opts);
+        if (resp.status === 401) {
+          googleAccessToken = null;
+          googleTokenExpiry = 0;
+          updateGoogleUI('Authorization expired; please reconnect Google');
+          throw new Error('Google authorization expired; please click Connect Google Account again');
+        }
+        if (resp.status === 204) return null;
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) {
+          const errMsg = (data && data.error && data.error.message) ? data.error.message : `HTTP ${resp.status}`;
+          throw new Error(errMsg);
+        }
+        return data;
+      }
+
+      function initGoogleConnect() {
+        if (!googleCfg.clientId) {
+          openGoogleModal();
+          showToast('Please enter your Google OAuth Client ID first', false);
+          return;
+        }
+        if (typeof google === 'undefined' || !google.accounts || !google.accounts.oauth2) {
+          showToast('Google sign-in component is loading; please try again shortly', true);
+          return;
+        }
+        try {
+          tokenClient = google.accounts.oauth2.initTokenClient({
+            client_id: googleCfg.clientId.trim(),
+            scope: GOOGLE_SCOPES,
+            callback: async (tokenResponse) => {
+              if (tokenResponse && tokenResponse.error) {
+                showToast('Google authorization failed:' + tokenResponse.error, true);
+                return;
+              }
+              googleAccessToken = tokenResponse.access_token;
+              googleTokenExpiry = Date.now() + ((tokenResponse.expires_in || 3500) - 60) * 1000;
+              updateGoogleUI();
+              showToast('Google account connected; syncing this month\'s events and tasks...');
+              await syncFromGoogle();
+            }
+          });
+          tokenClient.requestAccessToken({ prompt: isGoogleConnected() ? '' : 'consent' });
+        } catch (err) {
+          showToast('Failed to initialize Google sign-in:' + err.message, true);
+        }
+      }
+
+      function disconnectGoogle() {
+        if (googleAccessToken && typeof google !== 'undefined' && google.accounts && google.accounts.oauth2) {
+          try { google.accounts.oauth2.revoke(googleAccessToken, () => {}); } catch (e) {}
+        }
+        googleAccessToken = null;
+        googleTokenExpiry = 0;
+        updateGoogleUI();
+        showToast('Disconnected Google sync (local data preserved)');
+      }
+
+      function getTzOffsetString() {
+        const offsetMin = -new Date().getTimezoneOffset();
+        const sign = offsetMin >= 0 ? '+' : '-';
+        const abs = Math.abs(offsetMin);
+        return `${sign}${pad(Math.floor(abs / 60))}:${pad(abs % 60)}`;
+      }
+
+      function buildCalendarEventBody(dKey, task) {
+        const body = {
+          summary: task.title,
+          description: task.note || ''
+        };
+        if (task.time && /^\d{2}:\d{2}$/.test(task.time)) {
+          const tz = getTzOffsetString();
+          const [hh, mm] = task.time.split(':').map(Number);
+          const startDt = new Date(Number(dKey.slice(0, 4)), Number(dKey.slice(5, 7)) - 1, Number(dKey.slice(8, 10)), hh, mm);
+          const endDt = new Date(startDt.getTime() + 60 * 60 * 1000);
+          body.start = { dateTime: `${dKey}T${pad(hh)}:${pad(mm)}:00${tz}` };
+          body.end = { dateTime: `${dateKey(endDt.getFullYear(), endDt.getMonth(), endDt.getDate())}T${pad(endDt.getHours())}:${pad(endDt.getMinutes())}:00${tz}` };
+        } else {
+          const nextDt = new Date(Number(dKey.slice(0, 4)), Number(dKey.slice(5, 7)) - 1, Number(dKey.slice(8, 10)) + 1);
+          body.start = { date: dKey };
+          body.end = { date: dateKey(nextDt.getFullYear(), nextDt.getMonth(), nextDt.getDate()) };
+        }
+        return body;
+      }
+
+      function buildGoogleTaskBody(dKey, task) {
+        return {
+          title: (task.time ? `[${task.time}] ` : '') + task.title,
+          notes: task.note || '',
+          due: `${dKey}T00:00:00.000Z`,
+          status: task.done ? 'completed' : 'needsAction'
+        };
+      }
+
+      async function pushTaskToGoogle(dKey, task) {
+        if (!isGoogleConnected()) return;
+        const target = task.syncTarget || 'none';
+        if (target === 'none') return;
+        try {
+          if (target === 'calendar' && googleCfg.syncCalendar) {
+            const payload = buildCalendarEventBody(dKey, task);
+            if (task.googleEventId) {
+              const updated = await googleFetch(
+                `https://www.googleapis.com/calendar/v3/calendars/primary/events/${encodeURIComponent(task.googleEventId)}`,
+                { method: 'PATCH', body: JSON.stringify(payload) }
+              );
+              if (updated && updated.htmlLink) task.googleHtmlLink = updated.htmlLink;
+            } else {
+              const created = await googleFetch(
+                'https://www.googleapis.com/calendar/v3/calendars/primary/events',
+                { method: 'POST', body: JSON.stringify(payload) }
+              );
+              if (created && created.id) {
+                task.googleEventId = created.id;
+                task.googleHtmlLink = created.htmlLink || '';
+              }
+            }
+            saveState();
+            render();
+            showToast('Synced to Google Calendar');
+          } else if (target === 'tasks' && googleCfg.syncTasks) {
+            const payload = buildGoogleTaskBody(dKey, task);
+            if (task.googleTaskId) {
+              await googleFetch(
+                `https://tasks.googleapis.com/tasks/v1/lists/@default/tasks/${encodeURIComponent(task.googleTaskId)}`,
+                { method: 'PATCH', body: JSON.stringify(payload) }
+              );
+            } else {
+              const created = await googleFetch(
+                'https://tasks.googleapis.com/tasks/v1/lists/@default/tasks',
+                { method: 'POST', body: JSON.stringify(payload) }
+              );
+              if (created && created.id) task.googleTaskId = created.id;
+            }
+            saveState();
+            render();
+            showToast('Synced to Google Tasks');
+          }
+        } catch (err) {
+          showToast('Sync failed:' + err.message, true);
+        }
+      }
+
+      async function deleteTaskFromGoogle(task) {
+        if (!isGoogleConnected() || !task) return;
+        try {
+          if (task.googleEventId && googleCfg.syncCalendar) {
+            await googleFetch(
+              `https://www.googleapis.com/calendar/v3/calendars/primary/events/${encodeURIComponent(task.googleEventId)}`,
+              { method: 'DELETE' }
+            );
+            showToast('Deleted from Google Calendar');
+          } else if (task.googleTaskId && googleCfg.syncTasks) {
+            await googleFetch(
+              `https://tasks.googleapis.com/tasks/v1/lists/@default/tasks/${encodeURIComponent(task.googleTaskId)}`,
+              { method: 'DELETE' }
+            );
+            showToast('Deleted from Google Tasks');
+          }
+        } catch (err) {
+          showToast('Remote deletion failed:' + err.message, true);
+        }
+      }
+
+      function findTaskLocationByGoogleId(field, gId) {
+        for (const k of Object.keys(state.tasks)) {
+          const arr = state.tasks[k] || [];
+          const idx = arr.findIndex(x => x[field] === gId);
+          if (idx !== -1) return { dKey: k, idx, task: arr[idx] };
+        }
+        return null;
+      }
+
+      async function syncFromGoogle() {
+        if (!isGoogleConnected() || isSyncing) return;
+        isSyncing = true;
+        updateGoogleUI();
+
+        let calCount = 0;
+        let taskCount = 0;
+
+        try {
+          const tz = getTzOffsetString();
+          const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+          const mStart = `${currentYear}-${pad(currentMonth + 1)}-01`;
+          const mEnd = `${currentYear}-${pad(currentMonth + 1)}-${pad(daysInMonth)}`;
+
+          // 1. Pull Google Calendar Events for active month
+          if (googleCfg.syncCalendar) {
+            const calUrl = 'https://www.googleapis.com/calendar/v3/calendars/primary/events?' + new URLSearchParams({
+              singleEvents: 'true',
+              orderBy: 'startTime',
+              maxResults: '250',
+              timeMin: `${mStart}T00:00:00${tz}`,
+              timeMax: `${mEnd}T23:59:59${tz}`
+            }).toString();
+            const calData = await googleFetch(calUrl);
+            const seenEventIds = new Set();
+
+            for (const ev of (calData.items || [])) {
+              if (!ev.id || ev.status === 'cancelled') continue;
+              seenEventIds.add(ev.id);
+              let evDate = '';
+              let evTime = '';
+              if (ev.start && ev.start.dateTime) {
+                const dt = new Date(ev.start.dateTime);
+                evDate = dateKey(dt.getFullYear(), dt.getMonth(), dt.getDate());
+                evTime = `${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
+              } else if (ev.start && ev.start.date) {
+                evDate = ev.start.date.slice(0, 10);
+              }
+              if (!evDate) continue;
+
+              const existing = findTaskLocationByGoogleId('googleEventId', ev.id);
+              if (existing) {
+                existing.task.title = ev.summary || '(Untitled Event)';
+                existing.task.time = evTime;
+                existing.task.note = ev.description || '';
+                existing.task.googleHtmlLink = ev.htmlLink || '';
+                existing.task.syncTarget = 'calendar';
+                if (existing.dKey !== evDate) {
+                  state.tasks[existing.dKey].splice(existing.idx, 1);
+                  if (state.tasks[existing.dKey].length === 0) delete state.tasks[existing.dKey];
+                  if (!state.tasks[evDate]) state.tasks[evDate] = [];
+                  state.tasks[evDate].push(existing.task);
+                }
+              } else {
+                if (!state.tasks[evDate]) state.tasks[evDate] = [];
+                state.tasks[evDate].push({
+                  id: 'gcal_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                  title: ev.summary || '(Untitled Event)',
+                  time: evTime,
+                  category: 'meeting',
+                  note: ev.description || '',
+                  done: false,
+                  syncTarget: 'calendar',
+                  googleEventId: ev.id,
+                  googleHtmlLink: ev.htmlLink || ''
+                });
+              }
+              calCount++;
+            }
+
+            // Clean up calendar events in this month deleted on Google side
+            for (let d = 1; d <= daysInMonth; d++) {
+              const dk = dateKey(currentYear, currentMonth, d);
+              if (!state.tasks[dk]) continue;
+              state.tasks[dk] = state.tasks[dk].filter(t => !t.googleEventId || seenEventIds.has(t.googleEventId));
+              if (state.tasks[dk].length === 0) delete state.tasks[dk];
+            }
+          }
+
+          // 2. Pull Google Tasks from @default list
+          if (googleCfg.syncTasks) {
+            const tasksUrl = 'https://tasks.googleapis.com/tasks/v1/lists/@default/tasks?' + new URLSearchParams({
+              showCompleted: 'true',
+              showHidden: 'true',
+              maxResults: '100'
+            }).toString();
+            const tasksData = await googleFetch(tasksUrl);
+            const seenTaskIds = new Set();
+
+            for (const gt of (tasksData.items || [])) {
+              if (!gt.id || gt.deleted || !gt.title) continue;
+              seenTaskIds.add(gt.id);
+              const dueDate = gt.due ? gt.due.slice(0, 10) : todayKey;
+              let cleanTitle = gt.title;
+              let parsedTime = '';
+              const timeMatch = cleanTitle.match(/^\[(\d{2}:\d{2})\]\s*/);
+              if (timeMatch) {
+                parsedTime = timeMatch[1];
+                cleanTitle = cleanTitle.slice(timeMatch[0].length);
+              }
+
+              const existing = findTaskLocationByGoogleId('googleTaskId', gt.id);
+              if (existing) {
+                existing.task.title = cleanTitle;
+                if (parsedTime) existing.task.time = parsedTime;
+                existing.task.note = gt.notes || '';
+                existing.task.done = (gt.status === 'completed');
+                existing.task.syncTarget = 'tasks';
+                if (existing.dKey !== dueDate) {
+                  state.tasks[existing.dKey].splice(existing.idx, 1);
+                  if (state.tasks[existing.dKey].length === 0) delete state.tasks[existing.dKey];
+                  if (!state.tasks[dueDate]) state.tasks[dueDate] = [];
+                  state.tasks[dueDate].push(existing.task);
+                }
+              } else {
+                if (!state.tasks[dueDate]) state.tasks[dueDate] = [];
+                state.tasks[dueDate].push({
+                  id: 'gtask_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                  title: cleanTitle,
+                  time: parsedTime,
+                  category: 'project',
+                  note: gt.notes || '',
+                  done: gt.status === 'completed',
+                  syncTarget: 'tasks',
+                  googleTaskId: gt.id
+                });
+              }
+              taskCount++;
+            }
+
+            // Clean up Google Tasks deleted on Google side
+            for (const dk of Object.keys(state.tasks)) {
+              state.tasks[dk] = state.tasks[dk].filter(t => !t.googleTaskId || seenTaskIds.has(t.googleTaskId));
+              if (state.tasks[dk].length === 0) delete state.tasks[dk];
+            }
+          }
+
+          saveState();
+          const now = new Date();
+          lastSyncTimeStr = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+          showToast(`Sync complete: ${calCount} calendar events, ${taskCount} Google Tasks`);
+        } catch (err) {
+          showToast('Google sync error:' + err.message, true);
+        } finally {
+          isSyncing = false;
+          updateGoogleUI();
+          render();
+        }
+      }
+
+      // ==================== RENDERING & INTERACTION ====================
+      function getFilteredTasks(dKey) {
+        const list = (state.tasks[dKey] || []).slice().sort((a, b) => {
+          if (a.done !== b.done) return a.done ? 1 : -1;
+          return (a.time || '99:99').localeCompare(b.time || '99:99');
+        });
+        const q = document.getElementById('search-input').value.trim().toLowerCase();
+        const cat = document.getElementById('filter-category').value;
+        const st = document.getElementById('filter-status').value;
+        return list.filter(t => {
+          if (cat !== 'all' && t.category !== cat) return false;
+          if (st === 'todo' && t.done) return false;
+          if (st === 'done' && !t.done) return false;
+          if (q && !(t.title.toLowerCase().includes(q) || (t.note || '').toLowerCase().includes(q))) return false;
+          return true;
+        });
+      }
+
+      function syncBadgeHtml(t) {
+        if (t.googleEventId || t.syncTarget === 'calendar') {
+          return '<span class=\'px-1 rounded text-[10px] font-semibold shrink-0\' style=\'background:color-mix(in srgb,var(--chart-1) 18%,transparent);color:var(--chart-1);\'>GCal</span>';
+        }
+        if (t.googleTaskId || t.syncTarget === 'tasks') {
+          return '<span class=\'px-1 rounded text-[10px] font-semibold shrink-0\' style=\'background:color-mix(in srgb,var(--chart-2) 18%,transparent);color:var(--chart-2);\'>GTask</span>';
+        }
+        return '';
+      }
+
+      function updateViewButtons() {
+        document.querySelectorAll('.view-btn').forEach(btn => {
+          const active = btn.dataset.view === currentView;
+          btn.style.backgroundColor = active ? 'var(--primary)' : 'transparent';
+          btn.style.color = active ? 'var(--primary-foreground)' : 'var(--muted-foreground)';
+        });
+        document.getElementById('grid-container').classList.toggle('hidden', currentView !== 'grid');
+        document.getElementById('list-container').classList.toggle('hidden', currentView !== 'list');
+      }
+
+      function render() {
+        document.getElementById('month-label').textContent = `${currentYear}-${String(currentMonth + 1).padStart(2, "0")}`;
+        const mKey = monthKey(currentYear, currentMonth);
+        document.getElementById('monthly-memo').value = state.memos[mKey] || '';
+
+        const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+        let totalMonthTasks = 0;
+        let doneMonthTasks = 0;
+        for (let d = 1; d <= daysInMonth; d++) {
+          const arr = state.tasks[dateKey(currentYear, currentMonth, d)] || [];
+          totalMonthTasks += arr.length;
+          doneMonthTasks += arr.filter(t => t.done).length;
+        }
+        const pct = totalMonthTasks ? Math.round((doneMonthTasks / totalMonthTasks) * 100) : 0;
+        document.getElementById('progress-bar').style.width = `${pct}%`;
+        document.getElementById('stats-text').textContent = `${doneMonthTasks} / ${totalMonthTasks} done (${pct}%)`;
+
+        renderGrid(daysInMonth);
+        renderList(daysInMonth);
+        updateViewButtons();
+        if (selectedDateKey) renderModalList();
+      }
+
+      function renderGrid(daysInMonth) {
+        const grid = document.getElementById('calendar-grid');
+        grid.innerHTML = '';
+        const firstDayJs = new Date(currentYear, currentMonth, 1).getDay();
+        const leadingBlanks = (firstDayJs + 6) % 7;
+
+        for (let i = 0; i < leadingBlanks; i++) {
+          const blank = document.createElement('div');
+          blank.className = 'min-h-[122px] rounded-xl border border-dashed border-[var(--border)] opacity-35';
+          grid.appendChild(blank);
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dKey = dateKey(currentYear, currentMonth, d);
+          const isToday = dKey === todayKey;
+          const tasks = getFilteredTasks(dKey);
+          const allCount = (state.tasks[dKey] || []).length;
+          const jsDay = new Date(currentYear, currentMonth, d).getDay();
+          const isWeekend = jsDay === 0 || jsDay === 6;
+
+          const cell = document.createElement('div');
+          cell.className = 'day-cell min-h-[126px] rounded-xl border p-2 flex flex-col gap-1.5 bg-[var(--background)] cursor-pointer hover:border-[var(--primary)]';
+          cell.style.borderColor = isToday ? 'var(--primary)' : 'var(--border)';
+          if (isToday) cell.style.boxShadow = 'inset 0 0 0 1px var(--primary)';
+          cell.dataset.date = dKey;
+
+          cell.addEventListener('dragover', e => { e.preventDefault(); cell.classList.add('drag-over'); });
+          cell.addEventListener('dragleave', () => cell.classList.remove('drag-over'));
+          cell.addEventListener('drop', e => {
+            e.preventDefault();
+            cell.classList.remove('drag-over');
+            if (!draggedTask || draggedTask.fromDate === dKey) return;
+            moveTask(draggedTask.fromDate, dKey, draggedTask.id);
+            draggedTask = null;
+          });
+
+          const header = document.createElement('div');
+          header.className = 'flex items-center justify-between gap-1';
+          const numBadge = document.createElement('span');
+          numBadge.className = 'inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-semibold tabular-nums';
+          if (isToday) {
+            numBadge.style.backgroundColor = 'var(--primary)';
+            numBadge.style.color = 'var(--primary-foreground)';
+          } else if (isWeekend) {
+            numBadge.style.color = jsDay === 0 ? 'var(--error)' : 'var(--chart-1)';
+          }
+          numBadge.textContent = d;
+
+          const addBtn = document.createElement('button');
+          addBtn.type = 'button';
+          addBtn.className = 'no-print w-5 h-5 rounded-md text-xs text-[var(--muted-foreground)] hover:bg-[var(--secondary)] hover:text-[var(--foreground)] flex items-center justify-center cursor-pointer';
+          addBtn.title = 'Add Task';
+          addBtn.textContent = '+';
+          addBtn.addEventListener('click', e => { e.stopPropagation(); openDayModal(dKey, true); });
+
+          header.appendChild(numBadge);
+          if (allCount > 0) {
+            const countWrap = document.createElement('div');
+            countWrap.className = 'flex items-center gap-1';
+            const badge = document.createElement('span');
+            badge.className = 'text-xs text-[var(--muted-foreground)] tabular-nums';
+            badge.textContent = `${allCount}`;
+            countWrap.appendChild(badge);
+            countWrap.appendChild(addBtn);
+            header.appendChild(countWrap);
+          } else {
+            header.appendChild(addBtn);
+          }
+          cell.appendChild(header);
+
+          const listEl = document.createElement('div');
+          listEl.className = 'space-y-1 flex-1';
+          const maxVisible = 3;
+          tasks.slice(0, maxVisible).forEach(t => {
+            const cat = CATEGORIES[t.category] || CATEGORIES.project;
+            const pill = document.createElement('div');
+            pill.draggable = true;
+            pill.className = 'task-pill group flex items-center gap-1 px-1.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs cursor-grab';
+            pill.style.borderLeftWidth = '3px';
+            pill.style.borderLeftColor = cat.color;
+            if (t.done) pill.style.opacity = '0.55';
+
+            pill.addEventListener('dragstart', e => { draggedTask = { fromDate: dKey, id: t.id }; e.dataTransfer.effectAllowed = 'move'; });
+            pill.addEventListener('click', e => { e.stopPropagation(); openDayModal(dKey, false); });
+
+            const chk = document.createElement('input');
+            chk.type = 'checkbox';
+            chk.checked = !!t.done;
+            chk.className = 'cursor-pointer shrink-0';
+            chk.addEventListener('click', e => { e.stopPropagation(); toggleTask(dKey, t.id); });
+
+            const txt = document.createElement('span');
+            txt.className = 'truncate flex-1' + (t.done ? ' line-through text-[var(--muted-foreground)]' : '');
+            txt.textContent = (t.time ? t.time + ' ' : '') + t.title;
+            txt.title = txt.textContent + (t.note ? '\n' + t.note : '');
+
+            pill.appendChild(chk);
+            pill.appendChild(txt);
+            if (t.googleEventId || t.googleTaskId) {
+              const tagWrap = document.createElement('span');
+              tagWrap.innerHTML = syncBadgeHtml(t);
+              pill.appendChild(tagWrap.firstChild);
+            }
+            listEl.appendChild(pill);
+          });
+
+          if (tasks.length > maxVisible) {
+            const more = document.createElement('div');
+            more.className = 'text-xs text-[var(--muted-foreground)] pl-1 font-medium';
+            more.textContent = `+ ${tasks.length - maxVisible} more`;
+            listEl.appendChild(more);
+          }
+
+          cell.appendChild(listEl);
+          cell.addEventListener('click', () => openDayModal(dKey, false));
+          grid.appendChild(cell);
+        }
+      }
+
+      function renderList(daysInMonth) {
+        const container = document.getElementById('list-container');
+        container.innerHTML = '';
+        const hasFilter = document.getElementById('search-input').value.trim() !== '' ||
+                          document.getElementById('filter-category').value !== 'all' ||
+                          document.getElementById('filter-status').value !== 'all';
+
+        let shownDays = 0;
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dKey = dateKey(currentYear, currentMonth, d);
+          const tasks = getFilteredTasks(dKey);
+          const isToday = dKey === todayKey;
+          if (hasFilter && tasks.length === 0) continue;
+          shownDays++;
+
+          const jsDay = new Date(currentYear, currentMonth, d).getDay();
+          const card = document.createElement('div');
+          card.className = 'bg-[var(--card)] border rounded-2xl p-3.5 space-y-2.5';
+          card.style.borderColor = isToday ? 'var(--primary)' : 'var(--border)';
+
+          const top = document.createElement('div');
+          top.className = 'flex items-center justify-between gap-2';
+          top.innerHTML = `
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-semibold tabular-nums">${currentMonth + 1}/${d} (${WEEKDAYS_ZH[jsDay]})</span>
+              ${isToday ? '<span class=\'px-2 py-0.5 rounded-full text-xs font-medium\' style=\'background:var(--primary);color:var(--primary-foreground);\'>Today</span>' : ''}
+            </div>
+            <button type="button" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-medium cursor-pointer">+ Add</button>
+          `;
+          top.querySelector('button').addEventListener('click', () => openDayModal(dKey, true));
+          card.appendChild(top);
+
+          if (tasks.length === 0) {
+            const empty = document.createElement('p');
+            empty.className = 'text-xs text-[var(--muted-foreground)]';
+            empty.textContent = 'No scheduled items yet';
+            card.appendChild(empty);
+          } else {
+            const list = document.createElement('div');
+            list.className = 'space-y-1.5';
+            tasks.forEach(t => {
+              const cat = CATEGORIES[t.category] || CATEGORIES.project;
+              const row = document.createElement('div');
+              row.className = 'flex items-start justify-between gap-2 p-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)]';
+              row.style.borderLeftWidth = '3px';
+              row.style.borderLeftColor = cat.color;
+              row.innerHTML = `
+                <div class="flex items-start gap-2.5 min-w-0 flex-1">
+                  <input type="checkbox" ${t.done ? 'checked' : ''} class="mt-0.5 cursor-pointer shrink-0" />
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      ${t.time ? `<span class="text-xs font-mono text-[var(--muted-foreground)]">${escapeHtml(t.time)}</span>` : ''}
+                      <span class="text-xs sm:text-sm font-medium ${t.done ? 'line-through text-[var(--muted-foreground)]' : ''}">${escapeHtml(t.title)}</span>
+                      <span class="px-1.5 py-0.5 rounded text-xs" style="background: color-mix(in srgb, ${cat.color} 15%, transparent); color: ${cat.color};">${cat.label}</span>
+                      ${(t.googleEventId || t.googleTaskId) ? syncBadgeHtml(t) : ''}
+                    </div>
+                    ${t.note ? `<p class="text-xs text-[var(--muted-foreground)] mt-1 whitespace-pre-wrap">${escapeHtml(t.note)}</p>` : ''}
+                  </div>
+                </div>
+                <button type="button" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] px-1.5 py-0.5 cursor-pointer shrink-0">Manage</button>
+              `;
+              row.querySelector('input').addEventListener('change', () => toggleTask(dKey, t.id));
+              row.querySelector('button').addEventListener('click', () => openDayModal(dKey, false));
+              list.appendChild(row);
+            });
+            card.appendChild(list);
+          }
+          container.appendChild(card);
+        }
+
+        if (shownDays === 0) {
+          container.innerHTML = '<div class=\'bg-[var(--card)] border border-[var(--border)] rounded-2xl p-8 text-center text-sm text-[var(--muted-foreground)]\'>No tasks match the current filters for this month.</div>';
+        }
+      }
+
+      function openDayModal(dKey, focusInput) {
+        selectedDateKey = dKey;
+        const [y, m, d] = dKey.split('-').map(Number);
+        const jsDay = new Date(y, m - 1, d).getDay();
+        document.getElementById('modal-date-title').textContent = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+        resetForm();
+        updateGoogleUI();
+        renderModalList();
+        document.getElementById('day-modal').classList.remove('hidden');
+        if (focusInput) setTimeout(() => document.getElementById('task-title').focus(), 40);
+      }
+
+      function closeDayModal() {
+        selectedDateKey = null;
+        document.getElementById('day-modal').classList.add('hidden');
+        resetForm();
+      }
+
+      function resetForm() {
+        document.getElementById('editing-task-id').value = '';
+        document.getElementById('task-title').value = '';
+        document.getElementById('task-time').value = '';
+        document.getElementById('task-category').value = 'project';
+        document.getElementById('task-sync-target').value = isGoogleConnected() ? 'tasks' : 'none';
+        document.getElementById('task-note').value = '';
+        document.getElementById('btn-submit-task').textContent = '+ Add Task';
+        document.getElementById('btn-cancel-edit').classList.add('hidden');
+      }
+
+      function renderModalList() {
+        const listEl = document.getElementById('modal-task-list');
+        const arr = (state.tasks[selectedDateKey] || []).slice().sort((a, b) => {
+          if (a.done !== b.done) return a.done ? 1 : -1;
+          return (a.time || '99:99').localeCompare(b.time || '99:99');
+        });
+        document.getElementById('modal-day-count').textContent = `${arr.length} items`;
+        listEl.innerHTML = '';
+
+        if (arr.length === 0) {
+          listEl.innerHTML = '<p class=\'text-xs text-[var(--muted-foreground)] text-center py-6 border border-dashed border-[var(--border)] rounded-xl\'>No entries for this day yet. Add a task above.</p>';
+          return;
+        }
+
+        arr.forEach(t => {
+          const cat = CATEGORIES[t.category] || CATEGORIES.project;
+          const gcalHref = t.googleHtmlLink || buildGoogleCalTemplateUrl(selectedDateKey, t);
+          const gcalLabel = t.googleHtmlLink ? 'Open GCal' : '+GCal';
+          const item = document.createElement('div');
+          item.className = 'p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] flex items-start justify-between gap-2.5';
+          item.style.borderLeftWidth = '3.5px';
+          item.style.borderLeftColor = cat.color;
+          item.innerHTML = `
+            <div class="flex items-start gap-2.5 min-w-0 flex-1">
+              <input type="checkbox" ${t.done ? 'checked' : ''} class="mt-1 cursor-pointer shrink-0" />
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${t.time ? `<span class="text-xs font-mono px-1.5 py-0.5 rounded bg-[var(--secondary)]">${escapeHtml(t.time)}</span>` : ''}
+                  <span class="text-sm font-medium ${t.done ? 'line-through text-[var(--muted-foreground)]' : ''}">${escapeHtml(t.title)}</span>
+                  <span class="text-xs px-1.5 py-0.5 rounded" style="background: color-mix(in srgb, ${cat.color} 15%, transparent); color: ${cat.color};">${cat.label}</span>
+                  ${(t.googleEventId || t.googleTaskId) ? syncBadgeHtml(t) : ''}
+                </div>
+                ${t.note ? `<p class="text-xs text-[var(--muted-foreground)] mt-1 whitespace-pre-wrap">${escapeHtml(t.note)}</p>` : ''}
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <a href="${escapeHtml(gcalHref)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 text-xs rounded-lg border border-[var(--border)] hover:bg-[var(--secondary)]" style="color:var(--chart-1);" title="Open or add in Google Calendar">${gcalLabel}</a>
+              <button type="button" class="btn-edit px-2 py-1 text-xs rounded-lg border border-[var(--border)] hover:bg-[var(--secondary)] cursor-pointer">Edit</button>
+              <button type="button" class="btn-del px-2 py-1 text-xs rounded-lg border border-[var(--border)] hover:bg-[var(--secondary)] cursor-pointer" style="color:var(--error);">Delete</button>
+            </div>
+          `;
+          item.querySelector('input').addEventListener('change', () => toggleTask(selectedDateKey, t.id));
+          item.querySelector('.btn-edit').addEventListener('click', () => {
+            document.getElementById('editing-task-id').value = t.id;
+            document.getElementById('task-title').value = t.title;
+            document.getElementById('task-time').value = t.time || '';
+            document.getElementById('task-category').value = t.category || 'project';
+            document.getElementById('task-sync-target').value = t.syncTarget || (t.googleEventId ? 'calendar' : (t.googleTaskId ? 'tasks' : 'none'));
+            document.getElementById('task-note').value = t.note || '';
+            document.getElementById('btn-submit-task').textContent = 'Save Changes';
+            document.getElementById('btn-cancel-edit').classList.remove('hidden');
+            document.getElementById('task-title').focus();
+          });
+          item.querySelector('.btn-del').addEventListener('click', () => deleteTask(selectedDateKey, t.id));
+          listEl.appendChild(item);
+        });
+      }
+
+      function toggleTask(dKey, id) {
+        const arr = state.tasks[dKey] || [];
+        const t = arr.find(x => x.id === id);
+        if (t) {
+          t.done = !t.done;
+          saveState();
+          render();
+          if (t.googleTaskId && isGoogleConnected()) {
+            pushTaskToGoogle(dKey, t);
+          }
+        }
+      }
+
+      function deleteTask(dKey, id) {
+        const arr = state.tasks[dKey] || [];
+        const target = arr.find(x => x.id === id);
+        state.tasks[dKey] = arr.filter(x => x.id !== id);
+        if (state.tasks[dKey].length === 0) delete state.tasks[dKey];
+        saveState();
+        render();
+        if (target && (target.googleEventId || target.googleTaskId)) {
+          deleteTaskFromGoogle(target);
+        }
+      }
+
+      function moveTask(fromDate, toDate, id) {
+        const fromArr = state.tasks[fromDate] || [];
+        const idx = fromArr.findIndex(x => x.id === id);
+        if (idx === -1) return;
+        const [task] = fromArr.splice(idx, 1);
+        if (fromArr.length === 0) delete state.tasks[fromDate];
+        if (!state.tasks[toDate]) state.tasks[toDate] = [];
+        state.tasks[toDate].push(task);
+        saveState();
+        render();
+        if ((task.googleEventId || task.googleTaskId) && isGoogleConnected()) {
+          pushTaskToGoogle(toDate, task);
+        }
+      }
+
+      document.getElementById('task-form').addEventListener('submit', e => {
+        e.preventDefault();
+        if (!selectedDateKey) return;
+        const title = document.getElementById('task-title').value.trim();
+        if (!title) return;
+        const time = document.getElementById('task-time').value;
+        const category = document.getElementById('task-category').value;
+        const syncTarget = document.getElementById('task-sync-target').value;
+        const note = document.getElementById('task-note').value.trim();
+        const editId = document.getElementById('editing-task-id').value;
+
+        if (!state.tasks[selectedDateKey]) state.tasks[selectedDateKey] = [];
+        let savedTask = null;
+        if (editId) {
+          const target = state.tasks[selectedDateKey].find(x => x.id === editId);
+          if (target) {
+            target.title = title;
+            target.time = time;
+            target.category = category;
+            target.syncTarget = syncTarget;
+            target.note = note;
+            savedTask = target;
+          }
+        } else {
+          savedTask = {
+            id: 't_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+            title, time, category, syncTarget, note, done: false
+          };
+          state.tasks[selectedDateKey].push(savedTask);
+        }
+        const targetDate = selectedDateKey;
+        saveState();
+        resetForm();
+        render();
+        if (savedTask && syncTarget !== 'none' && isGoogleConnected()) {
+          pushTaskToGoogle(targetDate, savedTask);
+        }
+      });
+
+      // Google Settings Modal Handlers
+      function openGoogleModal() {
+        document.getElementById('input-google-client-id').value = googleCfg.clientId || '';
+        document.getElementById('chk-sync-calendar').checked = googleCfg.syncCalendar !== false;
+        document.getElementById('chk-sync-tasks').checked = googleCfg.syncTasks !== false;
+        const origin = (window.location.origin && window.location.origin.startsWith('http')) ? window.location.origin : 'https://enzo.com.tw';
+        document.getElementById('origin-code').textContent = origin;
+        document.getElementById('google-modal').classList.remove('hidden');
+      }
+      function closeGoogleModal() {
+        document.getElementById('google-modal').classList.add('hidden');
+      }
+      function readGoogleModalAndSave() {
+        googleCfg.clientId = document.getElementById('input-google-client-id').value.trim();
+        googleCfg.syncCalendar = document.getElementById('chk-sync-calendar').checked;
+        googleCfg.syncTasks = document.getElementById('chk-sync-tasks').checked;
+        saveGoogleCfg();
+        updateGoogleUI();
+      }
+
+      document.getElementById('btn-google-connect').addEventListener('click', initGoogleConnect);
+      document.getElementById('btn-google-sync').addEventListener('click', syncFromGoogle);
+      document.getElementById('btn-google-disconnect').addEventListener('click', disconnectGoogle);
+      document.getElementById('btn-google-settings').addEventListener('click', openGoogleModal);
+      document.getElementById('google-modal-close').addEventListener('click', closeGoogleModal);
+      document.getElementById('google-modal').addEventListener('click', e => { if (e.target.id === 'google-modal') closeGoogleModal(); });
+      document.getElementById('btn-save-google-only').addEventListener('click', () => {
+        readGoogleModalAndSave();
+        closeGoogleModal();
+        showToast('Google sync settings saved');
+      });
+      document.getElementById('btn-save-google-connect').addEventListener('click', () => {
+        readGoogleModalAndSave();
+        closeGoogleModal();
+        initGoogleConnect();
+      });
+      document.getElementById('btn-copy-origin').addEventListener('click', () => {
+        const text = document.getElementById('origin-code').textContent;
+        if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => showToast('Authorized origin URL copied:' + text));
+      });
+
+      // Zero-Setup .ics Calendar Export for Active Month
+      function escapeIcs(s) {
+        return String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+      }
+      document.getElementById('btn-export-ics').addEventListener('click', () => {
+        const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+        const lines = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Enzo Technology//Monthly Work Whiteboard//ZH',
+          'CALSCALE:GREGORIAN',
+          'METHOD:PUBLISH'
+        ];
+        let count = 0;
+        const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dKey = dateKey(currentYear, currentMonth, d);
+          const arr = state.tasks[dKey] || [];
+          for (const t of arr) {
+            count++;
+            const ymd = dKey.replace(/-/g, '');
+            lines.push('BEGIN:VEVENT');
+            lines.push(`UID:${t.id}@enzo.com.tw`);
+            lines.push(`DTSTAMP:${stamp}`);
+            if (t.time && /^\d{2}:\d{2}$/.test(t.time)) {
+              const [hh, mm] = t.time.split(':').map(Number);
+              const startDt = new Date(currentYear, currentMonth, d, hh, mm);
+              const endDt = new Date(startDt.getTime() + 60 * 60 * 1000);
+              const fmt = dt => `${dt.getFullYear()}${pad(dt.getMonth() + 1)}${pad(dt.getDate())}T${pad(dt.getHours())}${pad(dt.getMinutes())}00`;
+              lines.push(`DTSTART:${fmt(startDt)}`);
+              lines.push(`DTEND:${fmt(endDt)}`);
+            } else {
+              const nextDt = new Date(currentYear, currentMonth, d + 1);
+              const nextYmd = `${nextDt.getFullYear()}${pad(nextDt.getMonth() + 1)}${pad(nextDt.getDate())}`;
+              lines.push(`DTSTART;VALUE=DATE:${ymd}`);
+              lines.push(`DTEND;VALUE=DATE:${nextYmd}`);
+            }
+            lines.push(`SUMMARY:${escapeIcs((t.done ? '[Done]' : '') + t.title)}`);
+            if (t.note) lines.push(`DESCRIPTION:${escapeIcs(t.note)}`);
+            lines.push('END:VEVENT');
+          }
+        }
+        lines.push('END:VCALENDAR');
+        if (count === 0) {
+          showToast('No scheduled items to export for this month', true);
+          return;
+        }
+        const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `enzo-whiteboard-${monthKey(currentYear, currentMonth)}.ics`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast(`Exported ${count} monthly items to .ics calendar file`);
+      });
+
+      document.getElementById('btn-cancel-edit').addEventListener('click', resetForm);
+      document.getElementById('modal-close').addEventListener('click', closeDayModal);
+      document.getElementById('day-modal').addEventListener('click', e => { if (e.target.id === 'day-modal') closeDayModal(); });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          if (selectedDateKey) closeDayModal();
+          else closeGoogleModal();
+        }
+      });
+
+      function onMonthChanged() {
+        render();
+        if (isGoogleConnected()) syncFromGoogle();
+      }
+      document.getElementById('btn-prev').addEventListener('click', () => {
+        currentMonth--; if (currentMonth < 0) { currentMonth = 11; currentYear--; } onMonthChanged();
+      });
+      document.getElementById('btn-next').addEventListener('click', () => {
+        currentMonth++; if (currentMonth > 11) { currentMonth = 0; currentYear++; } onMonthChanged();
+      });
+      document.getElementById('btn-today').addEventListener('click', () => {
+        currentYear = today.getFullYear(); currentMonth = today.getMonth(); onMonthChanged();
+      });
+
+      document.querySelectorAll('.view-btn').forEach(btn => {
+        btn.addEventListener('click', () => { currentView = btn.dataset.view; updateViewButtons(); });
+      });
+
+      const searchInput = document.getElementById('search-input');
+      const clearSearch = document.getElementById('clear-search');
+      searchInput.addEventListener('input', () => { clearSearch.classList.toggle('hidden', !searchInput.value); render(); });
+      clearSearch.addEventListener('click', () => { searchInput.value = ''; clearSearch.classList.add('hidden'); render(); });
+      document.getElementById('filter-category').addEventListener('change', render);
+      document.getElementById('filter-status').addEventListener('change', render);
+
+      let memoTimer = null;
+      document.getElementById('monthly-memo').addEventListener('input', e => {
+        const mKey = monthKey(currentYear, currentMonth);
+        state.memos[mKey] = e.target.value;
+        document.getElementById('memo-saved-badge').textContent = 'Saving...';
+        clearTimeout(memoTimer);
+        memoTimer = setTimeout(() => {
+          saveState();
+          document.getElementById('memo-saved-badge').textContent = 'Auto-saved';
+        }, 350);
+      });
+
+      document.getElementById('btn-export').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `work-whiteboard-${monthKey(currentYear, currentMonth)}.json`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
+      document.getElementById('input-import').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const imported = JSON.parse(reader.result);
+            if (imported && typeof imported === 'object') {
+              state = { tasks: imported.tasks || {}, memos: imported.memos || {} };
+              saveState();
+              render();
+              showToast('JSON backup imported successfully');
+            }
+          } catch (err) {
+            alert('Import failed: file is not a valid JSON backup.');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+      document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+      updateGoogleUI();
+      render();
+    })();
+  </script>
+</body>
+</html>
