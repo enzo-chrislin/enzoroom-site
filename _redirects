@@ -1637,9 +1637,12 @@
 /jabra-Engage-40 /jabra-accessories 301
 /Jabra-Engage-40 /jabra-accessories 301
 /engage-40 /jabra-accessories 301
-/jabra-biz-2400 /jabra-accessories 301
-/jabra-biz-2300 /jabra-accessories 301
-/jabra-biz-1500 /jabra-accessories 301
+/jabra-biz-2400 /product-jabra-biz-2400-ii 301
+/jabra-biz-2400-ii /product-jabra-biz-2400-ii 301
+/jabra-biz-2300 /product-jabra-biz-2300-duo 301
+/jabra-biz-2300-mono /product-jabra-biz-2300-mono 301
+/jabra-biz-2300-duo /product-jabra-biz-2300-duo 301
+/jabra-biz-1500 /product-jabra-biz-1500 301
 /jabra-gn1200 /product-jabra-gn1200 301
 /Jabra-GN1200 /product-jabra-gn1200 301
 /gn1200 /product-jabra-gn1200 301
