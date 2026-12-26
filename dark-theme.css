@@ -263,9 +263,14 @@ html[data-theme="dark"] main .bg-white\/95,
 html[data-theme="dark"] main .bg-white\/90,
 html[data-theme="dark"] main .bg-white\/85,
 html[data-theme="dark"] main .bg-white\/70,
+html[data-theme="dark"] [role="dialog"] .bg-white,
+html[data-theme="dark"] [role="dialog"] .bg-white\/95,
+html[data-theme="dark"] [role="dialog"] .bg-white\/90,
 html[data-theme="dark"] #product-modal .bg-white,
 html[data-theme="dark"] #brand-modal .bg-white,
-html[data-theme="dark"] #case-modal .bg-white {
+html[data-theme="dark"] #case-modal .bg-white,
+html[data-theme="dark"] #news-modal .bg-white,
+html[data-theme="dark"] #news-modal .bg-white\/90 {
   background-color: var(--dark-surface) !important;
 }
 
@@ -287,11 +292,42 @@ html[data-theme="dark"] main .bg-arch-gray\/40,
 html[data-theme="dark"] main .bg-enzo-bg,
 html[data-theme="dark"] main .bg-enzo-bg\/95,
 html[data-theme="dark"] main .bg-enzo-bg\/50,
+html[data-theme="dark"] [role="dialog"] .bg-arch-gray,
+html[data-theme="dark"] [role="dialog"] .bg-arch-gray\/80,
+html[data-theme="dark"] [role="dialog"] .bg-arch-gray\/70,
+html[data-theme="dark"] [role="dialog"] .bg-arch-gray\/60,
+html[data-theme="dark"] [role="dialog"] .bg-arch-gray\/50,
 html[data-theme="dark"] #product-modal .bg-arch-gray,
 html[data-theme="dark"] #brand-modal .bg-enzo-bg,
 html[data-theme="dark"] #case-modal .bg-arch-gray,
-html[data-theme="dark"] #case-modal .bg-arch-gray\/70 {
+html[data-theme="dark"] #case-modal .bg-arch-gray\/70,
+html[data-theme="dark"] #news-modal .bg-arch-gray,
+html[data-theme="dark"] #news-modal .bg-arch-gray\/60 {
   background-color: var(--dark-surface-elevated) !important;
+}
+
+html[data-theme="dark"] #news-modal-panel {
+  background-color: #18181D !important;
+  border-color: var(--dark-border-strong) !important;
+  color: var(--dark-text-primary) !important;
+}
+
+html[data-theme="dark"] #news-modal-close {
+  background-color: rgba(34, 34, 41, 0.95) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] #news-modal-close:hover {
+  background-color: #2E2E38 !important;
+  border-color: var(--dark-accent) !important;
+  color: var(--dark-accent-hover) !important;
+}
+
+html[data-theme="dark"] #news-modal span.bg-matte-charcoal {
+  background-color: var(--dark-accent) !important;
+  color: #121214 !important;
+  font-weight: 600;
 }
 
 html[data-theme="dark"] .bg-neutral-200 {
@@ -369,6 +405,7 @@ html[data-theme="dark"] .border-enzo-border\/60,
 html[data-theme="dark"] .border-enzo-border\/50,
 html[data-theme="dark"] .border-enzo-silver,
 html[data-theme="dark"] .border-matte-charcoal\/30,
+html[data-theme="dark"] .border-matte-charcoal\/25,
 html[data-theme="dark"] .border-white\/60 {
   border-color: var(--dark-border) !important;
 }
@@ -403,6 +440,7 @@ html[data-theme="dark"] button.bg-enzo-dark,
 html[data-theme="dark"] .filter-btn.active,
 html[data-theme="dark"] .filter-tab.active,
 html[data-theme="dark"] .news-filter.active,
+html[data-theme="dark"] .news-filter-btn[data-active="true"],
 html[data-theme="dark"] .case-filter.active,
 html[data-theme="dark"] .res-filter.active,
 html[data-theme="dark"] .service-pill.bg-matte-charcoal {
@@ -463,6 +501,7 @@ html[data-theme="dark"] .tab-btn.active {
 
 /* Form Inputs, Select & Textarea */
 html[data-theme="dark"] input[type="text"],
+html[data-theme="dark"] input[type="search"],
 html[data-theme="dark"] input[type="tel"],
 html[data-theme="dark"] input[type="email"],
 html[data-theme="dark"] select,
@@ -474,6 +513,7 @@ html[data-theme="dark"] textarea {
 }
 
 html[data-theme="dark"] input[type="text"]::placeholder,
+html[data-theme="dark"] input[type="search"]::placeholder,
 html[data-theme="dark"] input[type="tel"]::placeholder,
 html[data-theme="dark"] input[type="email"]::placeholder,
 html[data-theme="dark"] textarea::placeholder {
@@ -481,6 +521,7 @@ html[data-theme="dark"] textarea::placeholder {
 }
 
 html[data-theme="dark"] input[type="text"]:focus,
+html[data-theme="dark"] input[type="search"]:focus,
 html[data-theme="dark"] input[type="tel"]:focus,
 html[data-theme="dark"] input[type="email"]:focus,
 html[data-theme="dark"] textarea:focus {
