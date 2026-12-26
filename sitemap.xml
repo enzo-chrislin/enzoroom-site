@@ -433,6 +433,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://enzo.com.tw/maxhub</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/maxhub" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/maxhub" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/maxhub" />
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/en/maxhub</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/maxhub" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/maxhub" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/maxhub" />
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://enzo.com.tw/mtr-solution</loc>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/mtr-solution" />
     <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/mtr-solution" />
@@ -2071,6 +2089,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://enzo.com.tw/product-cisco-room-kit-pro</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/product-cisco-room-kit-pro" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/product-cisco-room-kit-pro" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/product-cisco-room-kit-pro" />
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/en/product-cisco-room-kit-pro</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/product-cisco-room-kit-pro" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/product-cisco-room-kit-pro" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/product-cisco-room-kit-pro" />
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://enzo.com.tw/product-cisco-room-usb</loc>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/product-cisco-room-usb" />
     <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/product-cisco-room-usb" />
@@ -2156,6 +2192,60 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/product-crestron-automate-vx" />
     <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/product-crestron-automate-vx" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/product-crestron-automate-vx" />
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/product-crestron-collab-compute-large</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/product-crestron-collab-compute-large" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/product-crestron-collab-compute-large" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/product-crestron-collab-compute-large" />
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/en/product-crestron-collab-compute-large</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/product-crestron-collab-compute-large" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/product-crestron-collab-compute-large" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/product-crestron-collab-compute-large" />
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/product-crestron-collab-compute-medium</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/product-crestron-collab-compute-medium" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/product-crestron-collab-compute-medium" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/product-crestron-collab-compute-medium" />
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/en/product-crestron-collab-compute-medium</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/product-crestron-collab-compute-medium" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/product-crestron-collab-compute-medium" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/product-crestron-collab-compute-medium" />
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/product-crestron-collab-compute-small</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/product-crestron-collab-compute-small" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/product-crestron-collab-compute-small" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/product-crestron-collab-compute-small" />
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/en/product-crestron-collab-compute-small</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/product-crestron-collab-compute-small" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/product-crestron-collab-compute-small" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/product-crestron-collab-compute-small" />
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -4046,6 +4136,150 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/product-logitech-tap-scheduler" />
     <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/product-logitech-tap-scheduler" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/product-logitech-tap-scheduler" />
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/product-maxhub-xbar-v50</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/product-maxhub-xbar-v50" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/product-maxhub-xbar-v50" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/product-maxhub-xbar-v50" />
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/en/product-maxhub-xbar-v50</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/product-maxhub-xbar-v50" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/product-maxhub-xbar-v50" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/product-maxhub-xbar-v50" />
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/product-maxhub-xbar-v70</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/product-maxhub-xbar-v70" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/product-maxhub-xbar-v70" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/product-maxhub-xbar-v70" />
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/en/product-maxhub-xbar-v70</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/product-maxhub-xbar-v70" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/product-maxhub-xbar-v70" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/product-maxhub-xbar-v70" />
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/product-maxhub-xbar-w70</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/product-maxhub-xbar-w70" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/product-maxhub-xbar-w70" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/product-maxhub-xbar-w70" />
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/en/product-maxhub-xbar-w70</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/product-maxhub-xbar-w70" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/product-maxhub-xbar-w70" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/product-maxhub-xbar-w70" />
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/product-maxhub-xboard-v7</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/product-maxhub-xboard-v7" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/product-maxhub-xboard-v7" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/product-maxhub-xboard-v7" />
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/en/product-maxhub-xboard-v7</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/product-maxhub-xboard-v7" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/product-maxhub-xboard-v7" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/product-maxhub-xboard-v7" />
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/product-maxhub-xcore-kit</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/product-maxhub-xcore-kit" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/product-maxhub-xcore-kit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/product-maxhub-xcore-kit" />
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/en/product-maxhub-xcore-kit</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/product-maxhub-xcore-kit" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/product-maxhub-xcore-kit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/product-maxhub-xcore-kit" />
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/product-maxhub-xcore-kit-pro</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/product-maxhub-xcore-kit-pro" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/product-maxhub-xcore-kit-pro" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/product-maxhub-xcore-kit-pro" />
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/en/product-maxhub-xcore-kit-pro</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/product-maxhub-xcore-kit-pro" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/product-maxhub-xcore-kit-pro" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/product-maxhub-xcore-kit-pro" />
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/product-maxhub-xt20-ps-kit</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/product-maxhub-xt20-ps-kit" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/product-maxhub-xt20-ps-kit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/product-maxhub-xt20-ps-kit" />
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/en/product-maxhub-xt20-ps-kit</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/product-maxhub-xt20-ps-kit" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/product-maxhub-xt20-ps-kit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/product-maxhub-xt20-ps-kit" />
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/product-maxhub-xt20-vb-kit</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/product-maxhub-xt20-vb-kit" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/product-maxhub-xt20-vb-kit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/product-maxhub-xt20-vb-kit" />
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/en/product-maxhub-xt20-vb-kit</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/product-maxhub-xt20-vb-kit" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/product-maxhub-xt20-vb-kit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/product-maxhub-xt20-vb-kit" />
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -6944,6 +7178,24 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/product-yealink-meetingboard-pro-65" />
     <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/product-yealink-meetingboard-pro-65" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/product-yealink-meetingboard-pro-65" />
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/product-yealink-meetingboard-pro-75</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/product-yealink-meetingboard-pro-75" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/product-yealink-meetingboard-pro-75" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/product-yealink-meetingboard-pro-75" />
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/en/product-yealink-meetingboard-pro-75</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/product-yealink-meetingboard-pro-75" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/product-yealink-meetingboard-pro-75" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/product-yealink-meetingboard-pro-75" />
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

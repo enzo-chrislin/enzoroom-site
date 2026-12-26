@@ -1,6 +1,6 @@
 {
     "version":  1,
-    "updatedAt":  "2026-12-23T16:20:00.000Z",
+    "updatedAt":  "2026-12-26T15:29:18.000Z",
     "brands":  [
                    {
                        "id":  "yealink",
@@ -82,6 +82,10 @@
                                             "url":  "product-yealink-meetingboard-pro-65.html"
                                         },
                                         {
+                                            "name":  "MeetingBoard Pro 75 吋 150MP 三鏡頭白板（Android / Windows MTR）",
+                                            "url":  "product-yealink-meetingboard-pro-75.html"
+                                        },
+                                        {
                                             "name":  "MeetingBoard Pro 86 吋 150MP 三鏡頭白板",
                                             "url":  "product-yealink-meetingboard-pro-86.html"
                                         },
@@ -115,7 +119,7 @@
                                         }
                                     ],
                        "hubLink":  {
-                                       "label":  "進入 Yealink 品牌專館 (22 款搜尋總覽)",
+                                       "label":  "進入 Yealink 品牌專館 (23 款搜尋總覽)",
                                        "url":  "yealink.html"
                                    },
                        "spaces":  [
@@ -308,6 +312,10 @@
                                             "url":  "product-cisco-room-kit-eqx.html"
                                         },
                                         {
+                                            "name":  "Cisco Room Kit Pro 專業大型與 AV 整合旗艦套件（Codec Pro + Quad Camera）",
+                                            "url":  "product-cisco-room-kit-pro.html"
+                                        },
+                                        {
                                             "name":  "Cisco Board Pro 55\" / 75\" 雙 4K 互動協作白板",
                                             "url":  "product-cisco-board-pro.html"
                                         },
@@ -317,7 +325,7 @@
                                         }
                                     ],
                        "hubLink":  {
-                                       "label":  "進入 Cisco 品牌專館 (5 大旗艦系列)",
+                                       "label":  "進入 Cisco 品牌專館 (6 大旗艦系列)",
                                        "url":  "cisco.html"
                                    },
                        "spaces":  [
@@ -1072,6 +1080,10 @@
                                             "url":  "product-crestron-videobar-70.html"
                                         },
                                         {
+                                            "name":  "Crestron Collab Compute Small / Medium / Large Room Kits（Intel Core Ultra AI MTR 套件）",
+                                            "url":  "product-crestron-collab-compute-large.html"
+                                        },
+                                        {
                                             "name":  "Crestron Flex UC-MM30-T / UC-B30-T / UC-C100-T 全規模會議室視訊套件",
                                             "url":  "product-crestron-uc-b30-t.html"
                                         },
@@ -1093,13 +1105,67 @@
                                         }
                                     ],
                        "hubLink":  {
-                                       "label":  "進入 Crestron 品牌專館 (12 款視訊／環控／矩陣／音訊)",
+                                       "label":  "進入 Crestron 品牌專館 (15 款視訊／環控／矩陣／音訊)",
                                        "url":  "crestron.html"
                                    },
                        "spaces":  [
                                       "高階董事會",
                                       "跨國企業總部",
                                       "可變動桌型培訓室"
+                                  ]
+                   },
+                   {
+                       "id":  "maxhub",
+                       "name":  "MAXHUB",
+                       "category":  "video",
+                       "categoryLabel":  "視訊會議與協作",
+                       "brandColor":  "#1E40AF",
+                       "logo":  "assets/brands/maxhub.svg",
+                       "logoClass":  "max-h-7 max-w-[126px]",
+                       "shortDesc":  "Microsoft Teams Rooms 認證互動白板、XBar 200MP 視訊棒與 XCore/XT20 套件",
+                       "fullDesc":  "全球領先的智慧協作顯示與視訊會議品牌，全系列通過 Microsoft Teams Rooms 官方認證，涵蓋 Trident 三鏡頭 XBoard V7 互動白板、200MP 四鏡頭 XBar V70／W70、100MP XBar V50，以及模組化 Windows MTR XCore 與 XT20 會議室套件。",
+                       "products":  [
+                                        {
+                                            "name":  "MAXHUB XBoard V7（55/65/75/86 吋）Trident 三鏡頭 Windows 11 IoT 互動白板",
+                                            "url":  "product-maxhub-xboard-v7.html"
+                                        },
+                                        {
+                                            "name":  "MAXHUB XBar V50 Kit 100MP 雙鏡頭 MDEP Android 視訊一體機",
+                                            "url":  "product-maxhub-xbar-v50.html"
+                                        },
+                                        {
+                                            "name":  "MAXHUB XBar V70 Kit 200MP 四鏡頭 MDEP Android 旗艦視訊棒",
+                                            "url":  "product-maxhub-xbar-v70.html"
+                                        },
+                                        {
+                                            "name":  "MAXHUB XBar W70 Kit 200MP Quad Sight Windows MTR 旗艦視訊棒",
+                                            "url":  "product-maxhub-xbar-w70.html"
+                                        },
+                                        {
+                                            "name":  "MAXHUB XCore Kit 入門專注室／小型 BYOD Windows MTR 核心套件",
+                                            "url":  "product-maxhub-xcore-kit.html"
+                                        },
+                                        {
+                                            "name":  "MAXHUB XCore Kit Pro 12 代 i5 雙螢幕 4K 簡報 Windows MTR 套件",
+                                            "url":  "product-maxhub-xcore-kit-pro.html"
+                                        },
+                                        {
+                                            "name":  "MAXHUB XT20-VB Kit 中小型 100MP 雙鏡頭視訊棒 Windows MTR 套組",
+                                            "url":  "product-maxhub-xt20-vb-kit.html"
+                                        },
+                                        {
+                                            "name":  "MAXHUB XT20-PS Kit 中大型 12× 光學 PTZ 與 360° 揚聲器 MTR 套組",
+                                            "url":  "product-maxhub-xt20-ps-kit.html"
+                                        }
+                                    ],
+                       "hubLink":  {
+                                       "label":  "進入 MAXHUB 品牌專館 (8 款 Teams Rooms 認證全系列)",
+                                       "url":  "maxhub.html"
+                                   },
+                       "spaces":  [
+                                      "專注室／小型空間",
+                                      "中型會議室 (6–12 人)",
+                                      "大型董事會 (12–20 人)"
                                   ]
                    },
                    {
