@@ -356,8 +356,37 @@
   <script>
     let NEWS_ARTICLES = [
       {
-        id: 'gemini-transcribe-2026',
+        id: 'enterprise-teams-rooms-mtr-guide-2026',
         featured: true,
+        date: '2026-12-27',
+        category: '方案指南',
+        title: '企業如何規劃導入 Teams Room？MTR 視訊會議部署全攻略',
+        summary: '從 MTR on Android（MDEP）與 Windows 架構選型、空間坪數與鏡頭麥克風配對、玻璃隔間聲學與弱電預留，到 Teams Rooms Basic／Pro 授權與 BYOD 備援設計，一次掌握企業級 Microsoft Teams Rooms 導入完整實戰心法。',
+        image: 'assets/products/yealink-a40-scene-intellifocus.jpg',
+        imageAlt: '企業 Microsoft Teams Rooms 智慧會議室部署與 AI 多框視訊實景',
+        tags: ['Teams Rooms', 'MTR 部署攻略', '視訊會議規劃', '企業 IT'],
+        relatedLabel: '探索恩左科技 MTR 視訊會議解決方案',
+        relatedUrl: 'mtr-solution.html',
+        paragraphs: [
+          '隨著混合辦公成為跨國與在地企業的日常標準，許多公司發現過去「借個人筆電接 USB 鏡頭」的傳統開會方式，經常在會議開場前耗費 5 至 10 分鐘處理轉接頭、喇叭沒聲音或畫面切換錯誤。導入原生 Microsoft Teams Rooms（MTR）正是為了解決這些效率痛點——透過專屬認證主機與桌面觸控面板，同仁只要在 Outlook／Teams 預約會議室，進場點擊「一鍵入會（One-Touch Join）」即可立刻開會，完全免接個人筆電。',
+          '規劃 MTR 的第一步，是釐清「MTR on Android（含微軟 MDEP 安全平台）」與「MTR on Windows」兩大架構的適用場景。Android 一體機（如 Yealink MeetingBar A40／A50、Poly Studio X52／X72、Jabra PanaCast 40／50 VBS、Cisco Room Bar、MAXHUB XBar V50／V70）將鏡頭、陣列麥克風、喇叭與運算高度整合，單條網線連接觸控面板即可完工，最推薦用於 2–12 人的專注室與中小型會議室；而 Windows MTR（如 Yealink MVC S40–S98、Crestron Collab Compute、Logitech Rally 系列、MAXHUB XCore／XT20／XBoard V7）則擁有最高擴充彈性，支援雙螢幕、Front Row 前排沉浸佈局、多鏡頭自動導播與第三方 DSP 環控整合，是大型董事會廳與客製化空間首選。',
+          '第二步是依據空間人數與縱深進行精準選型：2–6 人專注室可選用 120°–151° 超廣角一體機搭配 55–65 吋防眩光商用螢幕；6–12 人中型會議室建議升級雙 48MP／三鏡頭智慧取景系統（支援 IntelliFocus 與多視流人物分割）搭配 75–86 吋雙螢幕或互動白板；12–30 人以上大型董事會廳與多功能廳，則應導入光學變焦 PTZ 鏡頭（如 12×–20× 光學變焦或雙／四鏡頭追蹤系統），並依 AVIXA 4/6/8 視距法則搭配 98 吋大屏、21:9 超寬螢幕或小間距無縫 LED 電視牆，確保後排文字與遠端人臉同等清晰。',
+          '第三步是經常被忽略卻最決定成敗的「聲學與弱電預留」。現代辦公室大量採用玻璃隔間與石材牆面，容易產生過長殘響（RT60）導致遠端聽不清楚發言。恩左科技建議於裝潢前期即與建築師、室內設計師同步會勘圖面：將 6 公尺以內空間交由內建 AI 降噪與聲學圍欄的視訊主機處理，12 人以上長桌或玻璃會議室則導入天花板嵌入式波束成形陣列麥克風（搭配 DSP 回音消除與適度吸音飾材），並預先規劃 PoE 網路點位、牆面鋼構／夾板承重補強與隱藏管線，真正做到「桌面零雜線」的極簡美學。',
+          '第四步則涵蓋 IT 授權、資安合規與高韌性備援。授權方面，Microsoft Teams Rooms Basic 提供最多 25 間會議室的免費基礎入會功能，但若企業需要雙螢幕顯示、IntelliFrame AI 智慧人物框選、進階雜訊抑制、Microsoft Intune 資安納管與 Teams Admin Center（TAC）主動異常告警，強烈建議為核心會議室配置 Teams Rooms Pro 授權。網路端應為 MTR 劃分獨立 VLAN、設定 QoS 語音視訊優先權與微軟官方防火牆白名單；同時規劃「MTR 為主 ＋ USB-C 單線 BYOD 備援」雙軌架構，當跨公司客戶使用 Zoom、Google Meet 或 Webex 時，插上筆電 5 秒即可接管全室專業影音設備。',
+          '恩左科技代理 Yealink、HP Poly、Logitech、Cisco、Crestron、Jabra、AVer、MAXHUB 等全球微軟認證主力品牌，提供從「免費現場場勘與聲學評估 → 品牌中立實機體驗 → CAD 弱電圖面與設計師配合 → 隱藏走線施工與 TAC 雲端納管 → 台北、台中、台南、高雄至香港、上海、深圳、越南跨區保固維運」的一站式交鑰匙服務，協助企業打造穩定、安全且人人上手的次世代智慧會議空間。'
+        ],
+        highlights: [
+          '架構選型原則：小至中型空間優先選擇部署極簡的 Android（MDEP）一體機；大型董事會、Front Row 與複雜環控空間首選 Windows MTR。',
+          '空間與視聽配比：依會議室縱深套用 AVIXA 4/6/8 視距法則決定 65–98 吋顯示器或 LED 電視牆，長桌空間必配光學變焦鏡頭。',
+          '聲學與裝潢零雜線：裝潢前同步預留 PoE 管線、螢幕壁掛補強與吸頂波束成形陣列麥克風，徹底根治玻璃隔間回音。',
+          '授權與 IT 納管：超過 25 間會議室或需雙螢幕、AI 智慧框選與 TAC 主動告警監控，建議導入 Teams Rooms Pro 授權並搭配獨立 VLAN／QoS。',
+          '高韌性雙軌備援：採用支援單線 USB-C BYOD 切換與 Direct Guest Join 的認證硬體，無縫相容 Zoom、Google Meet 與 Webex 外部會議。',
+          '跨據點標準化維運：統一全公司操作介面並透過雲端集中派送韌體更新，結合恩左台港陸越在地工程團隊降低長期維運成本。'
+        ]
+      },
+      {
+        id: 'gemini-transcribe-2026',
+        featured: false,
         date: '2026-12-18',
         category: '產業新訊',
         title: 'Google 發表 Gemini Transcribe 語音轉錄模型：大型企業會議即時記錄與 AI 協作再進化',
