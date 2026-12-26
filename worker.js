@@ -8,11 +8,23 @@ import { onRequestGetHistory, onRequestRollback } from './server/admin/history.j
 import { onRequestPost as uploadPost } from './server/admin/upload.js';
 import { onRequestPost as createPagePost } from './server/admin/create-page.js';
 
+const LEGACY_GOTO_REDIRECTS = {
+  'CAESiQEBxCJF1xWSRZkUDCZ82RUFZuYXkFiJWPGnY3jIqfFihJVNYy69sGPSQ_w_F9JMkHFXK7hTd-VcaXRvWDEhqYRBgHvJ8k_OLiZZeDcKmkaD_FcgzWXzinfH7lziDx1huE8UvUsXLQJg-uJWbnRgxJb4Qg7E8LyvhxLUgms2YqzXfz5cRjblAqBIvQ':
+    'https://enzo.com.tw/news#enterprise-teams-rooms-mtr-guide-2026',
+};
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const pathname = url.pathname.replace(/\/+$/, '') || '/';
     const method = request.method.toUpperCase();
+
+    if (pathname.toLowerCase() === '/goto') {
+      const gotoKey = (url.searchParams.get('url') || '').trim();
+      if (gotoKey && Object.prototype.hasOwnProperty.call(LEGACY_GOTO_REDIRECTS, gotoKey)) {
+        return Response.redirect(LEGACY_GOTO_REDIRECTS[gotoKey], 301);
+      }
+    }
 
     if (pathname.startsWith('/api/admin/')) {
       const context = { request, env, ctx };

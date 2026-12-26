@@ -800,10 +800,13 @@
 
     renderNews();
     function openHashArticle() {
-      if (window.location.hash) {
-        const initialId = window.location.hash.slice(1);
-        if (NEWS_ARTICLES.some((a) => a.id === initialId)) {
-          openArticleModal(initialId);
+      const params = new URLSearchParams(window.location.search);
+      const queryId = params.get('article');
+      const initialId = queryId || (window.location.hash ? window.location.hash.slice(1) : '');
+      if (initialId && NEWS_ARTICLES.some((a) => a.id === initialId)) {
+        openArticleModal(initialId);
+        if (queryId && window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', window.location.pathname + '#' + initialId);
         }
       }
     }
