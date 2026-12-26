@@ -282,6 +282,13 @@
       const triggerBtn = wrapper.querySelector('button');
       triggerBtn.addEventListener('click', (e) => {
         e.stopPropagation();
+        document.querySelectorAll('.partner-nav-dropdown.is-open').forEach((el) => {
+          if (el !== wrapper) {
+            el.classList.remove('is-open');
+            const b = el.querySelector('button');
+            if (b) b.setAttribute('aria-expanded', 'false');
+          }
+        });
         const isOpen = wrapper.classList.toggle('is-open');
         triggerBtn.setAttribute('aria-expanded', String(isOpen));
       });
@@ -607,6 +614,13 @@
       const triggerBtn = wrapper.querySelector('button');
       triggerBtn.addEventListener('click', (e) => {
         e.stopPropagation();
+        document.querySelectorAll('.partner-nav-dropdown.is-open').forEach((el) => {
+          if (el !== wrapper) {
+            el.classList.remove('is-open');
+            const b = el.querySelector('button');
+            if (b) b.setAttribute('aria-expanded', 'false');
+          }
+        });
         const isOpen = wrapper.classList.toggle('is-open');
         triggerBtn.setAttribute('aria-expanded', String(isOpen));
       });
@@ -669,20 +683,20 @@
       relocateSupportIntoSolutions(header);
 
       const desktopNav = header.querySelector('nav.hidden');
-      if (desktopNav) {
-        if (!desktopNav.querySelector('[data-theme-toggle="desktop"]')) {
-          desktopNav.appendChild(createToggleButton(false));
-        }
-        if (!desktopNav.querySelector('[data-lang-switch="desktop"]')) {
-          desktopNav.appendChild(createLangSwitcher(false));
-        }
+      if (desktopNav && !desktopNav.querySelector('[data-lang-switch="desktop"]')) {
+        desktopNav.appendChild(createLangSwitcher(false));
       }
 
       // Utility tools dropdown (desktop + mobile)
       injectUtilitiesMenu(header, UTILITY_TOOLS_CONFIG);
 
-      // Partner / friendly site links dropdown at the far right, after Utilities (desktop + mobile)
+      // Partner / friendly site links dropdown after Utilities (desktop + mobile)
       injectPartnerLinks(header, DEFAULT_PARTNER_CONFIG);
+
+      // Place Day / Night mode toggle at the far right of desktop top navigation bar
+      if (desktopNav && !desktopNav.querySelector('[data-theme-toggle="desktop"]')) {
+        desktopNav.appendChild(createToggleButton(false));
+      }
 
       // Mobile bar controls (Language Switcher + Theme Toggle + Hamburger)
       const mobileMenuBtn = document.getElementById('mobile-menu-btn');
