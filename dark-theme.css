@@ -847,7 +847,15 @@ html[data-theme="dark"] #toast {
   color: var(--dark-text-primary) !important;
 }
 
-/* Footer */
+/* Footer — WCAG AA/AAA Contrast Safeguard (Both Light & Dark Modes) */
+footer .text-white\/30,
+footer .text-white\/35,
+footer .text-white\/40,
+footer .text-white\/45,
+footer .text-white\/50 {
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+
 html[data-theme="dark"] footer.bg-matte-charcoal,
 html[data-theme="dark"] footer.bg-enzo-dark {
   background-color: #0B0B0D !important;
