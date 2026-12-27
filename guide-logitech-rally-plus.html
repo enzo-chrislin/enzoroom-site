@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1DP50S83RT"></script>
+  <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-1DP50S83RT');</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/brands/enzo-logo.png" />
+  <title>Logitech Rally Plus 交機拆箱與安裝簡易指南（圖文手冊）| 恩左科技</title>
+  <meta name="description" content="恩左科技專屬客戶圖文交機手冊：Logitech Rally Plus 從開箱清點、安裝高度與定位圖解、系統接線拓撲、Logitech Sync 設定到交機驗收的簡易使用手冊。" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://enzo.com.tw/guide-logitech-rally-plus" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/guide-logitech-rally-plus" />
+  <link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/guide-logitech-rally-plus" />
+  <link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/guide-logitech-rally-plus" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="恩左科技 Enzo Technology" />
+  <meta property="og:title" content="Logitech Rally Plus 交機拆箱與安裝簡易指南（圖文手冊）| 恩左科技" />
+  <meta property="og:description" content="專為 12–40+ 人大型董事會與演講廳打造的模組化 4K 15× PTZ 分體式視訊系統交機安裝手冊" />
+  <meta property="og:url" content="https://enzo.com.tw/guide-logitech-rally-plus" />
+  <meta property="og:image" content="https://enzo.com.tw/assets/products/logitech-rally-plus.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { colors: { 'arch-gray': '#F6F6F4', 'matte-charcoal': '#1C1C1E', 'slate-warm': '#6E6E73', 'aluminum': '#C7C7CC', 'amber-glow': '#B88A5A' }, fontFamily: { sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'] } } } };</script>
+  <style>
+    body { background-color: #FFFFFF; color: #1C1C1E; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    .brand-logo-pill { background-color: #FFFFFF; border: 1px solid rgba(199, 199, 204, 0.7); }
+    .product-studio-stage { background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #EFEFEB 100%); }
+    html[data-theme="dark"] .product-studio-stage { background: radial-gradient(circle at 50% 45%, #F4F4F0 0%, #E2E2DC 100%) !important; }
+    .diagram-stage { background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #F2F2EE 100%); }
+    html[data-theme="dark"] .diagram-stage { background: radial-gradient(circle at 50% 45%, #23232A 0%, #17171C 100%) !important; }
+    .check-card input:checked + .check-body .check-title { text-decoration: line-through; opacity: 0.65; }
+    .check-card input:checked + .check-body .check-pill { background-color: #16A34A; color: #FFFFFF; border-color: #16A34A; }
+    @media print { header, footer, .no-print { display: none !important; } main { padding-top: 0 !important; } section { break-inside: avoid; padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; } }
+  </style>
+  <link rel="stylesheet" href="dark-theme.css" />
+  <script src="theme-toggle.js"></script>
+</head>
+<body class="bg-white text-matte-charcoal font-sans overflow-x-hidden flex flex-col min-h-screen">
+
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-40 bg-white/90 backdrop-blur-md border-b border-aluminum/40">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5"><img src="assets/brands/enzo-logo.png" alt="Enzo" class="h-8 md:h-9 w-auto object-contain" /></a>
+      <nav class="hidden lg:flex items-center space-x-6 text-sm text-slate-warm whitespace-nowrap">
+        <a href="about.html" class="hover:text-matte-charcoal">關於我們</a><a href="news.html" class="hover:text-matte-charcoal">新聞中心</a>
+        <a href="products.html" class="hover:text-matte-charcoal">產品介紹</a><a href="showcase.html" class="hover:text-matte-charcoal">成功案例</a>
+        <a href="support.html" aria-current="page" class="text-matte-charcoal font-medium relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1.5px] after:bg-amber-glow">技術支援</a>
+        <a href="contact.html" class="hover:text-matte-charcoal">聯絡我們</a>
+        <a href="contact.html" class="ml-2 px-5 py-2.5 bg-matte-charcoal text-white rounded-full text-xs font-medium">線上諮詢</a>
+      </nav>
+      <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg text-matte-charcoal" aria-label="開啟選單"><svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" /></svg><svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg></button>
+    </div>
+    <div id="mobile-menu" class="lg:hidden hidden bg-white border-b border-aluminum/40 px-6 pb-6 pt-2"><nav class="flex flex-col space-y-4 text-sm text-slate-warm"><a href="products.html" class="py-1.5">產品介紹</a><a href="support.html" class="py-1.5 text-matte-charcoal font-medium">技術支援</a><a href="contact.html" class="py-1.5">聯絡我們</a></nav></div>
+  </header>
+
+  <main class="flex-grow pt-20">
+    <!-- HERO -->
+    <section class="bg-arch-gray border-b border-aluminum/40 pt-8 pb-14 sm:pt-12 sm:pb-16">
+      <div class="max-w-7xl mx-auto px-6 md:px-10">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+          <nav aria-label="麵包屑導覽" class="no-print flex flex-wrap items-center gap-2 text-xs text-slate-warm">
+            <a href="index.html" class="hover:text-matte-charcoal">首頁</a><span class="opacity-50">/</span>
+            <a href="support.html#install-guides" class="hover:text-matte-charcoal">各品牌安裝手冊</a><span class="opacity-50">/</span>
+            <a href="product-logitech-rally-plus.html" class="hover:text-matte-charcoal">Logitech Rally Plus</a><span class="opacity-50">/</span>
+            <span class="text-matte-charcoal font-medium">交機安裝簡易指南</span>
+          </nav>
+          <div class="no-print flex flex-wrap items-center gap-1.5 text-xs"><span class="text-slate-warm mr-1">羅技安裝手冊：</span><a href="guide-logitech-rally-bar-2.html" class="px-3 py-1 rounded-full bg-white border border-aluminum/70 text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">Rally Bar 2</a><a href="guide-logitech-rally-bar.html" class="px-3 py-1 rounded-full bg-white border border-aluminum/70 text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">Rally Bar</a><a href="guide-logitech-rally-bar-mini.html" class="px-3 py-1 rounded-full bg-white border border-aluminum/70 text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">Mini</a><a href="guide-logitech-rally-bar-huddle.html" class="px-3 py-1 rounded-full bg-white border border-aluminum/70 text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">Huddle</a><a href="guide-logitech-rally-board-65.html" class="px-3 py-1 rounded-full bg-white border border-aluminum/70 text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">Board 65</a><a href="guide-logitech-meetup-2.html" class="px-3 py-1 rounded-full bg-white border border-aluminum/70 text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">MeetUp 2</a><a href="guide-logitech-rally-plus.html" aria-current="page" class="px-3 py-1 rounded-full bg-matte-charcoal text-white font-medium">Rally Plus</a><a href="guide-logitech-roommate.html" class="px-3 py-1 rounded-full bg-white border border-aluminum/70 text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">RoomMate</a><a href="guide-logitech-sight.html" class="px-3 py-1 rounded-full bg-white border border-aluminum/70 text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">Sight</a></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <div class="brand-logo-pill inline-flex items-center justify-center h-9 px-3.5 rounded-lg"><img src="assets/brands/logitech.svg" alt="Logitech Logo" class="brand-logo-img h-4 w-auto object-contain" /></div>
+              <span class="text-[11px] uppercase tracking-[0.18em] px-3 py-1 rounded-full bg-white border border-aluminum/60 text-amber-glow font-medium">Modular Dual-Hub Split Guide</span>
+              <span class="text-xs px-3 py-1 rounded-full bg-white border border-aluminum/60 text-slate-warm">預計安裝時間：40–60 分鐘</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-medium tracking-tight text-matte-charcoal leading-[1.22]">Logitech Rally Plus<br class="hidden sm:inline" /> 交機拆箱與安裝簡易指南</h1>
+            <p class="text-sm sm:text-[15px] text-slate-warm leading-relaxed max-w-2xl">專為 12–40+ 人大型董事會與演講廳打造的模組化 4K 15× PTZ 分體式視訊系統交機安裝手冊。從開箱配件清點、空間安裝圖解、完整接線拓撲到 Logitech Sync 啟用與 5 項交機驗收，協助會議室快速上線。</p>
+            <div class="no-print pt-2 flex flex-wrap items-center gap-3">
+              <a href="#step-unbox" class="px-6 py-3 bg-matte-charcoal text-white rounded-full text-xs sm:text-sm font-medium hover:bg-amber-glow transition-colors">開始步驟 1：拆箱清點 &darr;</a>
+              <button type="button" onclick="window.print()" class="px-5 py-3 bg-white text-matte-charcoal border border-aluminum rounded-full text-xs sm:text-sm font-medium hover:border-matte-charcoal transition-colors inline-flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z" /></svg>
+                <span>列印／另存 PDF 手冊</span>
+              </button>
+              <a href="product-logitech-rally-plus.html" class="px-5 py-3 bg-white text-slate-warm border border-aluminum/80 rounded-full text-xs sm:text-sm font-medium hover:text-matte-charcoal">查看 Rally Plus 完整規格</a>
+            </div>
+          </div>
+          <div class="lg:col-span-5">
+            <div class="product-studio-stage rounded-3xl border border-aluminum/50 p-6 sm:p-8 shadow-[0_24px_60px_-24px_rgba(28,28,30,0.12)]">
+              <img src="assets/products/logitech-rally-plus.webp" alt="Logitech Rally Plus 外觀" class="brand-logo-img w-full h-auto max-h-[260px] object-contain mx-auto mix-blend-multiply" />
+              <div class="mt-4 pt-3.5 border-t border-black/10 grid grid-cols-3 gap-2 text-center text-[11px] text-neutral-700">
+                <div class="bg-white/80 rounded-xl py-2 px-1.5"><p class="font-semibold text-neutral-900">4K 15× PTZ</p><p class="text-[10px] text-neutral-600">獨立 Rally Camera</p></div>
+                <div class="bg-white/80 rounded-xl py-2 px-1.5"><p class="font-semibold text-neutral-900">雙揚聲器</p><p class="text-[10px] text-neutral-600">2 顆喇叭＋最多 7 顆 Pod</p></div>
+                <div class="bg-white/80 rounded-xl py-2 px-1.5"><p class="font-semibold text-neutral-900">雙集線器</p><p class="text-[10px] text-neutral-600">單條 Cat6A 串接桌與牆</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STICKY NAV -->
+    <section class="no-print sticky top-20 z-30 bg-white/95 backdrop-blur-md border-b border-aluminum/45">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 py-3">
+        <div class="flex items-center gap-2 overflow-x-auto text-xs">
+          <a href="#step-unbox" class="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-aluminum/70 bg-arch-gray/60 text-matte-charcoal font-medium hover:border-amber-glow">01. 拆箱清點</a>
+          <a href="#step-space" class="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-aluminum/70 bg-white text-slate-warm hover:border-amber-glow">02. 安裝高度與定位</a>
+          <a href="#step-wiring" class="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-aluminum/70 bg-white text-slate-warm hover:border-amber-glow">03. 系統接線拓撲圖</a>
+          <a href="#step-setup" class="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-aluminum/70 bg-white text-slate-warm hover:border-amber-glow">04. 開機與 Sync 納管</a>
+          <a href="#step-verify" class="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-aluminum/70 bg-white text-slate-warm hover:border-amber-glow">05. 交機驗收清單</a>
+          <a href="#step-faq" class="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-aluminum/70 bg-white text-slate-warm hover:border-amber-glow">常見排解 Q&amp;A</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 01: UNBOXING -->
+    <section id="step-unbox" class="scroll-mt-36 py-16 sm:py-20 bg-white border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="space-y-2"><p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Step 01 &bull; Unboxing Checklist</p><h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal">收到設備：開箱檢查與配件清點表</h2><p class="text-sm text-slate-warm">確認外箱無撞損並核對箱側序號，點擊下方卡片即時打勾清點。</p></div>
+          <div class="no-print inline-flex items-center gap-3 px-4 py-2 rounded-full bg-arch-gray border border-aluminum/60 text-xs"><span>清點進度：</span><strong id="unbox-progress" class="text-amber-glow">0 / 8 項</strong><button type="button" id="unbox-reset" class="underline ml-1">重設</button></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between"><span class="text-xs font-semibold text-amber-glow">01 4K PTZ 鏡頭</span><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span></div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">Rally Camera 4K 15× 鏡頭 × 1</p>
+              <p class="text-xs text-slate-warm">獨立機械雲台攝影機，15× HD 變焦、90° 視野與自動隱私下傾功能。</p>
+            </div>
+          </label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between"><span class="text-xs font-semibold text-amber-glow">02 雙立體聲喇叭</span><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span></div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">Rally Speaker 揚聲器 × 2 顆</p>
+              <p class="text-xs text-slate-warm">搭配 mini-XLR 專屬防振接頭，安裝於顯示器左右兩側呈現劇院級人聲。</p>
+            </div>
+          </label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between"><span class="text-xs font-semibold text-amber-glow">03 桌面麥克風</span><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span></div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">Rally Mic Pod 麥克風 × 2 顆</p>
+              <p class="text-xs text-slate-warm">標準含 2 顆全向麥克風（單顆半徑 4.5m），最高可擴充至 7 顆串接！</p>
+            </div>
+          </label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between"><span class="text-xs font-semibold text-amber-glow">04 雙集線器核心</span><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span></div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">Display Hub ＋ Table Hub 各 1</p>
+              <p class="text-xs text-slate-warm">牆面與桌面各一顆集線器，兩者之間靠 1 條 Cat6A 網線貫通所有訊號。</p>
+            </div>
+          </label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between"><span class="text-xs font-semibold text-amber-glow">05 雙組電源</span><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span></div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">AC 電源變壓器 × 2 組</p>
+              <p class="text-xs text-slate-warm">Display Hub 與 Table Hub 需「各自獨立插電」，請確認兩端插座齊備。</p>
+            </div>
+          </label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between"><span class="text-xs font-semibold text-amber-glow">06 關鍵連接線</span><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span></div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">Cat6A 網線 ＋ HDMI × 2 ＋ USB</p>
+              <p class="text-xs text-slate-warm">雙 HDMI 接主副顯示器，USB 接 RoomMate 或會議室 Windows PC。</p>
+            </div>
+          </label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between"><span class="text-xs font-semibold text-amber-glow">07 選配支架與套件</span><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span></div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">Rally Mounting Kit ＋ 遙控器</p>
+              <p class="text-xs text-slate-warm">含鏡頭架、雙喇叭防振壁掛架與 Hub 固定座，現場理線安全穩固。</p>
+            </div>
+          </label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between"><span class="text-xs font-semibold text-amber-glow">08 主機與觸控</span><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span></div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">RoomMate / MTR PC ＋ Tap IP</p>
+              <p class="text-xs text-slate-warm">確認運算主機與桌面觸控板，並拍照記錄所有序號納入 Sync 管理。</p>
+            </div>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 02: ELEVATION -->
+    <section id="step-space" class="scroll-mt-36 py-16 sm:py-20 bg-arch-gray/55 border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-10">
+        <div class="max-w-3xl space-y-2"><p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Step 02 &bull; Placement &amp; Elevation</p><h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal">安裝位置規劃（12–40+ 人大型董事會／演講廳）與高度圖解</h2><p class="text-sm text-slate-warm">建議搭配 <strong>雙 75"–98" 商用顯示器／投影（Samsung QM75C / QM85C / 雙屏）</strong>，確保鏡頭視線自然且收音範圍完整覆蓋會議桌。</p></div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+          <div class="lg:col-span-7 diagram-stage rounded-3xl border border-aluminum/55 p-6 flex flex-col justify-between space-y-4">
+            <div class="flex items-center justify-between text-xs"><span class="font-medium">會議室立面安裝高度參考（雙 75"–98" 商用顯示器／投影）</span><span class="px-2.5 py-0.5 rounded-full bg-amber-glow/15 text-amber-glow font-medium">建議鏡頭離地 110–120 cm</span></div>
+            <svg viewBox="0 0 680 310" class="w-full h-auto" role="img" aria-label="Logitech Rally Plus 安裝高度與視角圖解">
+              <rect x="24" y="258" width="632" height="2.5" fill="currentColor" opacity="0.28" />
+              <text x="32" y="278" font-size="11" fill="currentColor" opacity="0.62">地面基準線 (0 cm)</text>
+              <rect x="115" y="26" width="260" height="146" rx="8" fill="none" stroke="currentColor" stroke-width="2.2" opacity="0.55" />
+              <rect x="123" y="34" width="244" height="130" rx="4" fill="#B88A5A" opacity="0.09" />
+              <text x="245" y="96" text-anchor="middle" font-size="13.5" font-weight="600" fill="currentColor">雙 75"–98" 商用顯示器／投影</text>
+              <text x="245" y="116" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.68">建議螢幕中心高度：130–145 cm</text>
+              <rect x="172" y="186" width="146" height="18" rx="9" fill="#1C1C1E" stroke="#B88A5A" stroke-width="2" />
+              <circle cx="245" cy="195" r="3.5" fill="#B88A5A" />
+              <text x="245" y="220" text-anchor="middle" font-size="11" font-weight="600" fill="#B88A5A">Rally Camera ＋ 雙 Rally Speaker（左右立體聲）</text>
+              <line x1="92" y1="195" x2="92" y2="258" stroke="#B88A5A" stroke-width="1.6" stroke-dasharray="4 3" />
+              <rect x="28" y="212" width="128" height="24" rx="12" fill="#B88A5A" /><text x="92" y="228" text-anchor="middle" font-size="11" font-weight="600" fill="#FFFFFF">離地約 110–120 cm</text>
+              <rect x="465" y="26" width="190" height="214" rx="16" fill="currentColor" opacity="0.04" stroke="currentColor" stroke-opacity="0.14" />
+              <text x="560" y="48" text-anchor="middle" font-size="11.5" font-weight="600" fill="currentColor">俯視：視角與收音</text>
+              <rect x="530" y="60" width="60" height="10" rx="5" fill="#1C1C1E" stroke="#B88A5A" stroke-width="1.5" />
+              <path d="M 560 70 L 484 185 A 120 120 0 0 0 636 185 Z" fill="#B88A5A" opacity="0.14" />
+              <path d="M 560 70 L 505 148 A 82 82 0 0 0 615 148 Z" fill="#B88A5A" opacity="0.22" />
+              <rect x="534" y="106" width="52" height="92" rx="14" fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.6" />
+              <text x="560" y="156" text-anchor="middle" font-size="10" font-weight="600" fill="currentColor">6–12m+</text>
+              <text x="560" y="218" text-anchor="middle" font-size="9" fill="#B88A5A" font-weight="600">90° 15× 無損光學 PTZ ＋ 7 顆 Mic Pod</text>
+            </svg>
+          </div>
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-white rounded-3xl border border-aluminum/55 p-6 space-y-3 text-xs">
+              <h3 class="text-base font-medium text-matte-charcoal">Rally Plus 安裝、供電與連線重點</h3>
+              <p class="p-3.5 rounded-2xl bg-arch-gray/75 border border-amber-glow/55 text-matte-charcoal leading-relaxed">【分體式極簡佈線精髓】Rally Plus 透過「Display Hub（螢幕端集線器）」與「Table Hub（桌面端集線器）」之間僅需拉 1 條 Cat6A 網路線（最長 50 公尺）即可貫通電源、影像與收音！Rally Camera 架於雙螢幕正中央（離地 115–130 cm），兩顆 Rally Speaker 分置螢幕左右兩側讓聲音自然來自螢幕方向。</p>
+              <div class="p-3.5 rounded-2xl bg-arch-gray/50 border border-aluminum/45"><p class="font-semibold">供電與影像提醒</p><p class="text-slate-warm mt-1">【雙電源提醒】Display Hub 與 Table Hub 各自配有專屬 AC 電源變壓器，兩顆 Hub 皆需獨立插電！切勿混用非原廠變壓器。</p></div>
+              <div class="p-3.5 rounded-2xl bg-arch-gray/50 border border-aluminum/45"><p class="font-semibold">連線與擴充架構</p><p class="text-slate-warm mt-1">主運算核心可接於桌面或螢幕端：支援搭配 Logitech RoomMate（CollabOS 免 PC）或會議室 Windows MTR PC，並可串接多達 7 顆 Rally Mic Pod 覆蓋超長董事會桌！</p></div>
+            </div>
+            <div class="rounded-3xl overflow-hidden border border-aluminum/50 bg-white"><img src="assets/products/enzo-mr65-logitech.jpg" alt="Logitech Rally Plus 會議室實景" class="w-full h-44 object-cover" loading="lazy" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 03: WIRING -->
+    <section id="step-wiring" class="scroll-mt-36 py-16 sm:py-20 bg-white border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-8">
+        <div><p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Step 03 &bull; System Wiring Topology</p><h2 class="text-2xl sm:text-3xl font-medium mt-1">Logitech Rally Plus 系統接線拓撲圖（一圖看懂怎麼插）</h2></div>
+        <div class="diagram-stage rounded-3xl border border-aluminum/55 p-6 sm:p-8">
+          <svg viewBox="0 0 840 285" class="w-full h-auto" role="img" aria-label="Logitech Rally Plus 雙集線器分體接線拓撲圖">
+            <!-- Left: Display Hub (Wall Side) -->
+            <rect x="60" y="96" width="210" height="78" rx="16" fill="#1C1C1E" stroke="#B88A5A" stroke-width="2.5" />
+            <text x="165" y="128" text-anchor="middle" font-size="13.5" font-weight="700" fill="#FFFFFF">Display Hub（螢幕端）</text>
+            <text x="165" y="148" text-anchor="middle" font-size="10" fill="#E5C59A">獨立 AC 電源 #1</text>
+            <text x="165" y="163" text-anchor="middle" font-size="9" fill="#9CA3AF">藏於顯示器後方／電視櫃</text>
+
+            <!-- Right: Table Hub (Table Side) -->
+            <rect x="570" y="96" width="210" height="78" rx="16" fill="#1C1C1E" stroke="#B88A5A" stroke-width="2.5" />
+            <text x="675" y="128" text-anchor="middle" font-size="13.5" font-weight="700" fill="#FFFFFF">Table Hub（桌面端）</text>
+            <text x="675" y="148" text-anchor="middle" font-size="10" fill="#E5C59A">獨立 AC 電源 #2</text>
+            <text x="675" y="163" text-anchor="middle" font-size="9" fill="#9CA3AF">鎖附於大型會議桌底下</text>
+
+            <!-- Single Cat6A Bridge -->
+            <line x1="270" y1="135" x2="570" y2="135" stroke="#2563EB" stroke-width="3.2" />
+            <rect x="330" y="114" width="180" height="24" rx="12" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.4" />
+            <text x="420" y="130" text-anchor="middle" font-size="10" font-weight="700" fill="#1D4ED8">單條 Cat6A 點對點直連 (≤50m)</text>
+            <text x="420" y="154" text-anchor="middle" font-size="9" fill="#DC2626" font-weight="600">※ 嚴禁經過公司網路交換器！</text>
+
+            <!-- Wall side peripherals -->
+            <rect x="24" y="14" width="132" height="44" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" />
+            <text x="90" y="34" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1C1C1E">雙 4K 顯示器</text>
+            <text x="90" y="49" text-anchor="middle" font-size="9" fill="#B45309">HDMI Out 1 &amp; 2</text>
+            <line x1="112" y1="58" x2="136" y2="96" stroke="#D97706" stroke-width="2" />
+
+            <rect x="172" y="14" width="136" height="44" rx="10" fill="#FFFFFF" stroke="#B88A5A" stroke-width="1.8" />
+            <text x="240" y="34" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E">Rally Camera 4K</text>
+            <text x="240" y="49" text-anchor="middle" font-size="9" fill="#4B5563">15× 光學 PTZ 專屬線</text>
+            <line x1="220" y1="58" x2="196" y2="96" stroke="#B88A5A" stroke-width="2" />
+
+            <rect x="60" y="206" width="210" height="44" rx="10" fill="#FFFFFF" stroke="#EF4444" stroke-width="1.8" />
+            <text x="165" y="226" text-anchor="middle" font-size="10.5" font-weight="600" fill="#B91C1C">雙 Rally Speaker（左右聲道）</text>
+            <text x="165" y="241" text-anchor="middle" font-size="9" fill="#4B5563">mini-XLR 防振專屬接頭 × 2</text>
+            <line x1="165" y1="174" x2="165" y2="206" stroke="#EF4444" stroke-width="2" />
+
+            <!-- Table side peripherals -->
+            <rect x="546" y="14" width="254" height="44" rx="10" fill="#FFFFFF" stroke="#16A34A" stroke-width="2" />
+            <text x="673" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#15803D">Rally Mic Pod（標配 2 顆，最多 7 顆）</text>
+            <text x="673" y="49" text-anchor="middle" font-size="9" fill="#4B5563">菊鏈串接或經 Mic Pod Hub 分支</text>
+            <line x1="675" y1="58" x2="675" y2="96" stroke="#16A34A" stroke-width="2.2" />
+
+            <rect x="546" y="206" width="254" height="44" rx="10" fill="#FFFFFF" stroke="#9333EA" stroke-width="2" />
+            <text x="673" y="226" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7E22CE">運算核心：RoomMate 或 Windows MTR PC</text>
+            <text x="673" y="241" text-anchor="middle" font-size="9" fill="#4B5563">USB + HDMI 擇一端接 Display Hub 或 Table Hub</text>
+            <line x1="675" y1="174" x2="675" y2="206" stroke="#9333EA" stroke-width="2.2" />
+
+            <text x="420" y="274" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.68">重點提示：兩顆 Hub 均須插電，且中間 Cat6A 為專用直連線；電腦／RoomMate 依擺放位置擇一端連接即可。</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 04: SETUP -->
+    <section id="step-setup" class="scroll-mt-36 py-16 sm:py-20 bg-arch-gray/55 border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-8">
+        <div><p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Step 04 &bull; First Boot &amp; Logitech Sync</p><h2 class="text-2xl sm:text-3xl font-medium mt-1">首次開機啟用與 RightSight 2 / Sync 設定</h2></div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="rounded-3xl border border-aluminum/55 bg-arch-gray/40 p-6 space-y-2.5"><span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-glow text-white text-xs font-bold">01</span><h3 class="text-base font-medium">安裝鏡頭與左右雙喇叭</h3><p class="text-xs text-slate-warm">Rally Camera 固定於雙螢幕中央，兩顆 Rally Speaker 分別壁掛於螢幕左右兩側並接至 Display Hub。</p></div>
+          <div class="rounded-3xl border border-aluminum/55 bg-arch-gray/40 p-6 space-y-2.5"><span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-glow text-white text-xs font-bold">02</span><h3 class="text-base font-medium">單線 Cat6A 串接雙 Hub</h3><p class="text-xs text-slate-warm">拉一條點對點 Cat6A 連接 Display Hub 與 Table Hub，兩端皆插上獨立電源確認綠燈亮起。</p></div>
+          <div class="rounded-3xl border border-aluminum/55 bg-arch-gray/40 p-6 space-y-2.5"><span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-glow text-white text-xs font-bold">03</span><h3 class="text-base font-medium">連接桌麥與運算核心</h3><p class="text-xs text-slate-warm">桌面串接 2–7 顆 Mic Pod 至 Table Hub，並將 RoomMate 或 MTR PC 接至任一端 Hub 的 USB 埠。</p></div>
+          <div class="rounded-3xl border border-aluminum/55 bg-arch-gray/40 p-6 space-y-2.5"><span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-glow text-white text-xs font-bold">04</span><h3 class="text-base font-medium">設定 PTZ 預設位與 Sync</h3><p class="text-xs text-slate-warm">於 RoomMate / Sync 開啟 RightSight 自動取景，用遙控器儲存講台與全景預設鏡頭位並完成納管。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 05: VERIFY -->
+    <section id="step-verify" class="scroll-mt-36 py-16 sm:py-20 bg-white border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div><p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Step 05 &bull; Handover Verification</p><h2 class="text-2xl sm:text-3xl font-medium mt-1">交機 5 項快速驗收清單</h2></div>
+          <div class="no-print inline-flex items-center gap-3 px-4 py-2 rounded-full bg-arch-gray border border-aluminum/60 text-xs"><span>驗收進度：</span><strong id="verify-progress" class="text-amber-glow">0 / 5 項</strong></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 p-4"><input type="checkbox" class="verify-chk sr-only" /><div class="check-body space-y-2"><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待驗收</span><p class="check-title text-sm font-medium">1. RightSight 2 取景</p><p class="text-xs text-slate-warm">全桌人員清晰入鏡，Camera Zones 無誤追走道。</p></div></label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 p-4"><input type="checkbox" class="verify-chk sr-only" /><div class="check-body space-y-2"><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待驗收</span><p class="check-title text-sm font-medium">2. 最遠端收音測試</p><p class="text-xs text-slate-warm">遠端座位發言清晰，RightSound 降噪有感。</p></div></label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 p-4"><input type="checkbox" class="verify-chk sr-only" /><div class="check-body space-y-2"><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待驗收</span><p class="check-title text-sm font-medium">3. 揚聲器無回音</p><p class="text-xs text-slate-warm">雙向全雙工對話飽滿清晰、無破音或回音。</p></div></label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 p-4"><input type="checkbox" class="verify-chk sr-only" /><div class="check-body space-y-2"><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待驗收</span><p class="check-title text-sm font-medium">4. 控制與投屏正常</p><p class="text-xs text-slate-warm">雙 Hub 單線訊號穩定，控制面板與簡報投屏正常。</p></div></label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 p-4"><input type="checkbox" class="verify-chk sr-only" /><div class="check-body space-y-2"><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待驗收</span><p class="check-title text-sm font-medium">5. 固定與 Sync 納管</p><p class="text-xs text-slate-warm">支架鎖固牢靠、線材收納整齊且已登錄 Logitech Sync。</p></div></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="step-faq" class="scroll-mt-36 py-16 sm:py-20 bg-arch-gray/45">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-10">
+        <div><p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Troubleshooting &amp; Support</p><h2 class="text-2xl sm:text-3xl font-medium mt-1">Logitech Rally Plus 交機常見問題快速排解</h2></div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm">
+          <div class="rounded-2xl border border-aluminum/55 p-6 space-y-2"><h3 class="font-medium text-matte-charcoal">Q1：Display Hub 和 Table Hub 之間的 Cat6A 網路線可以經過公司交換器嗎？</h3><p class="text-xs sm:text-sm text-slate-warm">絕對不行！兩顆 Hub 之間的 Cat6A 屬於「點對點專屬傳輸線（Point-to-Point）」，必須直接相連（最長 50 公尺），不可插入公司網路交換器！</p></div>
+          <div class="rounded-2xl border border-aluminum/55 p-6 space-y-2"><h3 class="font-medium text-matte-charcoal">Q2：兩顆 Rally Speaker 只有一邊有聲音或沒有聲音？</h3><p class="text-xs sm:text-sm text-slate-warm">檢查 Display Hub 後方的 mini-XLR 接頭是否插到底聽到喀噠聲，並確認 Display Hub 的獨立電源變壓器指示燈為恆亮。</p></div>
+          <div class="rounded-2xl border border-aluminum/55 p-6 space-y-2"><h3 class="font-medium text-matte-charcoal">Q3：超長會議桌安裝 5–7 顆 Mic Pod 時該怎麼佈線？</h3><p class="text-xs sm:text-sm text-slate-warm">若超過 3 顆麥克風且桌面採 U 型或長條型配置，建議加配 1–2 顆 Rally Mic Pod Hub 以星狀分支走線，減少桌孔拉線長度並可加購桌下固定座。</p></div>
+          <div class="rounded-2xl border border-aluminum/55 p-6 space-y-2"><h3 class="font-medium text-matte-charcoal">Q4：運算主機（RoomMate 或 Windows PC）應該放在螢幕後面還是桌子底下？</h3><p class="text-xs sm:text-sm text-slate-warm">都可以！兩顆 Hub 皆提供 USB-B 連接埠，若主機藏在電視後方就插 Display Hub；若放桌下就插 Table Hub（僅能擇一連接，不可兩端同時接兩台主機）。</p></div>
+        </div>
+        <div class="rounded-3xl bg-white border border-aluminum/55 p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Enzo Technical Support</p>
+            <h3 class="text-xl sm:text-2xl font-medium">Logitech Sync 納管、Tap IP 配對或 Sight 聯動需要協助？</h3>
+            <p class="text-xs sm:text-sm text-slate-warm">服務專線：<a href="tel:0227202377" class="text-amber-glow font-medium hover:underline">02-27202377</a> ｜ LINE：<span class="text-amber-glow font-medium">linchris</span> ｜ 信箱：<a href="mailto:support@enzo.com.tw" class="text-amber-glow font-medium hover:underline">support@enzo.com.tw</a></p>
+          </div>
+          <div class="no-print flex flex-wrap gap-3 shrink-0">
+            <a href="contact.html?brand=Logitech%20Rally%20Plus&amp;item=%E4%BA%A4%E6%A9%9F%E5%AE%89%E8%A3%9D%E6%8A%80%E8%A1%93%E6%94%AF%E6%8F%B4" class="px-6 py-3 bg-matte-charcoal text-white rounded-full text-xs sm:text-sm font-medium hover:bg-amber-glow transition-colors">預約遠端／到場支援</a>
+            <a href="product-logitech-rally-plus.html" class="px-6 py-3 bg-white text-matte-charcoal border border-aluminum rounded-full text-xs sm:text-sm font-medium hover:border-matte-charcoal transition-colors">返回 Rally Plus 產品頁</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-matte-charcoal text-white py-14"><div class="max-w-7xl mx-auto px-6 md:px-10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-white/50"><p>&copy; 2027 恩左科技有限公司 Enzo Technology Co., Ltd. All rights reserved.</p><div class="flex gap-5"><a href="product-logitech-rally-plus.html" class="hover:text-white">Rally Plus 產品頁</a><a href="support.html#install-guides" class="hover:text-white">各品牌安裝手冊</a><a href="tools.html" class="hover:text-white">實用小工具</a></div></div></footer>
+
+  <script>
+    const mb = document.getElementById('mobile-menu-btn'), mm = document.getElementById('mobile-menu'), io = document.getElementById('menu-icon-open'), ic = document.getElementById('menu-icon-close');
+    if (mb) { mb.addEventListener('click', () => { const h = mm.classList.contains('hidden'); mm.classList.toggle('hidden'); io.classList.toggle('hidden', h); ic.classList.toggle('hidden', !h); }); }
+    function bindChecklist(selector, counterId, checkedLabel, uncheckedLabel) {
+      const inputs = Array.from(document.querySelectorAll(selector));
+      const counter = document.getElementById(counterId);
+      function refresh() {
+        let done = 0;
+        inputs.forEach((inp) => { const pill = inp.parentElement.querySelector('.check-pill'); if (inp.checked) { done++; if (pill) pill.textContent = checkedLabel; } else { if (pill) pill.textContent = uncheckedLabel; } });
+        if (counter) counter.textContent = done + ' / ' + inputs.length + ' 項';
+      }
+      inputs.forEach((inp) => inp.addEventListener('change', refresh));
+      refresh();
+      return { reset() { inputs.forEach((inp) => { inp.checked = false; }); refresh(); } };
+    }
+    const unboxList = bindChecklist('.unbox-chk', 'unbox-progress', '已清點 ✓', '待核對');
+    bindChecklist('.verify-chk', 'verify-progress', '已通過 ✓', '待驗收');
+    const resetBtn = document.getElementById('unbox-reset');
+    if (resetBtn) resetBtn.addEventListener('click', unboxList.reset);
+  </script>
+</body>
+</html>

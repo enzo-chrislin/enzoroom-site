@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1DP50S83RT"></script>
+  <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-1DP50S83RT');</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/brands/enzo-logo.png" />
+  <title>Logitech MeetUp 2 交機拆箱與安裝簡易指南（圖文手冊）| 恩左科技</title>
+  <meta name="description" content="恩左科技專屬客戶圖文交機手冊：Logitech MeetUp 2 從開箱清點、安裝高度與定位圖解、系統接線拓撲、Logitech Sync 設定到交機驗收的簡易使用手冊。" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://enzo.com.tw/guide-logitech-meetup-2" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/guide-logitech-meetup-2" />
+  <link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/guide-logitech-meetup-2" />
+  <link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/guide-logitech-meetup-2" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="恩左科技 Enzo Technology" />
+  <meta property="og:title" content="Logitech MeetUp 2 交機拆箱與安裝簡易指南（圖文手冊）| 恩左科技" />
+  <meta property="og:description" content="專為 2–6 人小型會議室與 BYOD 空間打造的次世代 4K 120° AI USB 視訊一體機安裝手冊" />
+  <meta property="og:url" content="https://enzo.com.tw/guide-logitech-meetup-2" />
+  <meta property="og:image" content="https://enzo.com.tw/assets/products/logitech-meetup-2.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { colors: { 'arch-gray': '#F6F6F4', 'matte-charcoal': '#1C1C1E', 'slate-warm': '#6E6E73', 'aluminum': '#C7C7CC', 'amber-glow': '#B88A5A' }, fontFamily: { sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'] } } } };</script>
+  <style>
+    body { background-color: #FFFFFF; color: #1C1C1E; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    .brand-logo-pill { background-color: #FFFFFF; border: 1px solid rgba(199, 199, 204, 0.7); }
+    .product-studio-stage { background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #EFEFEB 100%); }
+    html[data-theme="dark"] .product-studio-stage { background: radial-gradient(circle at 50% 45%, #F4F4F0 0%, #E2E2DC 100%) !important; }
+    .diagram-stage { background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #F2F2EE 100%); }
+    html[data-theme="dark"] .diagram-stage { background: radial-gradient(circle at 50% 45%, #23232A 0%, #17171C 100%) !important; }
+    .check-card input:checked + .check-body .check-title { text-decoration: line-through; opacity: 0.65; }
+    .check-card input:checked + .check-body .check-pill { background-color: #16A34A; color: #FFFFFF; border-color: #16A34A; }
+    @media print { header, footer, .no-print { display: none !important; } main { padding-top: 0 !important; } section { break-inside: avoid; padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; } }
+  </style>
+  <link rel="stylesheet" href="dark-theme.css" />
+  <script src="theme-toggle.js"></script>
+</head>
+<body class="bg-white text-matte-charcoal font-sans overflow-x-hidden flex flex-col min-h-screen">
+
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-40 bg-white/90 backdrop-blur-md border-b border-aluminum/40">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5"><img src="assets/brands/enzo-logo.png" alt="Enzo" class="h-8 md:h-9 w-auto object-contain" /></a>
+      <nav class="hidden lg:flex items-center space-x-6 text-sm text-slate-warm whitespace-nowrap">
+        <a href="about.html" class="hover:text-matte-charcoal">關於我們</a><a href="news.html" class="hover:text-matte-charcoal">新聞中心</a>
+        <a href="products.html" class="hover:text-matte-charcoal">產品介紹</a><a href="showcase.html" class="hover:text-matte-charcoal">成功案例</a>
+        <a href="support.html" aria-current="page" class="text-matte-charcoal font-medium relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1.5px] after:bg-amber-glow">技術支援</a>
+        <a href="contact.html" class="hover:text-matte-charcoal">聯絡我們</a>
+        <a href="contact.html" class="ml-2 px-5 py-2.5 bg-matte-charcoal text-white rounded-full text-xs font-medium">線上諮詢</a>
+      </nav>
+      <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg text-matte-charcoal" aria-label="開啟選單"><svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" /></svg><svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg></button>
+    </div>
+    <div id="mobile-menu" class="lg:hidden hidden bg-white border-b border-aluminum/40 px-6 pb-6 pt-2"><nav class="flex flex-col space-y-4 text-sm text-slate-warm"><a href="products.html" class="py-1.5">產品介紹</a><a href="support.html" class="py-1.5 text-matte-charcoal font-medium">技術支援</a><a href="contact.html" class="py-1.5">聯絡我們</a></nav></div>
+  </header>
+
+  <main class="flex-grow pt-20">
+    <!-- HERO -->
+    <section class="bg-arch-gray border-b border-aluminum/40 pt-8 pb-14 sm:pt-12 sm:pb-16">
+      <div class="max-w-7xl mx-auto px-6 md:px-10">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+          <nav aria-label="麵包屑導覽" class="no-print flex flex-wrap items-center gap-2 text-xs text-slate-warm">
+            <a href="index.html" class="hover:text-matte-charcoal">首頁</a><span class="opacity-50">/</span>
+            <a href="support.html#install-guides" class="hover:text-matte-charcoal">各品牌安裝手冊</a><span class="opacity-50">/</span>
+            <a href="product-logitech-meetup-2.html" class="hover:text-matte-charcoal">Logitech MeetUp 2</a><span class="opacity-50">/</span>
+            <span class="text-matte-charcoal font-medium">交機安裝簡易指南</span>
+          </nav>
+          <div class="no-print flex flex-wrap items-center gap-1.5 text-xs"><span class="text-slate-warm mr-1">羅技安裝手冊：</span><a href="guide-logitech-rally-bar-2.html" class="px-3 py-1 rounded-full bg-white border border-aluminum/70 text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">Rally Bar 2</a><a href="guide-logitech-rally-bar.html" class="px-3 py-1 rounded-full bg-white border border-aluminum/70 text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">Rally Bar</a><a href="guide-logitech-rally-bar-mini.html" class="px-3 py-1 rounded-full bg-white border border-aluminum/70 text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">Mini</a><a href="guide-logitech-rally-bar-huddle.html" class="px-3 py-1 rounded-full bg-white border border-aluminum/70 text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">Huddle</a><a href="guide-logitech-rally-board-65.html" class="px-3 py-1 rounded-full bg-white border border-aluminum/70 text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">Board 65</a><a href="guide-logitech-meetup-2.html" aria-current="page" class="px-3 py-1 rounded-full bg-matte-charcoal text-white font-medium">MeetUp 2</a><a href="guide-logitech-rally-plus.html" class="px-3 py-1 rounded-full bg-white border border-aluminum/70 text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">Rally Plus</a><a href="guide-logitech-roommate.html" class="px-3 py-1 rounded-full bg-white border border-aluminum/70 text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">RoomMate</a><a href="guide-logitech-sight.html" class="px-3 py-1 rounded-full bg-white border border-aluminum/70 text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">Sight</a></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <div class="brand-logo-pill inline-flex items-center justify-center h-9 px-3.5 rounded-lg"><img src="assets/brands/logitech.svg" alt="Logitech Logo" class="brand-logo-img h-4 w-auto object-contain" /></div>
+              <span class="text-[11px] uppercase tracking-[0.18em] px-3 py-1 rounded-full bg-white border border-aluminum/60 text-amber-glow font-medium">Single-Cable USB BYOD Guide</span>
+              <span class="text-xs px-3 py-1 rounded-full bg-white border border-aluminum/60 text-slate-warm">預計安裝時間：10–15 分鐘</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-medium tracking-tight text-matte-charcoal leading-[1.22]">Logitech MeetUp 2<br class="hidden sm:inline" /> 交機拆箱與安裝簡易指南</h1>
+            <p class="text-sm sm:text-[15px] text-slate-warm leading-relaxed max-w-2xl">專為 2–6 人小型會議室與 BYOD 空間打造的次世代 4K 120° AI USB 視訊一體機安裝手冊。從開箱配件清點、空間安裝圖解、完整接線拓撲到 Logitech Sync 啟用與 5 項交機驗收，協助會議室快速上線。</p>
+            <div class="no-print pt-2 flex flex-wrap items-center gap-3">
+              <a href="#step-unbox" class="px-6 py-3 bg-matte-charcoal text-white rounded-full text-xs sm:text-sm font-medium hover:bg-amber-glow transition-colors">開始步驟 1：拆箱清點 &darr;</a>
+              <button type="button" onclick="window.print()" class="px-5 py-3 bg-white text-matte-charcoal border border-aluminum rounded-full text-xs sm:text-sm font-medium hover:border-matte-charcoal transition-colors inline-flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z" /></svg>
+                <span>列印／另存 PDF 手冊</span>
+              </button>
+              <a href="product-logitech-meetup-2.html" class="px-5 py-3 bg-white text-slate-warm border border-aluminum/80 rounded-full text-xs sm:text-sm font-medium hover:text-matte-charcoal">查看 MeetUp 2 完整規格</a>
+            </div>
+          </div>
+          <div class="lg:col-span-5">
+            <div class="product-studio-stage rounded-3xl border border-aluminum/50 p-6 sm:p-8 shadow-[0_24px_60px_-24px_rgba(28,28,30,0.12)]">
+              <img src="assets/products/logitech-meetup-2.webp" alt="Logitech MeetUp 2 外觀" class="brand-logo-img w-full h-auto max-h-[260px] object-contain mx-auto mix-blend-multiply" />
+              <div class="mt-4 pt-3.5 border-t border-black/10 grid grid-cols-3 gap-2 text-center text-[11px] text-neutral-700">
+                <div class="bg-white/80 rounded-xl py-2 px-1.5"><p class="font-semibold text-neutral-900">4K 120°</p><p class="text-[10px] text-neutral-600">4× 變焦 RightSight 2</p></div>
+                <div class="bg-white/80 rounded-xl py-2 px-1.5"><p class="font-semibold text-neutral-900">7m 收音</p><p class="text-[10px] text-neutral-600">6 MEMS ＋ RightSound 2</p></div>
+                <div class="bg-white/80 rounded-xl py-2 px-1.5"><p class="font-semibold text-neutral-900">單線 BYOD</p><p class="text-[10px] text-neutral-600">USB-C DP Alt 一線搞定</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STICKY NAV -->
+    <section class="no-print sticky top-20 z-30 bg-white/95 backdrop-blur-md border-b border-aluminum/45">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 py-3">
+        <div class="flex items-center gap-2 overflow-x-auto text-xs">
+          <a href="#step-unbox" class="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-aluminum/70 bg-arch-gray/60 text-matte-charcoal font-medium hover:border-amber-glow">01. 拆箱清點</a>
+          <a href="#step-space" class="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-aluminum/70 bg-white text-slate-warm hover:border-amber-glow">02. 安裝高度與定位</a>
+          <a href="#step-wiring" class="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-aluminum/70 bg-white text-slate-warm hover:border-amber-glow">03. 系統接線拓撲圖</a>
+          <a href="#step-setup" class="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-aluminum/70 bg-white text-slate-warm hover:border-amber-glow">04. 開機與 Sync 納管</a>
+          <a href="#step-verify" class="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-aluminum/70 bg-white text-slate-warm hover:border-amber-glow">05. 交機驗收清單</a>
+          <a href="#step-faq" class="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-aluminum/70 bg-white text-slate-warm hover:border-amber-glow">常見排解 Q&amp;A</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 01: UNBOXING -->
+    <section id="step-unbox" class="scroll-mt-36 py-16 sm:py-20 bg-white border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="space-y-2"><p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Step 01 &bull; Unboxing Checklist</p><h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal">收到設備：開箱檢查與配件清點表</h2><p class="text-sm text-slate-warm">確認外箱無撞損並核對箱側序號，點擊下方卡片即時打勾清點。</p></div>
+          <div class="no-print inline-flex items-center gap-3 px-4 py-2 rounded-full bg-arch-gray border border-aluminum/60 text-xs"><span>清點進度：</span><strong id="unbox-progress" class="text-amber-glow">0 / 8 項</strong><button type="button" id="unbox-reset" class="underline ml-1">重設</button></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between"><span class="text-xs font-semibold text-amber-glow">01 USB 一體機</span><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span></div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">Logitech MeetUp 2 主機 × 1</p>
+              <p class="text-xs text-slate-warm">469.2×73.3×73 mm（1.8 kg），4K 120° AI 鏡頭、手動隱私蓋、6 麥陣列與全音域喇叭。</p>
+            </div>
+          </label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between"><span class="text-xs font-semibold text-amber-glow">02 原廠電源</span><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span></div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">AC 電源變壓器 ＋ 電源線</p>
+              <p class="text-xs text-slate-warm">務必連接獨立電源，確保 AI 晶片、7m 收音與單線畫面透傳正常運作。</p>
+            </div>
+          </label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between"><span class="text-xs font-semibold text-amber-glow">03 多功能支架</span><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span></div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">標配壁掛／螢幕／桌立支架</p>
+              <p class="text-xs text-slate-warm">內含腳架螺孔與螢幕夾具，免加購即可安裝於 43"–65" 顯示器上下方。</p>
+            </div>
+          </label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between"><span class="text-xs font-semibold text-amber-glow">04 USB 連接線</span><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span></div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">USB-C 訊號線（或 Active USB）</p>
+              <p class="text-xs text-slate-warm">直連會議室 PC；若要「一條線同時給筆電投屏＋視訊」請使用支援 DP Alt 的 5m 主動式 USB-C 線。</p>
+            </div>
+          </label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between"><span class="text-xs font-semibold text-amber-glow">05 HDMI 顯示線</span><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span></div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">HDMI 訊號線 × 1 條</p>
+              <p class="text-xs text-slate-warm">由 MeetUp 2 HDMI Out 連接至電視，BYOD 筆電插上 USB-C 就能同步亮屏。</p>
+            </div>
+          </label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between"><span class="text-xs font-semibold text-amber-glow">06 管理網路</span><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span></div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">RJ45 乙太網路（或 Wi-Fi）</p>
+              <p class="text-xs text-slate-warm">雖然是 USB 設備，但內建 CollabOS 管理層，接網即可遠端在 Logitech Sync 更新韌體！</p>
+            </div>
+          </label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between"><span class="text-xs font-semibold text-amber-glow">07 鏡頭保護</span><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span></div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">保護膜與手動隱私滑蓋</p>
+              <p class="text-xs text-slate-warm">撕除鏡頭保護膜，確認隱私蓋滑動順暢且未遮住 4K 鏡頭。</p>
+            </div>
+          </label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between"><span class="text-xs font-semibold text-amber-glow">08 Sync 納管</span><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span></div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">拍照記錄 SN / MAC 標籤</p>
+              <p class="text-xs text-slate-warm">交機登錄至 Logitech Sync 雲端，遠端調整 RightSight 2 取景與降噪。</p>
+            </div>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 02: ELEVATION -->
+    <section id="step-space" class="scroll-mt-36 py-16 sm:py-20 bg-arch-gray/55 border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-10">
+        <div class="max-w-3xl space-y-2"><p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Step 02 &bull; Placement &amp; Elevation</p><h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal">安裝位置規劃（2–6 人小型室 / BYOD 會議室）與高度圖解</h2><p class="text-sm text-slate-warm">建議搭配 <strong>43"–65" 商用顯示器（Samsung QM43C / QM55C）</strong>，確保鏡頭視線自然且收音範圍完整覆蓋會議桌。</p></div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+          <div class="lg:col-span-7 diagram-stage rounded-3xl border border-aluminum/55 p-6 flex flex-col justify-between space-y-4">
+            <div class="flex items-center justify-between text-xs"><span class="font-medium">會議室立面安裝高度參考（43"–65" 商用顯示器）</span><span class="px-2.5 py-0.5 rounded-full bg-amber-glow/15 text-amber-glow font-medium">建議鏡頭離地 110–120 cm</span></div>
+            <svg viewBox="0 0 680 310" class="w-full h-auto" role="img" aria-label="Logitech MeetUp 2 安裝高度與視角圖解">
+              <rect x="24" y="258" width="632" height="2.5" fill="currentColor" opacity="0.28" />
+              <text x="32" y="278" font-size="11" fill="currentColor" opacity="0.62">地面基準線 (0 cm)</text>
+              <rect x="115" y="26" width="260" height="146" rx="8" fill="none" stroke="currentColor" stroke-width="2.2" opacity="0.55" />
+              <rect x="123" y="34" width="244" height="130" rx="4" fill="#B88A5A" opacity="0.09" />
+              <text x="245" y="96" text-anchor="middle" font-size="13.5" font-weight="600" fill="currentColor">43"–65" 商用顯示器</text>
+              <text x="245" y="116" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.68">建議螢幕中心高度：130–145 cm</text>
+              <rect x="172" y="186" width="146" height="18" rx="9" fill="#1C1C1E" stroke="#B88A5A" stroke-width="2" />
+              <circle cx="245" cy="195" r="3.5" fill="#B88A5A" />
+              <text x="245" y="220" text-anchor="middle" font-size="11" font-weight="600" fill="#B88A5A">Logitech MeetUp 2（寬 46.9 cm / 1.8 kg）</text>
+              <line x1="92" y1="195" x2="92" y2="258" stroke="#B88A5A" stroke-width="1.6" stroke-dasharray="4 3" />
+              <rect x="28" y="212" width="128" height="24" rx="12" fill="#B88A5A" /><text x="92" y="228" text-anchor="middle" font-size="11" font-weight="600" fill="#FFFFFF">離地約 110–120 cm</text>
+              <rect x="465" y="26" width="190" height="214" rx="16" fill="currentColor" opacity="0.04" stroke="currentColor" stroke-opacity="0.14" />
+              <text x="560" y="48" text-anchor="middle" font-size="11.5" font-weight="600" fill="currentColor">俯視：視角與收音</text>
+              <rect x="530" y="60" width="60" height="10" rx="5" fill="#1C1C1E" stroke="#B88A5A" stroke-width="1.5" />
+              <path d="M 560 70 L 484 185 A 120 120 0 0 0 636 185 Z" fill="#B88A5A" opacity="0.14" />
+              <path d="M 560 70 L 505 148 A 82 82 0 0 0 615 148 Z" fill="#B88A5A" opacity="0.22" />
+              <rect x="534" y="106" width="52" height="92" rx="14" fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.6" />
+              <text x="560" y="156" text-anchor="middle" font-size="10" font-weight="600" fill="currentColor">2.5–4.5m</text>
+              <text x="560" y="218" text-anchor="middle" font-size="9" fill="#B88A5A" font-weight="600">120° dFOV (113° hFOV) ／ 收音 7m</text>
+            </svg>
+          </div>
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-white rounded-3xl border border-aluminum/55 p-6 space-y-3 text-xs">
+              <h3 class="text-base font-medium text-matte-charcoal">MeetUp 2 安裝、供電與連線重點</h3>
+              <p class="p-3.5 rounded-2xl bg-arch-gray/75 border border-amber-glow/55 text-matte-charcoal leading-relaxed">MeetUp 2 寬 469 mm、重 1.8 kg，標配三合一多功能支架（螢幕上下／壁掛／桌立）！最大亮點為「單條主動式 USB-C 線（Active USB Cable）」直連筆電即可同時輸出電視畫面＋啟用 4K 鏡頭麥克風喇叭！</p>
+              <div class="p-3.5 rounded-2xl bg-arch-gray/50 border border-aluminum/45"><p class="font-semibold">供電與影像提醒</p><p class="text-slate-warm mt-1">使用盒內 AC 電源變壓器供電；HDMI Out 連接會議室顯示器，使用單線 BYOD 時筆電畫面會經由 MeetUp 2 透傳至電視顯示！</p></div>
+              <div class="p-3.5 rounded-2xl bg-arch-gray/50 border border-aluminum/45"><p class="font-semibold">連線與擴充架構</p><p class="text-slate-warm mt-1">支援雙模式：① USB 接會議室電腦（Windows MTR / Zoom PC）② 搭配 Logitech Active USB Cable 單條 USB-C 接筆電（影音＋畫面一線通）；另可接乙太網路或 Wi-Fi 納入 Logitech Sync 雲端管理！</p></div>
+            </div>
+            <div class="rounded-3xl overflow-hidden border border-aluminum/50 bg-white"><img src="assets/products/enzo-mr65-logitech.jpg" alt="Logitech MeetUp 2 會議室實景" class="w-full h-44 object-cover" loading="lazy" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 03: WIRING -->
+    <section id="step-wiring" class="scroll-mt-36 py-16 sm:py-20 bg-white border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-8">
+        <div><p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Step 03 &bull; System Wiring Topology</p><h2 class="text-2xl sm:text-3xl font-medium mt-1">Logitech MeetUp 2 系統接線拓撲圖（一圖看懂怎麼插）</h2></div>
+        <div class="diagram-stage rounded-3xl border border-aluminum/55 p-6 sm:p-8">
+          <svg viewBox="0 0 840 275" class="w-full h-auto" role="img" aria-label="Logitech MeetUp 2 單線 BYOD 接線拓撲圖">
+            <rect x="310" y="102" width="220" height="68" rx="16" fill="#1C1C1E" stroke="#B88A5A" stroke-width="2.5" />
+            <text x="420" y="132" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">Logitech MeetUp 2</text>
+            <text x="420" y="151" text-anchor="middle" font-size="10.5" fill="#E5C59A">4K AI USB 視訊一體機（DP Alt 透傳）</text>
+
+            <rect x="330" y="14" width="180" height="44" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" />
+            <text x="420" y="34" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1C1C1E">會議室顯示器 (HDMI Out)</text>
+            <text x="420" y="49" text-anchor="middle" font-size="9" fill="#B45309">筆電畫面經 MeetUp 2 透傳顯示</text>
+            <line x1="420" y1="58" x2="420" y2="102" stroke="#D97706" stroke-width="2.2" />
+
+            <rect x="26" y="64" width="172" height="52" rx="12" fill="#FFFFFF" stroke="#EF4444" stroke-width="1.8" />
+            <text x="112" y="86" text-anchor="middle" font-size="11" font-weight="600" fill="#1C1C1E">原廠 AC 電源變壓器</text>
+            <text x="112" y="103" text-anchor="middle" font-size="9" fill="#B91C1C">驅動 AI 晶片與影像透傳</text>
+            <path d="M 198 92 L 310 124" stroke="#EF4444" stroke-width="2.2" fill="none" />
+
+            <rect x="26" y="158" width="172" height="52" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="4 3" />
+            <text x="112" y="180" text-anchor="middle" font-size="11" font-weight="600" fill="#1D4ED8">有線 LAN / Wi-Fi (Sync)</text>
+            <text x="112" y="197" text-anchor="middle" font-size="9" fill="#4B5563">IT 遠端雲端監控與韌體升級</text>
+            <path d="M 198 182 L 310 148" stroke="#2563EB" stroke-width="1.8" stroke-dasharray="5 3" fill="none" />
+
+            <rect x="636" y="46" width="180" height="62" rx="12" fill="#FFFFFF" stroke="#16A34A" stroke-width="2.2" />
+            <text x="726" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#15803D">方案 A：單線 USB-C BYOD</text>
+            <text x="726" y="84" text-anchor="middle" font-size="9" fill="#4B5563">Logitech Active USB Cable</text>
+            <text x="726" y="98" text-anchor="middle" font-size="8.5" fill="#15803D">一條線同時出電視畫面＋視訊！</text>
+            <path d="M 530 122 L 636 78" stroke="#16A34A" stroke-width="2.4" fill="none" />
+
+            <rect x="636" y="154" width="180" height="60" rx="12" fill="#FFFFFF" stroke="#9333EA" stroke-width="1.6" stroke-dasharray="4 3" />
+            <text x="726" y="176" text-anchor="middle" font-size="11" font-weight="600" fill="#7E22CE">方案 B：會議室專屬 PC</text>
+            <text x="726" y="193" text-anchor="middle" font-size="9" fill="#4B5563">USB 直連 Windows MTR / Zoom PC</text>
+            <path d="M 530 148 L 636 184" stroke="#9333EA" stroke-width="1.8" stroke-dasharray="5 3" fill="none" />
+
+            <text x="420" y="254" text-anchor="middle" font-size="10.5" fill="currentColor" opacity="0.68">重點提示：欲實現「單條 USB-C 同步投屏至電視」，請務必使用支援 DP Alt Mode 的主動式 USB-C 線材！</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 04: SETUP -->
+    <section id="step-setup" class="scroll-mt-36 py-16 sm:py-20 bg-arch-gray/55 border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-8">
+        <div><p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Step 04 &bull; First Boot &amp; Logitech Sync</p><h2 class="text-2xl sm:text-3xl font-medium mt-1">首次開機啟用與 RightSight 2 / Sync 設定</h2></div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="rounded-3xl border border-aluminum/55 bg-arch-gray/40 p-6 space-y-2.5"><span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-glow text-white text-xs font-bold">01</span><h3 class="text-base font-medium">接妥電源與電視 HDMI</h3><p class="text-xs text-slate-warm">將 MeetUp 2 插電並以 HDMI Out 連接顯示器，開啟手動鏡頭隱私滑蓋。</p></div>
+          <div class="rounded-3xl border border-aluminum/55 bg-arch-gray/40 p-6 space-y-2.5"><span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-glow text-white text-xs font-bold">02</span><h3 class="text-base font-medium">USB-C 一線接上筆電</h3><p class="text-xs text-slate-warm">插入支援 DP Alt 的 USB-C 線，筆電畫面立即透傳至電視並免驅動辨識鏡頭音響。</p></div>
+          <div class="rounded-3xl border border-aluminum/55 bg-arch-gray/40 p-6 space-y-2.5"><span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-glow text-white text-xs font-bold">03</span><h3 class="text-base font-medium">會議軟體選用 MeetUp 2</h3><p class="text-xs text-slate-warm">於 Teams、Zoom 或 Google Meet 將鏡頭、麥克風與喇叭全數選為「Logitech MeetUp 2」。</p></div>
+          <div class="rounded-3xl border border-aluminum/55 bg-arch-gray/40 p-6 space-y-2.5"><span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-glow text-white text-xs font-bold">04</span><h3 class="text-base font-medium">納管 Logitech Sync</h3><p class="text-xs text-slate-warm">接上 LAN/Wi-Fi 註冊至 Logitech Sync 雲端，遠端開啟 RightSight 2 取景與定期更新韌體。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 05: VERIFY -->
+    <section id="step-verify" class="scroll-mt-36 py-16 sm:py-20 bg-white border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div><p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Step 05 &bull; Handover Verification</p><h2 class="text-2xl sm:text-3xl font-medium mt-1">交機 5 項快速驗收清單</h2></div>
+          <div class="no-print inline-flex items-center gap-3 px-4 py-2 rounded-full bg-arch-gray border border-aluminum/60 text-xs"><span>驗收進度：</span><strong id="verify-progress" class="text-amber-glow">0 / 5 項</strong></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 p-4"><input type="checkbox" class="verify-chk sr-only" /><div class="check-body space-y-2"><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待驗收</span><p class="check-title text-sm font-medium">1. RightSight 2 取景</p><p class="text-xs text-slate-warm">全桌人員清晰入鏡，Camera Zones 無誤追走道。</p></div></label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 p-4"><input type="checkbox" class="verify-chk sr-only" /><div class="check-body space-y-2"><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待驗收</span><p class="check-title text-sm font-medium">2. 最遠端收音測試</p><p class="text-xs text-slate-warm">遠端座位發言清晰，RightSound 降噪有感。</p></div></label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 p-4"><input type="checkbox" class="verify-chk sr-only" /><div class="check-body space-y-2"><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待驗收</span><p class="check-title text-sm font-medium">3. 揚聲器無回音</p><p class="text-xs text-slate-warm">雙向全雙工對話飽滿清晰、無破音或回音。</p></div></label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 p-4"><input type="checkbox" class="verify-chk sr-only" /><div class="check-body space-y-2"><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待驗收</span><p class="check-title text-sm font-medium">4. 控制與投屏正常</p><p class="text-xs text-slate-warm">筆電 USB-C 一線通投屏與視訊軟體辨識正常。</p></div></label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 p-4"><input type="checkbox" class="verify-chk sr-only" /><div class="check-body space-y-2"><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待驗收</span><p class="check-title text-sm font-medium">5. 固定與 Sync 納管</p><p class="text-xs text-slate-warm">支架鎖固牢靠、線材收納整齊且已登錄 Logitech Sync。</p></div></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="step-faq" class="scroll-mt-36 py-16 sm:py-20 bg-arch-gray/45">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-10">
+        <div><p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Troubleshooting &amp; Support</p><h2 class="text-2xl sm:text-3xl font-medium mt-1">Logitech MeetUp 2 交機常見問題快速排解</h2></div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm">
+          <div class="rounded-2xl border border-aluminum/55 p-6 space-y-2"><h3 class="font-medium text-matte-charcoal">Q1：筆電插上 USB-C 線後，攝影機有畫面但電視沒畫面？</h3><p class="text-xs sm:text-sm text-slate-warm">請確認兩點：① MeetUp 2 後方的 HDMI Out 已連接至電視並切至正確輸入源；② 使用的 USB-C 線必須支援「DisplayPort Alt Mode」（推薦 Logitech 原廠 5m Active USB Cable），一般手機充電線不支援影像傳輸。</p></div>
+          <div class="rounded-2xl border border-aluminum/55 p-6 space-y-2"><h3 class="font-medium text-matte-charcoal">Q2：在筆電的 Teams / Zoom / Google Meet 怎麼選擇裝置？</h3><p class="text-xs sm:text-sm text-slate-warm">進入視訊軟體的「裝置設定」，將攝影機、麥克風與揚聲器三項全數指定為「Logitech MeetUp 2」即可啟用完整 RightSound 2 消回音。</p></div>
+          <div class="rounded-2xl border border-aluminum/55 p-6 space-y-2"><h3 class="font-medium text-matte-charcoal">Q3：MeetUp 2 沒有外接電腦能獨立開會嗎？</h3><p class="text-xs sm:text-sm text-slate-warm">MeetUp 2 為純 USB 視訊一體機（無原生 Teams/Zoom App），需接個人筆電（BYOD）或會議室電腦；若希望免接筆電開會請選用 Rally Bar Huddle 或 Rally Bar Mini。</p></div>
+          <div class="rounded-2xl border border-aluminum/55 p-6 space-y-2"><h3 class="font-medium text-matte-charcoal">Q4：怎麼調整 MeetUp 2 的自動追焦（群組／發言者／格狀檢視）？</h3><p class="text-xs sm:text-sm text-slate-warm">筆電安裝 Logitech Tune 或由 IT 透過乙太網路登入 Logitech Sync 雲端，即可切換 RightSight 2 取景模式與更新韌體。</p></div>
+        </div>
+        <div class="rounded-3xl bg-white border border-aluminum/55 p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Enzo Technical Support</p>
+            <h3 class="text-xl sm:text-2xl font-medium">Logitech Sync 納管、Tap IP 配對或 Sight 聯動需要協助？</h3>
+            <p class="text-xs sm:text-sm text-slate-warm">服務專線：<a href="tel:0227202377" class="text-amber-glow font-medium hover:underline">02-27202377</a> ｜ LINE：<span class="text-amber-glow font-medium">linchris</span> ｜ 信箱：<a href="mailto:support@enzo.com.tw" class="text-amber-glow font-medium hover:underline">support@enzo.com.tw</a></p>
+          </div>
+          <div class="no-print flex flex-wrap gap-3 shrink-0">
+            <a href="contact.html?brand=Logitech%20MeetUp%202&amp;item=%E4%BA%A4%E6%A9%9F%E5%AE%89%E8%A3%9D%E6%8A%80%E8%A1%93%E6%94%AF%E6%8F%B4" class="px-6 py-3 bg-matte-charcoal text-white rounded-full text-xs sm:text-sm font-medium hover:bg-amber-glow transition-colors">預約遠端／到場支援</a>
+            <a href="product-logitech-meetup-2.html" class="px-6 py-3 bg-white text-matte-charcoal border border-aluminum rounded-full text-xs sm:text-sm font-medium hover:border-matte-charcoal transition-colors">返回 MeetUp 2 產品頁</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-matte-charcoal text-white py-14"><div class="max-w-7xl mx-auto px-6 md:px-10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-white/50"><p>&copy; 2027 恩左科技有限公司 Enzo Technology Co., Ltd. All rights reserved.</p><div class="flex gap-5"><a href="product-logitech-meetup-2.html" class="hover:text-white">MeetUp 2 產品頁</a><a href="support.html#install-guides" class="hover:text-white">各品牌安裝手冊</a><a href="tools.html" class="hover:text-white">實用小工具</a></div></div></footer>
+
+  <script>
+    const mb = document.getElementById('mobile-menu-btn'), mm = document.getElementById('mobile-menu'), io = document.getElementById('menu-icon-open'), ic = document.getElementById('menu-icon-close');
+    if (mb) { mb.addEventListener('click', () => { const h = mm.classList.contains('hidden'); mm.classList.toggle('hidden'); io.classList.toggle('hidden', h); ic.classList.toggle('hidden', !h); }); }
+    function bindChecklist(selector, counterId, checkedLabel, uncheckedLabel) {
+      const inputs = Array.from(document.querySelectorAll(selector));
+      const counter = document.getElementById(counterId);
+      function refresh() {
+        let done = 0;
+        inputs.forEach((inp) => { const pill = inp.parentElement.querySelector('.check-pill'); if (inp.checked) { done++; if (pill) pill.textContent = checkedLabel; } else { if (pill) pill.textContent = uncheckedLabel; } });
+        if (counter) counter.textContent = done + ' / ' + inputs.length + ' 項';
+      }
+      inputs.forEach((inp) => inp.addEventListener('change', refresh));
+      refresh();
+      return { reset() { inputs.forEach((inp) => { inp.checked = false; }); refresh(); } };
+    }
+    const unboxList = bindChecklist('.unbox-chk', 'unbox-progress', '已清點 ✓', '待核對');
+    bindChecklist('.verify-chk', 'verify-progress', '已通過 ✓', '待驗收');
+    const resetBtn = document.getElementById('unbox-reset');
+    if (resetBtn) resetBtn.addEventListener('click', unboxList.reset);
+  </script>
+</body>
+</html>

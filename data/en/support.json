@@ -39,8 +39,54 @@
       "categoryLabel": "Video Conferencing",
       "logo": "../assets/brands/logitech.svg",
       "hubUrl": "logitech.html",
-      "scope": "Rally Bar 2 / Bar / Mini / Huddle, Rally Board 65, Sight, Tap IP",
-      "guides": []
+      "scope": "Rally Bar 2 / Bar / Mini / Huddle, Rally Board 65, MeetUp 2, Rally Plus, RoomMate, Sight, Tap IP",
+      "guides": [
+        {
+          "title": "Rally Bar 2 Quick Setup Guide (1-Inch Sensor / MDEP)",
+          "badge": "Flagship",
+          "url": "guide-logitech-rally-bar-2.html"
+        },
+        {
+          "title": "Rally Bar Quick Setup Guide (15× Optical PTZ)",
+          "badge": "Bar Series",
+          "url": "guide-logitech-rally-bar.html"
+        },
+        {
+          "title": "Rally Bar Mini Quick Setup Guide (4–8ppl Small Room)",
+          "badge": "Bar Series",
+          "url": "guide-logitech-rally-bar-mini.html"
+        },
+        {
+          "title": "Rally Bar Huddle Quick Setup Guide (2–6ppl Huddle)",
+          "badge": "Bar Series",
+          "url": "guide-logitech-rally-bar-huddle.html"
+        },
+        {
+          "title": "Rally Board 65 Quick Setup Guide (65\" Touch Board)",
+          "badge": "Touch Board",
+          "url": "guide-logitech-rally-board-65.html"
+        },
+        {
+          "title": "MeetUp 2 Quick Setup Guide (1-Cable USB-C BYOD)",
+          "badge": "USB Bar",
+          "url": "guide-logitech-meetup-2.html"
+        },
+        {
+          "title": "Rally Plus Quick Setup Guide (Dual-Hub Split System)",
+          "badge": "Large Room",
+          "url": "guide-logitech-rally-plus.html"
+        },
+        {
+          "title": "RoomMate Quick Setup Guide (CollabOS Compute)",
+          "badge": "Modular",
+          "url": "guide-logitech-roommate.html"
+        },
+        {
+          "title": "Logitech Sight Quick Setup Guide (315° Table Cam)",
+          "badge": "Companion",
+          "url": "guide-logitech-sight.html"
+        }
+      ]
     },
     {
       "id": "poly",
