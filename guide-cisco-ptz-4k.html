@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1DP50S83RT"></script>
+  <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-1DP50S83RT');</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/brands/enzo-logo.png" />
+  <title>Cisco PTZ 4K Camera 交機拆箱與安裝簡易指南（圖文手冊）| 恩左科技</title>
+  <meta name="description" content="恩左科技專屬客戶圖文交機手冊：Cisco PTZ 4K Camera 從開箱清點、安裝高度與定位圖解、系統接線拓撲、Control Hub 設定到交機驗收的簡易使用手冊。" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://enzo.com.tw/guide-cisco-ptz-4k" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/guide-cisco-ptz-4k" />
+  <link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/guide-cisco-ptz-4k" />
+  <link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/guide-cisco-ptz-4k" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="恩左科技 Enzo Technology" />
+  <meta property="og:title" content="Cisco PTZ 4K Camera 交機拆箱與安裝簡易指南（圖文手冊）| 恩左科技" />
+  <meta property="og:description" content="專為大型董事會與演講廳打造的 20× 光學變焦 AI 講者追蹤 4K 攝影機交機安裝手冊" />
+  <meta property="og:url" content="https://enzo.com.tw/guide-cisco-ptz-4k" />
+  <meta property="og:image" content="https://enzo.com.tw/assets/products/cisco-ptz-4k-dm.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { colors: { 'arch-gray': '#F6F6F4', 'matte-charcoal': '#1C1C1E', 'slate-warm': '#6E6E73', 'aluminum': '#C7C7CC', 'amber-glow': '#B88A5A' }, fontFamily: { sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'] } } } };</script>
+  <style>
+    body { background-color: #FFFFFF; color: #1C1C1E; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    .brand-logo-pill { background-color: #FFFFFF; border: 1px solid rgba(199, 199, 204, 0.7); }
+    .product-studio-stage { background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #EFEFEB 100%); }
+    html[data-theme="dark"] .product-studio-stage { background: radial-gradient(circle at 50% 45%, #F4F4F0 0%, #E2E2DC 100%) !important; }
+    .diagram-stage { background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #F2F2EE 100%); }
+    html[data-theme="dark"] .diagram-stage { background: radial-gradient(circle at 50% 45%, #23232A 0%, #17171C 100%) !important; }
+    .check-card input:checked + .check-body .check-title { text-decoration: line-through; opacity: 0.65; }
+    .check-card input:checked + .check-body .check-pill { background-color: #16A34A; color: #FFFFFF; border-color: #16A34A; }
+    @media print { header, footer, .no-print { display: none !important; } main { padding-top: 0 !important; } section { break-inside: avoid; padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; } }
+  </style>
+  <link rel="stylesheet" href="dark-theme.css" />
+  <script src="theme-toggle.js"></script>
+</head>
+<body class="bg-white text-matte-charcoal font-sans overflow-x-hidden flex flex-col min-h-screen">
+
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-40 bg-white/90 backdrop-blur-md border-b border-aluminum/40">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5"><img src="assets/brands/enzo-logo.png" alt="Enzo" class="h-8 md:h-9 w-auto object-contain" /></a>
+      <nav class="hidden lg:flex items-center space-x-6 text-sm text-slate-warm whitespace-nowrap">
+        <a href="about.html" class="hover:text-matte-charcoal">關於我們</a><a href="news.html" class="hover:text-matte-charcoal">新聞中心</a>
+        <a href="products.html" class="hover:text-matte-charcoal">產品介紹</a><a href="showcase.html" class="hover:text-matte-charcoal">成功案例</a>
+        <a href="support.html" aria-current="page" class="text-matte-charcoal font-medium relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1.5px] after:bg-amber-glow">技術支援</a>
+        <a href="contact.html" class="hover:text-matte-charcoal">聯絡我們</a>
+        <a href="contact.html" class="ml-2 px-5 py-2.5 bg-matte-charcoal text-white rounded-full text-xs font-medium">線上諮詢</a>
+      </nav>
+      <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg text-matte-charcoal" aria-label="開啟選單"><svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" /></svg><svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg></button>
+    </div>
+    <div id="mobile-menu" class="lg:hidden hidden bg-white border-b border-aluminum/40 px-6 pb-6 pt-2"><nav class="flex flex-col space-y-4 text-sm text-slate-warm"><a href="products.html" class="py-1.5">產品介紹</a><a href="support.html" class="py-1.5 text-matte-charcoal font-medium">技術支援</a><a href="contact.html" class="py-1.5">聯絡我們</a></nav></div>
+  </header>
+
+  <main class="flex-grow pt-20">
+    <!-- HERO -->
+    <section class="bg-arch-gray border-b border-aluminum/40 pt-8 pb-14 sm:pt-12 sm:pb-16">
+      <div class="max-w-7xl mx-auto px-6 md:px-10">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+          <nav aria-label="麵包屑導覽" class="no-print flex flex-wrap items-center gap-2 text-xs text-slate-warm">
+            <a href="index.html" class="hover:text-matte-charcoal">首頁</a><span class="opacity-50">/</span>
+            <a href="support.html#install-guides" class="hover:text-matte-charcoal">各品牌安裝手冊</a><span class="opacity-50">/</span>
+            <a href="product-cisco-ptz-4k.html" class="hover:text-matte-charcoal">Cisco PTZ 4K Camera</a><span class="opacity-50">/</span>
+            <span class="text-matte-charcoal font-medium">交機安裝簡易指南</span>
+          </nav>
+          <div class="no-print flex flex-wrap items-center gap-1.5 text-xs"><span class="text-slate-warm mr-1">Cisco 安裝手冊：</span><a href="guide-cisco-room-bar.html" class="px-3 py-1 rounded-full bg-white border border-aluminum/70 text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">Room Bar</a><a href="guide-cisco-room-bar-pro.html" class="px-3 py-1 rounded-full bg-white border border-aluminum/70 text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">Bar Pro</a><a href="guide-cisco-room-kit-eq.html" class="px-3 py-1 rounded-full bg-white border border-aluminum/70 text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">Kit EQ</a><a href="guide-cisco-room-kit-eqx.html" class="px-3 py-1 rounded-full bg-white border border-aluminum/70 text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">Kit EQX</a><a href="guide-cisco-room-kit-pro.html" class="px-3 py-1 rounded-full bg-white border border-aluminum/70 text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">Kit Pro</a><a href="guide-cisco-board-pro.html" class="px-3 py-1 rounded-full bg-white border border-aluminum/70 text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">Board Pro</a><a href="guide-cisco-room-usb.html" class="px-3 py-1 rounded-full bg-white border border-aluminum/70 text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">Room USB</a><a href="guide-cisco-ptz-4k.html" aria-current="page" class="px-3 py-1 rounded-full bg-matte-charcoal text-white font-medium">PTZ 4K</a><a href="guide-cisco-table-microphone-pro.html" class="px-3 py-1 rounded-full bg-white border border-aluminum/70 text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">Table Mic Pro</a></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <div class="brand-logo-pill inline-flex items-center justify-center h-9 px-3.5 rounded-lg"><img src="assets/brands/cisco.svg" alt="Cisco Logo" class="brand-logo-img h-4 w-auto object-contain" /></div>
+              <span class="text-[11px] uppercase tracking-[0.18em] px-3 py-1 rounded-full bg-white border border-aluminum/60 text-amber-glow font-medium">20× Optical PTZ 4K Camera Guide</span>
+              <span class="text-xs px-3 py-1 rounded-full bg-white border border-aluminum/60 text-slate-warm">預計安裝時間：25–35 分鐘</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-medium tracking-tight text-matte-charcoal leading-[1.22]">Cisco PTZ 4K Camera<br class="hidden sm:inline" /> 交機拆箱與安裝簡易指南</h1>
+            <p class="text-sm sm:text-[15px] text-slate-warm leading-relaxed max-w-2xl">專為大型董事會與演講廳打造的 20× 光學變焦 AI 講者追蹤 4K 攝影機交機安裝手冊。從開箱配件清點、空間安裝規劃、完整接線拓撲到 Webex Control Hub / Teams Rooms 啟用與 5 項交機驗收，協助會議室快速上線。</p>
+            <div class="no-print pt-2 flex flex-wrap items-center gap-3">
+              <a href="#step-unbox" class="px-6 py-3 bg-matte-charcoal text-white rounded-full text-xs sm:text-sm font-medium hover:bg-amber-glow transition-colors">開始步驟 1：拆箱清點 &darr;</a>
+              <button type="button" onclick="window.print()" class="px-5 py-3 bg-white text-matte-charcoal border border-aluminum rounded-full text-xs sm:text-sm font-medium hover:border-matte-charcoal transition-colors inline-flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z" /></svg>
+                <span>列印／另存 PDF 手冊</span>
+              </button>
+              <a href="product-cisco-ptz-4k.html" class="px-5 py-3 bg-white text-slate-warm border border-aluminum/80 rounded-full text-xs sm:text-sm font-medium hover:text-matte-charcoal">查看 PTZ 4K Camera 完整規格</a>
+            </div>
+          </div>
+          <div class="lg:col-span-5">
+            <div class="product-studio-stage rounded-3xl border border-aluminum/50 p-6 sm:p-8 shadow-[0_24px_60px_-24px_rgba(28,28,30,0.12)]">
+              <img src="assets/products/cisco-ptz-4k-dm.jpg" alt="Cisco PTZ 4K Camera 外觀" class="brand-logo-img w-full h-auto max-h-[260px] object-contain mx-auto rounded-xl" />
+              <div class="mt-4 pt-3.5 border-t border-black/10 grid grid-cols-3 gap-2 text-center text-[11px] text-neutral-700">
+                <div class="bg-white/80 rounded-xl py-2 px-1.5"><p class="font-semibold text-neutral-900">20× 光學</p><p class="text-[10px] text-neutral-600">4K 60fps 雲台變焦</p></div>
+                <div class="bg-white/80 rounded-xl py-2 px-1.5"><p class="font-semibold text-neutral-900">講者追蹤</p><p class="text-[10px] text-neutral-600">PresenterTrack 自動跟拍</p></div>
+                <div class="bg-white/80 rounded-xl py-2 px-1.5"><p class="font-semibold text-neutral-900">PoE+ 供電</p><p class="text-[10px] text-neutral-600">支援倒吊天花板／壁掛</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STICKY NAV -->
+    <section class="no-print sticky top-20 z-30 bg-white/95 backdrop-blur-md border-b border-aluminum/45">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 py-3">
+        <div class="flex items-center gap-2 overflow-x-auto text-xs">
+          <a href="#step-unbox" class="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-aluminum/70 bg-arch-gray/60 text-matte-charcoal font-medium hover:border-amber-glow">01. 拆箱清點</a>
+          <a href="#step-space" class="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-aluminum/70 bg-white text-slate-warm hover:border-amber-glow">02. 安裝高度與定位</a>
+          <a href="#step-wiring" class="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-aluminum/70 bg-white text-slate-warm hover:border-amber-glow">03. 系統接線拓撲圖</a>
+          <a href="#step-setup" class="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-aluminum/70 bg-white text-slate-warm hover:border-amber-glow">04. 開機與 Control Hub</a>
+          <a href="#step-verify" class="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-aluminum/70 bg-white text-slate-warm hover:border-amber-glow">05. 交機驗收清單</a>
+          <a href="#step-faq" class="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-aluminum/70 bg-white text-slate-warm hover:border-amber-glow">常見排解 Q&amp;A</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 01: UNBOXING -->
+    <section id="step-unbox" class="scroll-mt-36 py-16 sm:py-20 bg-white border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="space-y-2"><p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Step 01 &bull; Unboxing Checklist</p><h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal">收到設備：開箱檢查與配件清點表</h2><p class="text-sm text-slate-warm">確認外箱無撞損並核對箱側序號，點擊下方卡片即時打勾清點。</p></div>
+          <div class="no-print inline-flex items-center gap-3 px-4 py-2 rounded-full bg-arch-gray border border-aluminum/60 text-xs"><span>清點進度：</span><strong id="unbox-progress" class="text-amber-glow">0 / 8 項</strong><button type="button" id="unbox-reset" class="underline ml-1">重設</button></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between"><span class="text-xs font-semibold text-amber-glow">01 4K PTZ 鏡頭</span><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span></div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">Cisco PTZ 4K Camera × 1</p>
+              <p class="text-xs text-slate-warm">20× 光學變焦、4K 60fps 雲台攝影機，支援 ±170° 水平平移與 -20°/+90° 俯仰。</p>
+            </div>
+          </label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between"><span class="text-xs font-semibold text-amber-glow">02 安裝支架</span><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span></div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">原廠壁掛架 ／ 天花板倒吊架</p>
+              <p class="text-xs text-slate-warm">確認現場為壁掛或輕鋼架天花板補強吊掛，鎖妥安全鋼索防墜落。</p>
+            </div>
+          </label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between"><span class="text-xs font-semibold text-amber-glow">03 網路控制線</span><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span></div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">CAT6 網路線（PoE+ 供電＋控制）</p>
+              <p class="text-xs text-slate-warm">直插 Codec EQ / Room Bar Pro 的 PoE 埠或 802.3at PoE+ 交換器。</p>
+            </div>
+          </label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between"><span class="text-xs font-semibold text-amber-glow">04 視訊傳輸線</span><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span></div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">HDMI 訊號線（長距用光纖 HDMI）</p>
+              <p class="text-xs text-slate-warm">連接 PTZ 4K HDMI Out 至主機的 Camera HDMI Input（>10m 務必用光纖 HDMI）。</p>
+            </div>
+          </label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between"><span class="text-xs font-semibold text-amber-glow">05 備用電源</span><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span></div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">12V DC 電源變壓器（選配）</p>
+              <p class="text-xs text-slate-warm">若現場改用非 PoE 網孔或長距光纖延長，請改插外接 12V DC 變壓器。</p>
+            </div>
+          </label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between"><span class="text-xs font-semibold text-amber-glow">06 鏡頭防護</span><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span></div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">拆下雲台保護泡棉與鏡頭蓋</p>
+              <p class="text-xs text-slate-warm">通電前務必取下雲台運輸卡扣，避免開機自檢卡住馬達。</p>
+            </div>
+          </label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between"><span class="text-xs font-semibold text-amber-glow">07 觸發區設定</span><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span></div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">PresenterTrack 講台區框選</p>
+              <p class="text-xs text-slate-warm">登入主機網頁後台設定「觸發區（Trigger Zone）」精準鎖定講台範圍。</p>
+            </div>
+          </label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between"><span class="text-xs font-semibold text-amber-glow">08 預設位與納管</span><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span></div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">儲存鏡頭預設位 ＋ 序號拍照</p>
+              <p class="text-xs text-slate-warm">於 Room Navigator 設定講台／白板／全景預設位，並確認主機偵測正常。</p>
+            </div>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 02: ELEVATION -->
+    <section id="step-space" class="scroll-mt-36 py-16 sm:py-20 bg-arch-gray/55 border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-10">
+        <div class="max-w-3xl space-y-2"><p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Step 02 &bull; Placement &amp; Elevation</p><h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal">安裝位置規劃（大型董事會／階梯演講廳（外接鏡頭））與高度圖解</h2><p class="text-sm text-slate-warm">建議搭配 <strong>搭配 Codec EQ / Codec Pro / Room Bar Pro（Codec EQ / Pro ＋ PTZ 4K 講者追蹤）</strong>，確保平視視線自然且聲學覆蓋整個空間。</p></div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+          <div class="lg:col-span-7 diagram-stage rounded-3xl border border-aluminum/55 p-6 flex flex-col justify-between space-y-4">
+            <div class="flex items-center justify-between text-xs"><span class="font-medium">會議室立面安裝高度參考（搭配 Codec EQ / Codec Pro / Room Bar Pro）</span><span class="px-2.5 py-0.5 rounded-full bg-amber-glow/15 text-amber-glow font-medium">建議鏡頭離地 110–125 cm</span></div>
+            <svg viewBox="0 0 680 310" class="w-full h-auto" role="img" aria-label="Cisco PTZ 4K Camera 安裝高度與視角圖解">
+              <rect x="24" y="258" width="632" height="2.5" fill="currentColor" opacity="0.28" />
+              <text x="32" y="278" font-size="11" fill="currentColor" opacity="0.62">地面基準線 (0 cm)</text>
+              <rect x="115" y="26" width="260" height="146" rx="8" fill="none" stroke="currentColor" stroke-width="2.2" opacity="0.55" />
+              <rect x="123" y="34" width="244" height="130" rx="4" fill="#B88A5A" opacity="0.09" />
+              <text x="245" y="96" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">搭配 Codec EQ / Codec Pro / Room Bar Pro</text>
+              <text x="245" y="116" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.68">建議螢幕中心高度：130–145 cm</text>
+              <rect x="172" y="186" width="146" height="18" rx="9" fill="#1C1C1E" stroke="#B88A5A" stroke-width="2" />
+              <circle cx="245" cy="195" r="3.5" fill="#B88A5A" />
+              <text x="245" y="220" text-anchor="middle" font-size="10.5" font-weight="600" fill="#B88A5A">Cisco PTZ 4K Camera（20× 光學講者追蹤鏡頭）</text>
+              <line x1="92" y1="195" x2="92" y2="258" stroke="#B88A5A" stroke-width="1.6" stroke-dasharray="4 3" />
+              <rect x="28" y="212" width="128" height="24" rx="12" fill="#B88A5A" /><text x="92" y="228" text-anchor="middle" font-size="11" font-weight="600" fill="#FFFFFF">離地約 110–125 cm</text>
+              <rect x="465" y="26" width="190" height="214" rx="16" fill="currentColor" opacity="0.04" stroke="currentColor" stroke-opacity="0.14" />
+              <text x="560" y="48" text-anchor="middle" font-size="11.5" font-weight="600" fill="currentColor">俯視：視角與收音</text>
+              <rect x="530" y="60" width="60" height="10" rx="5" fill="#1C1C1E" stroke="#B88A5A" stroke-width="1.5" />
+              <path d="M 560 70 L 484 185 A 120 120 0 0 0 636 185 Z" fill="#B88A5A" opacity="0.14" />
+              <path d="M 560 70 L 505 148 A 82 82 0 0 0 615 148 Z" fill="#B88A5A" opacity="0.22" />
+              <rect x="534" y="106" width="52" height="92" rx="14" fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.6" />
+              <text x="560" y="156" text-anchor="middle" font-size="9.5" font-weight="600" fill="currentColor">講台／白板追蹤（5–20m）</text>
+              <text x="560" y="218" text-anchor="middle" font-size="8.8" fill="#B88A5A" font-weight="600">20× 無損光學（70° 水平視野）／ 遠距 20m+</text>
+            </svg>
+          </div>
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-white rounded-3xl border border-aluminum/55 p-6 space-y-3 text-xs">
+              <h3 class="text-base font-medium text-matte-charcoal">PTZ 4K Camera 安裝、供電與連線重點</h3>
+              <p class="p-3.5 rounded-2xl bg-arch-gray/75 border border-amber-glow/55 text-matte-charcoal leading-relaxed">【正裝壁掛與天花板倒吊皆可】PTZ 4K 支援原廠壁掛架（Wall Bracket）與天花板倒吊架（Ceiling Bracket），倒吊安裝時系統會自動偵測或於後台開啟 180° 畫面翻轉；用於講者追蹤（PresenterTrack）時建議架設於教室後牆或天花板正對講台（鏡頭離地約 220–260 cm）。</p>
+              <div class="p-3.5 rounded-2xl bg-arch-gray/50 border border-aluminum/45"><p class="font-semibold">供電與影像提醒</p><p class="text-slate-warm mt-1">支援 IEEE 802.3at PoE+（直插 Codec EQ / Room Bar Pro 內建 PoE 埠或 PoE+ 交換器）單線供電＋雲台控制，亦可外接 12V DC 變壓器；影像可經 HDMI 或 IP 網路傳輸。</p></div>
+              <div class="p-3.5 rounded-2xl bg-arch-gray/50 border border-aluminum/45"><p class="font-semibold">連線與擴充架構</p><p class="text-slate-warm mt-1">直連 Cisco Codec EQ、Codec Pro 或 Room Bar Pro 後，即可搭配前方 Quad Camera 實現「多鏡頭智慧導演」：講者移動走動時由 PTZ 4K 20× 光學平順跟拍，觀眾發問時無縫切回觀眾席鏡頭！</p></div>
+            </div>
+            <div class="rounded-3xl overflow-hidden border border-aluminum/50 bg-white"><img src="assets/products/cisco-room-kit-eq.jpg" alt="Cisco PTZ 4K Camera 會議室實景" class="w-full h-44 object-cover" loading="lazy" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 03: WIRING -->
+    <section id="step-wiring" class="scroll-mt-36 py-16 sm:py-20 bg-white border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-8">
+        <div><p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Step 03 &bull; System Wiring Topology</p><h2 class="text-2xl sm:text-3xl font-medium mt-1">Cisco PTZ 4K Camera 系統接線拓撲圖（一圖看懂怎麼插）</h2></div>
+        <div class="diagram-stage rounded-3xl border border-aluminum/55 p-6 sm:p-8">
+          <svg viewBox="0 0 840 270" class="w-full h-auto" role="img" aria-label="Cisco PTZ 4K Camera 接線拓撲圖">
+            <rect x="44" y="88" width="220" height="84" rx="16" fill="#1C1C1E" stroke="#B88A5A" stroke-width="2.5" />
+            <text x="154" y="120" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">Cisco PTZ 4K Camera</text>
+            <text x="154" y="140" text-anchor="middle" font-size="10.5" fill="#E5C59A">20× 光學變焦 4K60 雲台</text>
+            <text x="154" y="157" text-anchor="middle" font-size="9" fill="#9CA3AF">壁掛正裝 ／ 天花板倒吊 (Auto Flip)</text>
+
+            <rect x="576" y="88" width="224" height="84" rx="16" fill="#1C1C1E" stroke="#16A34A" stroke-width="2.5" />
+            <text x="688" y="120" text-anchor="middle" font-size="13.5" font-weight="700" fill="#FFFFFF">Cisco 視訊主機核心</text>
+            <text x="688" y="140" text-anchor="middle" font-size="10" fill="#86EFAC">Codec EQ / Codec Pro / Room Bar Pro</text>
+            <text x="688" y="157" text-anchor="middle" font-size="9" fill="#9CA3AF">Camera HDMI In ＋ 內建 PoE+ 埠</text>
+
+            <line x1="264" y1="112" x2="576" y2="112" stroke="#D97706" stroke-width="2.8" />
+            <rect x="330" y="96" width="180" height="22" rx="11" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3" />
+            <text x="420" y="111" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400E">4K HDMI（>10m 務必用光纖 AOC）</text>
+
+            <line x1="264" y1="150" x2="576" y2="150" stroke="#2563EB" stroke-width="2.8" />
+            <rect x="330" y="138" width="180" height="22" rx="11" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.3" />
+            <text x="420" y="153" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">CAT6 PoE+ (802.3at 供電＋雲台控制)</text>
+
+            <text x="420" y="232" text-anchor="middle" font-size="10.5" fill="currentColor" opacity="0.68">重點提示：長距超過 10 公尺務必採用光纖 HDMI（注意 Source/Display 方向），並確認 PoE+ 瓦數達 30W！</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 04: SETUP -->
+    <section id="step-setup" class="scroll-mt-36 py-16 sm:py-20 bg-arch-gray/55 border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-8">
+        <div><p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Step 04 &bull; First Boot &amp; Control Hub</p><h2 class="text-2xl sm:text-3xl font-medium mt-1">首次開機啟用與 RoomOS / Control Hub 設定</h2></div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="rounded-3xl border border-aluminum/55 bg-arch-gray/40 p-6 space-y-2.5"><span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-glow text-white text-xs font-bold">01</span><h3 class="text-base font-medium">鎖固支架與拆除卡扣</h3><p class="text-xs text-slate-warm">安裝壁掛或天花板倒吊架並扣妥防墜鋼索，通電前拆除鏡頭雲台運輸泡棉。</p></div>
+          <div class="rounded-3xl border border-aluminum/55 bg-arch-gray/40 p-6 space-y-2.5"><span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-glow text-white text-xs font-bold">02</span><h3 class="text-base font-medium">接通 PoE+ 與 4K HDMI</h3><p class="text-xs text-slate-warm">將 CAT6（PoE+）與 HDMI（長距用光纖 AOC）接回 Codec EQ / Pro 或 Room Bar Pro。</p></div>
+          <div class="rounded-3xl border border-aluminum/55 bg-arch-gray/40 p-6 space-y-2.5"><span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-glow text-white text-xs font-bold">03</span><h3 class="text-base font-medium">設定倒吊翻轉與預設位</h3><p class="text-xs text-slate-warm">倒吊時於主機後台開啟 Camera Flip，並於 Room Navigator 儲存講台與白板預設位。</p></div>
+          <div class="rounded-3xl border border-aluminum/55 bg-arch-gray/40 p-6 space-y-2.5"><span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-glow text-white text-xs font-bold">04</span><h3 class="text-base font-medium">框選 PresenterTrack 區</h3><p class="text-xs text-slate-warm">設定講台觸發區域並實際走動測試，確認 20× 光學跟拍平順且不誤追聽眾。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 05: VERIFY -->
+    <section id="step-verify" class="scroll-mt-36 py-16 sm:py-20 bg-white border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div><p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Step 05 &bull; Handover Verification</p><h2 class="text-2xl sm:text-3xl font-medium mt-1">交機 5 項快速驗收清單</h2></div>
+          <div class="no-print inline-flex items-center gap-3 px-4 py-2 rounded-full bg-arch-gray border border-aluminum/60 text-xs"><span>驗收進度：</span><strong id="verify-progress" class="text-amber-glow">0 / 5 項</strong></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 p-4"><input type="checkbox" class="verify-chk sr-only" /><div class="check-body space-y-2"><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待驗收</span><p class="check-title text-sm font-medium">1. AI 人物取景畫面</p><p class="text-xs text-slate-warm">全桌人員清晰入鏡，Meeting Zone 無誤追走道。</p></div></label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 p-4"><input type="checkbox" class="verify-chk sr-only" /><div class="check-body space-y-2"><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待驗收</span><p class="check-title text-sm font-medium">2. 最遠端收音與降噪</p><p class="text-xs text-slate-warm">最遠座位發言清晰，AI Noise Removal 抑噪有感。</p></div></label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 p-4"><input type="checkbox" class="verify-chk sr-only" /><div class="check-body space-y-2"><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待驗收</span><p class="check-title text-sm font-medium">3. 揚聲器無回音</p><p class="text-xs text-slate-warm">雙向全雙工對話飽滿清晰、無破音或回音。</p></div></label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 p-4"><input type="checkbox" class="verify-chk sr-only" /><div class="check-body space-y-2"><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待驗收</span><p class="check-title text-sm font-medium">4. 控制與投屏正常</p><p class="text-xs text-slate-warm">雲台變焦流暢、PresenterTrack 講台追蹤精準。</p></div></label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 p-4"><input type="checkbox" class="verify-chk sr-only" /><div class="check-body space-y-2"><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待驗收</span><p class="check-title text-sm font-medium">5. 固定與 Control Hub</p><p class="text-xs text-slate-warm">支架鎖固牢靠、線材收納整齊且已登錄 Control Hub。</p></div></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="step-faq" class="scroll-mt-36 py-16 sm:py-20 bg-arch-gray/45">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-10">
+        <div><p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Troubleshooting &amp; Support</p><h2 class="text-2xl sm:text-3xl font-medium mt-1">Cisco PTZ 4K Camera 交機常見問題快速排解</h2></div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm">
+          <div class="rounded-2xl border border-aluminum/55 p-6 space-y-2"><h3 class="font-medium text-matte-charcoal">Q1：演講廳攝影機裝在天花板距離機櫃 25 公尺，HDMI 該怎麼拉？</h3><p class="text-xs sm:text-sm text-slate-warm">超過 10 公尺的一般銅線 HDMI 極易掉訊或黑屏，請務必採用「主動式光纖 HDMI 線（AOC，注意 Source 接攝影機、Display 接主機）」或搭配 HDMI-over-IP 延伸器！</p></div>
+          <div class="rounded-2xl border border-aluminum/55 p-6 space-y-2"><h3 class="font-medium text-matte-charcoal">Q2：天花板倒吊安裝後，畫面是上下顛倒的怎麼調整？</h3><p class="text-xs sm:text-sm text-slate-warm">登入 Codec EQ / Pro 網頁管理介面 → Configuration → Video → Input → Connector → Camera → Flip 設為「Auto」或「On」即可立即正向顯示，連同雲台上下左右控制方向也會自動修正。</p></div>
+          <div class="rounded-2xl border border-aluminum/55 p-6 space-y-2"><h3 class="font-medium text-matte-charcoal">Q3：講者追蹤（PresenterTrack）有時會誤抓到前排走動的聽眾？</h3><p class="text-xs sm:text-sm text-slate-warm">進入 PresenterTrack 設定精準縮小「Trigger Zone（觸發區域）」僅框選講台正中央，只有站入講台區的人才會啟動 20× 光學追蹤。</p></div>
+          <div class="rounded-2xl border border-aluminum/55 p-6 space-y-2"><h3 class="font-medium text-matte-charcoal">Q4：PTZ 4K 攝影機接上 PoE 孔卻沒反應？</h3><p class="text-xs sm:text-sm text-slate-warm">PTZ 4K 需使用 IEEE 802.3at PoE+（Class 4 / 30W）以上供電，請確認交換器埠或主機埠瓦數充足，或改插 12V DC 電源變壓器。</p></div>
+        </div>
+        <div class="rounded-3xl bg-white border border-aluminum/55 p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Enzo Technical Support</p>
+            <h3 class="text-xl sm:text-2xl font-medium">Control Hub 啟用、Teams Rooms 雙平台或 ProAV 整合需要協助？</h3>
+            <p class="text-xs sm:text-sm text-slate-warm">服務專線：<a href="tel:0227202377" class="text-amber-glow font-medium hover:underline">02-27202377</a> ｜ LINE：<span class="text-amber-glow font-medium">linchris</span> ｜ 信箱：<a href="mailto:support@enzo.com.tw" class="text-amber-glow font-medium hover:underline">support@enzo.com.tw</a></p>
+          </div>
+          <div class="no-print flex flex-wrap gap-3 shrink-0">
+            <a href="contact.html?brand=Cisco%20PTZ%204K%20Camera&amp;item=%E4%BA%A4%E6%A9%9F%E5%AE%89%E8%A3%9D%E6%8A%80%E8%A1%93%E6%94%AF%E6%8F%B4" class="px-6 py-3 bg-matte-charcoal text-white rounded-full text-xs sm:text-sm font-medium hover:bg-amber-glow transition-colors">預約遠端／到場支援</a>
+            <a href="product-cisco-ptz-4k.html" class="px-6 py-3 bg-white text-matte-charcoal border border-aluminum rounded-full text-xs sm:text-sm font-medium hover:border-matte-charcoal transition-colors">返回 PTZ 4K Camera 產品頁</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-matte-charcoal text-white py-14"><div class="max-w-7xl mx-auto px-6 md:px-10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-white/50"><p>&copy; 2027 恩左科技有限公司 Enzo Technology Co., Ltd. All rights reserved.</p><div class="flex gap-5"><a href="product-cisco-ptz-4k.html" class="hover:text-white">PTZ 4K Camera 產品頁</a><a href="support.html#install-guides" class="hover:text-white">各品牌安裝手冊</a><a href="tools.html" class="hover:text-white">實用小工具</a></div></div></footer>
+
+  <script>
+    const mb = document.getElementById('mobile-menu-btn'), mm = document.getElementById('mobile-menu'), io = document.getElementById('menu-icon-open'), ic = document.getElementById('menu-icon-close');
+    if (mb) { mb.addEventListener('click', () => { const h = mm.classList.contains('hidden'); mm.classList.toggle('hidden'); io.classList.toggle('hidden', h); ic.classList.toggle('hidden', !h); }); }
+    function bindChecklist(selector, counterId, checkedLabel, uncheckedLabel) {
+      const inputs = Array.from(document.querySelectorAll(selector));
+      const counter = document.getElementById(counterId);
+      function refresh() {
+        let done = 0;
+        inputs.forEach((inp) => { const pill = inp.parentElement.querySelector('.check-pill'); if (inp.checked) { done++; if (pill) pill.textContent = checkedLabel; } else { if (pill) pill.textContent = uncheckedLabel; } });
+        if (counter) counter.textContent = done + ' / ' + inputs.length + ' 項';
+      }
+      inputs.forEach((inp) => inp.addEventListener('change', refresh));
+      refresh();
+      return { reset() { inputs.forEach((inp) => { inp.checked = false; }); refresh(); } };
+    }
+    const unboxList = bindChecklist('.unbox-chk', 'unbox-progress', '已清點 ✓', '待核對');
+    bindChecklist('.verify-chk', 'verify-progress', '已通過 ✓', '待驗收');
+    const resetBtn = document.getElementById('unbox-reset');
+    if (resetBtn) resetBtn.addEventListener('click', unboxList.reset);
+  </script>
+</body>
+</html>

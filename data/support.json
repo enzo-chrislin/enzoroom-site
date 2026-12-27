@@ -72,6 +72,11 @@
           "url": "guide-logitech-meetup-2.html"
         },
         {
+          "title": "MeetUp 交機安裝簡易指南（經典 120° 雲台 USB）",
+          "badge": "USB 系列",
+          "url": "guide-logitech-meetup.html"
+        },
+        {
           "title": "Rally Plus 交機安裝簡易指南（雙 Hub 分體系統）",
           "badge": "大型分體",
           "url": "guide-logitech-rally-plus.html"
@@ -141,8 +146,54 @@
       "categoryLabel": "視訊會議",
       "logo": "assets/brands/cisco.svg",
       "hubUrl": "cisco.html",
-      "scope": "Room Bar / Bar Pro、Room Kit EQ / EQX / Pro、Room Navigator",
-      "guides": []
+      "scope": "Room Bar / Bar Pro、Room Kit EQ / EQX / Pro、Board Pro 55/75、Room USB、PTZ 4K、Table Mic Pro",
+      "guides": [
+        {
+          "title": "Room Bar 交機安裝簡易指南（3–6 人 RoomOS）",
+          "badge": "一體機",
+          "url": "guide-cisco-room-bar.html"
+        },
+        {
+          "title": "Room Bar Pro 交機安裝簡易指南（96MP 雙鏡旗艦）",
+          "badge": "一體機",
+          "url": "guide-cisco-room-bar-pro.html"
+        },
+        {
+          "title": "Room Kit EQ 交機安裝簡易指南（NVIDIA 模組化）",
+          "badge": "大型套件",
+          "url": "guide-cisco-room-kit-eq.html"
+        },
+        {
+          "title": "Room Kit EQX 交機安裝簡易指南（雙屏旗艦框架）",
+          "badge": "超大型",
+          "url": "guide-cisco-room-kit-eqx.html"
+        },
+        {
+          "title": "Room Kit Pro 交機安裝簡易指南（6 入 3 出 ProAV）",
+          "badge": "演講廳",
+          "url": "guide-cisco-room-kit-pro.html"
+        },
+        {
+          "title": "Board Pro 55/75 交機安裝簡易指南（4K 觸控白板）",
+          "badge": "互動白板",
+          "url": "guide-cisco-board-pro.html"
+        },
+        {
+          "title": "Room USB 交機安裝簡易指南（單線 USB-C BYOD）",
+          "badge": "USB 系列",
+          "url": "guide-cisco-room-usb.html"
+        },
+        {
+          "title": "PTZ 4K Camera 交機安裝簡易指南（20× 講者追蹤）",
+          "badge": "AI 鏡頭",
+          "url": "guide-cisco-ptz-4k.html"
+        },
+        {
+          "title": "Table Microphone Pro 交機安裝簡易指南（AES67 PoE）",
+          "badge": "數位收音",
+          "url": "guide-cisco-table-microphone-pro.html"
+        }
+      ]
     },
     {
       "id": "jabra",

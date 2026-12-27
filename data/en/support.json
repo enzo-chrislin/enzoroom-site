@@ -72,6 +72,11 @@
           "url": "guide-logitech-meetup-2.html"
         },
         {
+          "title": "MeetUp Quick Setup Guide (Classic 120° USB Bar)",
+          "badge": "USB Bar",
+          "url": "guide-logitech-meetup.html"
+        },
+        {
           "title": "Rally Plus Quick Setup Guide (Dual-Hub Split System)",
           "badge": "Large Room",
           "url": "guide-logitech-rally-plus.html"
@@ -141,8 +146,54 @@
       "categoryLabel": "Video Conferencing",
       "logo": "../assets/brands/cisco.svg",
       "hubUrl": "cisco.html",
-      "scope": "Room Bar / Bar Pro, Room Kit EQ / EQX / Pro, Room Navigator",
-      "guides": []
+      "scope": "Room Bar / Bar Pro, Room Kit EQ / EQX / Pro, Board Pro 55/75, Room USB, PTZ 4K, Table Mic Pro",
+      "guides": [
+        {
+          "title": "Room Bar Quick Setup Guide (3–6ppl RoomOS)",
+          "badge": "All-in-One",
+          "url": "guide-cisco-room-bar.html"
+        },
+        {
+          "title": "Room Bar Pro Quick Setup Guide (96MP Dual-Lens)",
+          "badge": "Flagship",
+          "url": "guide-cisco-room-bar-pro.html"
+        },
+        {
+          "title": "Room Kit EQ Quick Setup Guide (NVIDIA Modular)",
+          "badge": "Large Room",
+          "url": "guide-cisco-room-kit-eq.html"
+        },
+        {
+          "title": "Room Kit EQX Quick Setup Guide (Dual-TV Flagship)",
+          "badge": "Flagship",
+          "url": "guide-cisco-room-kit-eqx.html"
+        },
+        {
+          "title": "Room Kit Pro Quick Setup Guide (6-In / 3-Out ProAV)",
+          "badge": "Auditorium",
+          "url": "guide-cisco-room-kit-pro.html"
+        },
+        {
+          "title": "Board Pro 55/75 Quick Setup Guide (4K Touch Board)",
+          "badge": "Touch Board",
+          "url": "guide-cisco-board-pro.html"
+        },
+        {
+          "title": "Room USB Quick Setup Guide (1-Cable USB-C BYOD)",
+          "badge": "USB Bar",
+          "url": "guide-cisco-room-usb.html"
+        },
+        {
+          "title": "PTZ 4K Camera Quick Setup Guide (20× PresenterTrack)",
+          "badge": "AI Camera",
+          "url": "guide-cisco-ptz-4k.html"
+        },
+        {
+          "title": "Table Microphone Pro Quick Setup Guide (AES67 PoE)",
+          "badge": "Pro Audio",
+          "url": "guide-cisco-table-microphone-pro.html"
+        }
+      ]
     },
     {
       "id": "jabra",
