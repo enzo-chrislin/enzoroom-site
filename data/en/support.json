@@ -67,6 +67,11 @@
           "url": "guide-poly-x72.html"
         },
         {
+          "title": "Studio G62 Quick Setup Guide (Modular ProAV Codec)",
+          "badge": "Modular",
+          "url": "guide-poly-g62.html"
+        },
+        {
           "title": "Studio V12 Quick Setup Guide (Compact USB Bar)",
           "badge": "V-Series",
           "url": "guide-poly-v12.html"

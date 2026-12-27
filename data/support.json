@@ -67,6 +67,11 @@
           "url": "guide-poly-x72.html"
         },
         {
+          "title": "Studio G62 交機安裝簡易指南（模組化 ProAV 主機）",
+          "badge": "模組化",
+          "url": "guide-poly-g62.html"
+        },
+        {
           "title": "Studio V12 交機安裝簡易指南（USB 隨插即用）",
           "badge": "V 系列",
           "url": "guide-poly-v12.html"
