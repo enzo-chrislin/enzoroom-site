@@ -19,6 +19,10 @@ export default {
     const pathname = url.pathname.replace(/\/+$/, '') || '/';
     const method = request.method.toUpperCase();
 
+    if (pathname === '/cdn-cgi/rum' || pathname.startsWith('/cdn-cgi/rum/')) {
+      return new Response(null, { status: 204 });
+    }
+
     if (pathname.toLowerCase() === '/goto') {
       const gotoKey = (url.searchParams.get('url') || '').trim();
       if (gotoKey && Object.prototype.hasOwnProperty.call(LEGACY_GOTO_REDIRECTS, gotoKey)) {
