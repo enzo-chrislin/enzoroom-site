@@ -11,11 +11,15 @@
       "hubUrl": "yealink.html",
       "scope": "MeetingBar A10–A50、MVC S40–S98 MTR、MeetingBoard Pro、CTP25",
       "guides": [
-        {
-          "title": "MeetingBar A40 交機拆箱與安裝簡易指南（圖文手冊）",
-          "badge": "已上線",
-          "url": "guide-yealink-a40.html"
-        }
+        { "title": "MeetingBar A10 交機安裝簡易指南（1–4 人專注艙）", "badge": "A 系列", "url": "guide-yealink-a10.html" },
+        { "title": "MeetingBar A20 交機安裝簡易指南（4–8 人小型室）", "badge": "A 系列", "url": "guide-yealink-a20.html" },
+        { "title": "MeetingBar A25 交機安裝簡易指南（151° 三鏡頭）", "badge": "A 系列", "url": "guide-yealink-a25.html" },
+        { "title": "MeetingBar A40 交機安裝簡易指南（雙 48MP）", "badge": "A 系列", "url": "guide-yealink-a40.html" },
+        { "title": "MeetingBar A50 交機安裝簡易指南（3×50MP 旗艦）", "badge": "A 系列", "url": "guide-yealink-a50.html" },
+        { "title": "MVC S40 交機安裝簡易指南（中小型 Windows MTR）", "badge": "MVC 系列", "url": "guide-yealink-mvc-s40.html" },
+        { "title": "MVC S50 交機安裝簡易指南（中大型 3×50MP MTR）", "badge": "MVC 系列", "url": "guide-yealink-mvc-s50.html" },
+        { "title": "MVC860 交機安裝簡易指南（UVC86 12× 光學 MTR）", "badge": "MVC 系列", "url": "guide-yealink-mvc860.html" },
+        { "title": "MVC S90 交機安裝簡易指南（雙 UVC86＋AVHub）", "badge": "MVC 系列", "url": "guide-yealink-mvc-s90.html" }
       ]
     },
     {

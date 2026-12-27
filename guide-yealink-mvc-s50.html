@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1DP50S83RT"></script>
+  <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-1DP50S83RT');</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/brands/enzo-logo.png" />
+  <title>Yealink MVC S50 交機拆箱與安裝簡易指南（Windows MTR 圖文手冊）| 恩左科技</title>
+  <meta name="description" content="恩左科技專屬客戶圖文交機手冊：Yealink MVC S50 Windows Teams Rooms 套組拆箱清點、設備定位、MCore 與 MTouch 接線拓撲圖、Teams 帳號登入與 3 分鐘驗收清單。" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://enzo.com.tw/guide-yealink-mvc-s50" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/guide-yealink-mvc-s50" />
+  <link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/guide-yealink-mvc-s50" />
+  <link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/guide-yealink-mvc-s50" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="恩左科技 Enzo Technology" />
+  <meta property="og:title" content="Yealink MVC S50 交機拆箱與安裝簡易指南（圖文手冊）| 恩左科技" />
+  <meta property="og:description" content="專為 10–18 人中大型會議室打造的 3×50MP 三鏡頭 Windows MTR 旗艦安裝手冊" />
+  <meta property="og:url" content="https://enzo.com.tw/guide-yealink-mvc-s50" />
+  <meta property="og:image" content="https://enzo.com.tw/assets/products/yealink-mvc-s50-product.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { 'arch-gray': '#F6F6F4', 'matte-charcoal': '#1C1C1E', 'slate-warm': '#6E6E73', 'aluminum': '#C7C7CC', 'amber-glow': '#B88A5A' }, fontFamily: { sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'] } } } };
+  </script>
+  <style>
+    body { background-color: #FFFFFF; color: #1C1C1E; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    .brand-logo-pill { background-color: #FFFFFF; border: 1px solid rgba(199, 199, 204, 0.7); }
+    .product-studio-stage { background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #EFEFEB 100%); }
+    html[data-theme="dark"] .product-studio-stage { background: radial-gradient(circle at 50% 45%, #F4F4F0 0%, #E2E2DC 100%) !important; }
+    .diagram-stage { background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #F2F2EE 100%); }
+    html[data-theme="dark"] .diagram-stage { background: radial-gradient(circle at 50% 45%, #23232A 0%, #17171C 100%) !important; }
+    .check-card input:checked + .check-body .check-title { text-decoration: line-through; opacity: 0.65; }
+    .check-card input:checked + .check-body .check-pill { background-color: #16A34A; color: #FFFFFF; border-color: #16A34A; }
+    @media print { header, footer, .no-print { display: none !important; } main { padding-top: 0 !important; } section { break-inside: avoid; padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; } }
+  </style>
+  <link rel="stylesheet" href="dark-theme.css" />
+  <script src="theme-toggle.js"></script>
+</head>
+<body class="bg-white text-matte-charcoal font-sans overflow-x-hidden flex flex-col min-h-screen">
+
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-40 bg-white/90 backdrop-blur-md border-b border-aluminum/40">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 group" aria-label="恩左科技 首頁"><img src="assets/brands/enzo-logo.png" alt="Enzo" class="h-8 md:h-9 w-auto object-contain shrink-0" /></a>
+      <nav class="hidden lg:flex items-center space-x-5 xl:space-x-7 text-sm text-slate-warm whitespace-nowrap">
+        <a href="about.html" class="hover:text-matte-charcoal">關於我們</a>
+        <a href="news.html" class="hover:text-matte-charcoal">新聞中心</a>
+        <a href="products.html" class="hover:text-matte-charcoal">產品介紹</a>
+        <a href="showcase.html" class="hover:text-matte-charcoal">成功案例</a>
+        <a href="support.html" aria-current="page" class="text-matte-charcoal font-medium relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1.5px] after:bg-amber-glow">技術支援</a>
+        <a href="contact.html" class="hover:text-matte-charcoal">聯絡我們</a>
+        <a href="contact.html" class="ml-2 px-5 py-2.5 bg-matte-charcoal text-white rounded-full text-xs font-medium">線上諮詢</a>
+      </nav>
+      <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg text-matte-charcoal" aria-label="開啟選單"><svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" /></svg><svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg></button>
+    </div>
+    <div id="mobile-menu" class="lg:hidden hidden bg-white border-b border-aluminum/40 px-6 pb-6 pt-2">
+      <nav class="flex flex-col space-y-4 text-sm text-slate-warm"><a href="products.html" class="py-1.5">產品介紹</a><a href="support.html" class="py-1.5 text-matte-charcoal font-medium">技術支援</a><a href="contact.html" class="py-1.5">聯絡我們</a></nav>
+    </div>
+  </header>
+
+  <main class="flex-grow pt-20">
+    <!-- HERO -->
+    <section class="bg-arch-gray border-b border-aluminum/40 pt-8 pb-14 sm:pt-12 sm:pb-16">
+      <div class="max-w-7xl mx-auto px-6 md:px-10">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+          <nav aria-label="麵包屑導覽" class="no-print flex flex-wrap items-center gap-2 text-xs text-slate-warm">
+            <a href="index.html" class="hover:text-matte-charcoal">首頁</a><span class="opacity-50">/</span>
+            <a href="support.html#install-guides" class="hover:text-matte-charcoal">各品牌安裝手冊</a><span class="opacity-50">/</span>
+            <a href="product-yealink-mvc-s50.html" class="hover:text-matte-charcoal">Yealink MVC S50</a><span class="opacity-50">/</span>
+            <span class="text-matte-charcoal font-medium">交機安裝簡易指南</span>
+          </nav>
+          <div class="no-print flex flex-wrap items-center gap-1.5 text-xs"><span class="text-slate-warm mr-1">MVC 系列手冊：</span><a href="guide-yealink-mvc-s40.html" class="px-3 py-1 rounded-full bg-white border border-aluminum/70 text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">MVC S40</a><a href="guide-yealink-mvc-s50.html" aria-current="page" class="px-3 py-1 rounded-full bg-matte-charcoal text-white font-medium">MVC S50</a><a href="guide-yealink-mvc860.html" class="px-3 py-1 rounded-full bg-white border border-aluminum/70 text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">MVC860</a><a href="guide-yealink-mvc-s90.html" class="px-3 py-1 rounded-full bg-white border border-aluminum/70 text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">MVC S90</a></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <div class="brand-logo-pill inline-flex items-center justify-center h-9 px-3.5 rounded-lg"><img src="assets/brands/yealink.png" alt="Yealink Logo" class="brand-logo-img h-4 w-auto object-contain" /></div>
+              <span class="text-[11px] uppercase tracking-[0.18em] px-3 py-1 rounded-full bg-white border border-aluminum/60 text-amber-glow font-medium">Windows MTR Handover Guide</span>
+              <span class="text-xs px-3 py-1 rounded-full bg-white border border-aluminum/60 text-slate-warm">預計安裝時間：25–35 分鐘</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-medium tracking-tight text-matte-charcoal leading-[1.22]">Yealink MVC S50<br class="hidden sm:inline" /> 交機拆箱與安裝簡易指南</h1>
+            <p class="text-sm sm:text-[15px] text-slate-warm leading-relaxed max-w-2xl">專為 10–18 人中大型會議室打造的 3×50MP 三鏡頭 Windows MTR 旗艦安裝手冊。完整圖解套組開箱清點、各元件佈置位置、MCore 主機與 MTouch 接線拓撲、Microsoft Teams Rooms 登入及交機驗收流程。</p>
+            <div class="no-print pt-2 flex flex-wrap items-center gap-3">
+              <a href="#step-unbox" class="px-6 py-3 bg-matte-charcoal text-white rounded-full text-xs sm:text-sm font-medium hover:bg-amber-glow transition-colors">開始步驟 1：套組清點 &darr;</a>
+              <button type="button" onclick="window.print()" class="px-5 py-3 bg-white text-matte-charcoal border border-aluminum rounded-full text-xs sm:text-sm font-medium hover:border-matte-charcoal transition-colors inline-flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z" /></svg>
+                <span>列印／另存 PDF 手冊</span>
+              </button>
+              <a href="product-yealink-mvc-s50.html" class="px-5 py-3 bg-white text-slate-warm border border-aluminum/80 rounded-full text-xs sm:text-sm font-medium hover:text-matte-charcoal">查看 MVC S50 完整規格</a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="product-studio-stage rounded-3xl border border-aluminum/50 p-6 sm:p-8 shadow-[0_24px_60px_-24px_rgba(28,28,30,0.12)]">
+              <img src="assets/products/yealink-mvc-s50-product.jpg" alt="Yealink MVC S50 Windows MTR 套組" class="brand-logo-img w-full h-auto object-contain mix-blend-multiply" />
+              <div class="mt-4 pt-3.5 border-t border-black/10 grid grid-cols-3 gap-2 text-center text-[11px] text-neutral-700">
+                <div class="bg-white/80 rounded-xl py-2 px-1.5"><p class="font-semibold text-neutral-900">3 × 50MP</p><p class="text-[10px] text-neutral-600">A50 三鏡頭＋16 麥</p></div>
+                <div class="bg-white/80 rounded-xl py-2 px-1.5"><p class="font-semibold text-neutral-900">MCore 4</p><p class="text-[10px] text-neutral-600">Core Ultra 5 / 3×HDMI</p></div>
+                <div class="bg-white/80 rounded-xl py-2 px-1.5"><p class="font-semibold text-neutral-900">MTouch Plus</p><p class="text-[10px] text-neutral-600">11.6" 觸控＋RoomSensor</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STICKY NAV -->
+    <section class="no-print sticky top-20 z-30 bg-white/95 backdrop-blur-md border-b border-aluminum/45">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 py-3">
+        <div class="flex items-center gap-2 overflow-x-auto text-xs">
+          <a href="#step-unbox" class="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-aluminum/70 bg-arch-gray/60 text-matte-charcoal font-medium hover:border-amber-glow">01. 套組拆箱清點</a>
+          <a href="#step-layout" class="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-aluminum/70 bg-white text-slate-warm hover:border-amber-glow">02. 空間定位與承重</a>
+          <a href="#step-wiring" class="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-aluminum/70 bg-white text-slate-warm hover:border-amber-glow">03. 系統接線拓撲圖</a>
+          <a href="#step-setup" class="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-aluminum/70 bg-white text-slate-warm hover:border-amber-glow">04. Teams MTR 開機登入</a>
+          <a href="#step-verify" class="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-aluminum/70 bg-white text-slate-warm hover:border-amber-glow">05. 交機驗收清單</a>
+          <a href="#step-faq" class="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-aluminum/70 bg-white text-slate-warm hover:border-amber-glow">常見排解 Q&amp;A</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 01: UNBOXING -->
+    <section id="step-unbox" class="scroll-mt-36 py-16 sm:py-20 bg-white border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="space-y-2">
+            <p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Step 01 &bull; Kit Unboxing Checklist</p>
+            <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal">MVC S50 套組收貨檢查與拆箱清點</h2>
+            <p class="text-sm text-slate-warm">Windows MTR 為多模組企業套組，開箱前請逐盒確認序號並點擊下方卡片打勾核對。</p>
+          </div>
+          <div class="no-print inline-flex items-center gap-3 px-4 py-2 rounded-full bg-arch-gray border border-aluminum/60 text-xs">
+            <span class="text-slate-warm">清點進度：</span><strong id="unbox-progress" class="text-amber-glow">0 / 8 項</strong>
+            <button type="button" id="unbox-reset" class="text-slate-warm hover:text-matte-charcoal underline ml-1">重設</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-amber-glow">01 三鏡音視訊</span>
+                <span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span>
+              </div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">MeetingBar A50（USB 模式）</p>
+              <p class="text-xs text-slate-warm">3×50MP 三鏡頭、16 顆 MEMS 陣列（10m 收音）與 4×5W 立體聲喇叭。</p>
+            </div>
+          </label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-amber-glow">02 旗艦主機</span>
+                <span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span>
+              </div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">MCore 4 運算主機 × 1</p>
+              <p class="text-xs text-slate-warm">Intel Core Ultra 5 125H、16GB DDR5、3×HDMI，預載 Windows 11 IoT MTR。</p>
+            </div>
+          </label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-amber-glow">03 大尺寸中控</span>
+                <span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span>
+              </div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">MTouch Plus 11.6" 觸控面板</p>
+              <p class="text-xs text-slate-warm">11.6 吋窄邊框觸控螢幕，支援多面板串接與 HDMI / USB-C 內容投屏。</p>
+            </div>
+          </label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-amber-glow">04 空間感測</span>
+                <span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span>
+              </div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">RoomSensor 人體環境感測器</p>
+              <p class="text-xs text-slate-warm">無線磁吸安裝，人員走進會議室自動喚醒螢幕與記錄空間使用狀態。</p>
+            </div>
+          </label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-amber-glow">05 電源組件</span>
+                <span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span>
+              </div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">MCore 4 與 A50 專屬變壓器</p>
+              <p class="text-xs text-slate-warm">各接獨立 AC 插座（MTouch Plus 由 MCore 4 單線供電）。</p>
+            </div>
+          </label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-amber-glow">06 影像與網線</span>
+                <span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span>
+              </div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">HDMI 線 × 2 ＋ CAT5e 網線 × 2</p>
+              <p class="text-xs text-slate-warm">雙螢幕 HDMI 線、公司有線網線與直連 MTouch Plus 專用網線。</p>
+            </div>
+          </label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-amber-glow">07 強化支架</span>
+                <span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span>
+              </div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">A50 承重壁掛架 ＋ MCore 4 掛板</p>
+              <p class="text-xs text-slate-warm">含強化壁掛螺絲組，施工前確認牆面可承受 8.5 kg 以上重量。</p>
+            </div>
+          </label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-amber-glow">08 選配確認</span>
+                <span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span>
+              </div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">延伸麥克風 ／ WPP30（如有）</p>
+              <p class="text-xs text-slate-warm">大型長桌如加購 VCM36-W 無線麥或吸頂麥請一併核對配對。</p>
+            </div>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 02: LAYOUT & MOUNTING -->
+    <section id="step-layout" class="scroll-mt-36 py-16 sm:py-20 bg-arch-gray/55 border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-8">
+        <div class="max-w-3xl space-y-2">
+          <p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Step 02 &bull; Room Placement &amp; Mounting</p>
+          <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal">設備定位與空間配置要點（10–18 人中大型 Windows MTR）</h2>
+          <p class="text-sm text-slate-warm">建議搭配 <strong>75"–85" 單屏／雙屏（Samsung QM75C / QM85C）</strong>，前置端僅留攝影機與螢幕，主機與線材全部隱藏。</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="p-5 sm:p-6 rounded-2xl border-2 border-amber-glow/70 bg-white space-y-1.5">
+              <p class="text-xs font-semibold text-amber-glow">安裝位置與承重提醒</p>
+              <p class="text-sm text-matte-charcoal leading-relaxed">【承重提醒】MVC S50 搭配的 A50 機身寬 910 mm、淨重 8.5 kg，壁掛前務必確認牆面有木作夾板或骨架補強並由 2 人協作掛機；RoomSensor 建議貼於會議桌上方天花板或側牆。</p>
+            </div>
+            <div class="p-5 sm:p-6 rounded-2xl border border-aluminum/55 bg-white space-y-1.5">
+              <p class="text-xs font-semibold text-matte-charcoal">核心佈線避坑關鍵（必讀！）</p>
+              <p class="text-sm text-slate-warm leading-relaxed">MCore 4 具備 3 組 HDMI 輸出，支援雙 75"–85" 雙螢幕或三屏佈局；MTouch Plus 務必直連 MCore 4 的 MTouch 埠，RoomSensor 透過藍牙無線與 MTouch Plus 配對。</p>
+            </div>
+            <div class="p-5 sm:p-6 rounded-2xl border border-aluminum/55 bg-white space-y-1.5 text-xs sm:text-sm text-slate-warm">
+              <p class="font-semibold text-matte-charcoal">IT 前置準備確認</p>
+              <p>&bull; 預先於 Microsoft 365 建立會議室資源帳號（Teams Rooms Basic 或 Pro 授權）並測試密碼可用。</p>
+              <p>&bull; 確認會議室網路已開放 Microsoft Teams Rooms 所需標準防火牆 Port（HTTPS 443 / UDP 3478–3481）。</p>
+            </div>
+          </div>
+          <div class="lg:col-span-5 space-y-3">
+            <div class="rounded-3xl overflow-hidden border border-aluminum/50 shadow-[0_20px_50px_-24px_rgba(28,28,30,0.16)] bg-white">
+              <img src="assets/products/yealink-a50-hero.webp" alt="Yealink MVC S50 會議室導入示意" class="w-full h-auto object-cover" loading="lazy" />
+            </div>
+            <p class="text-xs text-slate-warm text-center">應用參考：Yealink MVC S50 會議室標準化整合樣貌。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 03: WIRING TOPOLOGY -->
+    <section id="step-wiring" class="scroll-mt-36 py-16 sm:py-20 bg-white border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-8">
+        <div class="max-w-3xl space-y-2">
+          <p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Step 03 &bull; System Wiring Topology</p>
+          <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal">MVC S50 系統接線拓撲圖（一圖看懂怎麼接）</h2>
+          <p class="text-sm text-slate-warm">確認所有線材依色塊對接完畢後，再統一接通電源啟動 Windows MTR 系統。</p>
+        </div>
+
+        <div class="diagram-stage rounded-3xl border border-aluminum/55 p-6 sm:p-8 space-y-4">
+          <svg viewBox="0 0 860 285" class="w-full h-auto" role="img" aria-label="Yealink MVC S50 系統接線拓撲圖">
+            <!-- Center Hub -->
+            <rect x="295" y="106" width="270" height="70" rx="16" fill="#1C1C1E" stroke="#B88A5A" stroke-width="2.5" />
+            <text x="430" y="135" text-anchor="middle" font-size="13.5" font-weight="700" fill="#FFFFFF">MCore 4 旗艦運算主機</text>
+            <text x="430" y="155" text-anchor="middle" font-size="10" fill="#E5C59A">Core Ultra 5（隱藏鎖於螢幕後方）</text>
+
+            <!-- Top Displays -->
+            <rect x="265" y="14" width="152" height="46" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" />
+            <text x="341" y="34" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1C1C1E">主顯示器 (HDMI 1)</text>
+            <text x="341" y="50" text-anchor="middle" font-size="9" fill="#B45309">Samsung QM75C / QM85C</text>
+            <line x1="365" y1="60" x2="395" y2="106" stroke="#D97706" stroke-width="2.2" />
+
+            <rect x="443" y="14" width="152" height="46" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5" stroke-dasharray="4 3" />
+            <text x="519" y="34" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1C1C1E">副顯示器 (HDMI 2)</text>
+            <text x="519" y="50" text-anchor="middle" font-size="9" fill="#6E6E73">雙屏簡報與遠端畫面分離</text>
+            <line x1="495" y1="60" x2="465" y2="106" stroke="#D97706" stroke-width="1.7" stroke-dasharray="4 3" />
+
+            <!-- Left Top: Camera -->
+            <rect x="22" y="64" width="206" height="56" rx="12" fill="#FFFFFF" stroke="#B88A5A" stroke-width="2" />
+            <text x="125" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#1C1C1E">MeetingBar A50 (USB 模式)</text>
+            <text x="125" y="104" text-anchor="middle" font-size="9" fill="#6E6E73">USB 接 MCore 4 ＋ 48V 供電（8.5kg）</text>
+            <path d="M 228 96 L 295 126" stroke="#B88A5A" stroke-width="2.2" fill="none" />
+            <rect x="228" y="96" width="66" height="16" rx="8" fill="#FEF3C7" /><text x="261" y="107" text-anchor="middle" font-size="8.5" font-weight="700" fill="#92400E">USB 3.0 + 48V</text>
+
+            <!-- Left Bottom: Power + LAN -->
+            <rect x="22" y="162" width="206" height="56" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" />
+            <text x="125" y="184" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">公司有線網路 ＋ AC 電源</text>
+            <text x="125" y="202" text-anchor="middle" font-size="9" fill="#4B5563">Internet 網孔（DHCP）＋ 專屬變壓器</text>
+            <path d="M 228 186 L 295 156" stroke="#2563EB" stroke-width="2.2" fill="none" />
+
+            <!-- Right Top: MTouch -->
+            <rect x="632" y="64" width="206" height="56" rx="12" fill="#FFFFFF" stroke="#16A34A" stroke-width="2" />
+            <text x="735" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#15803D">MTouch Plus 11.6" ＋ RoomSensor</text>
+            <text x="735" y="104" text-anchor="middle" font-size="9" fill="#4B5563">單條 CAT5e 接 MCore 4 MTouch 埠</text>
+            <path d="M 565 126 L 632 96" stroke="#16A34A" stroke-width="2.4" fill="none" />
+            <rect x="562" y="96" width="76" height="16" rx="8" fill="#DCFCE7" /><text x="600" y="107" text-anchor="middle" font-size="8.5" font-weight="700" fill="#15803D">MTouch 單線供電</text>
+
+            <!-- Right Bottom: Audio / Share -->
+            <rect x="632" y="162" width="206" height="56" rx="12" fill="#FFFFFF" stroke="#9333EA" stroke-width="1.7" stroke-dasharray="4 3" />
+            <text x="735" y="184" text-anchor="middle" font-size="11" font-weight="700" fill="#7E22CE">擴充麥克風 / 筆電分享</text>
+            <text x="735" y="202" text-anchor="middle" font-size="9" fill="#4B5563">最多擴充 3 顆麥 ＋ WPP30 / USB-C</text>
+            <path d="M 565 156 L 632 186" stroke="#9333EA" stroke-width="1.8" stroke-dasharray="5 3" fill="none" />
+            <rect x="562" y="162" width="76" height="16" rx="8" fill="#F3E8FF" /><text x="600" y="173" text-anchor="middle" font-size="8.5" font-weight="600" fill="#7E22CE">VCH 擴充 / BYOD</text>
+
+            <text x="430" y="260" text-anchor="middle" font-size="10.5" fill="currentColor" opacity="0.68">實線：核心必接線路　｜　虛線：雙螢幕／擴充音訊／筆電簡報選配線路</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 04: WINDOWS MTR LOGIN -->
+    <section id="step-setup" class="scroll-mt-36 py-16 sm:py-20 bg-arch-gray/55 border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-8">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Step 04 &bull; Microsoft Teams Rooms Setup</p>
+          <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal mt-1">首次開機與 Microsoft Teams Rooms 登入流程</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="rounded-3xl border border-aluminum/55 bg-white p-6 space-y-2.5"><span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-glow text-white text-xs font-bold">01</span><h3 class="text-base font-medium">同步送電啟動</h3><p class="text-xs text-slate-warm">開啟顯示器切至 HDMI 1，接通攝影機／AVHub 與 MCore 電源，約 60 秒內 MTouch 面板會顯示 Windows MTR 歡迎設定。</p></div>
+          <div class="rounded-3xl border border-aluminum/55 bg-white p-6 space-y-2.5"><span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-glow text-white text-xs font-bold">02</span><h3 class="text-base font-medium">登入會議室資源帳號</h3><p class="text-xs text-slate-warm">於 MTouch 觸控面板輸入公司建立的 Teams Rooms 資源帳號信箱與密碼（或驗證碼登入），完成行事曆同步。</p></div>
+          <div class="rounded-3xl border border-aluminum/55 bg-white p-6 space-y-2.5"><span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-glow text-white text-xs font-bold">03</span><h3 class="text-base font-medium">確認音視訊與雙屏</h3><p class="text-xs text-slate-warm">進入「設定 → 裝置」確認已選取正確的 Yealink 鏡頭、麥克風與喇叭；雙螢幕空間請開啟「雙螢幕模式」。</p></div>
+          <div class="rounded-3xl border border-aluminum/55 bg-white p-6 space-y-2.5"><span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-glow text-white text-xs font-bold">04</span><h3 class="text-base font-medium">RoomConnect 進階調校</h3><p class="text-xs text-slate-warm">透過預載的 Yealink RoomConnect 設定自動取景、多鏡頭導播／圍籬與檢查最新韌體即完成上線。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 05: ACCEPTANCE -->
+    <section id="step-verify" class="scroll-mt-36 py-16 sm:py-20 bg-white border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div><p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Step 05 &bull; Handover Verification</p><h2 class="text-2xl sm:text-3xl font-medium mt-1">交機 5 項快速驗收清單</h2></div>
+          <div class="no-print inline-flex items-center gap-3 px-4 py-2 rounded-full bg-arch-gray border border-aluminum/60 text-xs"><span>驗收進度：</span><strong id="verify-progress" class="text-amber-glow">0 / 5 項</strong></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 p-4"><input type="checkbox" class="verify-chk sr-only" /><div class="check-body space-y-2"><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待驗收</span><p class="check-title text-sm font-medium">1. Teams 帳號正常</p><p class="text-xs text-slate-warm">MTouch 顯示會議室名稱與今日行事曆行程。</p></div></label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 p-4"><input type="checkbox" class="verify-chk sr-only" /><div class="check-body space-y-2"><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待驗收</span><p class="check-title text-sm font-medium">2. 攝影機追蹤清晰</p><p class="text-xs text-slate-warm">全場視角、光學變焦／AI 追蹤與鏡頭預設位正常。</p></div></label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 p-4"><input type="checkbox" class="verify-chk sr-only" /><div class="check-body space-y-2"><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待驗收</span><p class="check-title text-sm font-medium">3. 遠端收音與放音</p><p class="text-xs text-slate-warm">撥打測試通話確認前中後排收音清晰無回音。</p></div></label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 p-4"><input type="checkbox" class="verify-chk sr-only" /><div class="check-body space-y-2"><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待驗收</span><p class="check-title text-sm font-medium">4. 簡報分享測試</p><p class="text-xs text-slate-warm">測試 MTouch 有線分享或 WPP30 無線投屏正常。</p></div></label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 p-4"><input type="checkbox" class="verify-chk sr-only" /><div class="check-body space-y-2"><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待驗收</span><p class="check-title text-sm font-medium">5. 機櫃散熱與線標</p><p class="text-xs text-slate-warm">MCore / AVHub 固定妥善、走線整齊且標籤清楚。</p></div></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="step-faq" class="scroll-mt-36 py-16 sm:py-20 bg-arch-gray/45">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-10">
+        <div><p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Troubleshooting &amp; Support</p><h2 class="text-2xl sm:text-3xl font-medium mt-1">MVC S50 交機常見問題快速排解</h2></div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm">
+          <div class="rounded-2xl border border-aluminum/55 p-6 space-y-2">
+            <h3 class="font-medium text-matte-charcoal">Q1：RoomSensor 空間感測器要裝在哪裡、怎麼配對？</h3>
+            <p class="text-xs sm:text-sm text-slate-warm">建議磁吸安裝於天花板或面向會議桌的側牆（高度約 2–3 公尺、避開空調出風口），於 MTouch Plus 的 RoomConnect 設定開啟藍牙搜尋即可 10 秒完成配對。</p>
+          </div>
+          <div class="rounded-2xl border border-aluminum/55 p-6 space-y-2">
+            <h3 class="font-medium text-matte-charcoal">Q2：A50 接上 MCore 4 後，Teams 裡要選哪一個鏡頭與喇叭？</h3>
+            <p class="text-xs sm:text-sm text-slate-warm">在 Teams Rooms 裝置設定中，攝影機、麥克風與揚聲器皆選擇「Yealink MeetingBar A50」即可啟用完整 3×50MP 與 16 陣列收音。</p>
+          </div>
+          <div class="rounded-2xl border border-aluminum/55 p-6 space-y-2">
+            <h3 class="font-medium text-matte-charcoal">Q3：雙 75" 或 85" 電視只亮一邊怎麼設定？</h3>
+            <p class="text-xs sm:text-sm text-slate-warm">確認兩條 HDMI 分別插在 MCore 4 的 HDMI 1 與 HDMI 2，再於 Teams Rooms 設定開啟「雙螢幕顯示（Dual Monitor）」。</p>
+          </div>
+          <div class="rounded-2xl border border-aluminum/55 p-6 space-y-2">
+            <h3 class="font-medium text-matte-charcoal">Q4：桌長超過 7 公尺收音可以再強化嗎？</h3>
+            <p class="text-xs sm:text-sm text-slate-warm">可透過 A50 背後的 VCH 埠或無線配對再擴充最多 3 顆 Yealink VCM36-W 無線延伸麥克風或吸頂麥克風。</p>
+          </div>
+        </div>
+        <div class="rounded-3xl bg-white border border-aluminum/55 p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Enzo Technical Support</p>
+            <h3 class="text-xl sm:text-2xl font-medium">需要 Windows MTR 帳號授權、場勘或到場施工調音？</h3>
+            <p class="text-xs sm:text-sm text-slate-warm">服務專線：<a href="tel:0227202377" class="text-amber-glow font-medium hover:underline">02-27202377</a> ｜ LINE：<span class="text-amber-glow font-medium">linchris</span> ｜ 信箱：<a href="mailto:support@enzo.com.tw" class="text-amber-glow font-medium hover:underline">support@enzo.com.tw</a></p>
+          </div>
+          <div class="no-print flex flex-wrap gap-3 shrink-0">
+            <a href="contact.html?brand=Yealink%20MVC%20S50&amp;item=%E4%BA%A4%E6%A9%9F%E5%AE%89%E8%A3%9D%E6%8A%80%E8%A1%93%E6%94%AF%E6%8F%B4" class="px-6 py-3 bg-matte-charcoal text-white rounded-full text-xs sm:text-sm font-medium hover:bg-amber-glow transition-colors">預約遠端／到場支援</a>
+            <a href="product-yealink-mvc-s50.html" class="px-6 py-3 bg-white text-matte-charcoal border border-aluminum rounded-full text-xs sm:text-sm font-medium hover:border-matte-charcoal transition-colors">返回 MVC S50 產品頁</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-matte-charcoal text-white py-14"><div class="max-w-7xl mx-auto px-6 md:px-10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-white/50"><p>&copy; 2027 恩左科技有限公司 Enzo Technology Co., Ltd. All rights reserved.</p><div class="flex gap-5"><a href="product-yealink-mvc-s50.html" class="hover:text-white">MVC S50 產品頁</a><a href="support.html#install-guides" class="hover:text-white">各品牌安裝手冊</a><a href="tools.html" class="hover:text-white">實用小工具</a></div></div></footer>
+
+  <script>
+    const mb = document.getElementById('mobile-menu-btn'), mm = document.getElementById('mobile-menu'), io = document.getElementById('menu-icon-open'), ic = document.getElementById('menu-icon-close');
+    if (mb) { mb.addEventListener('click', () => { const h = mm.classList.contains('hidden'); mm.classList.toggle('hidden'); io.classList.toggle('hidden', h); ic.classList.toggle('hidden', !h); }); }
+    function bindChecklist(selector, counterId, checkedLabel, uncheckedLabel) {
+      const inputs = Array.from(document.querySelectorAll(selector));
+      const counter = document.getElementById(counterId);
+      function refresh() {
+        let done = 0;
+        inputs.forEach((inp) => { const pill = inp.parentElement.querySelector('.check-pill'); if (inp.checked) { done++; if (pill) pill.textContent = checkedLabel; } else { if (pill) pill.textContent = uncheckedLabel; } });
+        if (counter) counter.textContent = done + ' / ' + inputs.length + ' 項';
+      }
+      inputs.forEach((inp) => inp.addEventListener('change', refresh));
+      refresh();
+      return { reset() { inputs.forEach((inp) => { inp.checked = false; }); refresh(); } };
+    }
+    const unboxList = bindChecklist('.unbox-chk', 'unbox-progress', '已清點 ✓', '待核對');
+    bindChecklist('.verify-chk', 'verify-progress', '已通過 ✓', '待驗收');
+    const resetBtn = document.getElementById('unbox-reset');
+    if (resetBtn) resetBtn.addEventListener('click', unboxList.reset);
+  </script>
+</body>
+</html>

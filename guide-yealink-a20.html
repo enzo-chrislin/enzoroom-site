@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1DP50S83RT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-1DP50S83RT');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/brands/enzo-logo.png" />
+  <title>Yealink MeetingBar A20 交機拆箱與安裝簡易指南（圖文手冊）| 恩左科技</title>
+  <meta name="description" content="恩左科技專屬客戶圖文交機手冊：Yealink MeetingBar A20 從收貨拆箱清點、壁掛安裝高度建議、背板接線圖解、首次開機登入到交機驗收的簡易使用手冊。" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://enzo.com.tw/guide-yealink-a20" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/guide-yealink-a20" />
+  <link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/guide-yealink-a20" />
+  <link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/guide-yealink-a20" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="恩左科技 Enzo Technology" />
+  <meta property="og:title" content="Yealink MeetingBar A20 交機拆箱與安裝簡易指南（圖文手冊）| 恩左科技" />
+  <meta property="og:description" content="專為 4–8 人小型會議室打造的 20MP 133° 超廣角視訊一體機安裝手冊" />
+  <meta property="og:url" content="https://enzo.com.tw/guide-yealink-a20" />
+  <meta property="og:image" content="https://enzo.com.tw/assets/products/yealink-a20-product.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { 'arch-gray': '#F6F6F4', 'matte-charcoal': '#1C1C1E', 'slate-warm': '#6E6E73', 'aluminum': '#C7C7CC', 'amber-glow': '#B88A5A' },
+          fontFamily: { sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #FFFFFF; color: #1C1C1E; line-height: 1.7; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    .brand-logo-pill { background-color: #FFFFFF; border: 1px solid rgba(199, 199, 204, 0.7); }
+    .product-studio-stage { background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #EFEFEB 100%); }
+    html[data-theme="dark"] .product-studio-stage { background: radial-gradient(circle at 50% 45%, #F4F4F0 0%, #E2E2DC 100%) !important; border-color: rgba(255, 255, 255, 0.14) !important; }
+    .diagram-stage { background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #F2F2EE 100%); }
+    html[data-theme="dark"] .diagram-stage { background: radial-gradient(circle at 50% 45%, #23232A 0%, #17171C 100%) !important; border-color: rgba(255, 255, 255, 0.14) !important; }
+    .check-card input:checked + .check-body .check-title { text-decoration: line-through; opacity: 0.65; }
+    .check-card input:checked + .check-body .check-pill { background-color: #16A34A; color: #FFFFFF; border-color: #16A34A; }
+    @media print {
+      header, footer, .no-print { display: none !important; }
+      main { padding-top: 0 !important; }
+      section { break-inside: avoid; padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; }
+      body { background: #FFFFFF !important; color: #1C1C1E !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="dark-theme.css" />
+  <script src="theme-toggle.js"></script>
+</head>
+<body class="bg-white text-matte-charcoal font-sans overflow-x-hidden flex flex-col min-h-screen">
+
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-40 bg-white/90 backdrop-blur-md border-b border-aluminum/40">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 group" aria-label="恩左科技 首頁"><img src="assets/brands/enzo-logo.png" alt="Enzo" class="h-8 md:h-9 w-auto object-contain shrink-0 transition-opacity group-hover:opacity-80" /></a>
+      <nav class="hidden lg:flex items-center space-x-5 xl:space-x-7 text-sm text-slate-warm whitespace-nowrap">
+        <a href="about.html" class="hover:text-matte-charcoal transition-colors">關於我們</a>
+        <a href="news.html" class="hover:text-matte-charcoal transition-colors">新聞中心</a>
+        <div class="relative group py-2">
+          <button type="button" class="inline-flex items-center gap-1 hover:text-matte-charcoal transition-colors focus:outline-none"><span>解決方案</span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg></button>
+          <div class="absolute left-0 top-full pt-2 w-60 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 z-50"><div class="bg-white/95 backdrop-blur-md border border-aluminum/50 rounded-2xl shadow-lg py-2 overflow-hidden"><a href="video-conferencing-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray">視訊會議規劃設計</a><a href="mtr-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray">MTR視訊會議解決方案</a><a href="display-projection-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray">商用顯示器投影機</a><a href="led-wall-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray">LED電視牆</a><a href="wifi-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray">無線網路規劃</a><a href="ippbx-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray">IPPBX解決方案</a><a href="erp-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray">ERP解決方案</a><a href="support.html" class="solution-support-item block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray border-t border-aluminum/40 mt-1 pt-3">技術支援</a></div></div>
+        </div>
+        <a href="products.html" class="hover:text-matte-charcoal transition-colors">產品介紹</a>
+        <a href="showcase.html" class="hover:text-matte-charcoal transition-colors">成功案例</a>
+        <a href="support.html" aria-current="page" class="text-matte-charcoal font-medium relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1.5px] after:bg-amber-glow">技術支援</a>
+        <a href="contact.html" class="hover:text-matte-charcoal transition-colors">聯絡我們</a>
+        <a href="contact.html" class="ml-2 px-5 py-2.5 bg-matte-charcoal text-white rounded-full text-xs font-medium">線上諮詢</a>
+      </nav>
+      <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg text-matte-charcoal" aria-label="開啟選單"><svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" /></svg><svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg></button>
+    </div>
+    <div id="mobile-menu" class="lg:hidden hidden bg-white border-b border-aluminum/40 px-6 pb-6 pt-2">
+      <nav class="flex flex-col space-y-4 text-sm text-slate-warm">
+        <a href="about.html" class="py-1.5">關於我們</a><a href="products.html" class="py-1.5">產品介紹</a><a href="support.html" class="py-1.5 text-matte-charcoal font-medium">技術支援</a><a href="contact.html" class="py-1.5">聯絡我們</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-grow pt-20">
+    <!-- HERO -->
+    <section class="bg-arch-gray border-b border-aluminum/40 pt-8 pb-14 sm:pt-12 sm:pb-16">
+      <div class="max-w-7xl mx-auto px-6 md:px-10">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+          <nav aria-label="麵包屑導覽" class="no-print flex flex-wrap items-center gap-2 text-xs text-slate-warm">
+            <a href="index.html" class="hover:text-matte-charcoal">首頁</a><span class="opacity-50">/</span>
+            <a href="support.html#install-guides" class="hover:text-matte-charcoal">各品牌安裝手冊</a><span class="opacity-50">/</span>
+            <a href="product-yealink-a20.html" class="hover:text-matte-charcoal">MeetingBar A20</a><span class="opacity-50">/</span>
+            <span class="text-matte-charcoal font-medium">交機安裝簡易指南</span>
+          </nav>
+          <div class="no-print flex flex-wrap items-center gap-1.5 text-xs"><span class="text-slate-warm mr-1">A 系列安裝手冊：</span><a href="guide-yealink-a10.html" class="px-3 py-1 rounded-full bg-white border border-aluminum/70 text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">A10</a><a href="guide-yealink-a20.html" aria-current="page" class="px-3 py-1 rounded-full bg-matte-charcoal text-white font-medium">A20</a><a href="guide-yealink-a25.html" class="px-3 py-1 rounded-full bg-white border border-aluminum/70 text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">A25</a><a href="guide-yealink-a40.html" class="px-3 py-1 rounded-full bg-white border border-aluminum/70 text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">A40</a><a href="guide-yealink-a50.html" class="px-3 py-1 rounded-full bg-white border border-aluminum/70 text-slate-warm hover:border-matte-charcoal hover:text-matte-charcoal transition-colors">A50</a></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <div class="brand-logo-pill inline-flex items-center justify-center h-9 px-3.5 rounded-lg">
+                <img src="assets/brands/yealink.png" alt="Yealink Logo" class="brand-logo-img h-4 w-auto object-contain" />
+              </div>
+              <span class="text-[11px] uppercase tracking-[0.18em] px-3 py-1 rounded-full bg-white border border-aluminum/60 text-amber-glow font-medium">Quick Delivery &amp; Setup Guide</span>
+              <span class="text-xs px-3 py-1 rounded-full bg-white border border-aluminum/60 text-slate-warm">預計安裝時間：15–20 分鐘</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-medium tracking-tight text-matte-charcoal leading-[1.22]">
+              Yealink MeetingBar A20<br class="hidden sm:inline" /> 交機拆箱與安裝簡易指南
+            </h1>
+            <p class="text-sm sm:text-[15px] text-slate-warm leading-relaxed max-w-2xl">
+              專為 4–8 人小型會議室打造的 20MP 133° 超廣角視訊一體機安裝手冊。帶您從<strong>收貨驗箱清點</strong>、<strong>安裝位置與高度規劃</strong>、<strong>固定與理線</strong>、<strong>背板接線圖解</strong>到<strong>首次開機登入與驗收</strong>，免複雜設定即可快速啟用。
+            </p>
+
+            <div class="no-print pt-2 flex flex-wrap items-center gap-3">
+              <a href="#step-unbox" class="px-6 py-3 bg-matte-charcoal text-white rounded-full text-xs sm:text-sm font-medium hover:bg-amber-glow transition-colors">開始步驟 1：拆箱清點 &darr;</a>
+              <button type="button" onclick="window.print()" class="px-5 py-3 bg-white text-matte-charcoal border border-aluminum rounded-full text-xs sm:text-sm font-medium hover:border-matte-charcoal transition-colors inline-flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z" /></svg>
+                <span>列印／另存 PDF 手冊</span>
+              </button>
+              <a href="product-yealink-a20.html" class="px-5 py-3 bg-white text-slate-warm border border-aluminum/80 rounded-full text-xs sm:text-sm font-medium hover:text-matte-charcoal hover:border-matte-charcoal transition-colors">查看 A20 完整規格</a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="product-studio-stage rounded-3xl border border-aluminum/50 p-6 sm:p-8 shadow-[0_24px_60px_-24px_rgba(28,28,30,0.12)]">
+              <img src="assets/products/yealink-a20-product.jpg" alt="Yealink MeetingBar A20 產品外觀" class="brand-logo-img w-full h-auto object-contain mix-blend-multiply" />
+              <div class="mt-4 pt-3.5 border-t border-black/10 grid grid-cols-3 gap-2 text-center text-[11px] text-neutral-700">
+                <div class="bg-white/80 rounded-xl py-2 px-1.5"><p class="font-semibold text-neutral-900">20MP / 133°</p><p class="text-[10px] text-neutral-600">8× 變焦超廣角鏡頭</p></div>
+                <div class="bg-white/80 rounded-xl py-2 px-1.5"><p class="font-semibold text-neutral-900">8 MEMS / 5m</p><p class="text-[10px] text-neutral-600">5 公尺收音 ＋ 5W 喇叭</p></div>
+                <div class="bg-white/80 rounded-xl py-2 px-1.5"><p class="font-semibold text-neutral-900">雙螢幕輸出</p><p class="text-[10px] text-neutral-600">搭配 CTP18 觸控面板</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STICKY STEP NAV -->
+    <section class="no-print sticky top-20 z-30 bg-white/95 backdrop-blur-md border-b border-aluminum/45">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 py-3">
+        <div class="flex items-center gap-2 overflow-x-auto text-xs">
+          <a href="#step-unbox" class="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-aluminum/70 bg-arch-gray/60 text-matte-charcoal font-medium hover:border-amber-glow">01. 拆箱清點</a>
+          <a href="#step-space" class="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-aluminum/70 bg-white text-slate-warm hover:border-amber-glow">02. 安裝高度規劃</a>
+          <a href="#step-mount" class="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-aluminum/70 bg-white text-slate-warm hover:border-amber-glow">03. 固定與掛機</a>
+          <a href="#step-wiring" class="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-aluminum/70 bg-white text-slate-warm hover:border-amber-glow">04. 背板接線圖解</a>
+          <a href="#step-setup" class="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-aluminum/70 bg-white text-slate-warm hover:border-amber-glow">05. 開機與帳號登入</a>
+          <a href="#step-verify" class="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-aluminum/70 bg-white text-slate-warm hover:border-amber-glow">06. 交機驗收與燈號</a>
+          <a href="#step-faq" class="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-aluminum/70 bg-white text-slate-warm hover:border-amber-glow">常見排解 Q&amp;A</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 01: UNBOXING -->
+    <section id="step-unbox" class="scroll-mt-36 py-16 sm:py-20 bg-white border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="space-y-2">
+            <p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Step 01 &bull; Receiving &amp; Unboxing</p>
+            <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal">收到設備：開箱檢查與配件清點表</h2>
+            <p class="text-sm text-slate-warm">請確認外箱無破損並核對箱側 <strong>SN 序號</strong>，點擊下方項目即時打勾清點（建議保留原廠包材至少 7 天）。</p>
+          </div>
+          <div class="no-print inline-flex items-center gap-3 px-4 py-2 rounded-full bg-arch-gray border border-aluminum/60 text-xs">
+            <span class="text-slate-warm">開箱清點進度：</span>
+            <strong id="unbox-progress" class="text-amber-glow">0 / 8 項</strong>
+            <button type="button" id="unbox-reset" class="text-slate-warm hover:text-matte-charcoal underline ml-1">重設</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-amber-glow">01 主機本體</span>
+                <span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span>
+              </div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">MeetingBar A20 主機 × 1</p>
+              <p class="text-xs text-slate-warm">搭載 20MP 133° 超廣角鏡頭、8 顆 MEMS 麥克風與電動隱私蓋。</p>
+            </div>
+          </label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-amber-glow">02 原廠電源</span>
+                <span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span>
+              </div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">48V 電源變壓器 ＋ 電源線</p>
+              <p class="text-xs text-slate-warm">請使用原廠 48V 變壓器，確保主機與雙螢幕輸出穩定運作。</p>
+            </div>
+          </label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-amber-glow">03 影像線材</span>
+                <span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span>
+              </div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">1.8m HDMI 訊號線 × 2 條</p>
+              <p class="text-xs text-slate-warm">支援單屏或雙屏會議室；主螢幕務必插在 HDMI Out 1。</p>
+            </div>
+          </label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-amber-glow">04 網路線材</span>
+                <span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span>
+              </div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">3m CAT5e 乙太網路線 × 1</p>
+              <p class="text-xs text-slate-warm">連接 A20 Internet 埠至公司有線交換器，並與 CTP18 同網段。</p>
+            </div>
+          </label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-amber-glow">05 壁掛組件</span>
+                <span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span>
+              </div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">壁掛支架 ＋ 膨脹螺絲包</p>
+              <p class="text-xs text-slate-warm">含牆面定位貼紙與固定支架，亦可另購 TV Mount 螢幕上方掛架。</p>
+            </div>
+          </label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-amber-glow">06 理線配件</span>
+                <span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span>
+              </div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">矽膠墊片與束線帶組</p>
+              <p class="text-xs text-slate-warm">如改採桌面平放可貼上防滑矽膠墊，壁掛則以束線帶固定線身。</p>
+            </div>
+          </label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-amber-glow">07 觸控套裝</span>
+                <span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span>
+              </div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">CTP18 觸控面板 ＋ PoE 供電器</p>
+              <p class="text-xs text-slate-warm">透過有線網路與 A20 同網段連線，依螢幕 6 碼配對碼完成綁定。</p>
+            </div>
+          </label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors">
+            <input type="checkbox" class="unbox-chk sr-only" />
+            <div class="check-body space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-amber-glow">08 保固確認</span>
+                <span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">待核對</span>
+              </div>
+              <p class="check-title text-sm font-medium text-matte-charcoal">快速入門卡與 SN 序號拍照</p>
+              <p class="text-xs text-slate-warm">拍照留存 A20 與 CTP18 背面 SN / MAC，方便企業 IT 與保固查詢。</p>
+            </div>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 02: ELEVATION & COVERAGE -->
+    <section id="step-space" class="scroll-mt-36 py-16 sm:py-20 bg-arch-gray/55 border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-10">
+        <div class="max-w-3xl space-y-2">
+          <p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Step 02 &bull; Space &amp; Elevation Guide</p>
+          <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal">安裝前規劃：適用空間（4–8 人小型會議室）與高度圖解</h2>
+          <p class="text-sm text-slate-warm">推薦搭配 <strong>55"–65" 商用螢幕（Samsung QM55C / QM65C）</strong>，鏡頭高度對齊坐姿視線最自然。</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+          <div class="lg:col-span-7 diagram-stage rounded-3xl border border-aluminum/55 p-6 flex flex-col justify-between space-y-4">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-medium text-matte-charcoal">會議室立面安裝高度參考（55"–65" 商用螢幕）</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-glow/15 text-amber-glow font-medium">建議鏡頭離地 110–120 cm</span>
+            </div>
+            <svg viewBox="0 0 680 310" class="w-full h-auto" role="img" aria-label="Yealink MeetingBar A20 安裝高度與收音視角圖解">
+              <rect x="24" y="258" width="632" height="2.5" fill="currentColor" opacity="0.28" />
+              <text x="32" y="278" font-size="11" fill="currentColor" opacity="0.62">地面基準線 (0 cm)</text>
+              <rect x="115" y="26" width="260" height="146" rx="8" fill="none" stroke="currentColor" stroke-width="2.2" opacity="0.55" />
+              <rect x="123" y="34" width="244" height="130" rx="4" fill="#B88A5A" opacity="0.09" />
+              <text x="245" y="96" text-anchor="middle" font-size="14" font-weight="600" fill="currentColor">55"–65" 商用螢幕</text>
+              <text x="245" y="116" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.68">建議螢幕中心高度：130–145 cm</text>
+              <line x1="382" y1="172" x2="412" y2="172" stroke="#B88A5A" stroke-width="1.2" stroke-dasharray="3 2" />
+              <line x1="382" y1="186" x2="412" y2="186" stroke="#B88A5A" stroke-width="1.2" stroke-dasharray="3 2" />
+              <text x="418" y="183" font-size="10.5" fill="#B88A5A" font-weight="600">預留 3–5 cm 散熱與理線間隙</text>
+              <rect x="172" y="186" width="146" height="18" rx="9" fill="#1C1C1E" stroke="#B88A5A" stroke-width="2" />
+              <circle cx="245" cy="195" r="3.5" fill="#B88A5A" />
+              <text x="245" y="220" text-anchor="middle" font-size="11.5" font-weight="600" fill="#B88A5A">MeetingBar A20 主機（20MP 超廣角）</text>
+              <line x1="92" y1="195" x2="92" y2="258" stroke="#B88A5A" stroke-width="1.6" stroke-dasharray="4 3" />
+              <line x1="84" y1="195" x2="168" y2="195" stroke="#B88A5A" stroke-width="1.1" opacity="0.5" />
+              <rect x="28" y="212" width="128" height="24" rx="12" fill="#B88A5A" />
+              <text x="92" y="228" text-anchor="middle" font-size="11" font-weight="600" fill="#FFFFFF">離地約 110–120 cm</text>
+              <rect x="465" y="26" width="190" height="214" rx="16" fill="currentColor" opacity="0.04" stroke="currentColor" stroke-opacity="0.14" />
+              <text x="560" y="48" text-anchor="middle" font-size="11.5" font-weight="600" fill="currentColor">平面俯視：視角與收音</text>
+              <rect x="530" y="60" width="60" height="10" rx="5" fill="#1C1C1E" stroke="#B88A5A" stroke-width="1.5" />
+              <path d="M 560 70 L 484 185 A 120 120 0 0 0 636 185 Z" fill="#B88A5A" opacity="0.14" />
+              <path d="M 560 70 L 505 148 A 82 82 0 0 0 615 148 Z" fill="#B88A5A" opacity="0.22" />
+              <rect x="534" y="106" width="52" height="92" rx="14" fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.6" />
+              <circle cx="523" cy="124" r="5" fill="currentColor" opacity="0.45" /><circle cx="523" cy="152" r="5" fill="currentColor" opacity="0.45" /><circle cx="523" cy="180" r="5" fill="currentColor" opacity="0.45" />
+              <circle cx="597" cy="124" r="5" fill="currentColor" opacity="0.45" /><circle cx="597" cy="152" r="5" fill="currentColor" opacity="0.45" /><circle cx="597" cy="180" r="5" fill="currentColor" opacity="0.45" />
+              <text x="560" y="156" text-anchor="middle" font-size="10" font-weight="600" fill="currentColor">最佳 4m</text>
+              <text x="560" y="218" text-anchor="middle" font-size="10" fill="#B88A5A" font-weight="600">133° 超廣角 ／ 有效收音 5m</text>
+            </svg>
+          </div>
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-white rounded-3xl border border-aluminum/55 p-6 space-y-3 text-xs">
+              <h3 class="text-base font-medium text-matte-charcoal">A20 安裝與承重重點</h3>
+              <p class="p-3.5 rounded-2xl bg-arch-gray/75 border border-amber-glow/55 text-matte-charcoal leading-relaxed">A20 支援雙螢幕 HDMI 輸出與壁掛安裝；建議先將電源、HDMI 1/2 與網路線插妥並整理束線，再將主機扣上壁掛支架。</p>
+              <div class="p-3.5 rounded-2xl bg-arch-gray/50 border border-aluminum/45"><p class="font-semibold text-matte-charcoal">操控與觸控配對</p><p class="text-slate-warm mt-1">CTP18 接公司 PoE 交換器（與 A20 同網段自動配對）</p></div>
+              <div class="p-3.5 rounded-2xl bg-arch-gray/50 border border-aluminum/45"><p class="font-semibold text-matte-charcoal">螢幕輸出配置</p><p class="text-slate-warm mt-1">2 × HDMI Out（支援雙螢幕），建議開啟電視 HDMI-CEC 聯動開關機。</p></div>
+            </div>
+            <div class="bg-white rounded-3xl border border-aluminum/55 p-6 space-y-2 text-xs text-slate-warm">
+              <p class="text-sm font-medium text-matte-charcoal">施工自備工具與環境提醒</p>
+              <p>&bull; 基本工具：十字螺絲起子、水平尺、捲尺（壁掛鑽孔備電鑽）。</p>
+              <p>&bull; 環境提醒：避開冷氣出風口直吹與強逆光落地窗，保留前方淨空無遮擋。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 03: MOUNTING -->
+    <section id="step-mount" class="scroll-mt-36 py-16 sm:py-20 bg-white border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-10">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Step 03 &bull; Mounting Steps</p>
+          <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal mt-1">三步驟完成 A20 機身固定</h2>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="p-5 sm:p-6 rounded-2xl border border-aluminum/55 bg-arch-gray/40 flex gap-4"><div class="w-9 h-9 rounded-full bg-matte-charcoal text-white text-sm font-semibold flex items-center justify-center shrink-0">1</div><div><h3 class="text-base font-medium">對準顯示器中線、水平鎖固支架</h3><p class="text-xs sm:text-sm text-slate-warm mt-1">對齊螢幕正中央位置，確認牆面承重材質（水泥／木作夾板補強）並水平鎖固壁掛板或安裝螢幕夾具。</p></div></div>
+            <div class="p-5 sm:p-6 rounded-2xl border-2 border-amber-glow/70 bg-arch-gray/60 flex gap-4"><div class="w-9 h-9 rounded-full bg-amber-glow text-white text-sm font-semibold flex items-center justify-center shrink-0">2</div><div><h3 class="text-base font-medium">先接妥背面所有線材，再掛上主機（重要！）</h3><p class="text-xs sm:text-sm text-slate-warm mt-1">請先完成步驟 04 的電源、HDMI、網路與擴充線材連接，用束線帶整理收線並扣上背蓋，掛機後更俐落美觀。</p></div></div>
+            <div class="p-5 sm:p-6 rounded-2xl border border-aluminum/55 bg-arch-gray/40 flex gap-4"><div class="w-9 h-9 rounded-full bg-matte-charcoal text-white text-sm font-semibold flex items-center justify-center shrink-0">3</div><div><h3 class="text-base font-medium">扣入支架、鎖緊安全螺絲並撕除鏡頭保護膜</h3><p class="text-xs sm:text-sm text-slate-warm mt-1">確認機身穩固扣入、鎖緊防脫固定螺絲，撕下鏡頭前方透明保護貼紙即完成硬體安裝。</p></div></div>
+          </div>
+          <div class="lg:col-span-5 space-y-3">
+            <div class="rounded-3xl overflow-hidden border border-aluminum/50 shadow-[0_20px_50px_-24px_rgba(28,28,30,0.16)] bg-arch-gray">
+              <img src="assets/products/yealink-a20-product.jpg" alt="Yealink MeetingBar A20 會議室實景示意" class="w-full h-auto object-cover" loading="lazy" />
+            </div>
+            <p class="text-xs text-slate-warm text-center">應用示意：Yealink MeetingBar A20 會議室視覺整合效果。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 04: WIRING DIAGRAM -->
+    <section id="step-wiring" class="scroll-mt-36 py-16 sm:py-20 bg-arch-gray/55 border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-10">
+        <div class="max-w-3xl space-y-2">
+          <p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Step 04 &bull; Ports &amp; Wiring Diagram</p>
+          <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal">A20 背板接口辨識與系統接線圖解</h2>
+          <p class="text-sm text-slate-warm">依顏色核對背板插孔，必接 <strong>DC 48V 電源 ＋ HDMI 1 ＋ Internet 網路線</strong>，再依套裝搭配觸控面板或筆電 BYOD。</p>
+        </div>
+
+        <div class="diagram-stage rounded-3xl border border-aluminum/55 p-6 sm:p-8 space-y-4">
+          <p class="text-xs font-medium text-matte-charcoal">圖解 A：MeetingBar A20 背面連接埠快速對照</p>
+          <svg viewBox="0 0 840 215" class="w-full h-auto" role="img" aria-label="Yealink MeetingBar A20 背板連接埠圖解">
+            <rect x="30" y="24" width="780" height="72" rx="18" fill="#1C1C1E" stroke="#B88A5A" stroke-width="2" />
+            <text x="420" y="16" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.6">Yealink MeetingBar A20 背面接線槽（實際位置以機身絲印為準）</text>
+            <circle cx="88" cy="60" r="10" fill="#32323A" stroke="#EF4444" stroke-width="2.2" /><circle cx="88" cy="60" r="3" fill="#EF4444" />
+            <line x1="88" y1="74" x2="88" y2="122" stroke="#EF4444" stroke-width="1.5" stroke-dasharray="3 2" />
+            <rect x="34" y="124" width="108" height="58" rx="10" fill="#FFFFFF" stroke="#EF4444" stroke-width="1.4" />
+            <text x="88" y="143" text-anchor="middle" font-size="11" font-weight="700" fill="#B91C1C">① DC 48V 電源</text>
+            <text x="88" y="160" text-anchor="middle" font-size="9.5" fill="#4B5563">接原廠 48V 變壓器</text>
+            <text x="88" y="173" text-anchor="middle" font-size="9" fill="#B91C1C">【必接】</text>
+
+            <rect x="172" y="51" width="32" height="16" rx="3" fill="#32323A" stroke="#F59E0B" stroke-width="2.2" />
+            <rect x="214" y="51" width="32" height="16" rx="3" fill="#32323A" stroke="#D97706" stroke-width="1.8" opacity="1" />
+            <line x1="209" y1="74" x2="209" y2="122" stroke="#D97706" stroke-width="1.5" stroke-dasharray="3 2" />
+            <rect x="150" y="124" width="118" height="58" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4" />
+            <text x="209" y="143" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">② HDMI Out 1 / 2</text>
+            <text x="209" y="160" text-anchor="middle" font-size="9.5" fill="#4B5563">主螢幕接 HDMI 1</text>
+            <text x="209" y="173" text-anchor="middle" font-size="9" fill="#B45309">【必接】</text>
+
+            <rect x="308" y="48" width="26" height="22" rx="3" fill="#32323A" stroke="#2563EB" stroke-width="2.2" />
+            <line x1="321" y1="74" x2="321" y2="122" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="3 2" />
+            <rect x="276" y="124" width="108" height="58" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4" />
+            <text x="330" y="143" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">③ Internet 網路</text>
+            <text x="330" y="160" text-anchor="middle" font-size="9.5" fill="#4B5563">接公司有線網路</text>
+            <text x="330" y="173" text-anchor="middle" font-size="9" fill="#1D4ED8">【推薦有線必接】</text>
+
+            <rect x="434" y="48" width="26" height="22" rx="3" fill="#32323A" stroke="#16A34A" stroke-width="2.4" />
+            <line x1="447" y1="74" x2="447" y2="122" stroke="#16A34A" stroke-width="1.5" stroke-dasharray="3 2" />
+            <rect x="392" y="124" width="126" height="58" rx="10" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.6" />
+            <text x="455" y="143" text-anchor="middle" font-size="11" font-weight="700" fill="#15803D">④ VCH 擴充埠</text>
+            <text x="455" y="160" text-anchor="middle" font-size="9.5" fill="#4B5563">接 VCH51 有線投屏盒</text>
+            <text x="455" y="173" text-anchor="middle" font-size="9" fill="#15803D">【有線分享選接】</text>
+
+            <rect x="556" y="54" width="20" height="10" rx="5" fill="#32323A" stroke="#9333EA" stroke-width="2" />
+            <rect x="588" y="52" width="22" height="14" rx="2" fill="#32323A" stroke="#9333EA" stroke-width="1.8" />
+            <line x1="585" y1="74" x2="585" y2="122" stroke="#9333EA" stroke-width="1.5" stroke-dasharray="3 2" />
+            <rect x="526" y="124" width="136" height="58" rx="10" fill="#FFFFFF" stroke="#9333EA" stroke-width="1.4" />
+            <text x="594" y="143" text-anchor="middle" font-size="11" font-weight="700" fill="#7E22CE">⑤ USB-C / USB-A</text>
+            <text x="594" y="160" text-anchor="middle" font-size="9.5" fill="#4B5563">筆電 BYOD / WPP30</text>
+            <text x="594" y="173" text-anchor="middle" font-size="9" fill="#7E22CE">【依需求選接】</text>
+
+            <circle cx="712" cy="60" r="6" fill="#32323A" stroke="#6B7280" stroke-width="1.8" />
+            <circle cx="748" cy="60" r="4" fill="#32323A" stroke="#6B7280" stroke-width="1.5" />
+            <line x1="730" y1="74" x2="730" y2="122" stroke="#6B7280" stroke-width="1.4" stroke-dasharray="3 2" />
+            <rect x="670" y="124" width="136" height="58" rx="10" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.3" />
+            <text x="738" y="143" text-anchor="middle" font-size="11" font-weight="700" fill="#374151">⑥ 音源 / Reset</text>
+            <text x="738" y="160" text-anchor="middle" font-size="9.5" fill="#4B5563">3.5mm／長按 5 秒重置</text>
+            <text x="738" y="173" text-anchor="middle" font-size="9" fill="#6B7280">【進階工程用】</text>
+          </svg>
+        </div>
+
+        <div class="diagram-stage rounded-3xl border border-aluminum/55 p-6 sm:p-8 space-y-4">
+          <p class="text-xs font-medium text-matte-charcoal">圖解 B：MeetingBar A20 會議室系統接線拓撲</p>
+          <svg viewBox="0 0 840 270" class="w-full h-auto" role="img" aria-label="Yealink MeetingBar A20 完整接線拓撲圖">
+            <rect x="315" y="102" width="210" height="66" rx="16" fill="#1C1C1E" stroke="#B88A5A" stroke-width="2.5" />
+            <text x="420" y="131" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">Yealink MeetingBar A20</text>
+            <text x="420" y="150" text-anchor="middle" font-size="10.5" fill="#E5C59A">4–8 人小型會議室</text>
+
+            <rect x="270" y="14" width="136" height="44" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" />
+            <text x="338" y="34" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1C1C1E">主顯示器 (電視 1)</text>
+            <text x="338" y="49" text-anchor="middle" font-size="9.5" fill="#B45309">Samsung QM55C / QM65C</text>
+            <line x1="365" y1="58" x2="385" y2="102" stroke="#D97706" stroke-width="2.2" />
+            <rect x="330" y="72" width="52" height="16" rx="8" fill="#FEF3C7" />
+            <text x="356" y="83" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">HDMI 1</text>
+            <rect x="434" y="14" width="136" height="44" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4" stroke-dasharray="4 3" /><text x="502" y="34" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1C1C1E">副顯示器（選配）</text><text x="502" y="49" text-anchor="middle" font-size="9.5" fill="#6E6E73">雙螢幕延伸畫面</text><line x1="475" y1="58" x2="455" y2="102" stroke="#D97706" stroke-width="1.6" stroke-dasharray="4 3" /><rect x="458" y="72" width="52" height="16" rx="8" fill="#FEF3C7" /><text x="484" y="83" text-anchor="middle" font-size="9.5" font-weight="600" fill="#B45309">HDMI 2</text>
+
+            <rect x="30" y="64" width="164" height="50" rx="12" fill="#FFFFFF" stroke="#EF4444" stroke-width="1.8" />
+            <text x="112" y="86" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1C1C1E">牆面 AC 電源插座</text>
+            <text x="112" y="102" text-anchor="middle" font-size="9.5" fill="#B91C1C">原廠 48V 變壓器</text>
+            <path d="M 194 92 L 315 122" stroke="#EF4444" stroke-width="2.2" fill="none" />
+            <rect x="220" y="96" width="60" height="16" rx="8" fill="#FEE2E2" /><text x="250" y="107" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B91C1C">DC 48V</text>
+
+            <rect x="30" y="156" width="164" height="50" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" />
+            <text x="112" y="178" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1C1C1E">公司有線網路 / 交換器</text>
+            <text x="112" y="194" text-anchor="middle" font-size="9.5" fill="#1D4ED8">CAT5e 網線（或 Wi-Fi）</text>
+            <path d="M 194 178 L 315 148" stroke="#2563EB" stroke-width="2.2" fill="none" />
+            <rect x="216" y="156" width="68" height="16" rx="8" fill="#DBEAFE" /><text x="250" y="167" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">Internet 埠</text>
+
+            <rect x="646" y="64" width="166" height="54" rx="12" fill="#FFFFFF" stroke="#16A34A" stroke-width="2" />
+            <text x="729" y="86" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803D">桌面 CTP18 觸控面板</text>
+            <text x="729" y="103" text-anchor="middle" font-size="9" fill="#4B5563">接公司 PoE 交換器同網段配對</text>
+            <path d="M 525 122 L 646 92" stroke="#16A34A" stroke-width="2.4" fill="none" />
+            <rect x="542" y="95" width="92" height="16" rx="8" fill="#DCFCE7" /><text x="588" y="106" text-anchor="middle" font-size="9" font-weight="700" fill="#15803D">同網段 PoE 配對</text>
+
+            <rect x="646" y="156" width="166" height="54" rx="12" fill="#FFFFFF" stroke="#9333EA" stroke-width="1.6" stroke-dasharray="4 3" />
+            <text x="729" y="178" text-anchor="middle" font-size="11.5" font-weight="600" fill="#7E22CE">個人筆電 BYOD / 投屏</text>
+            <text x="729" y="195" text-anchor="middle" font-size="9.5" fill="#4B5563">USB-C 線 或 WPP30 無線</text>
+            <path d="M 525 148 L 646 180" stroke="#9333EA" stroke-width="1.8" stroke-dasharray="5 3" fill="none" />
+            <rect x="546" y="156" width="84" height="16" rx="8" fill="#F3E8FF" /><text x="588" y="167" text-anchor="middle" font-size="9.5" font-weight="600" fill="#7E22CE">USB-C / 無線</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 05: FIRST BOOT -->
+    <section id="step-setup" class="scroll-mt-36 py-16 sm:py-20 bg-white border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-10">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Step 05 &bull; First Boot &amp; Platform Setup</p>
+          <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal mt-1">首次開機、語言設定與會議平台登入</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="rounded-3xl border border-aluminum/55 bg-arch-gray/40 p-6 space-y-2.5"><span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-glow text-white text-xs font-bold">01</span><h3 class="text-base font-medium">通電開機與電視切源</h3><p class="text-xs text-slate-warm">切換電視訊號源至 HDMI 1，等待 40–60 秒出現 Yealink 歡迎畫面，電動隱私鏡頭蓋自動開啟。</p></div>
+          <div class="rounded-3xl border border-aluminum/55 bg-arch-gray/40 p-6 space-y-2.5"><span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-glow text-white text-xs font-bold">02</span><h3 class="text-base font-medium">語言、時區與網路</h3><p class="text-xs text-slate-warm">選擇「繁體中文」、時區 (UTC+08:00) 台北，確認有線網路取得 IP 或連上公司 Wi-Fi。</p></div>
+          <div class="rounded-3xl border border-aluminum/55 bg-arch-gray/40 p-6 space-y-2.5"><span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-glow text-white text-xs font-bold">03</span><h3 class="text-base font-medium">選擇會議平台登入</h3><p class="text-xs text-slate-warm">選擇 Microsoft Teams Rooms、Zoom Rooms 或 USB BYOD 模式，登入公司會議室資源帳號。</p></div>
+          <div class="rounded-3xl border border-aluminum/55 bg-arch-gray/40 p-6 space-y-2.5"><span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-glow text-white text-xs font-bold">04</span><h3 class="text-base font-medium">啟用 AI 取景與韌體檢查</h3><p class="text-xs text-slate-warm">開啟 Auto Framing 自動框選（及 IntelliFocus／圍籬功能），並確認系統韌體維持最新版。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 06: VERIFY & LED -->
+    <section id="step-verify" class="scroll-mt-36 py-16 sm:py-20 bg-arch-gray/55 border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Step 06 &bull; Acceptance &amp; LED Guide</p>
+            <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal mt-1">交機 3 分鐘快速驗收清單與燈號說明</h2>
+          </div>
+          <div class="no-print inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white border border-aluminum/60 text-xs">
+            <span class="text-slate-warm">驗收完成度：</span><strong id="verify-progress" class="text-amber-glow">0 / 5 項</strong>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+          <div class="lg:col-span-7 space-y-3">
+            <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-white hover:border-amber-glow p-4 transition-colors"><input type="checkbox" class="verify-chk sr-only" /><div class="check-body flex items-start justify-between gap-3"><div><p class="check-title text-sm font-medium">1. 鏡頭畫面與電動隱私蓋正常</p><p class="text-xs text-slate-warm mt-0.5">確認全桌與會者皆在畫面內，結束預覽或待機時電動保護蓋自動閉合。</p></div><span class="check-pill text-[11px] px-2.5 py-0.5 rounded-full border border-aluminum bg-arch-gray text-slate-warm shrink-0">待驗收</span></div></label>
+            <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-white hover:border-amber-glow p-4 transition-colors"><input type="checkbox" class="verify-chk sr-only" /><div class="check-body flex items-start justify-between gap-3"><div><p class="check-title text-sm font-medium">2. 最遠座位收音清晰度測試</p><p class="text-xs text-slate-warm mt-0.5">坐於會議桌最遠端正常音量發言，撥打測試通話確認遠端收音自然不斷音。</p></div><span class="check-pill text-[11px] px-2.5 py-0.5 rounded-full border border-aluminum bg-arch-gray text-slate-warm shrink-0">待驗收</span></div></label>
+            <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-white hover:border-amber-glow p-4 transition-colors"><input type="checkbox" class="verify-chk sr-only" /><div class="check-body flex items-start justify-between gap-3"><div><p class="check-title text-sm font-medium">3. 揚聲器音量與無回音測試</p><p class="text-xs text-slate-warm mt-0.5">調整至日常音量（60%–75%），確認雙向同時說話無回音、不破音。</p></div><span class="check-pill text-[11px] px-2.5 py-0.5 rounded-full border border-aluminum bg-arch-gray text-slate-warm shrink-0">待驗收</span></div></label>
+            <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-white hover:border-amber-glow p-4 transition-colors"><input type="checkbox" class="verify-chk sr-only" /><div class="check-body flex items-start justify-between gap-3"><div><p class="check-title text-sm font-medium">4. 操控介面與簡報投屏測試</p><p class="text-xs text-slate-warm mt-0.5">確認 CTP18 觸控面板（同網段 PoE 配對） 操作順暢，並測試筆電 USB-C 或 WPP30 分享畫面正常。</p></div><span class="check-pill text-[11px] px-2.5 py-0.5 rounded-full border border-aluminum bg-arch-gray text-slate-warm shrink-0">待驗收</span></div></label>
+            <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-white hover:border-amber-glow p-4 transition-colors"><input type="checkbox" class="verify-chk sr-only" /><div class="check-body flex items-start justify-between gap-3"><div><p class="check-title text-sm font-medium">5. 固定穩固與理線安全檢查</p><p class="text-xs text-slate-warm mt-0.5">確認防脫螺絲已鎖緊、線材固定整齊，電源線與網路線不易遭踢脫。</p></div><span class="check-pill text-[11px] px-2.5 py-0.5 rounded-full border border-aluminum bg-arch-gray text-slate-warm shrink-0">待驗收</span></div></label>
+          </div>
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-aluminum/55 p-6 space-y-4">
+            <div><p class="text-[11px] uppercase tracking-[0.18em] text-amber-glow font-medium">LED Indicator</p><h3 class="text-lg font-medium mt-0.5">A20 正面狀態指示燈速查</h3></div>
+            <div class="space-y-3 text-xs">
+              <div class="flex items-center gap-3 p-3 rounded-2xl bg-arch-gray/60"><span class="w-3.5 h-3.5 rounded-full bg-green-500 shrink-0"></span><div><p class="font-semibold">綠燈恆亮</p><p class="text-slate-warm">系統待命正常或視訊通話進行中</p></div></div>
+              <div class="flex items-center gap-3 p-3 rounded-2xl bg-arch-gray/60"><span class="w-3.5 h-3.5 rounded-full bg-red-500 shrink-0"></span><div><p class="font-semibold">紅燈恆亮</p><p class="text-slate-warm">麥克風目前為靜音（Mute）狀態</p></div></div>
+              <div class="flex items-center gap-3 p-3 rounded-2xl bg-arch-gray/60"><span class="w-3.5 h-3.5 rounded-full bg-amber-400 shrink-0"></span><div><p class="font-semibold">橘／藍燈閃爍</p><p class="text-slate-warm">開機啟動、韌體更新或待配對（請勿斷電）</p></div></div>
+              <div class="flex items-center gap-3 p-3 rounded-2xl bg-arch-gray/60"><span class="w-3.5 h-3.5 rounded-full bg-neutral-400 shrink-0"></span><div><p class="font-semibold">燈滅（鏡頭蓋關閉）</p><p class="text-slate-warm">休眠節電中，觸控或遙控即可喚醒</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ & SUPPORT -->
+    <section id="step-faq" class="scroll-mt-36 py-16 sm:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-12">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Troubleshooting &amp; Support</p>
+          <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal mt-1">A20 交機常見問題快速排解</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm">
+          <div class="rounded-2xl border border-aluminum/55 p-6 space-y-2">
+            <h3 class="font-medium text-matte-charcoal">Q1：CTP18 觸控面板找不到 A20 或無法配對怎麼辦？</h3>
+            <p class="text-xs sm:text-sm text-slate-warm">請確認 A20 與 CTP18 皆連接在「同一個公司子網段（VLAN）」且未開啟 AP 隔離；於 CTP18 輸入 A20 電視畫面上顯示的 IP 位址與配對碼即可完成綁定。</p>
+          </div>
+          <div class="rounded-2xl border border-aluminum/55 p-6 space-y-2">
+            <h3 class="font-medium text-matte-charcoal">Q2：主螢幕沒顯示開機設定畫面？</h3>
+            <p class="text-xs sm:text-sm text-slate-warm">A20 支援雙螢幕，開機精靈只會輸出在 HDMI Out 1，請確認單螢幕時有插對孔位，並切換電視至對應 HDMI 訊號源。</p>
+          </div>
+          <div class="rounded-2xl border border-aluminum/55 p-6 space-y-2">
+            <h3 class="font-medium text-matte-charcoal">Q3：A20 可以透過無線方式分享筆電簡報嗎？</h3>
+            <p class="text-xs sm:text-sm text-slate-warm">可以！搭配選購的 WPP30 4K 無線簡報器（插在 A20 的 USB 埠配對 5 秒），即可免驅動無線投屏或切換成筆電 BYOD 會議模式。</p>
+          </div>
+          <div class="rounded-2xl border border-aluminum/55 p-6 space-y-2">
+            <h3 class="font-medium text-matte-charcoal">Q4：想要升級 Android 13 或微軟 MDEP 怎麼評估？</h3>
+            <p class="text-xs sm:text-sm text-slate-warm">既有 A20 可透過 Yealink 韌體升級保持最佳穩定度；若新會議室有微軟 MDEP 與單線 CTP25 需求，建議同步參考 A25 或 A40。</p>
+          </div>
+        </div>
+        <div class="rounded-3xl bg-arch-gray border border-aluminum/55 p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Enzo Technical Support</p>
+            <h3 class="text-xl sm:text-2xl font-medium text-matte-charcoal">安裝或設定需要協助？恩左工程團隊隨時支援</h3>
+            <p class="text-xs sm:text-sm text-slate-warm">服務專線：<a href="tel:0227202377" class="text-amber-glow font-medium hover:underline">02-27202377</a> ｜ LINE：<span class="text-amber-glow font-medium">linchris</span> ｜ 信箱：<a href="mailto:support@enzo.com.tw" class="text-amber-glow font-medium hover:underline">support@enzo.com.tw</a></p>
+          </div>
+          <div class="no-print flex flex-wrap gap-3 shrink-0">
+            <a href="contact.html?brand=Yealink%20MeetingBar%20A20&amp;item=%E4%BA%A4%E6%A9%9F%E5%AE%89%E8%A3%9D%E6%8A%80%E8%A1%93%E6%94%AF%E6%8F%B4" class="px-6 py-3 bg-matte-charcoal text-white rounded-full text-xs sm:text-sm font-medium hover:bg-amber-glow transition-colors">預約遠端／到場協助</a>
+            <a href="product-yealink-a20.html" class="px-6 py-3 bg-white text-matte-charcoal border border-aluminum rounded-full text-xs sm:text-sm font-medium hover:border-matte-charcoal transition-colors">返回 A20 產品頁</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-matte-charcoal text-white py-14">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-white/50">
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="index.html" class="inline-flex items-center" aria-label="恩左科技 首頁"><img src="assets/brands/enzo-logo.png" alt="Enzo" class="h-6 w-auto object-contain shrink-0" /></a>
+        <p>&copy; 2027 恩左科技有限公司 Enzo Technology Co., Ltd. All rights reserved.</p>
+      </div>
+      <div class="flex gap-5"><a href="product-yealink-a20.html" class="hover:text-white">A20 產品頁</a><a href="support.html#install-guides" class="hover:text-white">各品牌安裝手冊</a><a href="tools.html" class="hover:text-white">實用小工具</a><a href="contact.html" class="hover:text-white">聯絡我們</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const mb = document.getElementById('mobile-menu-btn'), mm = document.getElementById('mobile-menu'), io = document.getElementById('menu-icon-open'), ic = document.getElementById('menu-icon-close');
+    if (mb) { mb.addEventListener('click', () => { const h = mm.classList.contains('hidden'); mm.classList.toggle('hidden'); io.classList.toggle('hidden', h); ic.classList.toggle('hidden', !h); }); }
+    function bindChecklist(selector, counterId, checkedLabel, uncheckedLabel) {
+      const inputs = Array.from(document.querySelectorAll(selector));
+      const counter = document.getElementById(counterId);
+      function refresh() {
+        let done = 0;
+        inputs.forEach((inp) => {
+          const pill = inp.parentElement.querySelector('.check-pill');
+          if (inp.checked) { done++; if (pill) pill.textContent = checkedLabel; }
+          else { if (pill) pill.textContent = uncheckedLabel; }
+        });
+        if (counter) counter.textContent = done + ' / ' + inputs.length + ' 項';
+      }
+      inputs.forEach((inp) => inp.addEventListener('change', refresh));
+      refresh();
+      return { reset() { inputs.forEach((inp) => { inp.checked = false; }); refresh(); } };
+    }
+    const unboxList = bindChecklist('.unbox-chk', 'unbox-progress', '已清點 ✓', '待核對');
+    bindChecklist('.verify-chk', 'verify-progress', '已通過 ✓', '待驗收');
+    const resetBtn = document.getElementById('unbox-reset');
+    if (resetBtn) resetBtn.addEventListener('click', unboxList.reset);
+  </script>
+</body>
+</html>

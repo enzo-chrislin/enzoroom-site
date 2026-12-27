@@ -800,7 +800,17 @@
         id: 'yealink', name: 'Yealink 億聯', category: 'video', categoryLabel: '視訊會議',
         logo: 'assets/brands/yealink.png', hubUrl: 'yealink.html',
         scope: 'MeetingBar A10–A50、MVC S40–S98 MTR、MeetingBoard Pro、CTP25',
-        guides: [{ title: 'MeetingBar A40 交機拆箱與安裝簡易指南（圖文手冊）', badge: '已上線', url: 'guide-yealink-a40.html' }]
+        guides: [
+          { title: 'MeetingBar A10 交機安裝簡易指南（1–4 人專注艙）', badge: 'A 系列', url: 'guide-yealink-a10.html' },
+          { title: 'MeetingBar A20 交機安裝簡易指南（4–8 人小型室）', badge: 'A 系列', url: 'guide-yealink-a20.html' },
+          { title: 'MeetingBar A25 交機安裝簡易指南（151° 三鏡頭）', badge: 'A 系列', url: 'guide-yealink-a25.html' },
+          { title: 'MeetingBar A40 交機安裝簡易指南（雙 48MP）', badge: 'A 系列', url: 'guide-yealink-a40.html' },
+          { title: 'MeetingBar A50 交機安裝簡易指南（3×50MP 旗艦）', badge: 'A 系列', url: 'guide-yealink-a50.html' },
+          { title: 'MVC S40 交機安裝簡易指南（中小型 Windows MTR）', badge: 'MVC 系列', url: 'guide-yealink-mvc-s40.html' },
+          { title: 'MVC S50 交機安裝簡易指南（中大型 3×50MP MTR）', badge: 'MVC 系列', url: 'guide-yealink-mvc-s50.html' },
+          { title: 'MVC860 交機安裝簡易指南（UVC86 12× 光學 MTR）', badge: 'MVC 系列', url: 'guide-yealink-mvc860.html' },
+          { title: 'MVC S90 交機安裝簡易指南（雙 UVC86＋AVHub）', badge: 'MVC 系列', url: 'guide-yealink-mvc-s90.html' }
+        ]
       },
       { id: 'samsung', name: 'Samsung 三星', category: 'display', categoryLabel: '商用顯示與投影', logo: 'assets/brands/samsung.svg', hubUrl: 'samsung.html', scope: 'QMC 24/7 防眩光商顯、QBC 16/7 超薄商顯、Flip WMFX / R / A 互動白板', guides: [] },
       { id: 'logitech', name: 'Logitech 羅技', category: 'video', categoryLabel: '視訊會議', logo: 'assets/brands/logitech.svg', hubUrl: 'logitech.html', scope: 'Rally Bar 2 / Bar / Mini / Huddle、Rally Board 65、Sight、Tap IP', guides: [] },
@@ -859,17 +869,22 @@
       if (brandGuidesEmpty) brandGuidesEmpty.classList.toggle('hidden', filtered.length > 0);
       brandGuidesGrid.innerHTML = filtered.map((b) => {
         const hasGuides = Array.isArray(b.guides) && b.guides.length > 0;
+        const spanClass = hasGuides && b.guides.length >= 4 ? 'md:col-span-2 lg:col-span-3' : '';
         const borderClass = hasGuides
           ? 'border-2 border-amber-glow/75 bg-white shadow-[0_14px_36px_-22px_rgba(184,138,90,0.45)]'
           : 'border border-aluminum/55 bg-arch-gray/55 hover:border-matte-charcoal/40';
         const statusPill = hasGuides
           ? `<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-green-600/15 text-green-700 font-medium">已上線 ${b.guides.length} 份圖文手冊</span>`
           : `<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white text-slate-warm border border-aluminum/50">${b.categoryLabel}</span>`;
+        const guideGridClass = b.guides.length >= 4 ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5' : 'space-y-2';
         const guidesBlock = hasGuides
-          ? `<div class="space-y-2">${b.guides.map((g) => `
+          ? `<div class="${guideGridClass}">${b.guides.map((g) => `
               <a href="${g.url}" class="block p-3.5 rounded-xl bg-arch-gray/80 border border-amber-glow/55 hover:bg-amber-glow hover:text-white group transition-colors">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs sm:text-sm font-medium text-matte-charcoal group-hover:text-white">${g.title}</span>
+                  <div class="min-w-0">
+                    ${g.badge ? `<span class="inline-block text-[10px] px-2 py-0.5 rounded-full bg-white/90 text-amber-glow group-hover:bg-white/20 group-hover:text-white font-medium mb-1">${g.badge}</span>` : ''}
+                    <p class="text-xs sm:text-[13px] font-medium text-matte-charcoal group-hover:text-white leading-snug">${g.title}</p>
+                  </div>
                   <span class="text-amber-glow group-hover:text-white font-semibold shrink-0">&rarr;</span>
                 </div>
               </a>`).join('')}
@@ -879,7 +894,7 @@
               <span class="text-[11px] text-amber-glow font-medium">圖文線上版陸續建置中，可先聯繫工程師取得對應機型 PDF 手冊。</span>
             </div>`;
         return `
-          <article id="guide-brand-${b.id}" class="rounded-2xl p-6 ${borderClass} transition-all flex flex-col justify-between space-y-5">
+          <article id="guide-brand-${b.id}" class="${spanClass} rounded-2xl p-6 ${borderClass} transition-all flex flex-col justify-between space-y-5">
             <div class="space-y-4">
               <div class="flex items-center justify-between gap-3">
                 <div class="inline-flex items-center gap-2.5 min-w-0">

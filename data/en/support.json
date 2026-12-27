@@ -11,11 +11,15 @@
       "hubUrl": "yealink.html",
       "scope": "MeetingBar A10–A50, MVC S40–S98 MTR, MeetingBoard Pro, CTP25",
       "guides": [
-        {
-          "title": "MeetingBar A40 Unboxing & Quick Setup Guide (Visual)",
-          "badge": "Available",
-          "url": "guide-yealink-a40.html"
-        }
+        { "title": "MeetingBar A10 Quick Setup Guide (1–4 Seat Focus)", "badge": "A-Series", "url": "guide-yealink-a10.html" },
+        { "title": "MeetingBar A20 Quick Setup Guide (4–8 Seat Small)", "badge": "A-Series", "url": "guide-yealink-a20.html" },
+        { "title": "MeetingBar A25 Quick Setup Guide (151° Triple-Eye)", "badge": "A-Series", "url": "guide-yealink-a25.html" },
+        { "title": "MeetingBar A40 Quick Setup Guide (Dual 48MP)", "badge": "A-Series", "url": "guide-yealink-a40.html" },
+        { "title": "MeetingBar A50 Quick Setup Guide (3×50MP Flagship)", "badge": "A-Series", "url": "guide-yealink-a50.html" },
+        { "title": "MVC S40 Quick Setup Guide (Small–Med Windows MTR)", "badge": "MVC MTR", "url": "guide-yealink-mvc-s40.html" },
+        { "title": "MVC S50 Quick Setup Guide (Med–Large 3×50MP MTR)", "badge": "MVC MTR", "url": "guide-yealink-mvc-s50.html" },
+        { "title": "MVC860 Quick Setup Guide (UVC86 12× Optical MTR)", "badge": "MVC MTR", "url": "guide-yealink-mvc860.html" },
+        { "title": "MVC S90 Quick Setup Guide (Dual UVC86 + AVHub)", "badge": "MVC MTR", "url": "guide-yealink-mvc-s90.html" }
       ]
     },
     {
