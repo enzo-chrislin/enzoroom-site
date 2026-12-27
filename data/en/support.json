@@ -49,8 +49,39 @@
       "categoryLabel": "Video Conferencing",
       "logo": "../assets/brands/poly.svg",
       "hubUrl": "poly.html",
-      "scope": "Studio X32 / X52 / X72, G62, Studio V52 / V72, TC10 Touch Controller",
-      "guides": []
+      "scope": "Studio X32 / X52 / X72, Studio V12 / V52 / V72, G62, TC10 Touch Controller",
+      "guides": [
+        {
+          "title": "Studio X32 Quick Setup Guide (3–6ppl / PoE++)",
+          "badge": "X-Series",
+          "url": "guide-poly-x32.html"
+        },
+        {
+          "title": "Studio X52 Quick Setup Guide (6–12ppl Medium)",
+          "badge": "X-Series",
+          "url": "guide-poly-x52.html"
+        },
+        {
+          "title": "Studio X72 Quick Setup Guide (Dual 20MP Flagship)",
+          "badge": "X-Series",
+          "url": "guide-poly-x72.html"
+        },
+        {
+          "title": "Studio V12 Quick Setup Guide (Compact USB Bar)",
+          "badge": "V-Series",
+          "url": "guide-poly-v12.html"
+        },
+        {
+          "title": "Studio V52 Quick Setup Guide (Medium 40W USB)",
+          "badge": "V-Series",
+          "url": "guide-poly-v52.html"
+        },
+        {
+          "title": "Studio V72 Quick Setup Guide (Large Dual-Cam USB)",
+          "badge": "V-Series",
+          "url": "guide-poly-v72.html"
+        }
+      ]
     },
     {
       "id": "cisco",
