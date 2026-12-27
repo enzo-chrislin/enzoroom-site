@@ -295,23 +295,23 @@
         <section class="sticky top-20 z-30 bg-enzo-bg/95 backdrop-blur-md border-b border-enzo-border/70">
             <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
                 <div class="flex flex-wrap items-center gap-2 sm:gap-3 py-4" role="tablist" aria-label="代理品牌分類">
-                    <button data-filter="all" class="filter-tab active whitespace-nowrap px-5 py-2 rounded-full text-[13px] font-medium tracking-wide transition-all duration-300 bg-enzo-dark text-white border border-enzo-dark">
-                        全部品牌 <span class="ml-1 opacity-75 text-[12px]">(31)</span>
+                    <button type="button" role="tab" aria-selected="true" data-filter="all" class="filter-tab active whitespace-nowrap px-5 py-2 rounded-full text-[13px] font-medium tracking-wide transition-all duration-300 bg-enzo-dark text-white border border-enzo-dark">
+                        全部品牌 <span class="ml-1 opacity-90 text-[12px]">(31)</span>
                     </button>
-                    <button data-filter="video" class="filter-tab whitespace-nowrap px-5 py-2 rounded-full text-[13px] font-normal tracking-wide transition-all duration-300 bg-white text-enzo-slate border border-enzo-border hover:border-enzo-dark hover:text-enzo-dark">
-                        視訊會議與協作 <span class="ml-1 opacity-60 text-[12px]">(9)</span>
+                    <button type="button" role="tab" aria-selected="false" data-filter="video" class="filter-tab whitespace-nowrap px-5 py-2 rounded-full text-[13px] font-normal tracking-wide transition-all duration-300 bg-white text-enzo-slate border border-enzo-border hover:border-enzo-dark hover:text-enzo-dark">
+                        視訊會議與協作 <span class="ml-1 text-[12px]">(9)</span>
                     </button>
-                    <button data-filter="audio" class="filter-tab whitespace-nowrap px-5 py-2 rounded-full text-[13px] font-normal tracking-wide transition-all duration-300 bg-white text-enzo-slate border border-enzo-border hover:border-enzo-dark hover:text-enzo-dark">
-                        專業音訊與通訊 <span class="ml-1 opacity-60 text-[12px]">(6)</span>
+                    <button type="button" role="tab" aria-selected="false" data-filter="audio" class="filter-tab whitespace-nowrap px-5 py-2 rounded-full text-[13px] font-normal tracking-wide transition-all duration-300 bg-white text-enzo-slate border border-enzo-border hover:border-enzo-dark hover:text-enzo-dark">
+                        專業音訊與通訊 <span class="ml-1 text-[12px]">(6)</span>
                     </button>
-                    <button data-filter="display" class="filter-tab whitespace-nowrap px-5 py-2 rounded-full text-[13px] font-normal tracking-wide transition-all duration-300 bg-white text-enzo-slate border border-enzo-border hover:border-enzo-dark hover:text-enzo-dark">
-                        商用顯示與投影 <span class="ml-1 opacity-60 text-[12px]">(9)</span>
+                    <button type="button" role="tab" aria-selected="false" data-filter="display" class="filter-tab whitespace-nowrap px-5 py-2 rounded-full text-[13px] font-normal tracking-wide transition-all duration-300 bg-white text-enzo-slate border border-enzo-border hover:border-enzo-dark hover:text-enzo-dark">
+                        商用顯示與投影 <span class="ml-1 text-[12px]">(9)</span>
                     </button>
-                    <button data-filter="network" class="filter-tab whitespace-nowrap px-5 py-2 rounded-full text-[13px] font-normal tracking-wide transition-all duration-300 bg-white text-enzo-slate border border-enzo-border hover:border-enzo-dark hover:text-enzo-dark">
-                        網路與無線簡報 <span class="ml-1 opacity-60 text-[12px]">(6)</span>
+                    <button type="button" role="tab" aria-selected="false" data-filter="network" class="filter-tab whitespace-nowrap px-5 py-2 rounded-full text-[13px] font-normal tracking-wide transition-all duration-300 bg-white text-enzo-slate border border-enzo-border hover:border-enzo-dark hover:text-enzo-dark">
+                        網路與無線簡報 <span class="ml-1 text-[12px]">(6)</span>
                     </button>
-                    <button data-filter="erp" class="filter-tab whitespace-nowrap px-5 py-2 rounded-full text-[13px] font-normal tracking-wide transition-all duration-300 bg-white text-enzo-slate border border-enzo-border hover:border-enzo-dark hover:text-enzo-dark">
-                        企業 ERP 系統 <span class="ml-1 opacity-60 text-[12px]">(1)</span>
+                    <button type="button" role="tab" aria-selected="false" data-filter="erp" class="filter-tab whitespace-nowrap px-5 py-2 rounded-full text-[13px] font-normal tracking-wide transition-all duration-300 bg-white text-enzo-slate border border-enzo-border hover:border-enzo-dark hover:text-enzo-dark">
+                        企業 ERP 系統 <span class="ml-1 text-[12px]">(1)</span>
                     </button>
                 </div>
             </div>
@@ -362,7 +362,7 @@
                 <div>
                     <div id="modal-logo-container" class="min-h-[44px] flex items-center mb-3"></div>
                     <div class="flex items-center space-x-3">
-                        <h3 id="modal-brand-name" class="text-xl font-medium text-enzo-dark"></h3>
+                        <h2 id="modal-brand-name" class="text-xl font-medium text-enzo-dark"></h2>
                         <span id="modal-category-badge" class="text-[11px] tracking-wider px-2.5 py-0.5 rounded-full bg-white border border-enzo-border text-enzo-slate"></span>
                     </div>
                 </div>
@@ -376,19 +376,19 @@
             <!-- 內容捲動區 -->
             <div class="px-6 sm:px-10 py-7 overflow-y-auto space-y-7">
                 <div>
-                    <h4 class="text-[11px] uppercase tracking-[0.18em] text-enzo-amber font-medium mb-2">品牌簡介</h4>
+                    <h3 class="text-[11px] uppercase tracking-[0.18em] text-enzo-amber font-medium mb-2">品牌簡介</h3>
                     <p id="modal-description" class="text-[14.5px] text-enzo-slate leading-[1.8] font-light"></p>
                 </div>
 
                 <!-- 主打產品線 -->
                 <div>
-                    <h4 class="text-[11px] uppercase tracking-[0.18em] text-enzo-dark font-medium mb-3">主打產品系列</h4>
+                    <h3 class="text-[11px] uppercase tracking-[0.18em] text-enzo-dark font-medium mb-3">主打產品系列</h3>
                     <ul id="modal-products" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></ul>
                 </div>
 
                 <!-- 適用空間建議 -->
                 <div class="bg-enzo-bg rounded-xl p-5 border border-enzo-border/70">
-                    <h4 class="text-[11px] uppercase tracking-[0.18em] text-enzo-dark font-medium mb-2">適用空間建議</h4>
+                    <h3 class="text-[11px] uppercase tracking-[0.18em] text-enzo-dark font-medium mb-2">適用空間建議</h3>
                     <div id="modal-spaces" class="flex flex-wrap gap-2"></div>
                 </div>
             </div>
@@ -420,7 +420,7 @@
 
                 <!-- 欄位 2：快速連結 -->
                 <div>
-                    <h4 class="text-[12px] uppercase tracking-[0.18em] text-enzo-amber font-medium mb-5">導覽連結</h4>
+                    <p class="text-[12px] uppercase tracking-[0.18em] text-enzo-amber font-medium mb-5">導覽連結</p>
                     <ul class="space-y-3 text-[13.5px] text-white/70 font-light">
                         <li><a href="about.html" class="hover:text-white transition-colors">關於我們</a>
             <a href="news.html" class="hover:text-white transition-colors">新聞中心</a></li>
@@ -434,7 +434,7 @@
 
                 <!-- 欄位 3：聯絡資訊 -->
                 <div>
-                    <h4 class="text-[12px] uppercase tracking-[0.18em] text-enzo-amber font-medium mb-5">聯絡我們</h4>
+                    <p class="text-[12px] uppercase tracking-[0.18em] text-enzo-amber font-medium mb-5">聯絡我們</p>
                     <ul class="space-y-3 text-[13.5px] text-white/70 font-light">
                         <li>
                             <a href="mailto:sales@enzo.com.tw" class="hover:text-white transition-colors">sales@enzo.com.tw</a>
@@ -449,7 +449,7 @@
 
                 <!-- 欄位 4：服務據點 -->
                 <div>
-                    <h4 class="text-[12px] uppercase tracking-[0.18em] text-enzo-amber font-medium mb-5">服務據點</h4>
+                    <p class="text-[12px] uppercase tracking-[0.18em] text-enzo-amber font-medium mb-5">服務據點</p>
                     <ul class="space-y-2.5 text-[13.5px] text-white/70 font-light">
                         <li>台北總部 &bull; 展示中心（採預約制）</li>
                         <li>台中辦事處 &bull; 中區工程支援</li>
@@ -1388,9 +1388,9 @@
                                 </span>
                                 <span class="w-1.5 h-1.5 rounded-full bg-enzo-border group-hover:bg-enzo-amber transition-colors"></span>
                             </div>
-                            <h3 class="text-[18px] font-medium text-enzo-dark mb-2 tracking-tight">
+                            <h2 class="text-[18px] font-medium text-enzo-dark mb-2 tracking-tight">
                                 ${brand.hubLink ? `<a href="${brand.hubLink.url}" class="hover:text-enzo-amber transition-colors">${brand.name}</a>` : brand.name}
-                            </h3>
+                            </h2>
                             <p class="text-[13.5px] text-enzo-slate font-light leading-[1.7] ${brand.hubLink ? 'mb-4' : 'mb-6'}">
                                 ${brand.shortDesc}
                             </p>
@@ -1415,7 +1415,7 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
                                 </svg>
                             </button>
-                            <a href="contact.html?brand=${encodeURIComponent(brand.name)}&item=${encodeURIComponent('企業採購詢價')}" class="text-[12px] text-enzo-slate hover:text-enzo-dark transition-colors">
+                            <a href="contact.html?brand=${encodeURIComponent(brand.name)}&item=${encodeURIComponent('企業採購詢價')}" aria-label="諮詢 ${brand.name}" class="text-[12px] text-enzo-slate hover:text-enzo-dark transition-colors">
                                 諮詢
                             </a>
                         </div>
@@ -1431,9 +1431,11 @@
             tab.addEventListener('click', () => {
                 // 更新按鈕樣式
                 filterTabs.forEach(t => {
+                    t.setAttribute('aria-selected', 'false');
                     t.classList.remove('active', 'bg-enzo-dark', 'text-white', 'border-enzo-dark', 'font-medium');
                     t.classList.add('bg-white', 'text-enzo-slate', 'border-enzo-border', 'font-normal');
                 });
+                tab.setAttribute('aria-selected', 'true');
                 tab.classList.remove('bg-white', 'text-enzo-slate', 'border-enzo-border', 'font-normal');
                 tab.classList.add('active', 'bg-enzo-dark', 'text-white', 'border-enzo-dark', 'font-medium');
 

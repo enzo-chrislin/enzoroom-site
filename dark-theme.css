@@ -847,6 +847,17 @@ html[data-theme="dark"] #toast {
   color: var(--dark-text-primary) !important;
 }
 
+/* WCAG AA Contrast Safeguard — Light-mode amber accent & Dark Footer text */
+html:not([data-theme="dark"]) .text-enzo-amber,
+html:not([data-theme="dark"]) .text-amber-glow {
+  color: #855B2D !important;
+}
+
+footer .text-enzo-amber,
+footer .text-amber-glow {
+  color: #D8AE7D !important;
+}
+
 /* Footer — WCAG AA/AAA Contrast Safeguard (Both Light & Dark Modes) */
 footer .text-white\/30,
 footer .text-white\/35,
