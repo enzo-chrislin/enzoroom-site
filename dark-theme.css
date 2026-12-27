@@ -111,7 +111,7 @@ html[data-theme="dark"] .lang-switch-btn:hover {
   background-color: #2E2E36;
 }
 
-/* ==================== LIGHT MODE TECH-BLUE NAV HOVER ==================== */
+/* ==================== LIGHT MODE GOLDEN-YELLOW NAV HOVER ==================== */
 html:not([data-theme="dark"]) header nav.hidden > a:not(.bg-matte-charcoal):not(.bg-enzo-dark):not(.lang-switch-btn),
 html:not([data-theme="dark"]) header nav.hidden > .group > button {
   padding: 0.35rem 0.5rem;
@@ -134,33 +134,33 @@ html:not([data-theme="dark"]) header nav.hidden > .group > button {
 html:not([data-theme="dark"]) header nav.hidden > a:not(.bg-matte-charcoal):not(.bg-enzo-dark):not(.lang-switch-btn):hover,
 html:not([data-theme="dark"]) header nav.hidden > .group:hover > button,
 html:not([data-theme="dark"]) header nav.hidden > .group.is-open > button {
-  background: linear-gradient(135deg, rgba(224, 242, 254, 0.9), rgba(219, 234, 254, 0.92)) !important;
-  color: #0369A1 !important;
-  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.35), 0 4px 12px -4px rgba(14, 165, 233, 0.2);
+  background: linear-gradient(135deg, rgba(254, 243, 199, 0.92), rgba(253, 230, 138, 0.8)) !important;
+  color: #92400E !important;
+  box-shadow: inset 0 0 0 1px rgba(217, 155, 38, 0.45), 0 4px 12px -4px rgba(217, 119, 6, 0.22);
 }
 
 html:not([data-theme="dark"]) header nav.hidden > .group:hover > button svg,
 html:not([data-theme="dark"]) header nav.hidden > .group.is-open > button svg {
-  color: #0284C7 !important;
+  color: #B45309 !important;
 }
 
 html:not([data-theme="dark"]) header nav.hidden .group a:hover,
 html:not([data-theme="dark"]) header .partner-link-item:hover,
 html:not([data-theme="dark"]) header .partner-overview-link:hover {
-  background-color: rgba(224, 242, 254, 0.72) !important;
-  color: #0369A1 !important;
+  background-color: rgba(254, 243, 199, 0.82) !important;
+  color: #92400E !important;
 }
 
 html:not([data-theme="dark"]) header .partner-link-item:hover .partner-link-desc {
-  color: #0284C7 !important;
+  color: #B45309 !important;
 }
 
 html:not([data-theme="dark"]) .lang-switch-btn:hover,
 html:not([data-theme="dark"]) .theme-toggle-btn:hover {
-  background: linear-gradient(135deg, #E0F2FE, #DBEAFE) !important;
-  border-color: rgba(14, 165, 233, 0.55) !important;
-  color: #0369A1 !important;
-  box-shadow: 0 4px 12px -4px rgba(14, 165, 233, 0.22);
+  background: linear-gradient(135deg, #FEF3C7, #FDE68A) !important;
+  border-color: rgba(217, 155, 38, 0.65) !important;
+  color: #92400E !important;
+  box-shadow: 0 4px 12px -4px rgba(217, 119, 6, 0.24);
 }
 
 html:not([data-theme="dark"]) header #mobile-menu a:not(.bg-matte-charcoal):not(.bg-enzo-dark),
@@ -173,8 +173,24 @@ html:not([data-theme="dark"]) header #mobile-menu button {
 
 html:not([data-theme="dark"]) header #mobile-menu a:not(.bg-matte-charcoal):not(.bg-enzo-dark):hover,
 html:not([data-theme="dark"]) header #mobile-menu button:hover {
-  background-color: rgba(224, 242, 254, 0.75) !important;
-  color: #0369A1 !important;
+  background-color: rgba(254, 243, 199, 0.82) !important;
+  color: #92400E !important;
+}
+
+/* ==================== LIGHT MODE TECH-BLUE CARD HOVER BORDER ==================== */
+html:not([data-theme="dark"]) #brands-grid > article,
+html:not([data-theme="dark"]) main article.rounded-2xl,
+html:not([data-theme="dark"]) main article.rounded-3xl,
+html:not([data-theme="dark"]) main .brand-card {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+html:not([data-theme="dark"]) #brands-grid > article:hover,
+html:not([data-theme="dark"]) main article.rounded-2xl:hover,
+html:not([data-theme="dark"]) main article.rounded-3xl:hover,
+html:not([data-theme="dark"]) main .brand-card:hover {
+  border-color: #38BDF8 !important;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.28), 0 18px 36px -14px rgba(14, 165, 233, 0.24) !important;
 }
 
 /* ==================== DARK MODE (NIGHT MODE) OVERRIDES ==================== */
