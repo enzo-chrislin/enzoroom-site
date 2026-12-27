@@ -259,6 +259,7 @@
 
           <!-- Quick Section Jumps -->
           <div class="pt-3 flex flex-wrap gap-2.5">
+            <a href="guide-yealink-a40.html" class="px-5 py-2.5 text-xs font-medium rounded-full bg-amber-glow text-white hover:bg-matte-charcoal transition-colors">Yealink A40 交機安裝手冊（圖文） →</a>
             <a href="#downloads" class="px-5 py-2.5 text-xs font-medium rounded-full bg-matte-charcoal text-white hover:bg-neutral-800 transition-colors">技術文件與型錄</a>
             <a href="#designer-collab" class="px-5 py-2.5 text-xs font-medium rounded-full bg-white text-matte-charcoal border border-aluminum hover:border-matte-charcoal transition-colors">設計師圖面協作</a>
             <a href="#faq" class="px-5 py-2.5 text-xs font-medium rounded-full bg-white text-matte-charcoal border border-aluminum hover:border-matte-charcoal transition-colors">IT 常見技術 FAQ</a>
@@ -283,7 +284,7 @@
 
           <!-- Filter Pills -->
           <div class="flex flex-wrap items-center gap-2 pb-1" role="tablist" aria-label="技術資源分類">
-            <button type="button" data-filter="all" class="res-filter active whitespace-nowrap px-4 py-2 text-xs font-medium rounded-full bg-matte-charcoal text-white border border-matte-charcoal transition-all">全部資源 (6)</button>
+            <button type="button" data-filter="all" class="res-filter active whitespace-nowrap px-4 py-2 text-xs font-medium rounded-full bg-matte-charcoal text-white border border-matte-charcoal transition-all">全部資源 (7)</button>
             <button type="button" data-filter="designer" class="res-filter whitespace-nowrap px-4 py-2 text-xs font-normal rounded-full bg-white text-slate-warm border border-aluminum/80 hover:border-matte-charcoal hover:text-matte-charcoal transition-all">建築師與設計師</button>
             <button type="button" data-filter="it" class="res-filter whitespace-nowrap px-4 py-2 text-xs font-normal rounded-full bg-white text-slate-warm border border-aluminum/80 hover:border-matte-charcoal hover:text-matte-charcoal transition-all">企業 IT 與弱電</button>
             <button type="button" data-filter="ops" class="res-filter whitespace-nowrap px-4 py-2 text-xs font-normal rounded-full bg-white text-slate-warm border border-aluminum/80 hover:border-matte-charcoal hover:text-matte-charcoal transition-all">維運與保固</button>
@@ -598,6 +599,17 @@
     // Technical Resources Data & Filtering
     let resourcesData = [
       {
+        category: 'ops',
+        tag: '圖文手冊 · 交機安裝',
+        audience: '已購買客戶必看',
+        title: 'Yealink MeetingBar A40 交機拆箱與安裝簡易指南',
+        desc: '專為購買客戶打造的圖文簡易使用手冊：含互動開箱清點表、安裝高度與視角圖解、背板接線與 CTP25 單線直連圖、首次開機與驗收清單，支援一鍵列印存 PDF。',
+        ctaText: '開啟圖文安裝手冊',
+        url: 'guide-yealink-a40.html',
+        secondaryText: 'A40 產品規格',
+        secondaryUrl: 'product-yealink-a40.html'
+      },
+      {
         category: 'it',
         tag: 'PDF · 2027 最新版',
         audience: '企業 IT 與採購',
@@ -662,8 +674,17 @@
     const resourcesGrid = document.getElementById('resources-grid');
     function renderResources(filter = 'all') {
       const filtered = filter === 'all' ? resourcesData : resourcesData.filter(r => r.category === filter);
-      resourcesGrid.innerHTML = filtered.map(r => `
-        <article class="bg-arch-gray/70 rounded-2xl p-7 border border-aluminum/45 hover:border-matte-charcoal/40 transition-all flex flex-col justify-between space-y-6">
+      resourcesGrid.innerHTML = filtered.map(r => {
+        const primaryHref = r.url
+          ? r.url
+          : `contact.html?brand=${encodeURIComponent(r.presetName)}&amp;item=${encodeURIComponent(r.presetItem)}`;
+        const secondaryHref = r.secondaryUrl
+          ? r.secondaryUrl
+          : `mailto:support@enzo.com.tw?subject=${encodeURIComponent('索取技術資源：' + r.title)}`;
+        const secondaryLabel = r.secondaryText || 'Email 索取';
+        const cardBorder = r.url ? 'border-amber-glow/65 hover:border-amber-glow' : 'border-aluminum/45 hover:border-matte-charcoal/40';
+        return `
+        <article class="bg-arch-gray/70 rounded-2xl p-7 border ${cardBorder} transition-all flex flex-col justify-between space-y-6">
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-2">
               <span class="text-[11px] uppercase tracking-widest text-amber-glow font-medium">${r.tag}</span>
@@ -673,15 +694,16 @@
             <p class="text-sm text-slate-warm leading-relaxed">${r.desc}</p>
           </div>
           <div class="pt-4 border-t border-aluminum/35 flex items-center justify-between">
-            <a href="contact.html?brand=${encodeURIComponent(r.presetName)}&amp;item=${encodeURIComponent(r.presetItem)}" class="inline-flex items-center text-xs font-medium text-matte-charcoal hover:text-amber-glow transition-colors">
+            <a href="${primaryHref}" class="inline-flex items-center text-xs font-medium text-matte-charcoal hover:text-amber-glow transition-colors">
               ${r.ctaText} <span class="ml-1.5">→</span>
             </a>
-            <a href="mailto:support@enzo.com.tw?subject=${encodeURIComponent('索取技術資源：' + r.title)}" class="text-[11px] text-slate-warm hover:text-matte-charcoal transition-colors">
-              Email 索取
+            <a href="${secondaryHref}" class="text-[11px] text-slate-warm hover:text-matte-charcoal transition-colors">
+              ${secondaryLabel}
             </a>
           </div>
         </article>
-      `).join('');
+      `;
+      }).join('');
     }
 
     let activeResFilter = 'all';

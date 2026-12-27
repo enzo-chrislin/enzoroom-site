@@ -1,7 +1,18 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T00:25:00.000Z",
+  "updatedAt": "2026-12-27T13:10:00.000Z",
   "resources": [
+    {
+      "category": "ops",
+      "tag": "Visual Guide · Delivery & Setup",
+      "audience": "New A40 Customers",
+      "title": "Yealink MeetingBar A40 Unboxing & Quick Setup Guide",
+      "desc": "Illustrated handover handbook covering interactive unboxing checklist, mounting elevation diagram, rear port & single-cable CTP25 wiring map, first boot login, and PDF print support.",
+      "ctaText": "Open Visual Setup Guide",
+      "url": "guide-yealink-a40.html",
+      "secondaryText": "A40 Specs",
+      "secondaryUrl": "product-yealink-a40.html"
+    },
     {
       "category": "it",
       "tag": "PDF · 2027 Edition",

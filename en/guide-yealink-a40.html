@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1DP50S83RT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-1DP50S83RT');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="../assets/brands/enzo-logo.png" />
+  <title>Yealink MeetingBar A40 Quick Delivery &amp; Installation Guide | Enzo Technology</title>
+  <meta name="description" content="Illustrated customer handover and quick setup guide for Yealink MeetingBar A40: unboxing checklist, mounting elevation diagram, single-cable CTP25 wiring, first boot login, and 3-minute room verification." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://enzo.com.tw/en/guide-yealink-a40" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/guide-yealink-a40" />
+  <link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/guide-yealink-a40" />
+  <link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/guide-yealink-a40" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Enzo Technology" />
+  <meta property="og:title" content="Yealink MeetingBar A40 Quick Delivery &amp; Installation Guide | Enzo Technology" />
+  <meta property="og:description" content="Visual customer handbook covering unboxing, wall mounting height, back-panel port map, single-cable CTP25 setup, and quick acceptance testing." />
+  <meta property="og:url" content="https://enzo.com.tw/en/guide-yealink-a40" />
+  <meta property="og:image" content="https://enzo.com.tw/assets/products/yealink-a40-product.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'arch-gray': '#F6F6F4',
+            'matte-charcoal': '#1C1C1E',
+            'slate-warm': '#6E6E73',
+            'aluminum': '#C7C7CC',
+            'amber-glow': '#B88A5A'
+          },
+          fontFamily: { sans: ['"Inter"', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #FFFFFF; color: #1C1C1E; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    .brand-logo-pill { background-color: #FFFFFF; border: 1px solid rgba(199, 199, 204, 0.7); }
+    .product-studio-stage { background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #EFEFEB 100%); }
+    html[data-theme="dark"] .product-studio-stage { background: radial-gradient(circle at 50% 45%, #F4F4F0 0%, #E2E2DC 100%) !important; border-color: rgba(255, 255, 255, 0.14) !important; }
+    .diagram-stage { background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #F2F2EE 100%); }
+    html[data-theme="dark"] .diagram-stage { background: radial-gradient(circle at 50% 45%, #23232A 0%, #17171C 100%) !important; border-color: rgba(255, 255, 255, 0.14) !important; }
+    .check-card input:checked + .check-body .check-title { text-decoration: line-through; opacity: 0.65; }
+    .check-card input:checked + .check-body .check-pill { background-color: #16A34A; color: #FFFFFF; border-color: #16A34A; }
+    @media print {
+      header, footer, .no-print { display: none !important; }
+      main { padding-top: 0 !important; }
+      section { break-inside: avoid; padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="../dark-theme.css" />
+  <script src="../theme-toggle.js"></script>
+</head>
+<body class="bg-white text-matte-charcoal font-sans overflow-x-hidden flex flex-col min-h-screen">
+
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-40 bg-white/90 backdrop-blur-md border-b border-aluminum/40">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 group" aria-label="Enzo Technology Home">
+        <img src="../assets/brands/enzo-logo.png" alt="Enzo" class="h-8 md:h-9 w-auto object-contain shrink-0 transition-opacity group-hover:opacity-80" />
+      </a>
+      <nav class="hidden lg:flex items-center space-x-5 xl:space-x-7 text-sm text-slate-warm whitespace-nowrap">
+        <a href="about.html" class="hover:text-matte-charcoal">About</a>
+        <a href="news.html" class="hover:text-matte-charcoal">News</a>
+        <a href="products.html" class="hover:text-matte-charcoal">Products</a>
+        <a href="showcase.html" class="hover:text-matte-charcoal">Cases</a>
+        <a href="support.html" aria-current="page" class="text-matte-charcoal font-medium relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1.5px] after:bg-amber-glow">Support</a>
+        <a href="contact.html" class="hover:text-matte-charcoal">Contact</a>
+        <a href="contact.html" class="ml-2 px-5 py-2.5 bg-matte-charcoal text-white rounded-full text-xs font-medium">Consult Now</a>
+      </nav>
+      <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg text-matte-charcoal" aria-label="Toggle Menu">
+        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" /></svg>
+        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+    </div>
+    <div id="mobile-menu" class="lg:hidden hidden bg-white border-b border-aluminum/40 px-6 pb-6 pt-2">
+      <nav class="flex flex-col space-y-4 text-sm text-slate-warm">
+        <a href="about.html" class="py-1.5">About</a>
+        <a href="products.html" class="py-1.5">Products</a>
+        <a href="support.html" class="py-1.5 text-matte-charcoal font-medium">Support</a>
+        <a href="contact.html" class="py-1.5">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-grow pt-20">
+    <!-- Hero -->
+    <section class="bg-arch-gray border-b border-aluminum/40 pt-8 pb-14 sm:pt-12 sm:pb-16">
+      <div class="max-w-7xl mx-auto px-6 md:px-10">
+        <nav aria-label="Breadcrumb" class="no-print flex flex-wrap items-center gap-2 text-xs text-slate-warm mb-8">
+          <a href="index.html" class="hover:text-matte-charcoal">Home</a><span class="opacity-50">/</span>
+          <a href="products.html" class="hover:text-matte-charcoal">Products</a><span class="opacity-50">/</span>
+          <a href="product-yealink-a40.html" class="hover:text-matte-charcoal">Yealink MeetingBar A40</a><span class="opacity-50">/</span>
+          <span class="text-matte-charcoal font-medium">Quick Setup Guide</span>
+        </nav>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <div class="brand-logo-pill inline-flex items-center justify-center h-9 px-3.5 rounded-lg">
+                <img src="../assets/brands/yealink.png" alt="Yealink Logo" class="brand-logo-img h-4 w-auto object-contain" />
+              </div>
+              <span class="text-[11px] uppercase tracking-[0.18em] px-3 py-1 rounded-full bg-white border border-aluminum/60 text-amber-glow font-medium">Quick Delivery &amp; Setup Guide</span>
+              <span class="text-xs px-3 py-1 rounded-full bg-white border border-aluminum/60 text-slate-warm">Est. Time: 15–20 Mins</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-medium tracking-tight text-matte-charcoal leading-[1.22]">
+              Yealink MeetingBar A40<br class="hidden sm:inline" /> Unboxing &amp; Quick Setup Guide
+            </h1>
+            <p class="text-sm sm:text-[15px] text-slate-warm leading-relaxed max-w-2xl">
+              An illustrated handover handbook for customers who just received their <strong>Yealink MeetingBar A40</strong>. Follow six visual steps—from box inspection and mounting elevation to single-cable CTP25 wiring and room sign-in.
+            </p>
+            <div class="no-print pt-2 flex flex-wrap items-center gap-3">
+              <a href="#step-unbox" class="px-6 py-3 bg-matte-charcoal text-white rounded-full text-xs sm:text-sm font-medium hover:bg-amber-glow transition-colors">Start Step 1: Unboxing &darr;</a>
+              <button type="button" onclick="window.print()" class="px-5 py-3 bg-white text-matte-charcoal border border-aluminum rounded-full text-xs sm:text-sm font-medium hover:border-matte-charcoal transition-colors">Print / Save as PDF</button>
+              <a href="product-yealink-a40.html" class="px-5 py-3 bg-white text-slate-warm border border-aluminum/80 rounded-full text-xs sm:text-sm font-medium hover:text-matte-charcoal">Full Product Specs</a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="product-studio-stage rounded-3xl border border-aluminum/50 p-6 sm:p-8 shadow-[0_24px_60px_-24px_rgba(28,28,30,0.12)]">
+              <img src="../assets/products/yealink-a40-product.jpg" alt="Yealink MeetingBar A40 and CTP25 Touch Console" class="brand-logo-img w-full h-auto object-contain mix-blend-multiply" />
+              <div class="mt-4 pt-3.5 border-t border-black/10 grid grid-cols-3 gap-2 text-center text-[11px] text-neutral-700">
+                <div class="bg-white/80 rounded-xl py-2 px-1.5"><p class="font-semibold text-neutral-900">Dual 48MP</p><p class="text-[10px] text-neutral-600">120&deg; Stitched</p></div>
+                <div class="bg-white/80 rounded-xl py-2 px-1.5"><p class="font-semibold text-neutral-900">6m Pickup</p><p class="text-[10px] text-neutral-600">8 MEMS Array</p></div>
+                <div class="bg-white/80 rounded-xl py-2 px-1.5"><p class="font-semibold text-neutral-900">1-Cable</p><p class="text-[10px] text-neutral-600">Direct CTP25</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky Step Nav -->
+    <section class="no-print sticky top-20 z-30 bg-white/95 backdrop-blur-md border-b border-aluminum/45">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 py-3">
+        <div class="flex items-center gap-2 overflow-x-auto text-xs">
+          <a href="#step-unbox" class="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-aluminum/70 bg-arch-gray/60 text-matte-charcoal font-medium hover:border-amber-glow">01. Unboxing</a>
+          <a href="#step-space" class="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-aluminum/70 bg-white text-slate-warm hover:border-amber-glow">02. Placement Height</a>
+          <a href="#step-mount" class="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-aluminum/70 bg-white text-slate-warm hover:border-amber-glow">03. Mounting</a>
+          <a href="#step-wiring" class="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-aluminum/70 bg-white text-slate-warm hover:border-amber-glow">04. Wiring Map</a>
+          <a href="#step-setup" class="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-aluminum/70 bg-white text-slate-warm hover:border-amber-glow">05. First Boot</a>
+          <a href="#step-verify" class="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-aluminum/70 bg-white text-slate-warm hover:border-amber-glow">06. Acceptance</a>
+          <a href="#step-faq" class="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-aluminum/70 bg-white text-slate-warm hover:border-amber-glow">Quick FAQ</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 01: Unboxing -->
+    <section id="step-unbox" class="scroll-mt-36 py-16 sm:py-20 bg-white border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="space-y-2">
+            <p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Step 01 &bull; Receiving &amp; Unboxing</p>
+            <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal">Package Inspection &amp; Interactive Unboxing Checklist</h2>
+            <p class="text-sm text-slate-warm">Inspect the outer carton for shipping damage, note the SN label, and tap each item below to check it off as you unpack.</p>
+          </div>
+          <div class="no-print inline-flex items-center gap-3 px-4 py-2 rounded-full bg-arch-gray border border-aluminum/60 text-xs">
+            <span class="text-slate-warm">Checked:</span>
+            <strong id="unbox-progress" class="text-amber-glow">0 / 8 items</strong>
+            <button type="button" id="unbox-reset" class="text-slate-warm hover:text-matte-charcoal underline ml-1">Reset</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors"><input type="checkbox" class="unbox-chk sr-only" /><div class="check-body space-y-2"><div class="flex items-center justify-between"><span class="text-xs font-semibold text-amber-glow">01 Main Bar</span><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">Pending</span></div><p class="check-title text-sm font-medium text-matte-charcoal">MeetingBar A40 Unit &times; 1</p><p class="text-xs text-slate-warm">650&times;62&times;80 mm body with dual 48MP lenses &amp; motorized privacy shutter.</p></div></label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors"><input type="checkbox" class="unbox-chk sr-only" /><div class="check-body space-y-2"><div class="flex items-center justify-between"><span class="text-xs font-semibold text-amber-glow">02 Power</span><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">Pending</span></div><p class="check-title text-sm font-medium text-matte-charcoal">48V Power Adapter &amp; Cord</p><p class="text-xs text-slate-warm">Always use the original 48V Yealink adapter for stable operation.</p></div></label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors"><input type="checkbox" class="unbox-chk sr-only" /><div class="check-body space-y-2"><div class="flex items-center justify-between"><span class="text-xs font-semibold text-amber-glow">03 Video</span><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">Pending</span></div><p class="check-title text-sm font-medium text-matte-charcoal">1.8m HDMI Cables &times; 2</p><p class="text-xs text-slate-warm">Supports dual displays; connect primary display to HDMI Out 1.</p></div></label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors"><input type="checkbox" class="unbox-chk sr-only" /><div class="check-body space-y-2"><div class="flex items-center justify-between"><span class="text-xs font-semibold text-amber-glow">04 Network</span><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">Pending</span></div><p class="check-title text-sm font-medium text-matte-charcoal">3m CAT5e Ethernet Cable</p><p class="text-xs text-slate-warm">Connects A40 Internet port to your corporate LAN switch.</p></div></label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors"><input type="checkbox" class="unbox-chk sr-only" /><div class="check-body space-y-2"><div class="flex items-center justify-between"><span class="text-xs font-semibold text-amber-glow">05 Bracket</span><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">Pending</span></div><p class="check-title text-sm font-medium text-matte-charcoal">Wall Mount Bracket &amp; Screws</p><p class="text-xs text-slate-warm">Standard wall-mount hardware included (optional TV mount sold separately).</p></div></label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors"><input type="checkbox" class="unbox-chk sr-only" /><div class="check-body space-y-2"><div class="flex items-center justify-between"><span class="text-xs font-semibold text-amber-glow">06 Cable Mgmt</span><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">Pending</span></div><p class="check-title text-sm font-medium text-matte-charcoal">Rear Cable Cover &amp; Ties</p><p class="text-xs text-slate-warm">Locks cables neatly inside the rear channel for a clean look.</p></div></label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors"><input type="checkbox" class="unbox-chk sr-only" /><div class="check-body space-y-2"><div class="flex items-center justify-between"><span class="text-xs font-semibold text-amber-glow">07 Touch Bundle</span><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">Pending</span></div><p class="check-title text-sm font-medium text-matte-charcoal">CTP25 Console + 7.5m Cable</p><p class="text-xs text-slate-warm">If bundled: single CAT5e cable to A40 VCH port delivers power &amp; control.</p></div></label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-arch-gray/40 hover:border-amber-glow p-4 transition-colors"><input type="checkbox" class="unbox-chk sr-only" /><div class="check-body space-y-2"><div class="flex items-center justify-between"><span class="text-xs font-semibold text-amber-glow">08 Docs &amp; SN</span><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-white text-slate-warm">Pending</span></div><p class="check-title text-sm font-medium text-matte-charcoal">Quick Card &amp; SN Photo</p><p class="text-xs text-slate-warm">Take a quick photo of the SN &amp; MAC sticker for IT asset tracking.</p></div></label>
+        </div>
+
+        <div class="rounded-3xl bg-arch-gray/70 border border-aluminum/50 p-6 sm:p-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-xs font-medium text-matte-charcoal">Optional Accessories Reference (verify if included in your order):</p>
+            <a href="yealink-accessories.html" class="no-print text-xs text-amber-glow hover:underline">Browse Yealink Accessories &rarr;</a>
+          </div>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl border border-aluminum/45 p-4 flex items-center gap-3.5"><img src="../assets/accessories/yealink-ctp25.webp" alt="CTP25" class="w-16 h-14 object-contain shrink-0 rounded-lg bg-arch-gray/60 p-1" /><div class="min-w-0"><p class="text-xs font-semibold text-matte-charcoal truncate">CTP25 Console</p><p class="text-[11px] text-slate-warm">10.1" VCH 1-Cable Touch</p></div></div>
+            <div class="bg-white rounded-2xl border border-aluminum/45 p-4 flex items-center gap-3.5"><img src="../assets/accessories/yealink-wpp30.png" alt="WPP30" class="w-16 h-14 object-contain shrink-0 rounded-lg bg-arch-gray/60 p-1" /><div class="min-w-0"><p class="text-xs font-semibold text-matte-charcoal truncate">WPP30 4K Pod</p><p class="text-[11px] text-slate-warm">Wireless 4K Share &amp; BYOD</p></div></div>
+            <div class="bg-white rounded-2xl border border-aluminum/45 p-4 flex items-center gap-3.5"><img src="../assets/accessories/yealink-vcm36w.png" alt="VCM36-W" class="w-16 h-14 object-contain shrink-0 rounded-lg bg-arch-gray/60 p-1" /><div class="min-w-0"><p class="text-xs font-semibold text-matte-charcoal truncate">VCM36-W Mic</p><p class="text-[11px] text-slate-warm">Wireless Expansion Mic</p></div></div>
+            <div class="bg-white rounded-2xl border border-aluminum/45 p-4 flex items-center gap-3.5"><img src="../assets/accessories/yealink-vch51.webp" alt="VCH51" class="w-16 h-14 object-contain shrink-0 rounded-lg bg-arch-gray/60 p-1" /><div class="min-w-0"><p class="text-xs font-semibold text-matte-charcoal truncate">VCH51 Box</p><p class="text-[11px] text-slate-warm">Wired HDMI / USB-C Share</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 02: Placement Height -->
+    <section id="step-space" class="scroll-mt-36 py-16 sm:py-20 bg-arch-gray/55 border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-10">
+        <div class="max-w-3xl space-y-2">
+          <p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Step 02 &bull; Space &amp; Elevation Guide</p>
+          <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal">Recommended Mounting Height &amp; Coverage Map</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+          <div class="lg:col-span-7 diagram-stage rounded-3xl border border-aluminum/55 p-6 flex flex-col justify-between space-y-4">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-medium text-matte-charcoal">Front Wall Elevation (65"–75" Display)</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-glow/15 text-amber-glow font-medium">Recommended: Below Display</span>
+            </div>
+            <svg viewBox="0 0 680 310" class="w-full h-auto" role="img" aria-label="Yealink MeetingBar A40 recommended mounting height and coverage diagram">
+              <rect x="24" y="258" width="632" height="2.5" fill="currentColor" opacity="0.28" />
+              <text x="32" y="278" font-size="11" fill="currentColor" opacity="0.62">Finished Floor (0 cm)</text>
+              <rect x="115" y="26" width="260" height="146" rx="8" fill="none" stroke="currentColor" stroke-width="2.2" opacity="0.55" />
+              <rect x="123" y="34" width="244" height="130" rx="4" fill="#B88A5A" opacity="0.09" />
+              <text x="245" y="96" text-anchor="middle" font-size="14" font-weight="600" fill="currentColor">Commercial Display (65"–75")</text>
+              <text x="245" y="116" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.68">Center height: 130–145 cm</text>
+              <line x1="382" y1="172" x2="412" y2="172" stroke="#B88A5A" stroke-width="1.2" stroke-dasharray="3 2" />
+              <line x1="382" y1="186" x2="412" y2="186" stroke="#B88A5A" stroke-width="1.2" stroke-dasharray="3 2" />
+              <text x="418" y="183" font-size="10.5" fill="#B88A5A" font-weight="600">Leave 3–5 cm clearance</text>
+              <rect x="180" y="186" width="130" height="18" rx="9" fill="#1C1C1E" stroke="#B88A5A" stroke-width="2" />
+              <circle cx="238" cy="195" r="3.2" fill="#B88A5A" /><circle cx="252" cy="195" r="3.2" fill="#B88A5A" />
+              <text x="245" y="220" text-anchor="middle" font-size="11.5" font-weight="600" fill="#B88A5A">MeetingBar A40 (Width 65 cm)</text>
+              <line x1="92" y1="195" x2="92" y2="258" stroke="#B88A5A" stroke-width="1.6" stroke-dasharray="4 3" />
+              <line x1="84" y1="195" x2="174" y2="195" stroke="#B88A5A" stroke-width="1.1" opacity="0.5" />
+              <rect x="28" y="212" width="128" height="24" rx="12" fill="#B88A5A" />
+              <text x="92" y="228" text-anchor="middle" font-size="11" font-weight="600" fill="#FFFFFF">110–120 cm High</text>
+              <rect x="465" y="26" width="190" height="214" rx="16" fill="currentColor" opacity="0.04" stroke="currentColor" stroke-opacity="0.14" />
+              <text x="560" y="48" text-anchor="middle" font-size="11.5" font-weight="600" fill="currentColor">Top View: FOV &amp; Pickup</text>
+              <rect x="530" y="60" width="60" height="10" rx="5" fill="#1C1C1E" stroke="#B88A5A" stroke-width="1.5" />
+              <path d="M 560 70 L 484 185 A 120 120 0 0 0 636 185 Z" fill="#B88A5A" opacity="0.14" />
+              <path d="M 560 70 L 505 148 A 82 82 0 0 0 615 148 Z" fill="#B88A5A" opacity="0.22" />
+              <rect x="534" y="106" width="52" height="92" rx="14" fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.6" />
+              <circle cx="523" cy="124" r="5" fill="currentColor" opacity="0.45" /><circle cx="523" cy="152" r="5" fill="currentColor" opacity="0.45" /><circle cx="523" cy="180" r="5" fill="currentColor" opacity="0.45" />
+              <circle cx="597" cy="124" r="5" fill="currentColor" opacity="0.45" /><circle cx="597" cy="152" r="5" fill="currentColor" opacity="0.45" /><circle cx="597" cy="180" r="5" fill="currentColor" opacity="0.45" />
+              <text x="560" y="156" text-anchor="middle" font-size="10" font-weight="600" fill="currentColor">Best 4m</text>
+              <text x="560" y="218" text-anchor="middle" font-size="10.5" fill="#B88A5A" font-weight="600">120&deg; FOV / 6m Pickup</text>
+            </svg>
+          </div>
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-white rounded-3xl border border-aluminum/55 p-6 space-y-3 text-xs">
+              <h3 class="text-base font-medium text-matte-charcoal">Three Placement Options</h3>
+              <div class="p-3.5 rounded-2xl bg-arch-gray/75 border border-amber-glow/50"><p class="font-semibold text-matte-charcoal">Option A: Wall-Mount Below Display (Best)</p><p class="text-slate-warm mt-1">110–120 cm lens height creates natural seated eye-level contact using the included bracket.</p></div>
+              <div class="p-3.5 rounded-2xl bg-arch-gray/50 border border-aluminum/45"><p class="font-semibold text-matte-charcoal">Option B: Above Display (Optional TV Mount)</p><p class="text-slate-warm mt-1">Great for glass partitions or rolling display carts; tilt lens slightly downward.</p></div>
+              <div class="p-3.5 rounded-2xl bg-arch-gray/50 border border-aluminum/45"><p class="font-semibold text-matte-charcoal">Option C: Credenza / Tabletop</p><p class="text-slate-warm mt-1">Zero drilling needed—place close to the front edge of the credenza to avoid acoustic reflection.</p></div>
+            </div>
+            <div class="bg-white rounded-3xl border border-aluminum/55 p-6 space-y-2 text-xs text-slate-warm">
+              <p class="text-sm font-medium text-matte-charcoal">Prep Checklist</p>
+              <p>&bull; Tools: Phillips screwdriver, tape measure, spirit level (6mm drill bit if wall-mounting).</p>
+              <p>&bull; Utilities: 1 AC outlet and 1 active Ethernet drop behind the display.</p>
+              <p>&bull; Acoustics: Keep clear of AC vents and direct window backlighting.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 03: Mounting -->
+    <section id="step-mount" class="scroll-mt-36 py-16 sm:py-20 bg-white border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-10">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Step 03 &bull; Mounting Steps</p>
+          <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal mt-1">3-Step Physical Installation</h2>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="p-5 sm:p-6 rounded-2xl border border-aluminum/55 bg-arch-gray/40 flex gap-4"><div class="w-9 h-9 rounded-full bg-matte-charcoal text-white text-sm font-semibold flex items-center justify-center shrink-0">1</div><div><h3 class="text-base font-medium text-matte-charcoal">Center &amp; Secure the Wall Bracket</h3><p class="text-xs sm:text-sm text-slate-warm mt-1">Align with the horizontal center of the display 3–5 cm below the bezel, level the bracket, and fasten securely.</p></div></div>
+            <div class="p-5 sm:p-6 rounded-2xl border-2 border-amber-glow/70 bg-arch-gray/60 flex gap-4"><div class="w-9 h-9 rounded-full bg-amber-glow text-white text-sm font-semibold flex items-center justify-center shrink-0">2</div><div><h3 class="text-base font-medium text-matte-charcoal">Connect All Cables BEFORE Hanging (Pro Tip!)</h3><p class="text-xs sm:text-sm text-slate-warm mt-1">Because A40 ports sit in a recessed rear channel, complete Step 04 wiring first, secure with cable ties, and snap on the rear cover before hanging.</p></div></div>
+            <div class="p-5 sm:p-6 rounded-2xl border border-aluminum/55 bg-arch-gray/40 flex gap-4"><div class="w-9 h-9 rounded-full bg-matte-charcoal text-white text-sm font-semibold flex items-center justify-center shrink-0">3</div><div><h3 class="text-base font-medium text-matte-charcoal">Mount Bar, Lock Screw &amp; Peel Lens Film</h3><p class="text-xs sm:text-sm text-slate-warm mt-1">Seat the A40 onto the wall bracket, tighten the bottom locking screw, and remove the clear protective lens sticker.</p></div></div>
+          </div>
+          <div class="lg:col-span-5 space-y-3">
+            <div class="rounded-3xl overflow-hidden border border-aluminum/50 shadow-[0_20px_50px_-24px_rgba(28,28,30,0.16)] bg-arch-gray">
+              <img src="../assets/products/yealink-a40-scene-intellifocus.jpg" alt="Yealink MeetingBar A40 installed below a display" class="w-full h-auto object-cover" loading="lazy" />
+            </div>
+            <p class="text-xs text-slate-warm text-center">Installed look: A40 flush-mounted beneath the display with zero table clutter.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 04: Wiring -->
+    <section id="step-wiring" class="scroll-mt-36 py-16 sm:py-20 bg-arch-gray/55 border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-10">
+        <div class="max-w-3xl space-y-2">
+          <p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Step 04 &bull; Ports &amp; Wiring Diagram</p>
+          <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal">Rear Port Map &amp; Single-Cable Wiring Topology</h2>
+          <p class="text-sm text-slate-warm">Only <strong>3 core cables</strong> are needed (Power + HDMI 1 + Ethernet), plus <strong>1 CAT5e cable to the VCH port</strong> to power and control the CTP25 touch console.</p>
+        </div>
+
+        <div class="diagram-stage rounded-3xl border border-aluminum/55 p-6 sm:p-8 space-y-4">
+          <p class="text-xs font-medium text-matte-charcoal">Diagram A: MeetingBar A40 Rear Interface Overview</p>
+          <svg viewBox="0 0 840 215" class="w-full h-auto" role="img" aria-label="Yealink MeetingBar A40 rear port map">
+            <rect x="30" y="24" width="780" height="72" rx="18" fill="#1C1C1E" stroke="#B88A5A" stroke-width="2" />
+            <text x="420" y="16" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.6">Yealink MeetingBar A40 Rear Connection Bay</text>
+            <circle cx="88" cy="60" r="10" fill="#32323A" stroke="#EF4444" stroke-width="2.2" /><circle cx="88" cy="60" r="3" fill="#EF4444" />
+            <line x1="88" y1="74" x2="88" y2="122" stroke="#EF4444" stroke-width="1.5" stroke-dasharray="3 2" />
+            <rect x="34" y="124" width="108" height="58" rx="10" fill="#FFFFFF" stroke="#EF4444" stroke-width="1.4" />
+            <text x="88" y="143" text-anchor="middle" font-size="11" font-weight="700" fill="#B91C1C">1. DC 48V</text>
+            <text x="88" y="160" text-anchor="middle" font-size="9.5" fill="#4B5563">48V Power Adapter</text>
+            <text x="88" y="173" text-anchor="middle" font-size="9" fill="#B91C1C">[Required]</text>
+
+            <rect x="172" y="51" width="32" height="16" rx="3" fill="#32323A" stroke="#F59E0B" stroke-width="2.2" />
+            <rect x="214" y="51" width="32" height="16" rx="3" fill="#32323A" stroke="#D97706" stroke-width="1.8" />
+            <line x1="209" y1="74" x2="209" y2="122" stroke="#D97706" stroke-width="1.5" stroke-dasharray="3 2" />
+            <rect x="150" y="124" width="118" height="58" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4" />
+            <text x="209" y="143" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">2. HDMI Out 1 / 2</text>
+            <text x="209" y="160" text-anchor="middle" font-size="9.5" fill="#4B5563">Main TV to HDMI 1</text>
+            <text x="209" y="173" text-anchor="middle" font-size="9" fill="#B45309">[HDMI 1 Required]</text>
+
+            <rect x="308" y="48" width="26" height="22" rx="3" fill="#32323A" stroke="#2563EB" stroke-width="2.2" />
+            <line x1="321" y1="74" x2="321" y2="122" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="3 2" />
+            <rect x="276" y="124" width="108" height="58" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4" />
+            <text x="330" y="143" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">3. Internet LAN</text>
+            <text x="330" y="160" text-anchor="middle" font-size="9.5" fill="#4B5563">Corporate Network</text>
+            <text x="330" y="173" text-anchor="middle" font-size="9" fill="#1D4ED8">[Recommended]</text>
+
+            <rect x="434" y="48" width="26" height="22" rx="3" fill="#32323A" stroke="#16A34A" stroke-width="2.4" />
+            <line x1="447" y1="74" x2="447" y2="122" stroke="#16A34A" stroke-width="1.5" stroke-dasharray="3 2" />
+            <rect x="392" y="124" width="126" height="58" rx="10" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.6" />
+            <text x="455" y="143" text-anchor="middle" font-size="11" font-weight="700" fill="#15803D">4. VCH Port</text>
+            <text x="455" y="160" text-anchor="middle" font-size="9.5" fill="#4B5563">Direct to CTP25</text>
+            <text x="455" y="173" text-anchor="middle" font-size="9" fill="#15803D">[Power + Control]</text>
+
+            <rect x="556" y="54" width="20" height="10" rx="5" fill="#32323A" stroke="#9333EA" stroke-width="2" />
+            <rect x="584" y="54" width="20" height="10" rx="5" fill="#32323A" stroke="#9333EA" stroke-width="2" />
+            <rect x="614" y="52" width="22" height="14" rx="2" fill="#32323A" stroke="#9333EA" stroke-width="1.8" />
+            <line x1="595" y1="74" x2="595" y2="122" stroke="#9333EA" stroke-width="1.5" stroke-dasharray="3 2" />
+            <rect x="526" y="124" width="136" height="58" rx="10" fill="#FFFFFF" stroke="#9333EA" stroke-width="1.4" />
+            <text x="594" y="143" text-anchor="middle" font-size="11" font-weight="700" fill="#7E22CE">5. USB-C / USB-A</text>
+            <text x="594" y="160" text-anchor="middle" font-size="9.5" fill="#4B5563">Laptop BYOD / WPP30</text>
+            <text x="594" y="173" text-anchor="middle" font-size="9" fill="#7E22CE">[Optional]</text>
+
+            <circle cx="708" cy="60" r="6" fill="#32323A" stroke="#6B7280" stroke-width="1.8" />
+            <circle cx="728" cy="60" r="6" fill="#32323A" stroke="#6B7280" stroke-width="1.8" />
+            <circle cx="754" cy="60" r="4" fill="#32323A" stroke="#6B7280" stroke-width="1.5" />
+            <line x1="730" y1="74" x2="730" y2="122" stroke="#6B7280" stroke-width="1.4" stroke-dasharray="3 2" />
+            <rect x="670" y="124" width="136" height="58" rx="10" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.3" />
+            <text x="738" y="143" text-anchor="middle" font-size="11" font-weight="700" fill="#374151">6. 3.5mm / Reset</text>
+            <text x="738" y="160" text-anchor="middle" font-size="9.5" fill="#4B5563">Ext. Audio / 5s Reset</text>
+            <text x="738" y="173" text-anchor="middle" font-size="9" fill="#6B7280">[ProAV / Service]</text>
+          </svg>
+        </div>
+
+        <div class="diagram-stage rounded-3xl border border-aluminum/55 p-6 sm:p-8 space-y-4">
+          <p class="text-xs font-medium text-matte-charcoal">Diagram B: Full Room Wiring Topology</p>
+          <svg viewBox="0 0 840 270" class="w-full h-auto" role="img" aria-label="Yealink MeetingBar A40 room wiring topology">
+            <rect x="315" y="102" width="210" height="66" rx="16" fill="#1C1C1E" stroke="#B88A5A" stroke-width="2.5" />
+            <text x="420" y="131" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">Yealink MeetingBar A40</text>
+            <text x="420" y="150" text-anchor="middle" font-size="10.5" fill="#E5C59A">All-in-One Video Bar Hub</text>
+
+            <rect x="270" y="14" width="136" height="44" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" />
+            <text x="338" y="34" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1C1C1E">Main Display (TV 1)</text>
+            <text x="338" y="49" text-anchor="middle" font-size="9.5" fill="#B45309">Samsung QM / QB</text>
+            <line x1="365" y1="58" x2="385" y2="102" stroke="#D97706" stroke-width="2.2" />
+            <rect x="330" y="72" width="52" height="16" rx="8" fill="#FEF3C7" /><text x="356" y="83" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">HDMI 1</text>
+
+            <rect x="434" y="14" width="136" height="44" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4" stroke-dasharray="4 3" />
+            <text x="502" y="34" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1C1C1E">2nd Display (Opt.)</text>
+            <text x="502" y="49" text-anchor="middle" font-size="9.5" fill="#6E6E73">Dual-Screen Setup</text>
+            <line x1="475" y1="58" x2="455" y2="102" stroke="#D97706" stroke-width="1.6" stroke-dasharray="4 3" />
+            <rect x="458" y="72" width="52" height="16" rx="8" fill="#FEF3C7" /><text x="484" y="83" text-anchor="middle" font-size="9.5" font-weight="600" fill="#B45309">HDMI 2</text>
+
+            <rect x="30" y="64" width="164" height="50" rx="12" fill="#FFFFFF" stroke="#EF4444" stroke-width="1.8" />
+            <text x="112" y="86" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1C1C1E">Wall AC Power</text>
+            <text x="112" y="102" text-anchor="middle" font-size="9.5" fill="#B91C1C">48V Yealink Adapter</text>
+            <path d="M 194 92 L 315 122" stroke="#EF4444" stroke-width="2.2" fill="none" />
+            <rect x="220" y="96" width="60" height="16" rx="8" fill="#FEE2E2" /><text x="250" y="107" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B91C1C">DC 48V</text>
+
+            <rect x="30" y="156" width="164" height="50" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" />
+            <text x="112" y="178" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1C1C1E">Corporate LAN Switch</text>
+            <text x="112" y="194" text-anchor="middle" font-size="9.5" fill="#1D4ED8">Ethernet (or Wi-Fi 6)</text>
+            <path d="M 194 178 L 315 148" stroke="#2563EB" stroke-width="2.2" fill="none" />
+            <rect x="216" y="156" width="68" height="16" rx="8" fill="#DBEAFE" /><text x="250" y="167" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">Internet</text>
+
+            <rect x="646" y="64" width="166" height="54" rx="12" fill="#FFFFFF" stroke="#16A34A" stroke-width="2" />
+            <text x="729" y="86" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803D">CTP25 Touch Console</text>
+            <text x="729" y="103" text-anchor="middle" font-size="9.5" fill="#4B5563">Single-cable Power + Control</text>
+            <path d="M 525 122 L 646 92" stroke="#16A34A" stroke-width="2.4" fill="none" />
+            <rect x="546" y="95" width="84" height="16" rx="8" fill="#DCFCE7" /><text x="588" y="106" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">VCH Direct</text>
+
+            <rect x="646" y="156" width="166" height="54" rx="12" fill="#FFFFFF" stroke="#9333EA" stroke-width="1.6" stroke-dasharray="4 3" />
+            <text x="729" y="178" text-anchor="middle" font-size="11.5" font-weight="600" fill="#7E22CE">Laptop BYOD / Share</text>
+            <text x="729" y="195" text-anchor="middle" font-size="9.5" fill="#4B5563">USB-C or WPP30 Pod</text>
+            <path d="M 525 148 L 646 180" stroke="#9333EA" stroke-width="1.8" stroke-dasharray="5 3" fill="none" />
+            <rect x="546" y="156" width="84" height="16" rx="8" fill="#F3E8FF" /><text x="588" y="167" text-anchor="middle" font-size="9.5" font-weight="600" fill="#7E22CE">USB-C / WPP30</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 05 & 06: First Boot & Acceptance -->
+    <section id="step-setup" class="scroll-mt-36 py-16 sm:py-20 bg-white border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-10">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Step 05 &bull; First Boot &amp; Platform Sign-In</p>
+          <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal mt-1">First Boot, Language &amp; Room Account Setup</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="rounded-3xl border border-aluminum/55 bg-arch-gray/40 p-6 space-y-2.5"><span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-glow text-white text-xs font-bold">01</span><h3 class="text-base font-medium">Power On &amp; Input</h3><p class="text-xs text-slate-warm">Switch TV to the A40 HDMI port and wait 40–60 seconds for the welcome wizard and lens shutter to open.</p></div>
+          <div class="rounded-3xl border border-aluminum/55 bg-arch-gray/40 p-6 space-y-2.5"><span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-glow text-white text-xs font-bold">02</span><h3 class="text-base font-medium">Locale &amp; Network</h3><p class="text-xs text-slate-warm">Select language, time zone, and verify Ethernet DHCP IP (or connect to corporate Wi-Fi 6).</p></div>
+          <div class="rounded-3xl border border-aluminum/55 bg-arch-gray/40 p-6 space-y-2.5"><span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-glow text-white text-xs font-bold">03</span><h3 class="text-base font-medium">Choose UC Platform</h3><p class="text-xs text-slate-warm">Pick Microsoft Teams Rooms, Zoom Rooms, or USB BYOD Mode and sign in with your room account.</p></div>
+          <div class="rounded-3xl border border-aluminum/55 bg-arch-gray/40 p-6 space-y-2.5"><span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-glow text-white text-xs font-bold">04</span><h3 class="text-base font-medium">Enable AI Framing</h3><p class="text-xs text-slate-warm">Turn on Auto Framing or IntelliFocus in camera settings for automatic multi-speaker close-ups.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="step-verify" class="scroll-mt-36 py-16 sm:py-20 bg-arch-gray/55 border-b border-aluminum/35">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Step 06 &bull; Acceptance Checklist</p>
+            <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal mt-1">3-Minute Handover Verification</h2>
+          </div>
+          <div class="no-print inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white border border-aluminum/60 text-xs">
+            <span class="text-slate-warm">Verified:</span><strong id="verify-progress" class="text-amber-glow">0 / 5 items</strong>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3">
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-white p-4"><input type="checkbox" class="verify-chk sr-only" /><div class="check-body space-y-2"><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-arch-gray text-slate-warm">Pending</span><p class="check-title text-sm font-medium">1. Dual-48MP Framing</p><p class="text-xs text-slate-warm">Whole table visible; privacy shutter closes in standby.</p></div></label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-white p-4"><input type="checkbox" class="verify-chk sr-only" /><div class="check-body space-y-2"><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-arch-gray text-slate-warm">Pending</span><p class="check-title text-sm font-medium">2. Far-Seat Pickup</p><p class="text-xs text-slate-warm">Clear voice pickup from the farthest table seat.</p></div></label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-white p-4"><input type="checkbox" class="verify-chk sr-only" /><div class="check-body space-y-2"><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-arch-gray text-slate-warm">Pending</span><p class="check-title text-sm font-medium">3. Dual-10W Audio</p><p class="text-xs text-slate-warm">Balanced volume with zero echo or clipping.</p></div></label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-white p-4"><input type="checkbox" class="verify-chk sr-only" /><div class="check-body space-y-2"><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-arch-gray text-slate-warm">Pending</span><p class="check-title text-sm font-medium">4. Touch &amp; Share</p><p class="text-xs text-slate-warm">CTP25 responsive; laptop USB-C / WPP30 sharing works.</p></div></label>
+          <label class="check-card cursor-pointer block rounded-2xl border border-aluminum/55 bg-white p-4"><input type="checkbox" class="verify-chk sr-only" /><div class="check-body space-y-2"><span class="check-pill text-[11px] px-2 py-0.5 rounded-full border border-aluminum bg-arch-gray text-slate-warm">Pending</span><p class="check-title text-sm font-medium">5. Mount &amp; Cables</p><p class="text-xs text-slate-warm">Locking screw secured &amp; rear cable cover closed.</p></div></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ & Support -->
+    <section id="step-faq" class="scroll-mt-36 py-16 sm:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-8">
+        <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal">Quick Troubleshooting &amp; Enzo Support</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div class="rounded-2xl border border-aluminum/55 p-5 space-y-1.5"><h3 class="font-medium">No Display Signal on TV?</h3><p class="text-xs text-slate-warm">Verify TV input matches the HDMI port and ensure the primary TV is plugged into A40 <strong>HDMI Out 1</strong>.</p></div>
+          <div class="rounded-2xl border border-aluminum/55 p-5 space-y-1.5"><h3 class="font-medium">CTP25 Not Powering On?</h3><p class="text-xs text-slate-warm">Ensure the CAT5e cable is connected to the A40 <strong>VCH</strong> port (not Internet) for direct power + control.</p></div>
+        </div>
+        <div class="rounded-3xl bg-arch-gray border border-aluminum/55 p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1 text-xs sm:text-sm text-slate-warm">
+            <p class="text-base font-medium text-matte-charcoal">Need Remote or On-Site Engineering Assistance?</p>
+            <p>Tel: <a href="tel:0227202377" class="text-amber-glow hover:underline">+886-2-2720-2377</a> &bull; LINE: <span class="text-amber-glow">linchris</span> &bull; Email: <a href="mailto:support@enzo.com.tw" class="text-amber-glow hover:underline">support@enzo.com.tw</a></p>
+          </div>
+          <a href="product-yealink-a40.html" class="no-print px-6 py-3 bg-matte-charcoal text-white rounded-full text-xs font-medium hover:bg-amber-glow transition-colors shrink-0">Back to A40 Product Page</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-matte-charcoal text-white py-12">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-white/50">
+      <p>&copy; 2027 Enzo Technology Co., Ltd. All rights reserved.</p>
+      <div class="flex gap-5"><a href="product-yealink-a40.html" class="hover:text-white">A40 Specs</a><a href="tools.html" class="hover:text-white">AV Tools</a><a href="support.html" class="hover:text-white">Support</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const mb = document.getElementById('mobile-menu-btn');
+    const mm = document.getElementById('mobile-menu');
+    const io = document.getElementById('menu-icon-open');
+    const ic = document.getElementById('menu-icon-close');
+    if (mb) { mb.addEventListener('click', () => { const h = mm.classList.contains('hidden'); mm.classList.toggle('hidden'); io.classList.toggle('hidden', h); ic.classList.toggle('hidden', !h); }); }
+    function bindChecklist(selector, counterId, checkedLabel, uncheckedLabel) {
+      const inputs = Array.from(document.querySelectorAll(selector));
+      const counter = document.getElementById(counterId);
+      function refresh() {
+        let done = 0;
+        inputs.forEach((inp) => {
+          const pill = inp.parentElement.querySelector('.check-pill');
+          if (inp.checked) { done++; if (pill) pill.textContent = checkedLabel; }
+          else { if (pill) pill.textContent = uncheckedLabel; }
+        });
+        if (counter) counter.textContent = done + ' / ' + inputs.length + ' items';
+      }
+      inputs.forEach((inp) => inp.addEventListener('change', refresh));
+      refresh();
+      return { reset() { inputs.forEach((inp) => { inp.checked = false; }); refresh(); } };
+    }
+    const unboxList = bindChecklist('.unbox-chk', 'unbox-progress', 'Checked ✓', 'Pending');
+    bindChecklist('.verify-chk', 'verify-progress', 'Passed ✓', 'Pending');
+    const resetBtn = document.getElementById('unbox-reset');
+    if (resetBtn) resetBtn.addEventListener('click', unboxList.reset);
+  </script>
+</body>
+</html>

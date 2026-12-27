@@ -248,6 +248,8 @@
               </div>
               <input id="ss-inch-range" type="range" min="43" max="180" step="1" value="75" class="tool-range" />
               <div class="flex flex-wrap gap-1.5 pt-1">
+                <button type="button" data-ss-preset="43" class="ss-preset px-2.5 py-1 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">43"</button>
+                <button type="button" data-ss-preset="50" class="ss-preset px-2.5 py-1 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">50"</button>
                 <button type="button" data-ss-preset="55" class="ss-preset px-2.5 py-1 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">55"</button>
                 <button type="button" data-ss-preset="65" class="ss-preset px-2.5 py-1 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">65"</button>
                 <button type="button" data-ss-preset="75" class="ss-preset px-2.5 py-1 rounded-full text-xs bg-arch-gray border border-aluminum/60 hover:border-matte-charcoal">75"</button>
@@ -350,7 +352,7 @@
 
               <!-- Recommended Enzo Products -->
               <div class="space-y-3">
-                <p class="text-xs font-medium text-matte-charcoal">Recommended Enzo Authorized Solutions for This Size:</p>
+                <p class="text-xs font-medium text-matte-charcoal">Recommended Enzo Authorized Solutions (Samsung Displays &times; Yealink Video Conferencing):</p>
                 <div id="ss-rec-links" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
               </div>
             </div>
@@ -461,15 +463,18 @@
               </svg>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <a href="epson.html" class="p-4 rounded-2xl border border-aluminum/55 hover:border-amber-glow transition-colors flex items-center justify-between">
-                <div><p class="text-sm font-medium text-matte-charcoal">Epson Laser Projector Hub</p><p class="text-xs text-slate-warm">3LCD Ultra-Short-Throw EB-810E to high-lumen installation models</p></div>
-                <span class="text-amber-glow font-medium">&rarr;</span>
-              </a>
-              <a href="optoma.html" class="p-4 rounded-2xl border border-aluminum/55 hover:border-amber-glow transition-colors flex items-center justify-between">
-                <div><p class="text-sm font-medium text-matte-charcoal">Optoma / BenQ / ViewSonic Projectors</p><p class="text-xs text-slate-warm">4K laser short-throw and bright multi-venue projection systems</p></div>
-                <span class="text-amber-glow font-medium">&rarr;</span>
-              </a>
+            <div class="space-y-3">
+              <p id="pj-rec-heading" class="text-xs font-medium text-matte-charcoal">Recommended Projector Brands &amp; Models for This Size and Throw Ratio:</p>
+              <div id="pj-rec-links" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+              <div class="flex flex-wrap items-center gap-2 pt-1 text-[11px] text-slate-warm">
+                <span>Browse full projector brand hubs:</span>
+                <a href="epson.html" class="px-2.5 py-0.5 rounded-full bg-arch-gray border border-aluminum/60 hover:border-amber-glow hover:text-matte-charcoal transition-colors">Epson</a>
+                <a href="optoma.html" class="px-2.5 py-0.5 rounded-full bg-arch-gray border border-aluminum/60 hover:border-amber-glow hover:text-matte-charcoal transition-colors">Optoma</a>
+                <a href="benq.html" class="px-2.5 py-0.5 rounded-full bg-arch-gray border border-aluminum/60 hover:border-amber-glow hover:text-matte-charcoal transition-colors">BenQ</a>
+                <a href="viewsonic.html" class="px-2.5 py-0.5 rounded-full bg-arch-gray border border-aluminum/60 hover:border-amber-glow hover:text-matte-charcoal transition-colors">ViewSonic</a>
+                <a href="sharp.html" class="px-2.5 py-0.5 rounded-full bg-arch-gray border border-aluminum/60 hover:border-amber-glow hover:text-matte-charcoal transition-colors">Sharp</a>
+                <a href="boxlight.html" class="px-2.5 py-0.5 rounded-full bg-arch-gray border border-aluminum/60 hover:border-amber-glow hover:text-matte-charcoal transition-colors">Boxlight</a>
+              </div>
             </div>
           </div>
         </div>
@@ -733,23 +738,26 @@
           <h2 class="text-xl sm:text-2xl font-medium text-matte-charcoal">Standard Commercial Display Sizing &amp; Viewing Distance Matrix</h2>
         </div>
         <div class="overflow-x-auto rounded-2xl border border-aluminum/55 bg-white">
-          <table class="w-full text-left border-collapse min-w-[700px] text-sm">
+          <table class="w-full text-left border-collapse min-w-[860px] text-sm">
             <thead>
               <tr class="bg-arch-gray/80 border-b border-aluminum/50 text-xs text-slate-warm">
                 <th class="py-3.5 px-5 font-medium">Screen Size</th>
                 <th class="py-3.5 px-5 font-medium">Active W &times; H (cm)</th>
                 <th class="py-3.5 px-5 font-medium">Detail Max (4&times;H)</th>
                 <th class="py-3.5 px-5 font-medium">Meeting Max (6&times;H)</th>
-                <th class="py-3.5 px-5 font-medium">Recommended Room &amp; Enzo Models</th>
+                <th class="py-3.5 px-5 font-medium">Samsung Matching Models (24/7 QMC &bull; 16/7 QBC &bull; Flip)</th>
+                <th class="py-3.5 px-5 font-medium">Recommended Room &amp; VC / Alternatives</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-aluminum/40">
-              <tr><td class="py-3.5 px-5 font-medium text-matte-charcoal">55" (16:9)</td><td class="py-3.5 px-5 text-slate-warm">121.8 &times; 68.5 cm</td><td class="py-3.5 px-5 text-slate-warm">2.7 m</td><td class="py-3.5 px-5 text-slate-warm">4.1 m</td><td class="py-3.5 px-5 text-slate-warm">2–5 Person Focus Room (<a href="product-samsung-qm55c.html" class="text-amber-glow hover:underline">Samsung QM55C</a> / <a href="product-benq-sl5504.html" class="text-amber-glow hover:underline">BenQ SL5504</a>)</td></tr>
-              <tr><td class="py-3.5 px-5 font-medium text-matte-charcoal">65" (16:9)</td><td class="py-3.5 px-5 text-slate-warm">143.9 &times; 80.9 cm</td><td class="py-3.5 px-5 text-slate-warm">3.2 m</td><td class="py-3.5 px-5 text-slate-warm">4.9 m</td><td class="py-3.5 px-5 text-slate-warm">4–8 Person Small Room (<a href="product-logitech-rally-board-65.html" class="text-amber-glow hover:underline">Rally Board 65</a> / <a href="product-yealink-meetingboard-65.html" class="text-amber-glow hover:underline">MeetingBoard 65</a>)</td></tr>
-              <tr><td class="py-3.5 px-5 font-medium text-matte-charcoal">75" (16:9)</td><td class="py-3.5 px-5 text-slate-warm">166.0 &times; 93.4 cm</td><td class="py-3.5 px-5 text-slate-warm">3.7 m</td><td class="py-3.5 px-5 text-slate-warm">5.6 m</td><td class="py-3.5 px-5 text-slate-warm">6–12 Person Medium Room (<a href="product-samsung-qm75c.html" class="text-amber-glow hover:underline">Samsung QM75C</a> / <a href="product-benq-rp7505.html" class="text-amber-glow hover:underline">BenQ RP7505</a>)</td></tr>
-              <tr><td class="py-3.5 px-5 font-medium text-matte-charcoal">85" / 86" (16:9)</td><td class="py-3.5 px-5 text-slate-warm">188.2 &times; 105.8 cm</td><td class="py-3.5 px-5 text-slate-warm">4.2 m</td><td class="py-3.5 px-5 text-slate-warm">6.3 m</td><td class="py-3.5 px-5 text-slate-warm">10–16 Person Med-Large Room (<a href="product-samsung-qm85c.html" class="text-amber-glow hover:underline">Samsung QM85C</a> / <a href="product-yealink-meetingboard-pro-86.html" class="text-amber-glow hover:underline">MeetingBoard Pro 86</a>)</td></tr>
-              <tr><td class="py-3.5 px-5 font-medium text-matte-charcoal">105" (21:9)</td><td class="py-3.5 px-5 text-slate-warm">245.5 &times; 105.2 cm</td><td class="py-3.5 px-5 text-slate-warm">4.2 m</td><td class="py-3.5 px-5 text-slate-warm">6.3 m</td><td class="py-3.5 px-5 text-slate-warm">Teams Front Row Ultrawide (<a href="product-lg-105bm5n.html" class="text-amber-glow hover:underline">LG 105BM5N</a> / <a href="product-viewsonic-ifp105s.html" class="text-amber-glow hover:underline">ViewSonic IFP105S</a>)</td></tr>
-              <tr><td class="py-3.5 px-5 font-medium text-matte-charcoal">136"+ LED (16:9)</td><td class="py-3.5 px-5 text-slate-warm">300.0 &times; 168.8 cm</td><td class="py-3.5 px-5 text-slate-warm">6.8 m</td><td class="py-3.5 px-5 text-slate-warm">10.1 m</td><td class="py-3.5 px-5 text-slate-warm">Executive Boardroom &amp; Auditorium (<a href="sgc-led.html" class="text-amber-glow hover:underline">SGC COB / GOB LED Wall</a>)</td></tr>
+              <tr><td class="py-3.5 px-5 font-medium text-matte-charcoal">43" (16:9)</td><td class="py-3.5 px-5 text-slate-warm">95.2 &times; 53.5 cm</td><td class="py-3.5 px-5 text-slate-warm">2.1 m</td><td class="py-3.5 px-5 text-slate-warm">3.2 m</td><td class="py-3.5 px-5 text-slate-warm"><a href="product-samsung-qm43c.html" class="text-amber-glow font-medium hover:underline">QM43C</a> / <a href="product-samsung-qb43c.html" class="text-amber-glow hover:underline">QB43C</a></td><td class="py-3.5 px-5 text-slate-warm">1–3 Person Focus Booth / Signage (<a href="product-yealink-a10.html" class="text-amber-glow hover:underline">Yealink A10</a> / <a href="product-benq-sl4304.html" class="text-amber-glow hover:underline">BenQ SL4304</a>)</td></tr>
+              <tr><td class="py-3.5 px-5 font-medium text-matte-charcoal">50" (16:9)</td><td class="py-3.5 px-5 text-slate-warm">110.7 &times; 62.3 cm</td><td class="py-3.5 px-5 text-slate-warm">2.5 m</td><td class="py-3.5 px-5 text-slate-warm">3.7 m</td><td class="py-3.5 px-5 text-slate-warm"><a href="product-samsung-qm50c.html" class="text-amber-glow font-medium hover:underline">QM50C</a> / <a href="product-samsung-qb50c.html" class="text-amber-glow hover:underline">QB50C</a></td><td class="py-3.5 px-5 text-slate-warm">2–4 Person Compact Huddle (<a href="product-yealink-a20.html" class="text-amber-glow hover:underline">Yealink A20</a> / <a href="product-yealink-smartvision-40.html" class="text-amber-glow hover:underline">SmartVision 40</a>)</td></tr>
+              <tr><td class="py-3.5 px-5 font-medium text-matte-charcoal">55" (16:9)</td><td class="py-3.5 px-5 text-slate-warm">121.8 &times; 68.5 cm</td><td class="py-3.5 px-5 text-slate-warm">2.7 m</td><td class="py-3.5 px-5 text-slate-warm">4.1 m</td><td class="py-3.5 px-5 text-slate-warm"><a href="product-samsung-qm55c.html" class="text-amber-glow font-medium hover:underline">QM55C</a> / <a href="product-samsung-qb55c.html" class="text-amber-glow hover:underline">QB55C</a> / <a href="product-samsung-wm55fx.html" class="text-amber-glow hover:underline">WM55FX Flip</a></td><td class="py-3.5 px-5 text-slate-warm">2–5 Person Focus Room (<a href="product-yealink-a25.html" class="text-amber-glow hover:underline">Yealink A25</a> / <a href="product-benq-sl5504.html" class="text-amber-glow hover:underline">BenQ SL5504</a>)</td></tr>
+              <tr><td class="py-3.5 px-5 font-medium text-matte-charcoal">65" (16:9)</td><td class="py-3.5 px-5 text-slate-warm">143.9 &times; 80.9 cm</td><td class="py-3.5 px-5 text-slate-warm">3.2 m</td><td class="py-3.5 px-5 text-slate-warm">4.9 m</td><td class="py-3.5 px-5 text-slate-warm"><a href="product-samsung-qm65c.html" class="text-amber-glow font-medium hover:underline">QM65C</a> / <a href="product-samsung-qb65c.html" class="text-amber-glow hover:underline">QB65C</a> / <a href="product-samsung-wm65fx.html" class="text-amber-glow hover:underline">WM65FX Flip</a></td><td class="py-3.5 px-5 text-slate-warm">4–8 Person Small Room (<a href="product-yealink-a40.html" class="text-amber-glow hover:underline">Yealink A40</a> / <a href="product-yealink-meetingboard-pro-65.html" class="text-amber-glow hover:underline">MeetingBoard Pro 65</a>)</td></tr>
+              <tr><td class="py-3.5 px-5 font-medium text-matte-charcoal">75" (16:9)</td><td class="py-3.5 px-5 text-slate-warm">166.0 &times; 93.4 cm</td><td class="py-3.5 px-5 text-slate-warm">3.7 m</td><td class="py-3.5 px-5 text-slate-warm">5.6 m</td><td class="py-3.5 px-5 text-slate-warm"><a href="product-samsung-qm75c.html" class="text-amber-glow font-medium hover:underline">QM75C</a> / <a href="product-samsung-qb75c.html" class="text-amber-glow hover:underline">QB75C</a> / <a href="product-samsung-wm75fx.html" class="text-amber-glow hover:underline">WM75FX Flip</a></td><td class="py-3.5 px-5 text-slate-warm">6–12 Person Medium Room (<a href="product-yealink-a50.html" class="text-amber-glow hover:underline">Yealink A50</a> / <a href="product-yealink-meetingboard-pro-75.html" class="text-amber-glow hover:underline">MeetingBoard Pro 75</a>)</td></tr>
+              <tr><td class="py-3.5 px-5 font-medium text-matte-charcoal">85" / 86" (16:9)</td><td class="py-3.5 px-5 text-slate-warm">188.2 &times; 105.8 cm</td><td class="py-3.5 px-5 text-slate-warm">4.2 m</td><td class="py-3.5 px-5 text-slate-warm">6.3 m</td><td class="py-3.5 px-5 text-slate-warm"><a href="product-samsung-qm85c.html" class="text-amber-glow font-medium hover:underline">QM85C</a> / <a href="product-samsung-qb85c.html" class="text-amber-glow hover:underline">QB85C</a> / <a href="product-samsung-wm85fx.html" class="text-amber-glow hover:underline">WM85FX Flip</a></td><td class="py-3.5 px-5 text-slate-warm">10–16 Person Med-Large Room (<a href="product-yealink-mvc-s50.html" class="text-amber-glow hover:underline">Yealink MVC S50</a> / <a href="product-yealink-meetingboard-pro-86.html" class="text-amber-glow hover:underline">MeetingBoard Pro 86</a>)</td></tr>
+              <tr><td class="py-3.5 px-5 font-medium text-matte-charcoal">105" (21:9)</td><td class="py-3.5 px-5 text-slate-warm">245.5 &times; 105.2 cm</td><td class="py-3.5 px-5 text-slate-warm">4.2 m</td><td class="py-3.5 px-5 text-slate-warm">6.3 m</td><td class="py-3.5 px-5 text-slate-warm"><a href="samsung.html" class="text-amber-glow hover:underline">Samsung Dual 65"–85" Alternative</a></td><td class="py-3.5 px-5 text-slate-warm">Teams Front Row Ultrawide (<a href="product-lg-105bm5n.html" class="text-amber-glow hover:underline">LG 105BM5N</a> / <a href="product-viewsonic-ifp105s.html" class="text-amber-glow hover:underline">ViewSonic IFP105S</a>)</td></tr>
+              <tr><td class="py-3.5 px-5 font-medium text-matte-charcoal">136"+ LED (16:9)</td><td class="py-3.5 px-5 text-slate-warm">300.0 &times; 168.8 cm</td><td class="py-3.5 px-5 text-slate-warm">6.8 m</td><td class="py-3.5 px-5 text-slate-warm">10.1 m</td><td class="py-3.5 px-5 text-slate-warm"><a href="samsung.html" class="text-amber-glow hover:underline">Samsung Side-Wall Repeater Hub</a></td><td class="py-3.5 px-5 text-slate-warm">Executive Boardroom &amp; Auditorium (<a href="sgc-led.html" class="text-amber-glow hover:underline">SGC COB / GOB LED Wall</a> / <a href="product-yealink-mvc-s90.html" class="text-amber-glow hover:underline">Yealink MVC S90</a>)</td></tr>
             </tbody>
           </table>
         </div>
@@ -801,7 +809,7 @@
     let ssMode = 'dist';
     let ssRatio = '16:9';
     let ssFactor = 6;
-    const STANDARD_INCHES_169 = [43, 55, 65, 75, 85, 98, 110, 136, 163];
+    const STANDARD_INCHES_169 = [43, 50, 55, 65, 75, 85, 98, 110, 136, 163];
     const STANDARD_INCHES_219 = [92, 105, 138];
 
     function ratioFactors(ratio) {
@@ -873,36 +881,74 @@
         'contact.html?brand=' + encodeURIComponent('Display Planning (' + displayInch + '" ' + ssRatio + ')') +
         '&item=' + encodeURIComponent('Max viewing distance ' + maxDistM.toFixed(1) + 'm / AVIXA ' + ssFactor + 'x');
 
-      // Recommendations
+      // Recommendations (Samsung Display + Yealink Video Conferencing)
       let recs = [];
       if (ssRatio === '21:9') {
         recs = [
-          { name: 'LG 105BM5N 105" 21:9 5K Display', desc: '21:9 ultrawide flagship display engineered for Teams Front Row', url: 'product-lg-105bm5n.html' },
-          { name: 'ViewSonic IFP105S 105" 21:9 Interactive Board', desc: '5K ultrawide multi-touch interactive display for large spaces', url: 'product-viewsonic-ifp105s.html' }
+          { badge: 'Ultrawide Display', name: 'LG 105BM5N 105" 21:9 5K Display', desc: '21:9 ultrawide flagship display engineered for Teams Front Row', url: 'product-lg-105bm5n.html' },
+          { badge: 'Display • Samsung', name: 'Samsung QM75C / QM85C Dual-Screen Option', desc: 'Side-by-side Samsung 24/7 anti-glare displays for wide room views', url: 'samsung.html' },
+          { badge: 'VC • Yealink', name: 'Yealink MeetingBar A50 Triple-Lens Bar', desc: '3×50MP AI tracking video bar ideal for Teams Front Row layouts', url: 'product-yealink-a50.html' },
+          { badge: 'VC • Yealink', name: 'Yealink MVC S50 Windows MTR Bundle', desc: 'Flagship triple-50MP camera + MCore compute for enterprise rooms', url: 'product-yealink-mvc-s50.html' }
+        ];
+      } else if (displayInch <= 43) {
+        recs = [
+          { badge: 'Display • Samsung', name: 'Samsung QM43C (43" 24/7 Anti-Glare)', desc: '43" 4K 500 nits non-glare ultra-slim display for focus booths', url: 'product-samsung-qm43c.html' },
+          { badge: 'Display • Samsung', name: 'Samsung QB43C (43" 16/7 Ultra-Slim)', desc: '43" 4K 28.5mm flush-mount commercial signage for huddle spaces', url: 'product-samsung-qb43c.html' },
+          { badge: 'VC • Yealink', name: 'Yealink MeetingBar A10 Compact 4K Bar', desc: 'All-in-one Android Teams & Zoom bar tailored for 1–4 person booths', url: 'product-yealink-a10.html' },
+          { badge: 'VC • Yealink', name: 'Yealink SmartVision 40 USB Video Bar', desc: 'Dual 48MP 120° ultra-wide AI framing with plug-and-play BYOD', url: 'product-yealink-smartvision-40.html' }
+        ];
+      } else if (displayInch <= 50) {
+        recs = [
+          { badge: 'Display • Samsung', name: 'Samsung QM50C (50" 24/7 Anti-Glare)', desc: '50" 4K 500 nits non-glare display for 2–4 person compact rooms', url: 'product-samsung-qm50c.html' },
+          { badge: 'Display • Samsung', name: 'Samsung QB50C (50" 16/7 Ultra-Slim)', desc: '50" 4K Dynamic Crystal Color commercial display with centered VESA', url: 'product-samsung-qb50c.html' },
+          { badge: 'VC • Yealink', name: 'Yealink MeetingBar A20 Small-Room Bar', desc: '20MP 133° ultra-wide AI auto-framing bar for PC-free meetings', url: 'product-yealink-a20.html' },
+          { badge: 'VC • Yealink', name: 'Yealink SmartVision 40 Dual-48MP Bar', desc: 'Voice tracking & AI noise cancellation for compact USB BYOD rooms', url: 'product-yealink-smartvision-40.html' }
+        ];
+      } else if (displayInch <= 55) {
+        recs = [
+          { badge: 'Display • Samsung', name: 'Samsung QM55C (55" 24/7 Anti-Glare)', desc: '55" 4K 500 nits anti-glare slim display for 2–5 person focus rooms', url: 'product-samsung-qm55c.html' },
+          { badge: 'Display • Samsung', name: 'Samsung QB55C (55" 16/7 Ultra-Slim)', desc: '55" 4K standard corporate display; WM55FX Flip also available', url: 'product-samsung-qb55c.html' },
+          { badge: 'VC • Yealink', name: 'Yealink MeetingBar A25 Triple-Lens Bar', desc: '151° triple-camera AI framing with zero blind spots at close range', url: 'product-yealink-a25.html' },
+          { badge: 'VC • Yealink', name: 'Yealink MeetingBar A40 Dual-48MP Bar', desc: 'Dual 48MP seamless stitching with IntelliFocus speaker framing', url: 'product-yealink-a40.html' }
         ];
       } else if (displayInch <= 65) {
         recs = [
-          { name: 'Logitech Rally Board 65 Interactive Board', desc: '65" 4K touch display with 1-inch sensor AI camera all-in-one', url: 'product-logitech-rally-board-65.html' },
-          { name: 'Samsung QM65C / BenQ SL6504 Commercial Display', desc: 'Ultra-slim high-brightness 4K commercial signage built for 24/7 use', url: 'product-samsung-qm65c.html' }
+          { badge: 'Display • Samsung', name: 'Samsung QM65C (65" 24/7 Anti-Glare)', desc: 'Best-selling 65" 4K 500 nits anti-glare display for 4–8 seat rooms', url: 'product-samsung-qm65c.html' },
+          { badge: 'Display • Samsung', name: 'Samsung QB65C (65" 16/7 Ultra-Slim)', desc: '65" 4K 28.5mm slim signage; WM65FX 65" Flip board also available', url: 'product-samsung-qb65c.html' },
+          { badge: 'VC • Yealink', name: 'Yealink MeetingBar A40 Dual-48MP Bar', desc: 'Native Android Teams & Zoom with crisp dual-48MP AI framing', url: 'product-yealink-a40.html' },
+          { badge: 'VC • Yealink', name: 'Yealink MVC S40 Small–Med Windows MTR', desc: 'Turnkey SmartVision 40 + MCore compute + touch console bundle', url: 'product-yealink-mvc-s40.html' }
+        ];
+      } else if (displayInch <= 75) {
+        recs = [
+          { badge: 'Display • Samsung', name: 'Samsung QM75C (75" 24/7 Anti-Glare)', desc: '75" 4K 500 nits 25% haze anti-glare display for 6–12 seat rooms', url: 'product-samsung-qm75c.html' },
+          { badge: 'Display • Samsung', name: 'Samsung QB75C (75" 16/7 Ultra-Slim)', desc: '75" 4K symmetric thin-bezel signage; WM75FX 75" Flip available', url: 'product-samsung-qb75c.html' },
+          { badge: 'VC • Yealink', name: 'Yealink MeetingBar A50 Triple-50MP Bar', desc: 'Flagship 3×50MP AI tracking video bar for medium-large spaces', url: 'product-yealink-a50.html' },
+          { badge: 'VC • Yealink', name: 'Yealink MVC S50 Medium-Large MTR', desc: 'Triple-50MP camera system + Windows MTR enterprise room kit', url: 'product-yealink-mvc-s50.html' }
         ];
       } else if (displayInch <= 86) {
         recs = [
-          { name: 'Samsung QM75C / QM85C Commercial Display', desc: '4K non-glare slim-bezel large display for medium & large rooms', url: displayInch >= 85 ? 'product-samsung-qm85c.html' : 'product-samsung-qm75c.html' },
-          { name: 'Yealink MeetingBoard Pro 86 / BenQ RP05', desc: '86" 4K interactive video conferencing board with integrated audio', url: 'product-yealink-meetingboard-pro-86.html' }
+          { badge: 'Display • Samsung', name: 'Samsung QM85C (85" 24/7 Anti-Glare)', desc: '85" 4K 500 nits flagship canvas for 10–16 seat conference rooms', url: 'product-samsung-qm85c.html' },
+          { badge: 'Display • Samsung', name: 'Samsung QB85C (85" 16/7 Ultra-Slim)', desc: '85" 4K projector-replacement signage; WM85FX 85" Flip available', url: 'product-samsung-qb85c.html' },
+          { badge: 'VC • Yealink', name: 'Yealink MVC S50 Medium-Large MTR', desc: '3×50MP AI tracking expandable with wireless & tabletop mic pods', url: 'product-yealink-mvc-s50.html' },
+          { badge: 'VC • Yealink', name: 'Yealink MeetingBoard Pro 86 VC Board', desc: '86" 4K interactive board + 150MP triple-lens AI video all-in-one', url: 'product-yealink-meetingboard-pro-86.html' }
         ];
       } else if (displayInch <= 105) {
         recs = [
-          { name: 'Large Commercial Display & Laser Projection', desc: 'Turnkey 98" commercial signage or 4K laser projection integration', url: 'display-projection-solution.html' },
-          { name: 'SGC Fine-Pitch LED Video Wall', desc: 'Seamless high-contrast display unaffected by bright ambient lighting', url: 'sgc-led.html' }
+          { badge: 'Display • Samsung', name: 'Samsung QM85C Dual 85" Display Setup', desc: 'Dual 85" 500 nits anti-glare displays for content + remote gallery', url: 'product-samsung-qm85c.html' },
+          { badge: 'Large Display', name: '98" Signage & High-Lumen Projection', desc: 'Turnkey 98" commercial display or 4K laser projection integration', url: 'display-projection-solution.html' },
+          { badge: 'VC • Yealink', name: 'Yealink MVC S80 Quad-Lens 20× MTR', desc: 'Quad-lens 20× optical zoom tracking for executive boardrooms', url: 'product-yealink-mvc-s80.html' },
+          { badge: 'VC • Yealink', name: 'Yealink MVC S90 Dual-Cam ProAV MTR', desc: 'Dual UVC86 12× PTZ + AVHub multi-camera switching & ceiling mics', url: 'product-yealink-mvc-s90.html' }
         ];
       } else {
         recs = [
-          { name: 'SGC COB Micro-Pitch LED Video Wall', desc: '136"–220" seamless high-brightness cinema-grade canvas', url: 'product-sgc-cob-fine-pitch.html' },
-          { name: 'Turnkey LED Video Wall Integration', desc: 'Includes steel framing, power distribution, thermal & room control', url: 'led-wall-solution.html' }
+          { badge: 'Display • LED', name: 'SGC COB Micro-Pitch LED Video Wall', desc: '136"–220" seamless high-brightness cinema-grade display canvas', url: 'product-sgc-cob-fine-pitch.html' },
+          { badge: 'Display • Samsung', name: 'Samsung Commercial Hub (Side Repeaters)', desc: 'Pair main LED wall with Samsung QM75C / QM85C confidence monitors', url: 'samsung.html' },
+          { badge: 'VC • Yealink', name: 'Yealink MVC S90 Dual-UVC86 ProAV MTR', desc: 'Dual 12× optical PTZ + AVHub built for large halls & boardrooms', url: 'product-yealink-mvc-s90.html' },
+          { badge: 'VC • Yealink', name: 'Yealink MVC S98 Flagship 3×SV80 MTR', desc: 'Triple-camera AI director + ceiling beamforming array & DSP audio', url: 'product-yealink-mvc-s98.html' }
         ];
       }
       document.getElementById('ss-rec-links').innerHTML = recs.map((r) =>
-        `<a href="${r.url}" class="p-4 rounded-2xl border border-aluminum/55 hover:border-amber-glow transition-colors flex items-center justify-between gap-3"><div><p class="text-sm font-medium text-matte-charcoal">${r.name}</p><p class="text-xs text-slate-warm mt-0.5">${r.desc}</p></div><span class="text-amber-glow font-medium shrink-0">&rarr;</span></a>`
+        `<a href="${r.url}" class="p-4 rounded-2xl border border-aluminum/55 hover:border-amber-glow transition-colors flex items-center justify-between gap-3"><div><span class="inline-block text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-arch-gray text-amber-glow font-medium mb-1">${r.badge}</span><p class="text-sm font-medium text-matte-charcoal">${r.name}</p><p class="text-xs text-slate-warm mt-0.5">${r.desc}</p></div><span class="text-amber-glow font-medium shrink-0">&rarr;</span></a>`
       ).join('');
     }
 
@@ -928,10 +974,8 @@
       btn.addEventListener('click', () => {
         const val = parseInt(btn.dataset.ssPreset, 10);
         document.getElementById('ss-inch-range').value = val;
-        if (val === 105) {
-          ssRatio = '21:9';
-          document.querySelectorAll('.ss-ratio-btn').forEach((b) => b.classList.toggle('active', b.dataset.ssRatio === '21:9'));
-        }
+        ssRatio = val === 105 ? '21:9' : '16:9';
+        document.querySelectorAll('.ss-ratio-btn').forEach((b) => b.classList.toggle('active', b.dataset.ssRatio === ssRatio));
         updateScreenSize();
       });
     });
@@ -984,6 +1028,82 @@
       document.getElementById('pj-consult-link').href =
         'contact.html?brand=' + encodeURIComponent('Projector Planning (' + inch + '" / Throw Ratio ' + trMin + '-' + trMax + ')') +
         '&item=' + encodeURIComponent('Est. mount distance ' + distText);
+
+      // Dynamic projector brand & model recommendations by throw ratio & screen size
+      let lensLabel = 'Standard Throw';
+      let pjRecs = [];
+      if (trMin <= 0.40) {
+        lensLabel = 'Ultra-Short Throw';
+        pjRecs = [
+          { brand: 'Epson', tag: '5,000 lm • 4KE • UST', name: 'Epson EB-810E / EB-815E', desc: '100" from just 9.8 cm wall offset; up to 160" with 21:9 support', url: 'product-epson-eb-810e.html' },
+          { brand: 'ViewSonic', tag: '5,000 lm • WUXGA • 0.25', name: 'ViewSonic LS832WU', desc: '0.25 ultra-short-throw laser supporting shadow-free images up to 170"', url: 'product-viewsonic-ls832wu.html' },
+          { brand: 'Optoma', tag: '4,000 lm • 1080p • 0.25', name: 'Optoma AZH430UST', desc: '0.25:1 reflective UST laser, cost-effective for 80"–120" rooms', url: 'product-optoma-azh430ust.html' },
+          inch > 150
+            ? { brand: 'Epson', tag: '6,200–7,300 lm • Short Throw', name: 'Epson EB-L690SU / L790SU', desc: 'Above 150", step up to high-lumen short-throw laser for bright halls', url: 'product-epson-eb-l790su.html' }
+            : { brand: 'Optoma', tag: '5,100 lm • True 4K • ST', name: 'Optoma ZK521ST (4K Short Throw)', desc: 'Upgrade to native 4K UHD short-throw if 1–1.5 m ceiling mount fits', url: 'product-optoma-zk507-zk521st.html' }
+        ];
+      } else if (trMin <= 0.95) {
+        lensLabel = 'Short Throw';
+        if (inch <= 120) {
+          pjRecs = [
+            { brand: 'Optoma', tag: '4,200–5,300 lm • 1080p ST', name: 'Optoma ZH451ST / ZH521ST', desc: 'Short-throw lens minimizes presenter shadows in 80"–130" rooms', url: 'product-optoma-zh521-series.html' },
+            { brand: 'Optoma', tag: '5,100 lm • True 4K ST', name: 'Optoma ZK521ST', desc: 'True 4K UHD DuraCore 30,000h laser for crisp 100"–140" visuals', url: 'product-optoma-zk507-zk521st.html' },
+            { brand: 'Optoma', tag: '5,000 lm • WUXGA (16:10)', name: 'Optoma AZU517ST', desc: 'Fixed short-throw WUXGA laser built for 16:10 screens & classrooms', url: 'product-optoma-azh500-501.html' },
+            { brand: 'ViewSonic', tag: '4,200 lm • 1080p ST', name: 'ViewSonic LS711HD', desc: 'Lamp-free 3rd-gen short-throw laser for compact shallow rooms', url: 'product-viewsonic-ls740hd.html' }
+          ];
+        } else if (inch <= 180) {
+          pjRecs = [
+            { brand: 'Epson', tag: '6,200–7,300 lm • 3LCD ST', name: 'Epson EB-L690SU / EB-L790SU', desc: '0.79 fixed short throw + wide lens shift for lit 120"–180" spaces', url: 'product-epson-eb-l790su.html' },
+            { brand: 'Optoma', tag: '6,000 lm • True 4K ST', name: 'Optoma AZK618TST', desc: 'High-lumen 4K UHD short-throw installation laser with IP6X dust seal', url: 'product-optoma-azk618tst-718t.html' },
+            { brand: 'ViewSonic', tag: '6,000 lm • WUXGA ST', name: 'ViewSonic LSC600WU-ST', desc: '6,000 lm short-throw ProAV laser for shallow halls & galleries', url: 'product-viewsonic-ls951wu.html' },
+            { brand: 'Optoma', tag: '5,300 lm • 1080p ST', name: 'Optoma ZH521ST', desc: '5,300 lm bright short-throw laser for training & simulation spaces', url: 'product-optoma-zh521-series.html' }
+          ];
+        } else {
+          pjRecs = [
+            { brand: 'Epson', tag: '8,000–20,000 lm • 4K Lens', name: 'Epson EB-PQ2008B / PQ2213B', desc: 'Interchangeable UST/short-throw 4K ProAV lenses for 200"–300" halls', url: 'product-epson-eb-l890e.html' },
+            { brand: 'Epson', tag: '7,000–7,300 lm • 3LCD ST', name: 'Epson EB-L790SU / L790SE', desc: 'High-brightness fixed short-throw (WUXGA / 4KE) with edge blending', url: 'product-epson-eb-l790su.html' },
+            { brand: 'Optoma', tag: '6,000 lm • True 4K ST', name: 'Optoma AZK618TST', desc: '4K UHD short-throw laser with warping & 24/7 auditorium reliability', url: 'product-optoma-azk618tst-718t.html' },
+            { brand: 'ViewSonic', tag: '6,000–8,500 lm • WUXGA Pro', name: 'ViewSonic LSC600WU-ST / LS951WU', desc: 'High-lumen WUXGA installation series with 360° & wide lens shift', url: 'product-viewsonic-ls951wu.html' }
+          ];
+        }
+      } else {
+        lensLabel = trMin >= 2.2 ? 'Long Throw' : 'Standard Throw';
+        if (inch <= 110) {
+          pjRecs = [
+            { brand: 'Epson', tag: '4,600 lm • 3LCD 1080p', name: 'Epson EB-L260F', desc: '1.62× optical zoom + 20,000h laser for vivid 80"–110" boardrooms', url: 'product-epson-eb-l260f.html' },
+            { brand: 'BenQ', tag: '4,000 lm • 1080p Laser', name: 'BenQ LH650', desc: '90% Rec.709 color accuracy + 1.3× zoom, energy-saving business choice', url: 'product-benq-lh650.html' },
+            { brand: 'Optoma', tag: '4,200–5,000 lm • 1080p Laser', name: 'Optoma OPZ500H / OPZ460H', desc: 'IP6X sealed optical engine & 30,000h DuraCore laser reliability', url: 'product-optoma-opz500h-460h.html' },
+            { brand: 'ViewSonic', tag: '5,000 lm • 1080p Laser', name: 'ViewSonic LS740HD', desc: '5,000 lm lights-on clarity with lamp-free 30,000h laser longevity', url: 'product-viewsonic-ls740hd.html' }
+          ];
+        } else if (inch <= 150) {
+          pjRecs = [
+            { brand: 'Epson', tag: '5,200–6,200 lm • WUXGA 3LCD', name: 'Epson EB-L530U / EB-L630U', desc: '1.6× zoom + ±50% V lens shift + HDBaseT, top pick for 120"–150"', url: 'product-epson-eb-l530u.html' },
+            { brand: 'BenQ', tag: '5,500 lm • True 4K UHD', name: 'BenQ LK935', desc: 'True 4K UHD + 1.6× zoom & wide lens shift for crisp CAD & slides', url: 'product-benq-lk935.html' },
+            { brand: 'ViewSonic', tag: '5,500 lm • True 4K UHD', name: 'ViewSonic LS901-4K', desc: '1.7× optical zoom + H/V lens shift for sharp 120"–150" presentations', url: 'product-viewsonic-ls901-4k.html' },
+            { brand: 'Boxlight', tag: '6,200 lm • WUXGA Laser', name: 'Boxlight AYU620', desc: '6,200 lm high brightness + 1.6× zoom for bright training rooms', url: 'product-boxlight-ayu620.html' }
+          ];
+        } else if (inch <= 200) {
+          pjRecs = [
+            { brand: 'Epson', tag: '6,500–7,300 lm • WUXGA / 4KE', name: 'Epson EB-L690U / EB-L790U', desc: 'Compact high-lumen flagship with 1.6× zoom & HDBaseT for 150"–200"', url: 'product-epson-eb-l690u.html' },
+            { brand: 'Sharp', tag: '6,000–7,200 lm • True 4K UHD', name: 'Sharp XP-P601Q-W / XP-P721Q-W', desc: 'Japanese-engineered 4K UHD laser for large boardrooms & showrooms', url: 'product-sharp-xp-p601q-p721q.html' },
+            { brand: 'Optoma', tag: '7,000 lm • True 4K ProAV', name: 'Optoma AZK718T', desc: '7,000 lm native 4K + 1.6× zoom, dual-axis shift & IP6X sealed optics', url: 'product-optoma-azk618tst-718t.html' },
+            { brand: 'Boxlight', tag: '7,200 lm • WUXGA ProAV', name: 'Boxlight KVU700', desc: '7,200 lm installation laser with HDBaseT & multi-projector blending', url: 'product-boxlight-kvu700.html' }
+          ];
+        } else {
+          pjRecs = [
+            { brand: 'Epson', tag: '8,000–20,000 lm • 4K ProAV', name: 'Epson EB-L890E / EB-PQ Series', desc: '8,000–20,000 lm 3LCD 4K installation laser with interchangeable lenses', url: 'product-epson-eb-l890e.html' },
+            { brand: 'ViewSonic', tag: '8,000–8,500 lm • WUXGA ProAV', name: 'ViewSonic LS951WU / LS960WU', desc: '8,000–8,500 lm high-value installation laser for 200"–300" venues', url: 'product-viewsonic-ls951wu.html' },
+            { brand: 'Boxlight', tag: '8,200 lm • WUXGA Flagship', name: 'Boxlight KVU800 (KV800)', desc: '8,200 lm flagship auditorium laser with HDBaseT & geometric warping', url: 'product-boxlight-kvu800.html' },
+            { brand: 'Sharp', tag: '7,400 lm • WUXGA 3LCD', name: 'Sharp XP-P721U-W', desc: '7,400 lm bright lecture-hall laser with 1.6× zoom & wide lens shift', url: 'product-sharp-xp-p621u-p721u.html' }
+          ];
+        }
+      }
+      const trLabel = Math.abs(trMax - trMin) < 0.01 ? trMin.toFixed(2) : (trMin.toFixed(2) + '–' + trMax.toFixed(2));
+      document.getElementById('pj-rec-heading').textContent =
+        'Recommended Models for ' + inch + '" (' + pjRatio + ') | ' + lensLabel + ' (TR ' + trLabel + ') | ' + lumen + ':';
+      document.getElementById('pj-rec-links').innerHTML = pjRecs.map((r) =>
+        `<a href="${r.url}" class="p-4 rounded-2xl border border-aluminum/55 hover:border-amber-glow transition-colors flex items-center justify-between gap-3"><div><span class="inline-block text-[10px] tracking-wide px-2 py-0.5 rounded-full bg-arch-gray text-amber-glow font-medium mb-1">${r.brand} &bull; ${r.tag}</span><p class="text-sm font-medium text-matte-charcoal">${r.name}</p><p class="text-xs text-slate-warm mt-0.5">${r.desc}</p></div><span class="text-amber-glow font-medium shrink-0">&rarr;</span></a>`
+      ).join('');
     }
     document.getElementById('pj-inch').addEventListener('input', updateProjector);
     document.getElementById('pj-tr-min').addEventListener('input', updateProjector);

@@ -1,7 +1,18 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T00:25:00.000Z",
+  "updatedAt": "2026-12-27T13:10:00.000Z",
   "resources": [
+    {
+      "category": "ops",
+      "tag": "圖文手冊 · 交機安裝",
+      "audience": "已購買客戶必看",
+      "title": "Yealink MeetingBar A40 交機拆箱與安裝簡易指南",
+      "desc": "專為購買客戶打造的圖文簡易使用手冊：含互動開箱清點表、安裝高度與視角圖解、背板接線與 CTP25 單線直連圖、首次開機與驗收清單，支援一鍵列印存 PDF。",
+      "ctaText": "開啟圖文安裝手冊",
+      "url": "guide-yealink-a40.html",
+      "secondaryText": "A40 產品規格",
+      "secondaryUrl": "product-yealink-a40.html"
+    },
     {
       "category": "it",
       "tag": "PDF · 2027 最新版",
