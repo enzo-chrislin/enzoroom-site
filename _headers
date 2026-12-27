@@ -1,0 +1,14 @@
+# Cloudflare Workers Static Assets Cache-Control Headers
+# Eliminates Lighthouse "Use efficient cache lifetimes" warnings while keeping HTML fresh.
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/dark-theme.css
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/theme-toggle.js
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/data/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400

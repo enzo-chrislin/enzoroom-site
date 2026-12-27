@@ -95,7 +95,9 @@
     <!-- Google Fonts: Inter & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" /></noscript>
     
     <!-- Tailwind Custom Design Tokens -->
     <script>
@@ -173,7 +175,8 @@
         }
     </style>
     <link rel="stylesheet" href="../dark-theme.css">
-    <script src="../theme-toggle.js"></script>
+    <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('enzo-theme')||'dark');}catch(e){}</script>
+  <script src="../theme-toggle.js" defer></script>
 </head>
 <body class="font-sans selection:bg-enzo-dark selection:text-white flex flex-col min-h-screen">
 
@@ -182,7 +185,7 @@
         <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
             <!-- Left Enzo Logo -->
             <a href="index.html" class="flex items-center gap-2.5 group focus:outline-none" aria-label="Enzo Technology Home">
-                <img src="../assets/brands/enzo-logo.png" alt="Enzo" class="h-8 md:h-9 w-auto object-contain shrink-0 transition-opacity group-hover:opacity-80" />
+                <img src="../assets/brands/enzo-logo.png" alt="Enzo" class="h-8 md:h-9 w-auto object-contain shrink-0 transition-opacity group-hover:opacity-80" width="120" height="36" />
             </a>
 
             <!-- Desktop Navigation -->
@@ -320,7 +323,7 @@
         <section class="py-12 sm:py-16 lg:py-20">
             <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
                 <!-- Responsive: 4 cols xl, 3 cols lg, 2 cols sm, 1 col mobile -->
-                <div id="brands-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-7">
+                <div id="brands-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-7 min-h-[1400px]">
                     <!-- Dynamically rendered by JavaScript below -->
                 </div>
             </div>
@@ -409,7 +412,7 @@
                 <!-- Col 1: Brand -->
                 <div class="space-y-5">
                     <a href="index.html" class="inline-flex items-center gap-2.5" aria-label="Enzo Technology Home">
-                        <img src="../assets/brands/enzo-logo.png" alt="Enzo" class="h-7 w-auto object-contain shrink-0" />
+                        <img src="../assets/brands/enzo-logo.png" alt="Enzo" class="h-7 w-auto object-contain shrink-0" width="100" height="28" />
                     </a>
                     <p class="text-[13px] text-white/60 leading-[1.8] font-light">
                         Video Conferencing &amp; Spatial Acoustic System Integrators.<br>
