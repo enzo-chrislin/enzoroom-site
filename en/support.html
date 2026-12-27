@@ -259,7 +259,8 @@
 
           <!-- Quick Section Jumps -->
           <div class="pt-3 flex flex-wrap gap-2.5">
-            <a href="guide-yealink-a40.html" class="px-5 py-2.5 text-xs font-medium rounded-full bg-amber-glow text-white hover:bg-matte-charcoal transition-colors">Yealink A40 Setup Guide (Visual) &rarr;</a>
+            <a href="#install-guides" class="px-5 py-2.5 text-xs font-medium rounded-full bg-amber-glow text-white hover:bg-matte-charcoal transition-colors">Brand Setup Manuals (32)</a>
+            <a href="guide-yealink-a40.html" class="px-5 py-2.5 text-xs font-medium rounded-full bg-white text-amber-glow border border-amber-glow/70 hover:bg-amber-glow hover:text-white transition-colors">Yealink A40 Visual Guide &rarr;</a>
             <a href="#downloads" class="px-5 py-2.5 text-xs font-medium rounded-full bg-matte-charcoal text-white hover:bg-neutral-800 transition-colors">Docs &amp; Catalogs</a>
             <a href="#designer-collab" class="px-5 py-2.5 text-xs font-medium rounded-full bg-white text-matte-charcoal border border-aluminum hover:border-matte-charcoal transition-colors">Designer Collaboration</a>
             <a href="#faq" class="px-5 py-2.5 text-xs font-medium rounded-full bg-white text-matte-charcoal border border-aluminum hover:border-matte-charcoal transition-colors">IT Technical FAQ</a>
@@ -269,8 +270,42 @@
       </div>
     </section>
 
+    <!-- ==================== PER-BRAND INSTALLATION MANUALS ==================== -->
+    <section id="install-guides" class="scroll-mt-24 py-16 sm:py-24 bg-white border-b border-aluminum/30">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <div class="inline-flex items-center space-x-2 text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-glow"></span>
+              <span>Brand Installation Manuals &bull; 32 Brands</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal tracking-tight">Delivery &amp; Installation Manuals by Brand</h2>
+            <p class="text-sm text-slate-warm">Every authorized brand has its own dedicated manual block so customers can quickly locate visual unboxing, mounting, and wiring guides.</p>
+          </div>
+          <div class="w-full lg:w-80">
+            <label for="brand-guide-search" class="sr-only">Search brand or model installation guide</label>
+            <input id="brand-guide-search" type="text" placeholder="Search brand or model (e.g. Yealink, A40, Samsung)" class="w-full px-4 py-2.5 text-xs sm:text-sm bg-arch-gray/70 border border-aluminum/80 rounded-full text-matte-charcoal placeholder:text-slate-warm/70 focus:outline-none focus:border-matte-charcoal transition-colors" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Installation Manual Brand Categories">
+          <button type="button" data-brand-cat="all" class="brand-cat-btn active whitespace-nowrap px-4 py-2 text-xs font-medium rounded-full bg-matte-charcoal text-white border border-matte-charcoal transition-all">All Brands (32)</button>
+          <button type="button" data-brand-cat="video" class="brand-cat-btn whitespace-nowrap px-4 py-2 text-xs font-normal rounded-full bg-white text-slate-warm border border-aluminum/80 hover:border-matte-charcoal hover:text-matte-charcoal transition-all">Video Conferencing (9)</button>
+          <button type="button" data-brand-cat="display" class="brand-cat-btn whitespace-nowrap px-4 py-2 text-xs font-normal rounded-full bg-white text-slate-warm border border-aluminum/80 hover:border-matte-charcoal hover:text-matte-charcoal transition-all">Displays &amp; Projection (9)</button>
+          <button type="button" data-brand-cat="audio" class="brand-cat-btn whitespace-nowrap px-4 py-2 text-xs font-normal rounded-full bg-white text-slate-warm border border-aluminum/80 hover:border-matte-charcoal hover:text-matte-charcoal transition-all">Audio &amp; Comms (6)</button>
+          <button type="button" data-brand-cat="network" class="brand-cat-btn whitespace-nowrap px-4 py-2 text-xs font-normal rounded-full bg-white text-slate-warm border border-aluminum/80 hover:border-matte-charcoal hover:text-matte-charcoal transition-all">Network &amp; Wireless (6)</button>
+          <button type="button" data-brand-cat="other" class="brand-cat-btn whitespace-nowrap px-4 py-2 text-xs font-normal rounded-full bg-white text-slate-warm border border-aluminum/80 hover:border-matte-charcoal hover:text-matte-charcoal transition-all">Stands &amp; Enterprise (2)</button>
+        </div>
+
+        <div id="brand-guides-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <div id="brand-guides-empty" class="hidden py-12 text-center rounded-2xl bg-arch-gray/50 border border-aluminum/45 text-sm text-slate-warm">
+          No matching brand blocks found. Try another keyword or select All Brands.
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== TECHNICAL DOCUMENTS & DOWNLOADS ==================== -->
-    <section id="downloads" class="py-16 sm:py-24 bg-white border-b border-aluminum/30">
+    <section id="downloads" class="py-16 sm:py-24 bg-arch-gray/45 border-b border-aluminum/30">
       <div class="max-w-7xl mx-auto px-6 md:px-10">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div class="space-y-2 max-w-2xl">
@@ -757,9 +792,142 @@
       });
     }
 
+    // Per-Brand Installation Manuals Rendering & Filtering
+    let brandGuidesData = [
+      {
+        id: 'yealink', name: 'Yealink', category: 'video', categoryLabel: 'Video Conferencing',
+        logo: '../assets/brands/yealink.png', hubUrl: 'yealink.html',
+        scope: 'MeetingBar A10–A50, MVC S40–S98 MTR, MeetingBoard Pro, CTP25',
+        guides: [{ title: 'MeetingBar A40 Unboxing & Quick Setup Guide (Visual)', badge: 'Available', url: 'guide-yealink-a40.html' }]
+      },
+      { id: 'samsung', name: 'Samsung', category: 'display', categoryLabel: 'Displays & Projection', logo: '../assets/brands/samsung.svg', hubUrl: 'samsung.html', scope: 'QMC 24/7 Anti-Glare, QBC 16/7 Ultra-Slim, Flip WMFX / R / A Boards', guides: [] },
+      { id: 'logitech', name: 'Logitech', category: 'video', categoryLabel: 'Video Conferencing', logo: '../assets/brands/logitech.svg', hubUrl: 'logitech.html', scope: 'Rally Bar 2 / Bar / Mini / Huddle, Rally Board 65, Sight, Tap IP', guides: [] },
+      { id: 'poly', name: 'Poly / HP', category: 'video', categoryLabel: 'Video Conferencing', logo: '../assets/brands/poly.svg', hubUrl: 'poly.html', scope: 'Studio X32 / X52 / X72, G62, Studio V52 / V72, TC10 Touch Controller', guides: [] },
+      { id: 'cisco', name: 'Cisco', category: 'video', categoryLabel: 'Video Conferencing', logo: '../assets/brands/cisco.svg', hubUrl: 'cisco.html', scope: 'Room Bar / Bar Pro, Room Kit EQ / EQX / Pro, Room Navigator', guides: [] },
+      { id: 'jabra', name: 'Jabra', category: 'video', categoryLabel: 'Video Conferencing', logo: '../assets/brands/jabra.svg', hubUrl: 'jabra.html', scope: 'PanaCast 50 / 50 VBS, Speak2 Speakerphones, Evolve2 Headsets', guides: [] },
+      { id: 'aver', name: 'AVer', category: 'video', categoryLabel: 'Video Conferencing', logo: '../assets/brands/aver.png', hubUrl: 'aver.html', scope: 'VB342 Pro / VB350, CAM520 Pro3 / CAM570, MT300N Matrix Tracking Box', guides: [] },
+      { id: 'sony', name: 'Sony', category: 'video', categoryLabel: 'Video Conferencing', logo: '../assets/brands/sony.svg', hubUrl: 'sony.html', scope: 'BRC-AM7 / BRC-X400, SRG-A12 / SRG-A40 / SRG-X40UH PTZ Cameras', guides: [] },
+      { id: 'crestron', name: 'Crestron', category: 'video', categoryLabel: 'Video Conferencing', logo: '../assets/brands/crestron.svg', hubUrl: 'crestron.html', scope: 'Flex MTR Systems, AirMedia Wireless Presentation, Room Control', guides: [] },
+      { id: 'maxhub', name: 'MAXHUB', category: 'video', categoryLabel: 'Video Conferencing', logo: '../assets/brands/maxhub.svg', hubUrl: 'maxhub.html', scope: 'V6 / XBoard Interactive Displays, UC S15 / M40 Video Bars', guides: [] },
+      { id: 'lg', name: 'LG', category: 'display', categoryLabel: 'Displays & Projection', logo: '../assets/brands/lg.svg', hubUrl: 'lg.html', scope: '105BM5N 21:9 Ultrawide, UH5F / UL3J-B Signage, CreateBoard', guides: [] },
+      { id: 'epson', name: 'EPSON', category: 'display', categoryLabel: 'Displays & Projection', logo: '../assets/brands/epson.svg', hubUrl: 'epson.html', scope: 'EB-810E UST, EB-L530U / L690U / L790SU / L890E Laser Projectors', guides: [] },
+      { id: 'viewsonic', name: 'ViewSonic', category: 'display', categoryLabel: 'Displays & Projection', logo: '../assets/brands/viewsonic.svg', hubUrl: 'viewsonic.html', scope: 'ViewBoard IFP53 / IFP105S Boards, LS832WU / LS901-4K Projectors', guides: [] },
+      { id: 'benq', name: 'BenQ', category: 'display', categoryLabel: 'Displays & Projection', logo: '../assets/brands/benq.svg', hubUrl: 'benq.html', scope: 'RP05 / RE05AC Boards, SL04 / ST04 Signage, LH650 / LK935 Projectors', guides: [] },
+      { id: 'sharp', name: 'Sharp', category: 'display', categoryLabel: 'Displays & Projection', logo: '../assets/brands/sharp.svg', hubUrl: 'sharp.html', scope: 'PN-ME 43"–98" Commercial Displays, XP-P601Q / P721U Laser Projectors', guides: [] },
+      { id: 'optoma', name: 'Optoma', category: 'display', categoryLabel: 'Displays & Projection', logo: '../assets/brands/optoma.svg', hubUrl: 'optoma.html', scope: 'AZH430UST, ZH521 / ZK521ST / AZK718T Commercial & ProAV Projectors', guides: [] },
+      { id: 'boxlight', name: 'Boxlight', category: 'display', categoryLabel: 'Displays & Projection', logo: '../assets/brands/boxlight.svg', hubUrl: 'boxlight.html', scope: 'AYU520 / AYU620 Business Laser, KVU700 / KVU800 ProAV Projectors', guides: [] },
+      { id: 'sgc-led', name: 'SGC-LED Video Wall', category: 'display', categoryLabel: 'Displays & Projection', logo: '../assets/brands/sgc-led.svg', hubUrl: 'sgc-led.html', scope: 'COB / GOB Fine-Pitch LED Walls, Controllers & Front-Service Manuals', guides: [] },
+      { id: 'epos', name: 'EPOS', category: 'audio', categoryLabel: 'Audio & Comms', logo: '../assets/brands/epos.svg', hubUrl: 'epos.html', scope: 'EXPAND 40 / 80 Speakerphones, IMPACT / ADAPT Enterprise Headsets', guides: [] },
+      { id: 'vtech', name: 'VTech', category: 'audio', categoryLabel: 'Audio & Comms', logo: '../assets/brands/vtech.svg', hubUrl: 'vtech.html', scope: 'VCS754 / VCS850 Conference Phones, Hospitality & SIP Phones', guides: [] },
+      { id: 'fanvil', name: 'Fanvil', category: 'audio', categoryLabel: 'Audio & Comms', logo: '../assets/brands/fanvil.svg', hubUrl: 'fanvil.html', scope: 'V64 / V65 / X-Series IP Phones, SIP Intercoms & Paging Systems', guides: [] },
+      { id: 'yeastar', name: 'Yeastar', category: 'audio', categoryLabel: 'Audio & Comms', logo: '../assets/brands/yeastar.svg', hubUrl: 'yeastar.html', scope: 'P520–P570 / S-Series IPPBX Appliances, Extensions & SIP Trunks', guides: [] },
+      { id: 'konftel', name: 'Konftel', category: 'audio', categoryLabel: 'Audio & Comms', logo: '../assets/brands/konftel.svg', hubUrl: 'konftel.html', scope: 'Konftel 800 / Ego Conference Audio & One-Cable Video Kits', guides: [] },
+      { id: 'axtel', name: 'Axtel', category: 'audio', categoryLabel: 'Audio & Comms', logo: '../assets/brands/axtel.svg', hubUrl: 'axtel.html', scope: 'Enterprise Noise-Canceling Headsets & USB / QD Adapters', guides: [] },
+      { id: 'tplink', name: 'TP-Link Omada', category: 'network', categoryLabel: 'Network & Wireless', logo: '../assets/brands/tplink.svg', hubUrl: 'tplink.html', scope: 'Omada Wi-Fi 6 / 7 Access Points, PoE Switches & Cloud Controller', guides: [] },
+      { id: 'zyxel', name: 'Zyxel', category: 'network', categoryLabel: 'Network & Wireless', logo: '../assets/brands/zyxel.svg', hubUrl: 'zyxel.html', scope: 'Nebula Cloud APs, PoE+ Switches & USG FLEX Security Firewalls', guides: [] },
+      { id: 'px', name: 'PX', category: 'network', categoryLabel: 'Network & Wireless', logo: '../assets/brands/px.svg', hubUrl: 'px.html', scope: '4K Wireless HDMI Extenders & Long-Range Optical HDMI Cables', guides: [] },
+      { id: 'northvision', name: 'NorthVision', category: 'network', categoryLabel: 'Network & Wireless', logo: '../assets/brands/northvision.svg', hubUrl: 'northvision.html', scope: 'VisionShare Wireless Presentation & BYOM Integration Kits', guides: [] },
+      { id: 'redishow', name: 'rediShow', category: 'network', categoryLabel: 'Network & Wireless', logo: '../assets/brands/redishow.png', hubUrl: 'redishow.html', scope: 'Driver-Free Wireless Presentation & Split-Screen Sharing', guides: [] },
+      { id: 'screenbeam', name: 'ScreenBeam', category: 'network', categoryLabel: 'Network & Wireless', logo: '../assets/brands/screenbeam.svg', hubUrl: 'screenbeam.html', scope: 'ScreenBeam 1100 Plus Wireless Display & Miracast / AirPlay Setup', guides: [] },
+      { id: 'enzo-stands', name: 'Enzo AV Stands', category: 'other', categoryLabel: 'Stands & Enterprise', logo: '../assets/brands/enzo-logo.png', hubUrl: 'enzo-stands.html', scope: 'Heavy-Duty Mobile Carts, Dual-Display Stands & Load Guides', guides: [] },
+      { id: 'quickin', name: 'QuickIn ERP', category: 'other', categoryLabel: 'Stands & Enterprise', logo: '../assets/brands/quickin.png', hubUrl: 'quickin.html', scope: 'Enterprise ERP, WMS×TMS Smart Logistics & Mobile App Onboarding', guides: [] }
+    ];
+
+    const brandGuidesGrid = document.getElementById('brand-guides-grid');
+    const brandGuidesEmpty = document.getElementById('brand-guides-empty');
+    const brandGuideSearch = document.getElementById('brand-guide-search');
+    let activeBrandCat = 'all';
+
+    function renderBrandGuides() {
+      if (!brandGuidesGrid) return;
+      const q = (brandGuideSearch ? brandGuideSearch.value : '').trim().toLowerCase();
+      const filtered = brandGuidesData.filter((b) => {
+        const catOk = activeBrandCat === 'all' || b.category === activeBrandCat;
+        if (!catOk) return false;
+        if (!q) return true;
+        const guideText = (b.guides || []).map((g) => g.title).join(' ').toLowerCase();
+        return (
+          b.name.toLowerCase().includes(q) ||
+          b.id.toLowerCase().includes(q) ||
+          b.scope.toLowerCase().includes(q) ||
+          b.categoryLabel.toLowerCase().includes(q) ||
+          guideText.includes(q)
+        );
+      });
+      if (brandGuidesEmpty) brandGuidesEmpty.classList.toggle('hidden', filtered.length > 0);
+      brandGuidesGrid.innerHTML = filtered.map((b) => {
+        const hasGuides = Array.isArray(b.guides) && b.guides.length > 0;
+        const borderClass = hasGuides
+          ? 'border-2 border-amber-glow/75 bg-white shadow-[0_14px_36px_-22px_rgba(184,138,90,0.45)]'
+          : 'border border-aluminum/55 bg-arch-gray/55 hover:border-matte-charcoal/40';
+        const statusPill = hasGuides
+          ? `<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-green-600/15 text-green-700 font-medium">${b.guides.length} Visual Guide</span>`
+          : `<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white text-slate-warm border border-aluminum/50">${b.categoryLabel}</span>`;
+        const guidesBlock = hasGuides
+          ? `<div class="space-y-2">${b.guides.map((g) => `
+              <a href="${g.url}" class="block p-3.5 rounded-xl bg-arch-gray/80 border border-amber-glow/55 hover:bg-amber-glow hover:text-white group transition-colors">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs sm:text-sm font-medium text-matte-charcoal group-hover:text-white">${g.title}</span>
+                  <span class="text-amber-glow group-hover:text-white font-semibold shrink-0">&rarr;</span>
+                </div>
+              </a>`).join('')}
+            </div>`
+          : `<div class="p-3.5 rounded-xl bg-white/85 border border-dashed border-aluminum/70 text-xs text-slate-warm leading-relaxed">
+              Covered models: ${b.scope}<br />
+              <span class="text-[11px] text-amber-glow font-medium">Visual online guides coming soon — request PDF manuals from our engineers anytime.</span>
+            </div>`;
+        return `
+          <article id="guide-brand-${b.id}" class="rounded-2xl p-6 ${borderClass} transition-all flex flex-col justify-between space-y-5">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-3">
+                <div class="inline-flex items-center gap-2.5 min-w-0">
+                  <div class="bg-white border border-aluminum/60 rounded-lg h-9 px-2.5 flex items-center justify-center shrink-0">
+                    <img src="${b.logo}" alt="${b.name} Logo" class="brand-logo-img h-4 max-w-[78px] object-contain" loading="lazy" />
+                  </div>
+                  <h3 class="text-base font-medium text-matte-charcoal truncate">${b.name}</h3>
+                </div>
+                ${statusPill}
+              </div>
+              ${hasGuides ? `<p class="text-xs text-slate-warm">Models: ${b.scope}</p>` : ''}
+              ${guidesBlock}
+            </div>
+            <div class="pt-3.5 border-t border-aluminum/35 flex items-center justify-between gap-2 text-xs">
+              <a href="contact.html?brand=${encodeURIComponent(b.name)}&amp;item=${encodeURIComponent('Installation Manual Request')}" class="font-medium text-matte-charcoal hover:text-amber-glow transition-colors">
+                Request Manual &rarr;
+              </a>
+              <a href="${b.hubUrl}" class="text-[11px] text-slate-warm hover:text-matte-charcoal transition-colors">
+                Brand Hub
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.querySelectorAll('.brand-cat-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.brand-cat-btn').forEach((b) => {
+          b.classList.remove('active', 'bg-matte-charcoal', 'text-white', 'border-matte-charcoal', 'font-medium');
+          b.classList.add('bg-white', 'text-slate-warm', 'border-aluminum/80', 'font-normal');
+        });
+        btn.classList.remove('bg-white', 'text-slate-warm', 'border-aluminum/80', 'font-normal');
+        btn.classList.add('active', 'bg-matte-charcoal', 'text-white', 'border-matte-charcoal', 'font-medium');
+        activeBrandCat = btn.dataset.brandCat;
+        renderBrandGuides();
+      });
+    });
+    if (brandGuideSearch) brandGuideSearch.addEventListener('input', renderBrandGuides);
+    renderBrandGuides();
+
     fetch('../data/en/support.json', { cache: 'no-cache' })
       .then((res) => (res.ok ? res.json() : null))
       .then((payload) => {
+        if (payload && Array.isArray(payload.brandGuides) && payload.brandGuides.length > 0) {
+          brandGuidesData = payload.brandGuides;
+          const allBrandBtn = document.querySelector('.brand-cat-btn[data-brand-cat="all"]');
+          if (allBrandBtn) allBrandBtn.textContent = `All Brands (${brandGuidesData.length})`;
+          renderBrandGuides();
+        }
         if (payload && Array.isArray(payload.resources)) {
           resourcesData = payload.resources;
           const allBtn = document.querySelector('.res-filter[data-filter="all"]');

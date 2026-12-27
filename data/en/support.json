@@ -1,6 +1,334 @@
 {
-  "version": 1,
-  "updatedAt": "2026-12-27T13:10:00.000Z",
+  "version": 2,
+  "updatedAt": "2026-12-27T13:22:00.000Z",
+  "brandGuides": [
+    {
+      "id": "yealink",
+      "name": "Yealink",
+      "category": "video",
+      "categoryLabel": "Video Conferencing",
+      "logo": "../assets/brands/yealink.png",
+      "hubUrl": "yealink.html",
+      "scope": "MeetingBar A10–A50, MVC S40–S98 MTR, MeetingBoard Pro, CTP25",
+      "guides": [
+        {
+          "title": "MeetingBar A40 Unboxing & Quick Setup Guide (Visual)",
+          "badge": "Available",
+          "url": "guide-yealink-a40.html"
+        }
+      ]
+    },
+    {
+      "id": "samsung",
+      "name": "Samsung",
+      "category": "display",
+      "categoryLabel": "Displays & Projection",
+      "logo": "../assets/brands/samsung.svg",
+      "hubUrl": "samsung.html",
+      "scope": "QMC 24/7 Anti-Glare, QBC 16/7 Ultra-Slim, Flip WMFX / R / A Boards",
+      "guides": []
+    },
+    {
+      "id": "logitech",
+      "name": "Logitech",
+      "category": "video",
+      "categoryLabel": "Video Conferencing",
+      "logo": "../assets/brands/logitech.svg",
+      "hubUrl": "logitech.html",
+      "scope": "Rally Bar 2 / Bar / Mini / Huddle, Rally Board 65, Sight, Tap IP",
+      "guides": []
+    },
+    {
+      "id": "poly",
+      "name": "Poly / HP",
+      "category": "video",
+      "categoryLabel": "Video Conferencing",
+      "logo": "../assets/brands/poly.svg",
+      "hubUrl": "poly.html",
+      "scope": "Studio X32 / X52 / X72, G62, Studio V52 / V72, TC10 Touch Controller",
+      "guides": []
+    },
+    {
+      "id": "cisco",
+      "name": "Cisco",
+      "category": "video",
+      "categoryLabel": "Video Conferencing",
+      "logo": "../assets/brands/cisco.svg",
+      "hubUrl": "cisco.html",
+      "scope": "Room Bar / Bar Pro, Room Kit EQ / EQX / Pro, Room Navigator",
+      "guides": []
+    },
+    {
+      "id": "jabra",
+      "name": "Jabra",
+      "category": "video",
+      "categoryLabel": "Video Conferencing",
+      "logo": "../assets/brands/jabra.svg",
+      "hubUrl": "jabra.html",
+      "scope": "PanaCast 50 / 50 VBS, Speak2 Speakerphones, Evolve2 Headsets",
+      "guides": []
+    },
+    {
+      "id": "aver",
+      "name": "AVer",
+      "category": "video",
+      "categoryLabel": "Video Conferencing",
+      "logo": "../assets/brands/aver.png",
+      "hubUrl": "aver.html",
+      "scope": "VB342 Pro / VB350, CAM520 Pro3 / CAM570, MT300N Matrix Tracking Box",
+      "guides": []
+    },
+    {
+      "id": "sony",
+      "name": "Sony",
+      "category": "video",
+      "categoryLabel": "Video Conferencing",
+      "logo": "../assets/brands/sony.svg",
+      "hubUrl": "sony.html",
+      "scope": "BRC-AM7 / BRC-X400, SRG-A12 / SRG-A40 / SRG-X40UH PTZ Cameras",
+      "guides": []
+    },
+    {
+      "id": "crestron",
+      "name": "Crestron",
+      "category": "video",
+      "categoryLabel": "Video Conferencing",
+      "logo": "../assets/brands/crestron.svg",
+      "hubUrl": "crestron.html",
+      "scope": "Flex MTR Systems, AirMedia Wireless Presentation, Room Control",
+      "guides": []
+    },
+    {
+      "id": "maxhub",
+      "name": "MAXHUB",
+      "category": "video",
+      "categoryLabel": "Video Conferencing",
+      "logo": "../assets/brands/maxhub.svg",
+      "hubUrl": "maxhub.html",
+      "scope": "V6 / XBoard Interactive Displays, UC S15 / M40 Video Bars",
+      "guides": []
+    },
+    {
+      "id": "lg",
+      "name": "LG",
+      "category": "display",
+      "categoryLabel": "Displays & Projection",
+      "logo": "../assets/brands/lg.svg",
+      "hubUrl": "lg.html",
+      "scope": "105BM5N 21:9 Ultrawide, UH5F / UL3J-B Signage, CreateBoard",
+      "guides": []
+    },
+    {
+      "id": "epson",
+      "name": "EPSON",
+      "category": "display",
+      "categoryLabel": "Displays & Projection",
+      "logo": "../assets/brands/epson.svg",
+      "hubUrl": "epson.html",
+      "scope": "EB-810E UST, EB-L530U / L690U / L790SU / L890E Laser Projectors",
+      "guides": []
+    },
+    {
+      "id": "viewsonic",
+      "name": "ViewSonic",
+      "category": "display",
+      "categoryLabel": "Displays & Projection",
+      "logo": "../assets/brands/viewsonic.svg",
+      "hubUrl": "viewsonic.html",
+      "scope": "ViewBoard IFP53 / IFP105S Boards, LS832WU / LS901-4K Projectors",
+      "guides": []
+    },
+    {
+      "id": "benq",
+      "name": "BenQ",
+      "category": "display",
+      "categoryLabel": "Displays & Projection",
+      "logo": "../assets/brands/benq.svg",
+      "hubUrl": "benq.html",
+      "scope": "RP05 / RE05AC Boards, SL04 / ST04 Signage, LH650 / LK935 Projectors",
+      "guides": []
+    },
+    {
+      "id": "sharp",
+      "name": "Sharp",
+      "category": "display",
+      "categoryLabel": "Displays & Projection",
+      "logo": "../assets/brands/sharp.svg",
+      "hubUrl": "sharp.html",
+      "scope": "PN-ME 43\"–98\" Commercial Displays, XP-P601Q / P721U Laser Projectors",
+      "guides": []
+    },
+    {
+      "id": "optoma",
+      "name": "Optoma",
+      "category": "display",
+      "categoryLabel": "Displays & Projection",
+      "logo": "../assets/brands/optoma.svg",
+      "hubUrl": "optoma.html",
+      "scope": "AZH430UST, ZH521 / ZK521ST / AZK718T Commercial & ProAV Projectors",
+      "guides": []
+    },
+    {
+      "id": "boxlight",
+      "name": "Boxlight",
+      "category": "display",
+      "categoryLabel": "Displays & Projection",
+      "logo": "../assets/brands/boxlight.svg",
+      "hubUrl": "boxlight.html",
+      "scope": "AYU520 / AYU620 Business Laser, KVU700 / KVU800 ProAV Projectors",
+      "guides": []
+    },
+    {
+      "id": "sgc-led",
+      "name": "SGC-LED Video Wall",
+      "category": "display",
+      "categoryLabel": "Displays & Projection",
+      "logo": "../assets/brands/sgc-led.svg",
+      "hubUrl": "sgc-led.html",
+      "scope": "COB / GOB Fine-Pitch LED Walls, Controllers & Front-Service Manuals",
+      "guides": []
+    },
+    {
+      "id": "epos",
+      "name": "EPOS",
+      "category": "audio",
+      "categoryLabel": "Audio & Comms",
+      "logo": "../assets/brands/epos.svg",
+      "hubUrl": "epos.html",
+      "scope": "EXPAND 40 / 80 Speakerphones, IMPACT / ADAPT Enterprise Headsets",
+      "guides": []
+    },
+    {
+      "id": "vtech",
+      "name": "VTech",
+      "category": "audio",
+      "categoryLabel": "Audio & Comms",
+      "logo": "../assets/brands/vtech.svg",
+      "hubUrl": "vtech.html",
+      "scope": "VCS754 / VCS850 Conference Phones, Hospitality & SIP Phones",
+      "guides": []
+    },
+    {
+      "id": "fanvil",
+      "name": "Fanvil",
+      "category": "audio",
+      "categoryLabel": "Audio & Comms",
+      "logo": "../assets/brands/fanvil.svg",
+      "hubUrl": "fanvil.html",
+      "scope": "V64 / V65 / X-Series IP Phones, SIP Intercoms & Paging Systems",
+      "guides": []
+    },
+    {
+      "id": "yeastar",
+      "name": "Yeastar",
+      "category": "audio",
+      "categoryLabel": "Audio & Comms",
+      "logo": "../assets/brands/yeastar.svg",
+      "hubUrl": "yeastar.html",
+      "scope": "P520–P570 / S-Series IPPBX Appliances, Extensions & SIP Trunks",
+      "guides": []
+    },
+    {
+      "id": "konftel",
+      "name": "Konftel",
+      "category": "audio",
+      "categoryLabel": "Audio & Comms",
+      "logo": "../assets/brands/konftel.svg",
+      "hubUrl": "konftel.html",
+      "scope": "Konftel 800 / Ego Conference Audio & One-Cable Video Kits",
+      "guides": []
+    },
+    {
+      "id": "axtel",
+      "name": "Axtel",
+      "category": "audio",
+      "categoryLabel": "Audio & Comms",
+      "logo": "../assets/brands/axtel.svg",
+      "hubUrl": "axtel.html",
+      "scope": "Enterprise Noise-Canceling Headsets & USB / QD Adapters",
+      "guides": []
+    },
+    {
+      "id": "tplink",
+      "name": "TP-Link Omada",
+      "category": "network",
+      "categoryLabel": "Network & Wireless",
+      "logo": "../assets/brands/tplink.svg",
+      "hubUrl": "tplink.html",
+      "scope": "Omada Wi-Fi 6 / 7 Access Points, PoE Switches & Cloud Controller",
+      "guides": []
+    },
+    {
+      "id": "zyxel",
+      "name": "Zyxel",
+      "category": "network",
+      "categoryLabel": "Network & Wireless",
+      "logo": "../assets/brands/zyxel.svg",
+      "hubUrl": "zyxel.html",
+      "scope": "Nebula Cloud APs, PoE+ Switches & USG FLEX Security Firewalls",
+      "guides": []
+    },
+    {
+      "id": "px",
+      "name": "PX",
+      "category": "network",
+      "categoryLabel": "Network & Wireless",
+      "logo": "../assets/brands/px.svg",
+      "hubUrl": "px.html",
+      "scope": "4K Wireless HDMI Extenders & Long-Range Optical HDMI Cables",
+      "guides": []
+    },
+    {
+      "id": "northvision",
+      "name": "NorthVision",
+      "category": "network",
+      "categoryLabel": "Network & Wireless",
+      "logo": "../assets/brands/northvision.svg",
+      "hubUrl": "northvision.html",
+      "scope": "VisionShare Wireless Presentation & BYOM Integration Kits",
+      "guides": []
+    },
+    {
+      "id": "redishow",
+      "name": "rediShow",
+      "category": "network",
+      "categoryLabel": "Network & Wireless",
+      "logo": "../assets/brands/redishow.png",
+      "hubUrl": "redishow.html",
+      "scope": "Driver-Free Wireless Presentation & Split-Screen Sharing",
+      "guides": []
+    },
+    {
+      "id": "screenbeam",
+      "name": "ScreenBeam",
+      "category": "network",
+      "categoryLabel": "Network & Wireless",
+      "logo": "../assets/brands/screenbeam.svg",
+      "hubUrl": "screenbeam.html",
+      "scope": "ScreenBeam 1100 Plus Wireless Display & Miracast / AirPlay Setup",
+      "guides": []
+    },
+    {
+      "id": "enzo-stands",
+      "name": "Enzo AV Stands",
+      "category": "other",
+      "categoryLabel": "Stands & Enterprise",
+      "logo": "../assets/brands/enzo-logo.png",
+      "hubUrl": "enzo-stands.html",
+      "scope": "Heavy-Duty Mobile Carts, Dual-Display Stands & Load Guides",
+      "guides": []
+    },
+    {
+      "id": "quickin",
+      "name": "QuickIn ERP",
+      "category": "other",
+      "categoryLabel": "Stands & Enterprise",
+      "logo": "../assets/brands/quickin.png",
+      "hubUrl": "quickin.html",
+      "scope": "Enterprise ERP, WMS×TMS Smart Logistics & Mobile App Onboarding",
+      "guides": []
+    }
+  ],
   "resources": [
     {
       "category": "ops",
@@ -18,7 +346,7 @@
       "tag": "PDF · 2027 Edition",
       "audience": "Enterprise IT & Procurement",
       "title": "Enzo Technology Smart Space Integration Catalog",
-      "desc": "Comprehensive portfolio covering 13+ authorized global brands and standardized blueprints from focus booths and medium rooms to boardrooms and auditoriums.",
+      "desc": "Comprehensive portfolio covering 32 authorized global brands and standardized blueprints from focus booths and medium rooms to boardrooms and auditoriums.",
       "ctaText": "Request HD Catalog",
       "presetItem": "Enterprise Procurement Inquiry",
       "presetName": "Enzo Technology Smart Space Integration Catalog (PDF)"

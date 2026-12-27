@@ -259,7 +259,8 @@
 
           <!-- Quick Section Jumps -->
           <div class="pt-3 flex flex-wrap gap-2.5">
-            <a href="guide-yealink-a40.html" class="px-5 py-2.5 text-xs font-medium rounded-full bg-amber-glow text-white hover:bg-matte-charcoal transition-colors">Yealink A40 交機安裝手冊（圖文） →</a>
+            <a href="#install-guides" class="px-5 py-2.5 text-xs font-medium rounded-full bg-amber-glow text-white hover:bg-matte-charcoal transition-colors">各品牌交機安裝手冊 (32)</a>
+            <a href="guide-yealink-a40.html" class="px-5 py-2.5 text-xs font-medium rounded-full bg-white text-amber-glow border border-amber-glow/70 hover:bg-amber-glow hover:text-white transition-colors">Yealink A40 圖文手冊 →</a>
             <a href="#downloads" class="px-5 py-2.5 text-xs font-medium rounded-full bg-matte-charcoal text-white hover:bg-neutral-800 transition-colors">技術文件與型錄</a>
             <a href="#designer-collab" class="px-5 py-2.5 text-xs font-medium rounded-full bg-white text-matte-charcoal border border-aluminum hover:border-matte-charcoal transition-colors">設計師圖面協作</a>
             <a href="#faq" class="px-5 py-2.5 text-xs font-medium rounded-full bg-white text-matte-charcoal border border-aluminum hover:border-matte-charcoal transition-colors">IT 常見技術 FAQ</a>
@@ -269,8 +270,44 @@
       </div>
     </section>
 
+    <!-- ==================== PER-BRAND INSTALLATION MANUALS ==================== -->
+    <section id="install-guides" class="scroll-mt-24 py-16 sm:py-24 bg-white border-b border-aluminum/30">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <div class="inline-flex items-center space-x-2 text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-glow"></span>
+              <span>Brand Installation Manuals &bull; 32 Brands</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal tracking-tight">各品牌交機與安裝手冊專區</h2>
+            <p class="text-sm text-slate-warm">每個代理品牌皆設有獨立安裝手冊區塊，方便已購買客戶依品牌查找圖文交機教學、拆箱清點與接線說明。</p>
+          </div>
+          <div class="w-full lg:w-80">
+            <label for="brand-guide-search" class="sr-only">搜尋品牌或機型安裝手冊</label>
+            <input id="brand-guide-search" type="text" placeholder="搜尋品牌或機型（例：Yealink、A40、Samsung）" class="w-full px-4 py-2.5 text-xs sm:text-sm bg-arch-gray/70 border border-aluminum/80 rounded-full text-matte-charcoal placeholder:text-slate-warm/70 focus:outline-none focus:border-matte-charcoal transition-colors" />
+          </div>
+        </div>
+
+        <!-- Brand Category Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="安裝手冊品牌分類">
+          <button type="button" data-brand-cat="all" class="brand-cat-btn active whitespace-nowrap px-4 py-2 text-xs font-medium rounded-full bg-matte-charcoal text-white border border-matte-charcoal transition-all">全部品牌 (32)</button>
+          <button type="button" data-brand-cat="video" class="brand-cat-btn whitespace-nowrap px-4 py-2 text-xs font-normal rounded-full bg-white text-slate-warm border border-aluminum/80 hover:border-matte-charcoal hover:text-matte-charcoal transition-all">視訊會議 (9)</button>
+          <button type="button" data-brand-cat="display" class="brand-cat-btn whitespace-nowrap px-4 py-2 text-xs font-normal rounded-full bg-white text-slate-warm border border-aluminum/80 hover:border-matte-charcoal hover:text-matte-charcoal transition-all">商用顯示與投影 (9)</button>
+          <button type="button" data-brand-cat="audio" class="brand-cat-btn whitespace-nowrap px-4 py-2 text-xs font-normal rounded-full bg-white text-slate-warm border border-aluminum/80 hover:border-matte-charcoal hover:text-matte-charcoal transition-all">語音與耳麥 (6)</button>
+          <button type="button" data-brand-cat="network" class="brand-cat-btn whitespace-nowrap px-4 py-2 text-xs font-normal rounded-full bg-white text-slate-warm border border-aluminum/80 hover:border-matte-charcoal hover:text-matte-charcoal transition-all">網路與無線投屏 (6)</button>
+          <button type="button" data-brand-cat="other" class="brand-cat-btn whitespace-nowrap px-4 py-2 text-xs font-normal rounded-full bg-white text-slate-warm border border-aluminum/80 hover:border-matte-charcoal hover:text-matte-charcoal transition-all">立架與企業系統 (2)</button>
+        </div>
+
+        <!-- 32 Independent Brand Blocks Grid -->
+        <div id="brand-guides-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <div id="brand-guides-empty" class="hidden py-12 text-center rounded-2xl bg-arch-gray/50 border border-aluminum/45 text-sm text-slate-warm">
+          找不到符合條件的品牌區塊，請嘗試其他關鍵字或切換「全部品牌」。
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== TECHNICAL DOCUMENTS & DOWNLOADS ==================== -->
-    <section id="downloads" class="py-16 sm:py-24 bg-white border-b border-aluminum/30">
+    <section id="downloads" class="py-16 sm:py-24 bg-arch-gray/45 border-b border-aluminum/30">
       <div class="max-w-7xl mx-auto px-6 md:px-10">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div class="space-y-2 max-w-2xl">
@@ -757,9 +794,142 @@
       });
     }
 
+    // Per-Brand Installation Manuals Rendering & Filtering
+    let brandGuidesData = [
+      {
+        id: 'yealink', name: 'Yealink 億聯', category: 'video', categoryLabel: '視訊會議',
+        logo: 'assets/brands/yealink.png', hubUrl: 'yealink.html',
+        scope: 'MeetingBar A10–A50、MVC S40–S98 MTR、MeetingBoard Pro、CTP25',
+        guides: [{ title: 'MeetingBar A40 交機拆箱與安裝簡易指南（圖文手冊）', badge: '已上線', url: 'guide-yealink-a40.html' }]
+      },
+      { id: 'samsung', name: 'Samsung 三星', category: 'display', categoryLabel: '商用顯示與投影', logo: 'assets/brands/samsung.svg', hubUrl: 'samsung.html', scope: 'QMC 24/7 防眩光商顯、QBC 16/7 超薄商顯、Flip WMFX / R / A 互動白板', guides: [] },
+      { id: 'logitech', name: 'Logitech 羅技', category: 'video', categoryLabel: '視訊會議', logo: 'assets/brands/logitech.svg', hubUrl: 'logitech.html', scope: 'Rally Bar 2 / Bar / Mini / Huddle、Rally Board 65、Sight、Tap IP', guides: [] },
+      { id: 'poly', name: 'Poly / HP', category: 'video', categoryLabel: '視訊會議', logo: 'assets/brands/poly.svg', hubUrl: 'poly.html', scope: 'Studio X32 / X52 / X72、G62、Studio V52 / V72、TC10 觸控板', guides: [] },
+      { id: 'cisco', name: 'Cisco 思科', category: 'video', categoryLabel: '視訊會議', logo: 'assets/brands/cisco.svg', hubUrl: 'cisco.html', scope: 'Room Bar / Bar Pro、Room Kit EQ / EQX / Pro、Room Navigator', guides: [] },
+      { id: 'jabra', name: 'Jabra 捷波朗', category: 'video', categoryLabel: '視訊會議', logo: 'assets/brands/jabra.svg', hubUrl: 'jabra.html', scope: 'PanaCast 50 / 50 VBS、Speak2 會議全向麥、Evolve2 商務耳麥', guides: [] },
+      { id: 'aver', name: 'AVer 圓展', category: 'video', categoryLabel: '視訊會議', logo: 'assets/brands/aver.png', hubUrl: 'aver.html', scope: 'VB342 Pro / VB350、CAM520 Pro3 / CAM570、MT300N 矩陣追蹤盒', guides: [] },
+      { id: 'sony', name: 'Sony 索尼', category: 'video', categoryLabel: '視訊會議', logo: 'assets/brands/sony.svg', hubUrl: 'sony.html', scope: 'BRC-AM7 / BRC-X400、SRG-A12 / SRG-A40 / SRG-X40UH PTZ 攝影機', guides: [] },
+      { id: 'crestron', name: 'Crestron 快思聰', category: 'video', categoryLabel: '視訊會議', logo: 'assets/brands/crestron.svg', hubUrl: 'crestron.html', scope: 'Flex MTR 會議室系統、AirMedia 無線協作、會議室環控觸控屏', guides: [] },
+      { id: 'maxhub', name: 'MAXHUB', category: 'video', categoryLabel: '視訊會議', logo: 'assets/brands/maxhub.svg', hubUrl: 'maxhub.html', scope: 'V6 / XBoard 互動會議平板、UC S15 / M40 視訊一體機、無線投屏', guides: [] },
+      { id: 'lg', name: 'LG 樂金', category: 'display', categoryLabel: '商用顯示與投影', logo: 'assets/brands/lg.svg', hubUrl: 'lg.html', scope: '105BM5N 21:9 寬屏、UH5F / UL3J-B 商用顯示器、CreateBoard 白板', guides: [] },
+      { id: 'epson', name: 'EPSON 愛普生', category: 'display', categoryLabel: '商用顯示與投影', logo: 'assets/brands/epson.svg', hubUrl: 'epson.html', scope: 'EB-810E 極短焦、EB-L530U / L690U / L790SU / L890E 雷射投影機', guides: [] },
+      { id: 'viewsonic', name: 'ViewSonic 優派', category: 'display', categoryLabel: '商用顯示與投影', logo: 'assets/brands/viewsonic.svg', hubUrl: 'viewsonic.html', scope: 'ViewBoard IFP53 / IFP105S 互動白板、LS832WU / LS901-4K 雷射投影', guides: [] },
+      { id: 'benq', name: 'BenQ 明基', category: 'display', categoryLabel: '商用顯示與投影', logo: 'assets/brands/benq.svg', hubUrl: 'benq.html', scope: 'RP05 / RE05AC 互動白板、SL04 / ST04 商用顯示器、LH650 / LK935 投影', guides: [] },
+      { id: 'sharp', name: 'Sharp 夏普', category: 'display', categoryLabel: '商用顯示與投影', logo: 'assets/brands/sharp.svg', hubUrl: 'sharp.html', scope: 'PN-ME 43"–98" 商用顯示器、XP-P601Q / P721U 高亮度雷射投影', guides: [] },
+      { id: 'optoma', name: 'Optoma 奧圖碼', category: 'display', categoryLabel: '商用顯示與投影', logo: 'assets/brands/optoma.svg', hubUrl: 'optoma.html', scope: 'AZH430UST 超短焦、ZH521 / ZK521ST / AZK718T 商務與工程雷射投影', guides: [] },
+      { id: 'boxlight', name: 'Boxlight', category: 'display', categoryLabel: '商用顯示與投影', logo: 'assets/brands/boxlight.svg', hubUrl: 'boxlight.html', scope: 'AYU520 / AYU620 商務雷射、KVU700 / KVU800 工程雷射投影機', guides: [] },
+      { id: 'sgc-led', name: 'SGC-LED 電視牆', category: 'display', categoryLabel: '商用顯示與投影', logo: 'assets/brands/sgc-led.svg', hubUrl: 'sgc-led.html', scope: 'COB / GOB 室內小間距 LED 電視牆、視訊處理器與箱體前維護說明', guides: [] },
+      { id: 'epos', name: 'EPOS', category: 'audio', categoryLabel: '語音與耳麥', logo: 'assets/brands/epos.svg', hubUrl: 'epos.html', scope: 'EXPAND 40 / 80 會議全向麥克風、IMPACT / ADAPT 企業抗噪耳麥', guides: [] },
+      { id: 'vtech', name: 'VTech', category: 'audio', categoryLabel: '語音與耳麥', logo: 'assets/brands/vtech.svg', hubUrl: 'vtech.html', scope: 'VCS754 / VCS850 會議電話、飯店與企業 SIP 話機部署設定', guides: [] },
+      { id: 'fanvil', name: 'Fanvil 方位', category: 'audio', categoryLabel: '語音與耳麥', logo: 'assets/brands/fanvil.svg', hubUrl: 'fanvil.html', scope: 'V64 / V65 / X 系列企業 IP 話機、SIP 對講門禁與廣播設備', guides: [] },
+      { id: 'yeastar', name: 'Yeastar 星縱', category: 'audio', categoryLabel: '語音與耳麥', logo: 'assets/brands/yeastar.svg', hubUrl: 'yeastar.html', scope: 'P520–P570 / S 系列企業 IPPBX 交換機、分機註冊與外線設定', guides: [] },
+      { id: 'konftel', name: 'Konftel', category: 'audio', categoryLabel: '語音與耳麥', logo: 'assets/brands/konftel.svg', hubUrl: 'konftel.html', scope: 'Konftel 800 / Ego / Cam50 會議電話與單線 USB 視訊套組', guides: [] },
+      { id: 'axtel', name: 'Axtel', category: 'audio', categoryLabel: '語音與耳麥', logo: 'assets/brands/axtel.svg', hubUrl: 'axtel.html', scope: '商務客服降噪耳麥與 USB / QD 轉接線材配置說明', guides: [] },
+      { id: 'tplink', name: 'TP-Link Omada', category: 'network', categoryLabel: '網路與無線投屏', logo: 'assets/brands/tplink.svg', hubUrl: 'tplink.html', scope: 'Omada Wi-Fi 6 / 7 企業基地台、PoE 交換器與雲端控制器設定', guides: [] },
+      { id: 'zyxel', name: 'Zyxel 合勤', category: 'network', categoryLabel: '網路與無線投屏', logo: 'assets/brands/zyxel.svg', hubUrl: 'zyxel.html', scope: 'Nebula 雲端無線 AP、PoE+ 交換器與 USG FLEX 防火牆設定', guides: [] },
+      { id: 'px', name: '大通 PX', category: 'network', categoryLabel: '網路與無線投屏', logo: 'assets/brands/px.svg', hubUrl: 'px.html', scope: '4K 無線影音傳輸器、HDMI 光纖長距線與會議投屏設備', guides: [] },
+      { id: 'northvision', name: 'NorthVision', category: 'network', categoryLabel: '網路與無線投屏', logo: 'assets/brands/northvision.svg', hubUrl: 'northvision.html', scope: 'VisionShare 無線簡報投屏器與 BYOM 無線視訊整合系統', guides: [] },
+      { id: 'redishow', name: 'rediShow', category: 'network', categoryLabel: '網路與無線投屏', logo: 'assets/brands/redishow.png', hubUrl: 'redishow.html', scope: '免驅動無線投影簡報接收器與多畫面分割操作說明', guides: [] },
+      { id: 'screenbeam', name: 'ScreenBeam', category: 'network', categoryLabel: '網路與無線投屏', logo: 'assets/brands/screenbeam.svg', hubUrl: 'screenbeam.html', scope: 'ScreenBeam 1100 Plus 企業無線簡報與 Miracast / AirPlay 部署', guides: [] },
+      { id: 'enzo-stands', name: 'Enzo 會議應用立架', category: 'other', categoryLabel: '立架與企業系統', logo: 'assets/brands/enzo-logo.png', hubUrl: 'enzo-stands.html', scope: '商用大尺寸電視移動推車、雙屏支架、視訊托盤組裝與承重規範', guides: [] },
+      { id: 'quickin', name: 'QuickIn 鈞陽系統', category: 'other', categoryLabel: '立架與企業系統', logo: 'assets/brands/quickin.png', hubUrl: 'quickin.html', scope: '企業 ERP 進銷存／製造、WMS×TMS 智慧倉配與行動 APP 導入指南', guides: [] }
+    ];
+
+    const brandGuidesGrid = document.getElementById('brand-guides-grid');
+    const brandGuidesEmpty = document.getElementById('brand-guides-empty');
+    const brandGuideSearch = document.getElementById('brand-guide-search');
+    let activeBrandCat = 'all';
+
+    function renderBrandGuides() {
+      if (!brandGuidesGrid) return;
+      const q = (brandGuideSearch ? brandGuideSearch.value : '').trim().toLowerCase();
+      const filtered = brandGuidesData.filter((b) => {
+        const catOk = activeBrandCat === 'all' || b.category === activeBrandCat;
+        if (!catOk) return false;
+        if (!q) return true;
+        const guideText = (b.guides || []).map((g) => g.title).join(' ').toLowerCase();
+        return (
+          b.name.toLowerCase().includes(q) ||
+          b.id.toLowerCase().includes(q) ||
+          b.scope.toLowerCase().includes(q) ||
+          b.categoryLabel.toLowerCase().includes(q) ||
+          guideText.includes(q)
+        );
+      });
+      if (brandGuidesEmpty) brandGuidesEmpty.classList.toggle('hidden', filtered.length > 0);
+      brandGuidesGrid.innerHTML = filtered.map((b) => {
+        const hasGuides = Array.isArray(b.guides) && b.guides.length > 0;
+        const borderClass = hasGuides
+          ? 'border-2 border-amber-glow/75 bg-white shadow-[0_14px_36px_-22px_rgba(184,138,90,0.45)]'
+          : 'border border-aluminum/55 bg-arch-gray/55 hover:border-matte-charcoal/40';
+        const statusPill = hasGuides
+          ? `<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-green-600/15 text-green-700 font-medium">已上線 ${b.guides.length} 份圖文手冊</span>`
+          : `<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white text-slate-warm border border-aluminum/50">${b.categoryLabel}</span>`;
+        const guidesBlock = hasGuides
+          ? `<div class="space-y-2">${b.guides.map((g) => `
+              <a href="${g.url}" class="block p-3.5 rounded-xl bg-arch-gray/80 border border-amber-glow/55 hover:bg-amber-glow hover:text-white group transition-colors">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs sm:text-sm font-medium text-matte-charcoal group-hover:text-white">${g.title}</span>
+                  <span class="text-amber-glow group-hover:text-white font-semibold shrink-0">&rarr;</span>
+                </div>
+              </a>`).join('')}
+            </div>`
+          : `<div class="p-3.5 rounded-xl bg-white/85 border border-dashed border-aluminum/70 text-xs text-slate-warm leading-relaxed">
+              涵蓋機型：${b.scope}<br />
+              <span class="text-[11px] text-amber-glow font-medium">圖文線上版陸續建置中，可先聯繫工程師取得對應機型 PDF 手冊。</span>
+            </div>`;
+        return `
+          <article id="guide-brand-${b.id}" class="rounded-2xl p-6 ${borderClass} transition-all flex flex-col justify-between space-y-5">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-3">
+                <div class="inline-flex items-center gap-2.5 min-w-0">
+                  <div class="bg-white border border-aluminum/60 rounded-lg h-9 px-2.5 flex items-center justify-center shrink-0">
+                    <img src="${b.logo}" alt="${b.name} Logo" class="brand-logo-img h-4 max-w-[78px] object-contain" loading="lazy" />
+                  </div>
+                  <h3 class="text-base font-medium text-matte-charcoal truncate">${b.name}</h3>
+                </div>
+                ${statusPill}
+              </div>
+              ${hasGuides ? `<p class="text-xs text-slate-warm">涵蓋機型：${b.scope}</p>` : ''}
+              ${guidesBlock}
+            </div>
+            <div class="pt-3.5 border-t border-aluminum/35 flex items-center justify-between gap-2 text-xs">
+              <a href="contact.html?brand=${encodeURIComponent(b.name)}&amp;item=${encodeURIComponent('交機安裝手冊索取')}" class="font-medium text-matte-charcoal hover:text-amber-glow transition-colors">
+                索取此品牌手冊 &rarr;
+              </a>
+              <a href="${b.hubUrl}" class="text-[11px] text-slate-warm hover:text-matte-charcoal transition-colors">
+                前往品牌專館
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.querySelectorAll('.brand-cat-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.brand-cat-btn').forEach((b) => {
+          b.classList.remove('active', 'bg-matte-charcoal', 'text-white', 'border-matte-charcoal', 'font-medium');
+          b.classList.add('bg-white', 'text-slate-warm', 'border-aluminum/80', 'font-normal');
+        });
+        btn.classList.remove('bg-white', 'text-slate-warm', 'border-aluminum/80', 'font-normal');
+        btn.classList.add('active', 'bg-matte-charcoal', 'text-white', 'border-matte-charcoal', 'font-medium');
+        activeBrandCat = btn.dataset.brandCat;
+        renderBrandGuides();
+      });
+    });
+    if (brandGuideSearch) brandGuideSearch.addEventListener('input', renderBrandGuides);
+    renderBrandGuides();
+
     fetch('data/support.json', { cache: 'no-cache' })
       .then((res) => (res.ok ? res.json() : null))
       .then((payload) => {
+        if (payload && Array.isArray(payload.brandGuides) && payload.brandGuides.length > 0) {
+          brandGuidesData = payload.brandGuides;
+          const allBrandBtn = document.querySelector('.brand-cat-btn[data-brand-cat="all"]');
+          if (allBrandBtn) allBrandBtn.textContent = `全部品牌 (${brandGuidesData.length})`;
+          renderBrandGuides();
+        }
         if (payload && Array.isArray(payload.resources)) {
           resourcesData = payload.resources;
           const allBtn = document.querySelector('.res-filter[data-filter="all"]');

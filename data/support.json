@@ -1,6 +1,334 @@
 {
-  "version": 1,
-  "updatedAt": "2026-12-27T13:10:00.000Z",
+  "version": 2,
+  "updatedAt": "2026-12-27T13:22:00.000Z",
+  "brandGuides": [
+    {
+      "id": "yealink",
+      "name": "Yealink 億聯",
+      "category": "video",
+      "categoryLabel": "視訊會議",
+      "logo": "assets/brands/yealink.png",
+      "hubUrl": "yealink.html",
+      "scope": "MeetingBar A10–A50、MVC S40–S98 MTR、MeetingBoard Pro、CTP25",
+      "guides": [
+        {
+          "title": "MeetingBar A40 交機拆箱與安裝簡易指南（圖文手冊）",
+          "badge": "已上線",
+          "url": "guide-yealink-a40.html"
+        }
+      ]
+    },
+    {
+      "id": "samsung",
+      "name": "Samsung 三星",
+      "category": "display",
+      "categoryLabel": "商用顯示與投影",
+      "logo": "assets/brands/samsung.svg",
+      "hubUrl": "samsung.html",
+      "scope": "QMC 24/7 防眩光商顯、QBC 16/7 超薄商顯、Flip WMFX / R / A 互動白板",
+      "guides": []
+    },
+    {
+      "id": "logitech",
+      "name": "Logitech 羅技",
+      "category": "video",
+      "categoryLabel": "視訊會議",
+      "logo": "assets/brands/logitech.svg",
+      "hubUrl": "logitech.html",
+      "scope": "Rally Bar 2 / Bar / Mini / Huddle、Rally Board 65、Sight、Tap IP",
+      "guides": []
+    },
+    {
+      "id": "poly",
+      "name": "Poly / HP",
+      "category": "video",
+      "categoryLabel": "視訊會議",
+      "logo": "assets/brands/poly.svg",
+      "hubUrl": "poly.html",
+      "scope": "Studio X32 / X52 / X72、G62、Studio V52 / V72、TC10 觸控板",
+      "guides": []
+    },
+    {
+      "id": "cisco",
+      "name": "Cisco 思科",
+      "category": "video",
+      "categoryLabel": "視訊會議",
+      "logo": "assets/brands/cisco.svg",
+      "hubUrl": "cisco.html",
+      "scope": "Room Bar / Bar Pro、Room Kit EQ / EQX / Pro、Room Navigator",
+      "guides": []
+    },
+    {
+      "id": "jabra",
+      "name": "Jabra 捷波朗",
+      "category": "video",
+      "categoryLabel": "視訊會議",
+      "logo": "assets/brands/jabra.svg",
+      "hubUrl": "jabra.html",
+      "scope": "PanaCast 50 / 50 VBS、Speak2 會議全向麥、Evolve2 商務耳麥",
+      "guides": []
+    },
+    {
+      "id": "aver",
+      "name": "AVer 圓展",
+      "category": "video",
+      "categoryLabel": "視訊會議",
+      "logo": "assets/brands/aver.png",
+      "hubUrl": "aver.html",
+      "scope": "VB342 Pro / VB350、CAM520 Pro3 / CAM570、MT300N 矩陣追蹤盒",
+      "guides": []
+    },
+    {
+      "id": "sony",
+      "name": "Sony 索尼",
+      "category": "video",
+      "categoryLabel": "視訊會議",
+      "logo": "assets/brands/sony.svg",
+      "hubUrl": "sony.html",
+      "scope": "BRC-AM7 / BRC-X400、SRG-A12 / SRG-A40 / SRG-X40UH PTZ 攝影機",
+      "guides": []
+    },
+    {
+      "id": "crestron",
+      "name": "Crestron 快思聰",
+      "category": "video",
+      "categoryLabel": "視訊會議",
+      "logo": "assets/brands/crestron.svg",
+      "hubUrl": "crestron.html",
+      "scope": "Flex MTR 會議室系統、AirMedia 無線協作、會議室環控觸控屏",
+      "guides": []
+    },
+    {
+      "id": "maxhub",
+      "name": "MAXHUB",
+      "category": "video",
+      "categoryLabel": "視訊會議",
+      "logo": "assets/brands/maxhub.svg",
+      "hubUrl": "maxhub.html",
+      "scope": "V6 / XBoard 互動會議平板、UC S15 / M40 視訊一體機、無線投屏",
+      "guides": []
+    },
+    {
+      "id": "lg",
+      "name": "LG 樂金",
+      "category": "display",
+      "categoryLabel": "商用顯示與投影",
+      "logo": "assets/brands/lg.svg",
+      "hubUrl": "lg.html",
+      "scope": "105BM5N 21:9 寬屏、UH5F / UL3J-B 商用顯示器、CreateBoard 白板",
+      "guides": []
+    },
+    {
+      "id": "epson",
+      "name": "EPSON 愛普生",
+      "category": "display",
+      "categoryLabel": "商用顯示與投影",
+      "logo": "assets/brands/epson.svg",
+      "hubUrl": "epson.html",
+      "scope": "EB-810E 極短焦、EB-L530U / L690U / L790SU / L890E 雷射投影機",
+      "guides": []
+    },
+    {
+      "id": "viewsonic",
+      "name": "ViewSonic 優派",
+      "category": "display",
+      "categoryLabel": "商用顯示與投影",
+      "logo": "assets/brands/viewsonic.svg",
+      "hubUrl": "viewsonic.html",
+      "scope": "ViewBoard IFP53 / IFP105S 互動白板、LS832WU / LS901-4K 雷射投影",
+      "guides": []
+    },
+    {
+      "id": "benq",
+      "name": "BenQ 明基",
+      "category": "display",
+      "categoryLabel": "商用顯示與投影",
+      "logo": "assets/brands/benq.svg",
+      "hubUrl": "benq.html",
+      "scope": "RP05 / RE05AC 互動白板、SL04 / ST04 商用顯示器、LH650 / LK935 投影",
+      "guides": []
+    },
+    {
+      "id": "sharp",
+      "name": "Sharp 夏普",
+      "category": "display",
+      "categoryLabel": "商用顯示與投影",
+      "logo": "assets/brands/sharp.svg",
+      "hubUrl": "sharp.html",
+      "scope": "PN-ME 43\"–98\" 商用顯示器、XP-P601Q / P721U 高亮度雷射投影",
+      "guides": []
+    },
+    {
+      "id": "optoma",
+      "name": "Optoma 奧圖碼",
+      "category": "display",
+      "categoryLabel": "商用顯示與投影",
+      "logo": "assets/brands/optoma.svg",
+      "hubUrl": "optoma.html",
+      "scope": "AZH430UST 超短焦、ZH521 / ZK521ST / AZK718T 商務與工程雷射投影",
+      "guides": []
+    },
+    {
+      "id": "boxlight",
+      "name": "Boxlight",
+      "category": "display",
+      "categoryLabel": "商用顯示與投影",
+      "logo": "assets/brands/boxlight.svg",
+      "hubUrl": "boxlight.html",
+      "scope": "AYU520 / AYU620 商務雷射、KVU700 / KVU800 工程雷射投影機",
+      "guides": []
+    },
+    {
+      "id": "sgc-led",
+      "name": "SGC-LED 電視牆",
+      "category": "display",
+      "categoryLabel": "商用顯示與投影",
+      "logo": "assets/brands/sgc-led.svg",
+      "hubUrl": "sgc-led.html",
+      "scope": "COB / GOB 室內小間距 LED 電視牆、視訊處理器與箱體前維護說明",
+      "guides": []
+    },
+    {
+      "id": "epos",
+      "name": "EPOS",
+      "category": "audio",
+      "categoryLabel": "語音與耳麥",
+      "logo": "assets/brands/epos.svg",
+      "hubUrl": "epos.html",
+      "scope": "EXPAND 40 / 80 會議全向麥克風、IMPACT / ADAPT 企業抗噪耳麥",
+      "guides": []
+    },
+    {
+      "id": "vtech",
+      "name": "VTech",
+      "category": "audio",
+      "categoryLabel": "語音與耳麥",
+      "logo": "assets/brands/vtech.svg",
+      "hubUrl": "vtech.html",
+      "scope": "VCS754 / VCS850 會議電話、飯店與企業 SIP 話機部署設定",
+      "guides": []
+    },
+    {
+      "id": "fanvil",
+      "name": "Fanvil 方位",
+      "category": "audio",
+      "categoryLabel": "語音與耳麥",
+      "logo": "assets/brands/fanvil.svg",
+      "hubUrl": "fanvil.html",
+      "scope": "V64 / V65 / X 系列企業 IP 話機、SIP 對講門禁與廣播設備",
+      "guides": []
+    },
+    {
+      "id": "yeastar",
+      "name": "Yeastar 星縱",
+      "category": "audio",
+      "categoryLabel": "語音與耳麥",
+      "logo": "assets/brands/yeastar.svg",
+      "hubUrl": "yeastar.html",
+      "scope": "P520–P570 / S 系列企業 IPPBX 交換機、分機註冊與外線設定",
+      "guides": []
+    },
+    {
+      "id": "konftel",
+      "name": "Konftel",
+      "category": "audio",
+      "categoryLabel": "語音與耳麥",
+      "logo": "assets/brands/konftel.svg",
+      "hubUrl": "konftel.html",
+      "scope": "Konftel 800 / Ego / Cam50 會議電話與單線 USB 視訊套組",
+      "guides": []
+    },
+    {
+      "id": "axtel",
+      "name": "Axtel",
+      "category": "audio",
+      "categoryLabel": "語音與耳麥",
+      "logo": "assets/brands/axtel.svg",
+      "hubUrl": "axtel.html",
+      "scope": "商務客服降噪耳麥與 USB / QD 轉接線材配置說明",
+      "guides": []
+    },
+    {
+      "id": "tplink",
+      "name": "TP-Link Omada",
+      "category": "network",
+      "categoryLabel": "網路與無線投屏",
+      "logo": "assets/brands/tplink.svg",
+      "hubUrl": "tplink.html",
+      "scope": "Omada Wi-Fi 6 / 7 企業基地台、PoE 交換器與雲端控制器設定",
+      "guides": []
+    },
+    {
+      "id": "zyxel",
+      "name": "Zyxel 合勤",
+      "category": "network",
+      "categoryLabel": "網路與無線投屏",
+      "logo": "assets/brands/zyxel.svg",
+      "hubUrl": "zyxel.html",
+      "scope": "Nebula 雲端無線 AP、PoE+ 交換器與 USG FLEX 防火牆設定",
+      "guides": []
+    },
+    {
+      "id": "px",
+      "name": "大通 PX",
+      "category": "network",
+      "categoryLabel": "網路與無線投屏",
+      "logo": "assets/brands/px.svg",
+      "hubUrl": "px.html",
+      "scope": "4K 無線影音傳輸器、HDMI 光纖長距線與會議投屏設備",
+      "guides": []
+    },
+    {
+      "id": "northvision",
+      "name": "NorthVision",
+      "category": "network",
+      "categoryLabel": "網路與無線投屏",
+      "logo": "assets/brands/northvision.svg",
+      "hubUrl": "northvision.html",
+      "scope": "VisionShare 無線簡報投屏器與 BYOM 無線視訊整合系統",
+      "guides": []
+    },
+    {
+      "id": "redishow",
+      "name": "rediShow",
+      "category": "network",
+      "categoryLabel": "網路與無線投屏",
+      "logo": "assets/brands/redishow.png",
+      "hubUrl": "redishow.html",
+      "scope": "免驅動無線投影簡報接收器與多畫面分割操作說明",
+      "guides": []
+    },
+    {
+      "id": "screenbeam",
+      "name": "ScreenBeam",
+      "category": "network",
+      "categoryLabel": "網路與無線投屏",
+      "logo": "assets/brands/screenbeam.svg",
+      "hubUrl": "screenbeam.html",
+      "scope": "ScreenBeam 1100 Plus 企業無線簡報與 Miracast / AirPlay 部署",
+      "guides": []
+    },
+    {
+      "id": "enzo-stands",
+      "name": "Enzo 會議應用立架",
+      "category": "other",
+      "categoryLabel": "立架與企業系統",
+      "logo": "assets/brands/enzo-logo.png",
+      "hubUrl": "enzo-stands.html",
+      "scope": "商用大尺寸電視移動推車、雙屏支架、視訊托盤組裝與承重規範",
+      "guides": []
+    },
+    {
+      "id": "quickin",
+      "name": "QuickIn 鈞陽系統",
+      "category": "other",
+      "categoryLabel": "立架與企業系統",
+      "logo": "assets/brands/quickin.png",
+      "hubUrl": "quickin.html",
+      "scope": "企業 ERP 進銷存／製造、WMS×TMS 智慧倉配與行動 APP 導入指南",
+      "guides": []
+    }
+  ],
   "resources": [
     {
       "category": "ops",
@@ -18,7 +346,7 @@
       "tag": "PDF · 2027 最新版",
       "audience": "企業 IT 與採購",
       "title": "恩左科技 空間整合方案型錄",
-      "desc": "完整收錄 13 大代理品牌與小型專注艙、中型會議室、董事會廳至演講廳的標準化配置建議。",
+      "desc": "完整收錄 32 大代理品牌與小型專注艙、中型會議室、董事會廳至演講廳的標準化配置建議。",
       "ctaText": "索取高解析型錄",
       "presetItem": "企業採購詢價",
       "presetName": "恩左科技 空間整合方案型錄 (PDF)"
