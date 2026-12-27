@@ -7,7 +7,13 @@
 /dark-theme.css
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 
+/dark-theme.min.css
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
 /theme-toggle.js
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/theme-toggle.min.js
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 
 /data/*

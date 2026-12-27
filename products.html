@@ -96,9 +96,9 @@
     <!-- 引入 Google Fonts: Inter, Plus Jakarta Sans & Noto Sans TC -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" /></noscript>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet" /></noscript>
     
     <!-- Tailwind 自訂設計 Token -->
     <script>
@@ -175,9 +175,9 @@
             -webkit-backdrop-filter: blur(8px);
         }
     </style>
-    <link rel="stylesheet" href="dark-theme.css">
+    <link rel="stylesheet" href="dark-theme.min.css">
     <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('enzo-theme')||'dark');}catch(e){}</script>
-  <script src="theme-toggle.js" defer></script>
+  <script src="theme-toggle.min.js" defer></script>
 </head>
 <body class="font-sans selection:bg-enzo-dark selection:text-white flex flex-col min-h-screen">
 
@@ -1362,7 +1362,7 @@
                             <img
                                 src="${brand.logo}"
                                 alt="${brand.name} 官方 Logo"
-                                loading="lazy"
+                                loading="lazy" decoding="async" width="128" height="32"
                                 onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','<span class=&quot;text-sm font-semibold text-enzo-dark&quot;>${brand.name}</span>')"
                                 class="brand-logo-img ${brand.logoClass || 'max-h-8 max-w-[128px]'} w-auto h-auto object-contain"
                             />
@@ -1374,7 +1374,7 @@
                             <img
                                 src="${brand.logo}"
                                 alt="${brand.name} 官方 Logo"
-                                loading="lazy"
+                                loading="lazy" decoding="async" width="128" height="32"
                                 onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','<span class=&quot;text-sm font-semibold text-enzo-dark&quot;>${brand.name}</span>')"
                                 class="brand-logo-img ${brand.logoClass || 'max-h-8 max-w-[128px]'} w-auto h-auto object-contain"
                             />
@@ -1460,7 +1460,7 @@
                     <img
                         src="${brand.logo}"
                         alt="${brand.name} 官方 Logo"
-                        class="brand-logo-img max-h-7 max-w-[128px] w-auto h-auto object-contain"
+                        width="128" height="28" decoding="async" class="brand-logo-img max-h-7 max-w-[128px] w-auto h-auto object-contain"
                     />
                 </div>
             `;
