@@ -90,6 +90,11 @@
           "title": "Logitech Sight Quick Setup Guide (315° Table Cam)",
           "badge": "Companion",
           "url": "guide-logitech-sight.html"
+        },
+        {
+          "title": "PTZ Pro 2 Quick Setup Guide (10× HD USB PTZ)",
+          "badge": "PTZ Camera",
+          "url": "guide-logitech-ptz-pro2.html"
         }
       ]
     },

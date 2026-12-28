@@ -90,6 +90,11 @@
           "title": "Logitech Sight 交機安裝簡易指南（桌中 315° 全景）",
           "badge": "輔助鏡頭",
           "url": "guide-logitech-sight.html"
+        },
+        {
+          "title": "PTZ Pro 2 交機安裝簡易指南（10× 變焦 USB 雲台）",
+          "badge": "PTZ 鏡頭",
+          "url": "guide-logitech-ptz-pro2.html"
         }
       ]
     },
