@@ -874,6 +874,203 @@ html[data-theme="dark"] footer.bg-enzo-dark {
 }
 
 /* Subtle Glare Reduction on Large Photos in Night Mode */
-html[data-theme="dark"] main img:not([alt*="QR Code"]):not(.client-logo-card img):not(.brand-logo-img) {
+html[data-theme="dark"] main img:not([alt*="QR Code"]):not(.client-logo-card img):not(.brand-logo-img):not(.product-thumb-light img) {
   filter: brightness(0.93) contrast(1.03);
+}
+
+/* ==================== UNIFIED PRODUCT CARD THUMBNAIL STAGE & OPTICAL SIZING ==================== */
+/* Standardizes white-background blending and visual weight across all 41 brand & accessory hubs. */
+.product-thumb-light img.object-contain {
+  mix-blend-mode: multiply;
+}
+.product-thumb-light img[src*="assets/accessories/jabra-evolve2-65-flex.jpg"],
+.product-thumb-light img[src*="assets/products/samsung-qmc-front.jpg"],
+.product-thumb-light img[src*="assets/products/sgc-led-cob.jpg"],
+.product-thumb-light img[src*="assets/products/sgc-led-hall.jpg"],
+.product-thumb-light img[src*="assets/products/viewsonic-ifp105s.webp"] {
+  mix-blend-mode: normal;
+}
+
+/* Optical scale 64% (3 tightly-cropped cutouts) */
+.product-thumb-light img[src*="assets/accessories/yealink-rch40.png"],
+.product-thumb-light img[src*="assets/accessories/yealink-uh48.png"],
+.product-thumb-light img[src*="assets/products/viewsonic-ifp53.jpg"] {
+  max-width: 64%;
+  max-height: 64%;
+}
+
+/* Optical scale 68% (5 tightly-cropped cutouts) */
+.product-thumb-light img[src*="assets/accessories/yealink-mtouchplus.png"],
+.product-thumb-light img[src*="assets/products/poly-group310.jpg"],
+.product-thumb-light img[src*="assets/products/poly-group500.jpg"],
+.product-thumb-light img[src*="assets/products/yealink-mvc-s50-product.jpg"],
+.product-thumb-light img[src*="assets/products/yealink-t43u.png"] {
+  max-width: 68%;
+  max-height: 68%;
+}
+
+/* Optical scale 72% (15 tightly-cropped cutouts) */
+.product-thumb-light img[src*="assets/accessories/jabra-engage-75.png"],
+.product-thumb-light img[src*="assets/accessories/poly-trio-c60.webp"],
+.product-thumb-light img[src*="assets/accessories/yealink-cm50.png"],
+.product-thumb-light img[src*="assets/accessories/yealink-cp925.jpg"],
+.product-thumb-light img[src*="assets/accessories/yealink-cp935w.jpg"],
+.product-thumb-light img[src*="assets/accessories/yealink-cp960.jpg"],
+.product-thumb-light img[src*="assets/accessories/yealink-cp965.jpg"],
+.product-thumb-light img[src*="assets/products/logitech-sight.webp"],
+.product-thumb-light img[src*="assets/products/northvision-ad20.jpg"],
+.product-thumb-light img[src*="assets/products/northvision-ad40.jpg"],
+.product-thumb-light img[src*="assets/products/vtech-vcs702.jpg"],
+.product-thumb-light img[src*="assets/products/vtech-vcs704a.jpg"],
+.product-thumb-light img[src*="assets/products/vtech-vcs754a.jpg"],
+.product-thumb-light img[src*="assets/products/yealink-a10-product.png"],
+.product-thumb-light img[src*="assets/products/yealink-ax83h.jpg"] {
+  max-width: 72%;
+  max-height: 72%;
+}
+
+/* Optical scale 76% (15 tightly-cropped cutouts) */
+.product-thumb-light img[src*="assets/accessories/jabra-evolve2-65.png"],
+.product-thumb-light img[src*="assets/accessories/jabra-speak-510.png"],
+.product-thumb-light img[src*="assets/accessories/poly-tc8.webp"],
+.product-thumb-light img[src*="assets/products/benq-re04.jpg"],
+.product-thumb-light img[src*="assets/products/benq-rp04.jpg"],
+.product-thumb-light img[src*="assets/products/enzo-mr164w-2p.jpg"],
+.product-thumb-light img[src*="assets/products/enzo-mr65.jpg"],
+.product-thumb-light img[src*="assets/products/enzo-mr65-yealink.jpg"],
+.product-thumb-light img[src*="assets/products/logitech-rally-ai-camera.png"],
+.product-thumb-light img[src*="assets/products/northvision-ad4.jpg"],
+.product-thumb-light img[src*="assets/products/redishow-od002t.jpg"],
+.product-thumb-light img[src*="assets/products/screenbeam-signage-player.jpg"],
+.product-thumb-light img[src*="assets/products/yealink-ax86r.png"],
+.product-thumb-light img[src*="assets/products/yealink-t31.png"],
+.product-thumb-light img[src*="assets/products/yealink-t33g.jpg"] {
+  max-width: 76%;
+  max-height: 76%;
+}
+
+/* Optical scale 80% (26 tightly-cropped cutouts) */
+.product-thumb-light img[src*="assets/accessories/cisco-room-usb.jpg"],
+.product-thumb-light img[src*="assets/accessories/jabra-evolve2-85.png"],
+.product-thumb-light img[src*="assets/accessories/yealink-sp92.jpg"],
+.product-thumb-light img[src*="assets/accessories/yealink-sp96.jpg"],
+.product-thumb-light img[src*="assets/accessories/yealink-wpp30.png"],
+.product-thumb-light img[src*="assets/products/aver-google-meet-rooms.jpg"],
+.product-thumb-light img[src*="assets/products/benq-mt01.jpg"],
+.product-thumb-light img[src*="assets/products/cisco-room-bar.jpg"],
+.product-thumb-light img[src*="assets/products/cisco-room-kit-pro.jpg"],
+.product-thumb-light img[src*="assets/products/crestron-collab-compute-large.jpg"],
+.product-thumb-light img[src*="assets/products/enzo-mr75-b.jpg"],
+.product-thumb-light img[src*="assets/products/jabra-evolve2-75.jpg"],
+.product-thumb-light img[src*="assets/products/jabra-panacast-40-vbs.png"],
+.product-thumb-light img[src*="assets/products/lg-tr3dq.jpg"],
+.product-thumb-light img[src*="assets/products/logitech-rally-board-65.jpg"],
+.product-thumb-light img[src*="assets/products/maxhub-xt20-ps-kit.jpg"],
+.product-thumb-light img[src*="assets/products/northvision-ad2.jpg"],
+.product-thumb-light img[src*="assets/products/poly-vvx.jpg"],
+.product-thumb-light img[src*="assets/products/px-wtr5601h.jpg"],
+.product-thumb-light img[src*="assets/products/quickin-erp-screen.jpg"],
+.product-thumb-light img[src*="assets/products/redishow-od006.jpg"],
+.product-thumb-light img[src*="assets/products/redishow-od008.jpg"],
+.product-thumb-light img[src*="assets/products/samsung-flip-a-hero.jpg"],
+.product-thumb-light img[src*="assets/products/samsung-flip-r-front.jpg"],
+.product-thumb-light img[src*="assets/products/yealink-mvc-s40-product.png"],
+.product-thumb-light img[src*="assets/products/yealink-t46u.jpg"] {
+  max-width: 80%;
+  max-height: 80%;
+}
+
+/* Optical scale 84% (53 tightly-cropped cutouts) */
+.product-thumb-light img[src*="assets/accessories/jabra-speak-710.png"],
+.product-thumb-light img[src*="assets/accessories/logitech-ptz-pro2.png"],
+.product-thumb-light img[src*="assets/accessories/logitech-rally-camera.webp"],
+.product-thumb-light img[src*="assets/accessories/poly-e360.webp"],
+.product-thumb-light img[src*="assets/accessories/poly-sync-40.webp"],
+.product-thumb-light img[src*="assets/accessories/poly-sync-60.webp"],
+.product-thumb-light img[src*="assets/accessories/yealink-roompanel-e2.jpg"],
+.product-thumb-light img[src*="assets/accessories/yealink-vcm35.png"],
+.product-thumb-light img[src*="assets/accessories/yealink-vcm38.png"],
+.product-thumb-light img[src*="assets/products/aver-ptz330uv2.jpg"],
+.product-thumb-light img[src*="assets/products/aver-vb130.jpg"],
+.product-thumb-light img[src*="assets/products/axtel-flowucdc.jpg"],
+.product-thumb-light img[src*="assets/products/benq-lk935.jpg"],
+.product-thumb-light img[src*="assets/products/benq-pt01gn.jpg"],
+.product-thumb-light img[src*="assets/products/benq-re05.jpg"],
+.product-thumb-light img[src*="assets/products/cisco-room-kit-eq.jpg"],
+.product-thumb-light img[src*="assets/products/crestron-collab-compute-kit.jpg"],
+.product-thumb-light img[src*="assets/products/epos-adapt-360.jpg"],
+.product-thumb-light img[src*="assets/products/epos-adapt-660.jpg"],
+.product-thumb-light img[src*="assets/products/epos-expand-30.jpg"],
+.product-thumb-light img[src*="assets/products/epos-expand-40.jpg"],
+.product-thumb-light img[src*="assets/products/epos-impact-1000.jpg"],
+.product-thumb-light img[src*="assets/products/epos-impact-5000.jpg"],
+.product-thumb-light img[src*="assets/products/epos-impact-600.jpg"],
+.product-thumb-light img[src*="assets/products/epos-impact-700.jpg"],
+.product-thumb-light img[src*="assets/products/epos-impact-800.jpg"],
+.product-thumb-light img[src*="assets/products/jabra-biz-2400-ii.jpg"],
+.product-thumb-light img[src*="assets/products/jabra-engage-50-ii.jpg"],
+.product-thumb-light img[src*="assets/products/jabra-engage-55-65.jpg"],
+.product-thumb-light img[src*="assets/products/jabra-evolve2-40-se.jpg"],
+.product-thumb-light img[src*="assets/products/jabra-evolve2-50.jpg"],
+.product-thumb-light img[src*="assets/products/jabra-evolve2-55.jpg"],
+.product-thumb-light img[src*="assets/products/lg-ul3j.jpg"],
+.product-thumb-light img[src*="assets/products/lg-ul5q.jpg"],
+.product-thumb-light img[src*="assets/products/logitech-rally-camera.webp"],
+.product-thumb-light img[src*="assets/products/logitech-rally-plus.webp"],
+.product-thumb-light img[src*="assets/products/maxhub-xbar-v50.jpg"],
+.product-thumb-light img[src*="assets/products/maxhub-xbar-v70.jpg"],
+.product-thumb-light img[src*="assets/products/optoma-azk718t.jpg"],
+.product-thumb-light img[src*="assets/products/optoma-eh412.jpg"],
+.product-thumb-light img[src*="assets/products/poly-blackwire-8225.jpg"],
+.product-thumb-light img[src*="assets/products/poly-edge-e.jpg"],
+.product-thumb-light img[src*="assets/products/poly-encorepro-700.jpg"],
+.product-thumb-light img[src*="assets/products/poly-group700.jpg"],
+.product-thumb-light img[src*="assets/products/poly-savi-7400.jpg"],
+.product-thumb-light img[src*="assets/products/samsung-qbc-front.jpg"],
+.product-thumb-light img[src*="assets/products/yealink-bh76-plus.jpg"],
+.product-thumb-light img[src*="assets/products/yealink-uh37.jpg"],
+.product-thumb-light img[src*="assets/products/yealink-vc500-product.jpg"],
+.product-thumb-light img[src*="assets/products/yealink-w73p.jpg"],
+.product-thumb-light img[src*="assets/products/yealink-wh62-wh63.jpg"],
+.product-thumb-light img[src*="assets/products/yealink-wh66.jpg"],
+.product-thumb-light img[src*="assets/products/yeastar-s300.jpg"] {
+  max-width: 84%;
+  max-height: 84%;
+}
+
+/* Optical scale 88% (32 tightly-cropped cutouts) */
+.product-thumb-light img[src*="assets/accessories/cisco-ptz4k.jpg"],
+.product-thumb-light img[src*="assets/accessories/jabra-gn1200.png"],
+.product-thumb-light img[src*="assets/accessories/logitech-c920e.png"],
+.product-thumb-light img[src*="assets/accessories/logitech-tap-scheduler.webp"],
+.product-thumb-light img[src*="assets/accessories/yealink-cp900.jpg"],
+.product-thumb-light img[src*="assets/accessories/yealink-uvc84.png"],
+.product-thumb-light img[src*="assets/products/aver-cam540.jpg"],
+.product-thumb-light img[src*="assets/products/aver-cp10-g2.jpg"],
+.product-thumb-light img[src*="assets/products/aver-tr535-tr322.jpg"],
+.product-thumb-light img[src*="assets/products/aver-tr615.jpg"],
+.product-thumb-light img[src*="assets/products/aver-vc520-pro3.jpg"],
+.product-thumb-light img[src*="assets/products/benq-se21105.jpg"],
+.product-thumb-light img[src*="assets/products/boxlight-ayu520.jpg"],
+.product-thumb-light img[src*="assets/products/boxlight-kvu800.jpg"],
+.product-thumb-light img[src*="assets/products/crestron-videobar-70.jpg"],
+.product-thumb-light img[src*="assets/products/epos-adapt-560-ii.jpg"],
+.product-thumb-light img[src*="assets/products/fanvil-v60.jpg"],
+.product-thumb-light img[src*="assets/products/fanvil-v61.jpg"],
+.product-thumb-light img[src*="assets/products/fanvil-v62.jpg"],
+.product-thumb-light img[src*="assets/products/fanvil-v66.jpg"],
+.product-thumb-light img[src*="assets/products/fanvil-x303.jpg"],
+.product-thumb-light img[src*="assets/products/fanvil-x3s.jpg"],
+.product-thumb-light img[src*="assets/products/jabra-biz-1500.jpg"],
+.product-thumb-light img[src*="assets/products/logitech-group.png"],
+.product-thumb-light img[src*="assets/products/maxhub-xboard-v7.jpg"],
+.product-thumb-light img[src*="assets/products/maxhub-xt20-vb-kit.jpg"],
+.product-thumb-light img[src*="assets/products/poly-blackwire-5200.jpg"],
+.product-thumb-light img[src*="assets/products/samsung-wmfx-hero.jpg"],
+.product-thumb-light img[src*="assets/products/sharp-pn-me.jpg"],
+.product-thumb-light img[src*="assets/products/viewsonic-ls951wu.jpg"],
+.product-thumb-light img[src*="assets/products/yealink-t57w.jpg"],
+.product-thumb-light img[src*="assets/products/yealink-vc200-product.jpg"] {
+  max-width: 88%;
+  max-height: 88%;
 }
