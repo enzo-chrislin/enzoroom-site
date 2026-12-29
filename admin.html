@@ -531,8 +531,18 @@
     // ==================== TAB SWITCHING & MODULAR REGISTRY ====================
     const registeredTabs = new Map();
     const knownTabIds = new Set(['catalog', 'pagegen', 'media']);
+    const TAB_SAVE_BUTTONS = {
+      news: 'p1-news-save',
+      showcase: 'p1-case-save',
+      support: 'p1-sup-save',
+      'product-editor': 'p2-save-btn',
+      hubs: 'p3-save-btn',
+      visual: 'p4-save-btn',
+    };
+    state.activeTab = 'catalog';
 
     function activateTab(target) {
+      state.activeTab = target;
       document.querySelectorAll('.admin-tab').forEach((b) => {
         const active = b.dataset.tab === target;
         b.className = active
@@ -822,6 +832,23 @@
 
     // ==================== PUBLISH CATALOG ====================
     $('publish-btn').addEventListener('click', async () => {
+      // Delegate top-right publish button to the active tab's own save/publish action
+      const activeTab = state.activeTab || 'catalog';
+      if (activeTab !== 'catalog') {
+        const targetBtnId = TAB_SAVE_BUTTONS[activeTab];
+        const targetBtn = targetBtnId ? $(targetBtnId) : null;
+        if (targetBtn) {
+          if (targetBtn.disabled) {
+            showToast('目前分頁沒有可發布的變更，或正在發布中。', 'info');
+            return;
+          }
+          targetBtn.click();
+          return;
+        }
+        showToast('請使用本分頁內的建立／上傳按鈕送出變更。', 'info');
+        return;
+      }
+
       if (state.localMode) {
         const blob = new Blob([JSON.stringify(state.catalog, null, 2) + '\n'], { type: 'application/json' });
         const a = document.createElement('a');
