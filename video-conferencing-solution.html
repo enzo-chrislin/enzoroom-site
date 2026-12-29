@@ -61,7 +61,9 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet" /></noscript>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -85,8 +87,9 @@
     .product-studio-stage { background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #EFEFEB 100%); }
     html[data-theme="dark"] .product-studio-stage { background: radial-gradient(circle at 50% 45%, #F4F4F0 0%, #E2E2DC 100%) !important; }
   </style>
-  <link rel="stylesheet" href="dark-theme.css" />
-  <script src="theme-toggle.js"></script>
+  <link rel="stylesheet" href="dark-theme.min.css" />
+  <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('enzo-theme')||'dark');}catch(e){}</script>
+  <script src="theme-toggle.min.js" defer></script>
 </head>
 <body class="bg-white text-matte-charcoal font-sans overflow-x-hidden flex flex-col min-h-screen">
 
