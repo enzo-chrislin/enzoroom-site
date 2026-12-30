@@ -27,7 +27,7 @@ html.theme-ready footer {
   transition: background-color 0.28s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
-/* ==================== ENZO BRAND LOGO CONTINUOUS LUMINOUS OUTLINE ==================== */
+/* ==================== ENZO BRAND LOGO 3D ORBITAL COMET & SHIMMER ==================== */
 @keyframes enzoLogoEnter {
   0% {
     opacity: 0;
@@ -39,15 +39,6 @@ html.theme-ready footer {
   }
 }
 
-@keyframes enzoLogoBorderOrbit {
-  0% {
-    transform: translate(-50%, -50%) rotate(0deg);
-  }
-  100% {
-    transform: translate(-50%, -50%) rotate(360deg);
-  }
-}
-
 header a[href="#hero"],
 header a[href="index.html"],
 header a:has(img[src*="enzo-logo"]) {
@@ -55,112 +46,65 @@ header a:has(img[src*="enzo-logo"]) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 5px 13px;
-  border-radius: 9999px;
-  overflow: hidden;
+  padding: 2px 4px;
+  overflow: visible;
   isolation: isolate;
-  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.18), 0 4px 16px -4px rgba(14, 165, 233, 0.22);
-  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
-}
-
-/* Continuous rotating luminous light beam tracing the logo border */
-header a[href="#hero"]::before,
-header a[href="index.html"]::before,
-header a:has(img[src*="enzo-logo"])::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 240%;
-  aspect-ratio: 1 / 1;
-  z-index: 0;
-  pointer-events: none;
-  background: conic-gradient(
-    from 0deg,
-    rgba(56, 189, 248, 0.08) 0deg,
-    #38BDF8 42deg,
-    #0284C7 68deg,
-    rgba(245, 158, 11, 0.1) 125deg,
-    rgba(253, 230, 138, 0.12) 180deg,
-    #F59E0B 222deg,
-    #FDE68A 252deg,
-    rgba(56, 189, 248, 0.08) 310deg,
-    rgba(56, 189, 248, 0.08) 360deg
-  );
-  animation: enzoLogoBorderOrbit 3.4s linear infinite;
-  will-change: transform;
-}
-
-/* Inner surface mask leaving a crisp 2px glowing flowing line */
-header a[href="#hero"]::after,
-header a[href="index.html"]::after,
-header a:has(img[src*="enzo-logo"])::after {
-  content: "";
-  position: absolute;
-  inset: 2px;
-  z-index: 1;
-  border-radius: 9999px;
-  pointer-events: none;
-  background-color: rgba(255, 255, 255, 0.97);
-  transition: background-color 0.28s ease;
-}
-
-html[data-theme="dark"] header a[href="#hero"],
-html[data-theme="dark"] header a[href="index.html"],
-html[data-theme="dark"] header a:has(img[src*="enzo-logo"]) {
-  box-shadow: 0 0 0 1px rgba(216, 174, 125, 0.22), 0 0 18px -2px rgba(56, 189, 248, 0.3), 0 0 22px -6px rgba(245, 158, 11, 0.35);
-}
-
-html[data-theme="dark"] header a[href="#hero"]::before,
-html[data-theme="dark"] header a[href="index.html"]::before,
-html[data-theme="dark"] header a:has(img[src*="enzo-logo"])::before {
-  background: conic-gradient(
-    from 0deg,
-    rgba(56, 189, 248, 0.08) 0deg,
-    #38BDF8 45deg,
-    #7DD3FC 72deg,
-    rgba(216, 174, 125, 0.08) 130deg,
-    rgba(216, 174, 125, 0.08) 185deg,
-    #F59E0B 225deg,
-    #FDE68A 258deg,
-    rgba(56, 189, 248, 0.08) 315deg,
-    rgba(56, 189, 248, 0.08) 360deg
-  );
-}
-
-html[data-theme="dark"] header a[href="#hero"]::after,
-html[data-theme="dark"] header a[href="index.html"]::after,
-html[data-theme="dark"] header a:has(img[src*="enzo-logo"])::after {
-  background-color: #151519;
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 header a[href="#hero"] img[src*="enzo-logo"],
 header a[href="index.html"] img[src*="enzo-logo"],
 header a:has(img[src*="enzo-logo"]) img[src*="enzo-logo"] {
   position: relative;
-  z-index: 2;
+  z-index: 1;
+  display: block;
   animation: enzoLogoEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease, opacity 0.25s ease;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+}
+
+.enzo-logo-stage {
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+  line-height: 0;
+  overflow: visible;
+}
+
+.enzo-logo-stage .enzo-logo-canvas {
+  display: none;
+  position: absolute;
+  pointer-events: none;
+  top: -23.853211%;
+  left: -15%;
+  width: 130%;
+  height: 147.706422%;
+  max-width: none;
+}
+
+.enzo-logo-stage .enzo-logo-canvas-back {
+  z-index: 0;
+}
+
+.enzo-logo-stage .enzo-logo-canvas-front {
+  z-index: 2;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .enzo-logo-stage.enzo-orb-moving .enzo-logo-canvas {
+    display: block;
+  }
 }
 
 header a[href="#hero"]:hover,
 header a[href="index.html"]:hover,
 header a:has(img[src*="enzo-logo"]):hover {
   transform: translateY(-1px);
-  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), 0 6px 22px -4px rgba(14, 165, 233, 0.35), 0 0 18px -4px rgba(245, 158, 11, 0.32);
-}
-
-header a[href="#hero"]:hover::before,
-header a[href="index.html"]:hover::before,
-header a:has(img[src*="enzo-logo"]):hover::before {
-  animation-duration: 1.6s;
 }
 
 header a[href="#hero"]:hover img[src*="enzo-logo"],
 header a[href="index.html"]:hover img[src*="enzo-logo"],
 header a:has(img[src*="enzo-logo"]):hover img[src*="enzo-logo"] {
   opacity: 1 !important;
-  transform: scale(1.03);
 }
 
 header a[href="#hero"]:active,
@@ -180,14 +124,14 @@ footer a:hover img[src*="enzo-logo"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  header a[href="#hero"]::before,
-  header a[href="index.html"]::before,
-  header a:has(img[src*="enzo-logo"])::before,
   header a[href="#hero"] img[src*="enzo-logo"],
   header a[href="index.html"] img[src*="enzo-logo"],
   header a:has(img[src*="enzo-logo"]) img[src*="enzo-logo"] {
     animation: none !important;
     transition: none !important;
+  }
+  .enzo-logo-stage .enzo-logo-canvas {
+    display: none !important;
   }
 }
 

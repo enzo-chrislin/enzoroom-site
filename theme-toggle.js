@@ -676,9 +676,216 @@
     }
   }
 
+  // Enzo Brand 4-Color 3D Orbital Comet + Wordmark Shimmer (inspired by dual-canvas depth orbit)
+  function initEnzoLogoAnimation(header) {
+    if (!header) return;
+    const img = header.querySelector('a img[src*="enzo-logo"]');
+    if (!img || img.closest('.enzo-logo-stage')) return;
+
+    const reduceQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    if (reduceQuery && reduceQuery.matches) return;
+
+    const stage = document.createElement('span');
+    stage.className = 'enzo-logo-stage';
+
+    const backCanvas = document.createElement('canvas');
+    backCanvas.width = 624;
+    backCanvas.height = 322;
+    backCanvas.className = 'enzo-logo-canvas enzo-logo-canvas-back';
+    backCanvas.setAttribute('aria-hidden', 'true');
+
+    const frontCanvas = document.createElement('canvas');
+    frontCanvas.width = 624;
+    frontCanvas.height = 322;
+    frontCanvas.className = 'enzo-logo-canvas enzo-logo-canvas-front';
+    frontCanvas.setAttribute('aria-hidden', 'true');
+
+    img.parentNode.insertBefore(stage, img);
+    stage.appendChild(backCanvas);
+    stage.appendChild(img);
+    stage.appendChild(frontCanvas);
+
+    const bCtx = backCanvas.getContext('2d');
+    const fCtx = frontCanvas.getContext('2d');
+    if (!bCtx || !fCtx) return;
+
+    // Offscreen shimmer buffer at 2x logo logical space (240x109 -> 480x218)
+    const shimCanvas = document.createElement('canvas');
+    shimCanvas.width = 480;
+    shimCanvas.height = 218;
+    const sCtx = shimCanvas.getContext('2d');
+
+    const SCALE = 2;
+    const PAD_X = 36;
+    const PAD_Y = 26;
+    const LW = 240;
+    const LH = 109;
+    const PERIOD = 4800;
+
+    // Tilted 3D ellipse matching Enzo's signature blue orbital swoosh
+    const CX = 122;
+    const CY = 67;
+    const RX = 117;
+    const RY = 33;
+    const ROT = 0.075;
+    const COS_R = Math.cos(ROT);
+    const SIN_R = Math.sin(ROT);
+    const TAIL_DOTS = 136;
+    const TAIL_ARC = 2.62;
+
+    // Smooth Enzo 4-color gradient stop interpolation (White-Cyan -> Tech Sky -> Enzo Green -> Warm Amber)
+    const TRAIL_STOPS = [
+      [255, 255, 255], // 0.00 head glow
+      [56, 189, 248],  // 0.22 tech cyan-blue
+      [132, 204, 22],  // 0.56 Enzo lime green
+      [245, 158, 11]   // 1.00 warm amber orange
+    ];
+    function sampleColor(u) {
+      const scaled = u * (TRAIL_STOPS.length - 1);
+      const idx = Math.min(TRAIL_STOPS.length - 2, Math.floor(scaled));
+      const frac = scaled - idx;
+      const c0 = TRAIL_STOPS[idx];
+      const c1 = TRAIL_STOPS[idx + 1];
+      const r = Math.round(c0[0] + (c1[0] - c0[0]) * frac);
+      const g = Math.round(c0[1] + (c1[1] - c0[1]) * frac);
+      const b = Math.round(c0[2] + (c1[2] - c0[2]) * frac);
+      return r + ',' + g + ',' + b;
+    }
+
+    function orbitPoint(theta) {
+      const lx = RX * Math.cos(theta);
+      const ly = RY * Math.sin(theta);
+      const x = CX + lx * COS_R - ly * SIN_R;
+      const y = CY + lx * SIN_R + ly * COS_R;
+      const z = Math.sin(theta); // > 0 = lower front swoosh, <= 0 = upper back behind letters
+      return { x: x, y: y, z: z, scale: 0.80 + z * 0.22 };
+    }
+
+    let inView = true;
+    let rafId = 0;
+    let lastTick = 0;
+
+    function drawFrame(now) {
+      rafId = 0;
+      if (!inView || document.hidden || (reduceQuery && reduceQuery.matches)) {
+        stage.classList.remove('enzo-orb-moving');
+        return;
+      }
+      if (now - lastTick >= 32) {
+        lastTick = now;
+        const cycle = (now % PERIOD) / PERIOD;
+        const headTheta = cycle * Math.PI * 2;
+
+        bCtx.setTransform(SCALE, 0, 0, SCALE, PAD_X * SCALE, PAD_Y * SCALE);
+        fCtx.setTransform(SCALE, 0, 0, SCALE, PAD_X * SCALE, PAD_Y * SCALE);
+        bCtx.clearRect(-PAD_X, -PAD_Y, LW + PAD_X * 2, LH + PAD_Y * 2);
+        fCtx.clearRect(-PAD_X, -PAD_Y, LW + PAD_X * 2, LH + PAD_Y * 2);
+
+        // 1. Wordmark & swoosh glossy light sweep (only on opaque pixels of enzo-logo.png)
+        if (sCtx && img.complete && img.naturalWidth > 0) {
+          const sweepProgress = (cycle + 0.12) % 1;
+          if (sweepProgress < 0.56) {
+            const t = sweepProgress / 0.56;
+            const sx = -90 + t * (LW + 180);
+            sCtx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+            sCtx.globalCompositeOperation = 'source-over';
+            sCtx.clearRect(0, 0, LW, LH);
+            sCtx.drawImage(img, 0, 0, LW, LH);
+            sCtx.globalCompositeOperation = 'source-in';
+            const grad = sCtx.createLinearGradient(sx - 68, 0, sx + 68, 36);
+            grad.addColorStop(0.0, 'rgba(132, 204, 22, 0)');
+            grad.addColorStop(0.24, 'rgba(132, 204, 22, 0.42)');
+            grad.addColorStop(0.48, 'rgba(255, 255, 255, 0.88)');
+            grad.addColorStop(0.72, 'rgba(56, 189, 248, 0.52)');
+            grad.addColorStop(0.88, 'rgba(245, 158, 11, 0.38)');
+            grad.addColorStop(1.0, 'rgba(245, 158, 11, 0)');
+            sCtx.fillStyle = grad;
+            sCtx.fillRect(0, 0, LW, LH);
+            fCtx.save();
+            fCtx.globalAlpha = 0.85;
+            fCtx.drawImage(shimCanvas, 0, 0, LW, LH);
+            fCtx.restore();
+          }
+        }
+
+        // 2. Tapering 3D comet tail split between back (z <= 0) and front (z > 0)
+        for (let i = TAIL_DOTS; i >= 1; i--) {
+          const u = i / TAIL_DOTS; // 1 = far tail, 0 = head
+          const pt = orbitPoint(headTheta - u * TAIL_ARC);
+          const ctx = pt.z > 0 ? fCtx : bCtx;
+          const fade = Math.pow(1 - u, 1.85);
+          const radius = (0.7 + 4.3 * Math.pow(1 - u, 1.35)) * pt.scale;
+          const alpha = fade * (pt.z > 0 ? 0.92 : 0.62);
+          if (alpha < 0.015) continue;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, radius, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(' + sampleColor(u) + ',' + alpha.toFixed(3) + ')';
+          ctx.fill();
+        }
+
+        // 3. Specular glowing orb head
+        const head = orbitPoint(headTheta);
+        const hCtx = head.z > 0 ? fCtx : bCtx;
+        const orbR = 6.2 * head.scale;
+        const aura = hCtx.createRadialGradient(head.x, head.y, 0.5, head.x, head.y, orbR * 3.1);
+        aura.addColorStop(0.0, 'rgba(255, 255, 255, 0.96)');
+        aura.addColorStop(0.28, 'rgba(125, 211, 252, 0.72)');
+        aura.addColorStop(0.62, 'rgba(132, 204, 22, 0.28)');
+        aura.addColorStop(1.0, 'rgba(245, 158, 11, 0)');
+        hCtx.beginPath();
+        hCtx.arc(head.x, head.y, orbR * 3.1, 0, Math.PI * 2);
+        hCtx.fillStyle = aura;
+        hCtx.fill();
+
+        const core = hCtx.createRadialGradient(head.x - orbR * 0.25, head.y - orbR * 0.25, 0.4, head.x, head.y, orbR);
+        core.addColorStop(0.0, '#FFFFFF');
+        core.addColorStop(0.55, '#E0F2FE');
+        core.addColorStop(0.85, '#38BDF8');
+        core.addColorStop(1.0, 'rgba(56, 189, 248, 0)');
+        hCtx.beginPath();
+        hCtx.arc(head.x, head.y, orbR, 0, Math.PI * 2);
+        hCtx.fillStyle = core;
+        hCtx.fill();
+      }
+      rafId = requestAnimationFrame(drawFrame);
+    }
+
+    function syncRun() {
+      const shouldRun = inView && !document.hidden && !(reduceQuery && reduceQuery.matches);
+      stage.classList.toggle('enzo-orb-moving', shouldRun);
+      if (shouldRun && !rafId) {
+        rafId = requestAnimationFrame(drawFrame);
+      } else if (!shouldRun && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    }
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        inView = entries.some((e) => e.isIntersecting);
+        syncRun();
+      }, { threshold: 0.05 });
+      io.observe(stage);
+    }
+    document.addEventListener('visibilitychange', syncRun);
+    if (reduceQuery && reduceQuery.addEventListener) {
+      reduceQuery.addEventListener('change', syncRun);
+    }
+
+    if (img.complete) {
+      syncRun();
+    } else {
+      img.addEventListener('load', syncRun, { once: true });
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     const header = document.querySelector('header');
     if (header) {
+      // Animate Enzo brand logo with 3D orbital comet & 4-color shimmer
+      initEnzoLogoAnimation(header);
+
       // Move Technical Support into the bottom of Solutions dropdown (desktop + mobile)
       relocateSupportIntoSolutions(header);
 
