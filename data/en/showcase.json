@@ -5,9 +5,9 @@
                   {
                       "id":  "c9",
                       "region":  "north",
-                      "regionLabel":  "Zhonghe, New Taipei | Global Server Leader Supermicro",
+                      "regionLabel":  "Zhonghe, New Taipei | Global Server Enterprise",
                       "scale":  "Yealink MVC S40 Teams Rooms + RoomPanel E2",
-                      "title":  "Supermicro Taiwan (Zhonghe Office) — Yealink MVC S40 × VCM36-W × RoomPanel E2 Upgrade",
+                      "title":  "Global Server Enterprise (Zhonghe Office) — Yealink MVC S40 × VCM36-W × RoomPanel E2 Upgrade",
                       "summary":  "Replaced legacy VC equipment with native Yealink MVC S40 Microsoft Teams Rooms, VCM36-W wireless microphone, WPP30 4K wireless presentation pod, and RoomPanel E2 door scheduler.",
                       "before":  "Aging legacy video conferencing hardware required modernization for Teams Rooms reliability and doorway occupancy visibility.",
                       "after":  "Rock-solid Teams Rooms calls, exceptional VCM36-W wireless voice pickup, effortless WPP30 wireless sharing, and real-time room status via RoomPanel E2.",
@@ -22,9 +22,9 @@
                                     "Yealink WPP30 4K plug-and-play wireless presentation pod",
                                     "Yealink RoomPanel E2 doorway scheduler with full-border LED status lighting"
                                 ],
-                      "img":  "../assets/cases/supermicro-vc-bar.jpg",
-                      "fallbackImg":  "../assets/cases/supermicro-vc-bar.jpg",
-                      "pageUrl":  "case-supermicro-yealink-mvc-s40.html"
+                      "img":  "../assets/cases/zhonghe-server-mtr-bar.jpg",
+                      "fallbackImg":  "../assets/cases/zhonghe-server-mtr-bar.jpg",
+                      "pageUrl":  "case-zhonghe-server-yealink-mvc-s40.html"
                   },
                   {
                       "id":  "c8",
