@@ -592,7 +592,12 @@ html[data-theme="dark"] main .bg-white\/85 {
 }
 
 html[data-theme="dark"] main .bg-arch-gray,
+html[data-theme="dark"] main [class*="bg-arch-gray/"],
+html[data-theme="dark"] main .bg-arch-gray\/95,
+html[data-theme="dark"] main .bg-arch-gray\/90,
+html[data-theme="dark"] main .bg-arch-gray\/85,
 html[data-theme="dark"] main .bg-arch-gray\/80,
+html[data-theme="dark"] main .bg-arch-gray\/75,
 html[data-theme="dark"] main .bg-arch-gray\/70,
 html[data-theme="dark"] main .bg-arch-gray\/65,
 html[data-theme="dark"] main .bg-arch-gray\/60,
