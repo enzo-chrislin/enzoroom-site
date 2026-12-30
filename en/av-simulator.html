@@ -187,7 +187,7 @@
       <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
 
-          <!-- Left 8 Cols: Interactive Floor Plan + Remote Preview -->
+          <!-- Left 8 Cols: Interactive Floor Plan + Realistic AI Camera Feed -->
           <div class="lg:col-span-8 bg-white rounded-3xl border border-aluminum/50 p-5 sm:p-6 space-y-5 shadow-[0_14px_40px_-20px_rgba(28,28,30,0.08)]">
             <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-aluminum/40">
               <div class="flex flex-wrap gap-2" role="tablist">
@@ -195,35 +195,43 @@
                 <button data-mode="auto" type="button" class="mode-btn px-3.5 py-2 rounded-full text-xs font-medium bg-arch-gray text-slate-warm border border-aluminum/70 transition cursor-pointer">Auto Framing</button>
                 <button data-mode="gallery" type="button" class="mode-btn px-3.5 py-2 rounded-full text-xs font-medium bg-arch-gray text-slate-warm border border-aluminum/70 transition cursor-pointer">Smart Gallery</button>
               </div>
-              <span class="text-xs text-slate-warm">Click any seat on the floor plan to test AI focus</span>
+              <span class="text-xs text-slate-warm">Click any seat on the floor plan to watch live AI camera zoom &amp; framing</span>
             </div>
 
+            <!-- Top-Down Room Floor Plan -->
             <div class="relative w-full rounded-2xl overflow-hidden border border-aluminum/45 bg-arch-gray">
-              <canvas id="room-canvas" class="w-full block cursor-pointer" style="height: 360px;"></canvas>
+              <canvas id="room-canvas" class="w-full block cursor-pointer" style="height: 330px;"></canvas>
             </div>
 
+            <!-- Realistic Remote Camera Viewport + Live Telemetry -->
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-stretch">
-              <div class="sm:col-span-7 bg-arch-gray/70 border border-aluminum/45 rounded-2xl p-4 space-y-2.5">
-                <div class="flex items-center justify-between text-xs">
-                  <span class="font-medium text-matte-charcoal">Simulated Remote Teams / Zoom View</span>
-                  <span id="remote-mode-badge" class="px-2.5 py-0.5 rounded-full text-[11px] bg-white border border-aluminum/60 text-amber-glow font-medium">AI Focus</span>
+              <div class="sm:col-span-8 bg-arch-gray/70 border border-aluminum/45 rounded-2xl p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <span class="font-medium text-matte-charcoal flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>Live Simulated Remote Camera Feed (Teams / Zoom)</span>
+                  </span>
+                  <span id="remote-mode-badge" class="px-2.5 py-0.5 rounded-full text-[11px] bg-white border border-aluminum/60 text-amber-glow font-medium shrink-0">AI Focus</span>
                 </div>
-                <div id="remote-preview" class="grid gap-2 h-24"></div>
+                <div class="relative w-full rounded-xl overflow-hidden border border-aluminum/50 bg-[#0B0F17]">
+                  <canvas id="remote-cam-canvas" class="w-full block" style="height: 196px;"></canvas>
+                </div>
               </div>
-              <div class="sm:col-span-5 bg-arch-gray/70 border border-aluminum/45 rounded-2xl p-4 flex flex-col justify-between space-y-2">
+
+              <div class="sm:col-span-4 bg-arch-gray/70 border border-aluminum/45 rounded-2xl p-4 flex flex-col justify-between space-y-3">
                 <p class="text-xs font-medium text-matte-charcoal">Live Optical &amp; Acoustic Telemetry</p>
-                <div class="space-y-2 text-xs">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="text-slate-warm">Mic Pickup Coverage</span>
-                    <span id="stat-mic" class="font-mono font-medium text-matte-charcoal text-right"></span>
+                <div class="space-y-3 text-xs">
+                  <div class="space-y-0.5">
+                    <span class="block text-slate-warm">Mic Pickup Coverage</span>
+                    <span id="stat-mic" class="block font-mono font-medium text-matte-charcoal"></span>
                   </div>
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="text-slate-warm">Camera Optics / FOV</span>
-                    <span id="stat-cam" class="font-mono font-medium text-matte-charcoal text-right"></span>
+                  <div class="space-y-0.5 pt-2 border-t border-aluminum/35">
+                    <span class="block text-slate-warm">Camera Optics / FOV</span>
+                    <span id="stat-cam" class="block font-mono font-medium text-matte-charcoal"></span>
                   </div>
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="text-slate-warm">Corridor Noise Control</span>
-                    <span id="stat-noise" class="font-mono font-medium text-amber-glow text-right"></span>
+                  <div class="space-y-0.5 pt-2 border-t border-aluminum/35">
+                    <span class="block text-slate-warm">Corridor Noise Control</span>
+                    <span id="stat-noise" class="block font-mono font-medium text-amber-glow"></span>
                   </div>
                 </div>
               </div>
@@ -314,7 +322,7 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
           <div class="bg-arch-gray/70 rounded-2xl border border-aluminum/45 p-6 space-y-2">
             <h3 class="text-sm font-medium text-matte-charcoal">1. See AI Camera &amp; Mic Differences Clearly</h3>
-            <p class="text-xs text-slate-warm leading-relaxed">No guesswork over spec sheets—click any seat to visualize why mid-to-large rooms benefit from optical zoom AI tracking and extension mics.</p>
+            <p class="text-xs text-slate-warm leading-relaxed">No guesswork over spec sheets—click any seat to visualize optical zoom framing, multi-stream face tiles, and acoustic noise fencing.</p>
           </div>
           <div class="bg-arch-gray/70 rounded-2xl border border-aluminum/45 p-6 space-y-2">
             <h3 class="text-sm font-medium text-matte-charcoal">2. Direct Links to Authorized Gear &amp; Guides</h3>
@@ -396,7 +404,13 @@
         autoDemo: true,
         acousticFence: true,
         seats: [],
-        animTime: 0
+        animTime: 0,
+        // Smooth camera zoom & pan interpolation for realistic AI lens motion
+        camZoom: 2.15,
+        targetZoom: 2.15,
+        camPanX: 0,
+        targetPanX: 0,
+        switchFlash: 0
       };
 
       const PROPOSALS = IS_EN ? {
@@ -487,8 +501,20 @@
         }
       };
 
+      // Distinct executive wardrobe & skin palette for half-body camera portraits
+      const AVATAR_STYLES = [
+        { suit: '#1E293B', shirt: '#E2E8F0', skin: '#EBC8B2', hair: '#1F2937', tie: '#38BDF8' },
+        { suit: '#334155', shirt: '#F8FAFC', skin: '#F1D2BC', hair: '#292524', tie: '#84CC16' },
+        { suit: '#27272A', shirt: '#DBEAFE', skin: '#E6BEA3', hair: '#18181B', tie: '#F59E0B' },
+        { suit: '#1F2937', shirt: '#F1F5F9', skin: '#F3D6C3', hair: '#3F2E21', tie: '#0EA5E9' },
+        { suit: '#374151', shirt: '#E0F2FE', skin: '#E8C2AA', hair: '#1C1917', tie: '#10B981' },
+        { suit: '#1E1B4B', shirt: '#F8FAFC', skin: '#F0CEB8', hair: '#27272A', tie: '#38BDF8' }
+      ];
+
       const canvas = document.getElementById('room-canvas');
       const ctx = canvas.getContext('2d');
+      const camCanvas = document.getElementById('remote-cam-canvas');
+      const cCtx = camCanvas.getContext('2d');
 
       function getTierKey() {
         if (state.people <= 6 && state.depth <= 4.5) return 'small';
@@ -501,7 +527,7 @@
         const tx = w * 0.52;
         const ty = h * 0.54;
         const tw = Math.min(w * 0.54, 175 + state.depth * 22);
-        const th = Math.min(h * 0.42, 88 + (state.people > 12 ? 22 : 0));
+        const th = Math.min(h * 0.42, 86 + (state.people > 12 ? 20 : 0));
         const perSide = Math.floor((state.people - 2) / 2);
         const names = IS_EN
           ? ['CEO', 'Sales', 'PM', 'CFO', 'CTO', 'Mkt', 'Lead', 'Arch', 'UX', 'Ops', 'Legal', 'HR', 'APAC', 'Adv', 'Eng', 'Proc', 'QA', 'R&D', 'VP', 'Exec']
@@ -544,6 +570,21 @@
         };
       }
 
+      function triggerFocusTransition() {
+        state.switchFlash = 1.0;
+        if (state.mode === 'speaker') {
+          state.camZoom = 1.25;
+          state.targetZoom = 2.25;
+          state.targetPanX = ((state.activeSpeaker % 5) - 2) * 0.14;
+        } else if (state.mode === 'auto') {
+          state.targetZoom = Math.max(1.0, 1.38 - (state.people - 4) * 0.022);
+          state.targetPanX = 0;
+        } else {
+          state.targetZoom = 1.0;
+          state.targetPanX = 0;
+        }
+      }
+
       function updateUI() {
         const tierKey = getTierKey();
         const tier = PROPOSALS[tierKey];
@@ -575,46 +616,365 @@
         document.getElementById('btn-quote').href = 'contact.html?brand=' + brandParam + '&item=' + itemParam;
 
         const badge = document.getElementById('remote-mode-badge');
-        const preview = document.getElementById('remote-preview');
         const activeSeat = state.seats[state.activeSpeaker % Math.max(1, state.seats.length)] || { label: IS_EN ? 'Speaker' : '發言者' };
-
         if (state.mode === 'speaker') {
-          badge.textContent = (IS_EN ? 'AI Focus: ' : 'AI 特寫：') + activeSeat.label;
-          preview.className = 'grid grid-cols-1 gap-2 h-24';
-          preview.innerHTML =
-            '<div class="rounded-xl bg-white border-2 border-sky-400 flex items-center justify-between px-4">' +
-              '<div class="flex items-center gap-3">' +
-                '<div class="w-10 h-10 rounded-full bg-sky-500 text-white flex items-center justify-center text-xs font-bold">AI</div>' +
-                '<div><div class="text-xs font-semibold text-matte-charcoal">' + activeSeat.label + (IS_EN ? ' (Active Speaker)' : '（發言特寫）') + '</div><div class="text-[11px] text-slate-warm">' + (IS_EN ? 'Auto optical zoom &amp; noise suppression' : '光學變焦自動居中 · 降噪清晰收音') + '</div></div>' +
-              '</div>' +
-              '<span class="text-[11px] font-mono text-emerald-500">● ' + (IS_EN ? 'Locked' : '聲源鎖定') + '</span>' +
-            '</div>';
+          badge.textContent = (IS_EN ? 'AI Tracking: ' : 'AI 特寫追蹤：') + activeSeat.label;
         } else if (state.mode === 'auto') {
           badge.textContent = (IS_EN ? 'Auto Framing (' : '全場自動框選 (') + state.people + (IS_EN ? ')' : ' 人)');
-          preview.className = 'grid grid-cols-1 gap-2 h-24';
-          preview.innerHTML =
-            '<div class="rounded-xl bg-white border border-aluminum/60 flex flex-col items-center justify-center px-3 text-center">' +
-              '<div class="text-xs font-semibold text-matte-charcoal">' + (IS_EN ? 'Wide Group Frame (Auto-Cropped)' : '廣角全景畫面（自動裁切多餘白牆）') + '</div>' +
-              '<div class="text-[11px] text-slate-warm mt-1">' + (IS_EN ? ('Tracks all ' + state.people + ' seats dynamically as people enter or leave') : ('即時偵測場內 ' + state.people + ' 位與會者，人員離席或入座時自動重新構圖')) + '</div>' +
-            '</div>';
         } else {
-          badge.textContent = IS_EN ? 'Smart Gallery (Equal Tiles)' : '智慧多框分鏡（等大特寫）';
-          preview.className = 'grid grid-cols-3 gap-2 h-24';
-          const picks = [0, 1, 2].map(offset => state.seats[(state.activeSpeaker + offset) % Math.max(1, state.seats.length)] || { label: 'Seat' });
-          preview.innerHTML = picks.map((s, idx) =>
-            '<div class="rounded-xl bg-white border ' + (idx === 0 ? 'border-sky-400' : 'border-aluminum/60') + ' flex flex-col items-center justify-center p-1.5 text-center">' +
-              '<div class="w-7 h-7 rounded-full ' + (idx === 0 ? 'bg-sky-500 text-white' : 'bg-arch-gray text-matte-charcoal') + ' flex items-center justify-center text-xs font-semibold mb-1">' + s.label.slice(0, 1) + '</div>' +
-              '<div class="text-[11px] font-medium text-matte-charcoal truncate max-w-full">' + s.label + '</div>' +
-            '</div>'
-          ).join('');
+          badge.textContent = IS_EN ? 'Smart Gallery (3-Tile Split)' : '智慧多框分鏡（3 格等大）';
         }
       }
 
-      function draw() {
+      // Draw crisp architectural room backdrop inside a camera viewport
+      function drawRoomBackdrop(g, x, y, w, h) {
+        const bgGrad = g.createLinearGradient(x, y, x, y + h);
+        bgGrad.addColorStop(0, '#1A2230');
+        bgGrad.addColorStop(0.68, '#131924');
+        bgGrad.addColorStop(1, '#0C1018');
+        g.fillStyle = bgGrad;
+        g.fillRect(x, y, w, h);
+
+        // Warm architectural wood slats on left wall
+        g.fillStyle = 'rgba(184, 138, 90, 0.12)';
+        for (let sx = x + 10; sx < x + w * 0.28; sx += 9) {
+          g.fillRect(sx, y + 6, 3, h * 0.68);
+        }
+        // Subtle frosted glass partition pane on right wall
+        g.fillStyle = 'rgba(56, 189, 248, 0.05)';
+        g.fillRect(x + w * 0.70, y + 8, w * 0.26, h * 0.64);
+        g.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+        g.lineWidth = 1;
+        g.strokeRect(x + w * 0.70, y + 8, w * 0.26, h * 0.64);
+
+        // Recessed linear ceiling light glow
+        const lightGrad = g.createLinearGradient(x + w * 0.25, y, x + w * 0.75, y);
+        lightGrad.addColorStop(0, 'rgba(255,255,255,0)');
+        lightGrad.addColorStop(0.5, 'rgba(224,242,254,0.22)');
+        lightGrad.addColorStop(1, 'rgba(255,255,255,0)');
+        g.fillStyle = lightGrad;
+        g.fillRect(x + w * 0.22, y + 5, w * 0.56, 2.5);
+
+        // Horizon conference table surface at bottom
+        g.fillStyle = '#1E2533';
+        g.fillRect(x, y + h * 0.77, w, h * 0.23);
+        g.fillStyle = 'rgba(255,255,255,0.08)';
+        g.fillRect(x, y + h * 0.77, w, 1);
+      }
+
+      // Draw realistic half-body executive silhouette (head, hair, collar, shoulders, gentle talking motion)
+      function drawHalfBody(g, cx, baseY, scale, styleIdx, isSpeaking, t) {
+        const st = AVATAR_STYLES[styleIdx % AVATAR_STYLES.length];
+        const bob = isSpeaking ? Math.sin(t * 0.008) * 1.4 * scale : Math.sin(t * 0.002 + styleIdx) * 0.5 * scale;
+
+        g.save();
+        g.translate(cx, baseY + bob);
+
+        // Subtle rim glow behind active speaker
+        if (isSpeaking) {
+          const rim = g.createRadialGradient(0, -34 * scale, 4, 0, -34 * scale, 44 * scale);
+          rim.addColorStop(0, 'rgba(56, 189, 248, 0.28)');
+          rim.addColorStop(1, 'rgba(56, 189, 248, 0)');
+          g.fillStyle = rim;
+          g.beginPath();
+          g.arc(0, -34 * scale, 44 * scale, 0, Math.PI * 2);
+          g.fill();
+        }
+
+        // Shoulders & tailored blazer torso
+        g.fillStyle = st.suit;
+        g.beginPath();
+        g.moveTo(-34 * scale, 6 * scale);
+        g.quadraticCurveTo(-33 * scale, -22 * scale, -14 * scale, -26 * scale);
+        g.lineTo(14 * scale, -26 * scale);
+        g.quadraticCurveTo(33 * scale, -22 * scale, 34 * scale, 6 * scale);
+        g.closePath();
+        g.fill();
+
+        // Crisp shirt V-collar
+        g.fillStyle = st.shirt;
+        g.beginPath();
+        g.moveTo(-9 * scale, -26 * scale);
+        g.lineTo(0, -7 * scale);
+        g.lineTo(9 * scale, -26 * scale);
+        g.closePath();
+        g.fill();
+
+        // Accent tie / scarf stripe
+        g.fillStyle = st.tie;
+        g.beginPath();
+        g.moveTo(-2.2 * scale, -23 * scale);
+        g.lineTo(2.2 * scale, -23 * scale);
+        g.lineTo(1.5 * scale, -8 * scale);
+        g.lineTo(-1.5 * scale, -8 * scale);
+        g.closePath();
+        g.fill();
+
+        // Neck
+        g.fillStyle = st.skin;
+        g.fillRect(-5.2 * scale, -33 * scale, 10.4 * scale, 9 * scale);
+
+        // Head oval
+        g.beginPath();
+        g.ellipse(0, -45 * scale, 13.5 * scale, 16 * scale, 0, 0, Math.PI * 2);
+        g.fillStyle = st.skin;
+        g.fill();
+
+        // Hair cap
+        g.fillStyle = st.hair;
+        g.beginPath();
+        g.ellipse(0, -52 * scale, 14.2 * scale, 10.5 * scale, 0, Math.PI, Math.PI * 2);
+        g.quadraticCurveTo(14 * scale, -45 * scale, 12.5 * scale, -42 * scale);
+        g.quadraticCurveTo(8 * scale, -50 * scale, -6 * scale, -49 * scale);
+        g.quadraticCurveTo(-12.5 * scale, -48 * scale, -13 * scale, -42 * scale);
+        g.closePath();
+        g.fill();
+
+        // Subtle facial features (clean architectural illustration look)
+        g.fillStyle = 'rgba(30, 41, 59, 0.72)';
+        g.beginPath();
+        g.arc(-4.5 * scale, -45 * scale, 1.35 * scale, 0, Math.PI * 2);
+        g.arc(4.5 * scale, -45 * scale, 1.35 * scale, 0, Math.PI * 2);
+        g.fill();
+
+        // Animated mouth line when speaking
+        g.strokeStyle = 'rgba(30, 41, 59, 0.65)';
+        g.lineWidth = Math.max(1, 1.3 * scale);
+        g.beginPath();
+        const mouthOpen = isSpeaking ? (1.2 + Math.abs(Math.sin(t * 0.016)) * 2.4) * scale : 0.6 * scale;
+        g.ellipse(0, -37.5 * scale, 3.2 * scale, mouthOpen * 0.55, 0, 0, Math.PI * 2);
+        g.stroke();
+
+        g.restore();
+      }
+
+      // Draw glowing AI corner tracking brackets (cyan/lime)
+      function drawTrackingBrackets(g, bx, by, bw, bh, color, label) {
+        const cLen = Math.min(14, bw * 0.24, bh * 0.24);
+        g.save();
+        g.strokeStyle = color;
+        g.lineWidth = 2;
+        g.shadowColor = color;
+        g.shadowBlur = 8;
+
+        // Top-left
+        g.beginPath(); g.moveTo(bx, by + cLen); g.lineTo(bx, by); g.lineTo(bx + cLen, by); g.stroke();
+        // Top-right
+        g.beginPath(); g.moveTo(bx + bw - cLen, by); g.lineTo(bx + bw, by); g.lineTo(bx + bw, by + cLen); g.stroke();
+        // Bottom-left
+        g.beginPath(); g.moveTo(bx, by + bh - cLen); g.lineTo(bx, by + bh); g.lineTo(bx + cLen, by + bh); g.stroke();
+        // Bottom-right
+        g.beginPath(); g.moveTo(bx + bw - cLen, by + bh); g.lineTo(bx + bw, by + bh); g.lineTo(bx + bw, by + bh - cLen); g.stroke();
+
+        if (label) {
+          g.shadowBlur = 0;
+          g.font = '600 10px monospace';
+          const tw = g.measureText(label).width + 10;
+          g.fillStyle = color;
+          g.beginPath();
+          g.roundRect(bx, by - 16, tw, 14, 4);
+          g.fill();
+          g.fillStyle = '#07131F';
+          g.textAlign = 'left';
+          g.fillText(label, bx + 5, by - 5.5);
+        }
+        g.restore();
+      }
+
+      // Draw live animated audio waveform bars
+      function drawWaveform(g, x, y, barCount, active, t, color) {
+        g.save();
+        for (let i = 0; i < barCount; i++) {
+          const wave = active
+            ? 3 + Math.abs(Math.sin(t * 0.012 + i * 0.95) * Math.cos(t * 0.007 + i * 0.45)) * 13
+            : 2.5;
+          g.fillStyle = active ? color : 'rgba(148,163,184,0.45)';
+          g.beginPath();
+          g.roundRect(x + i * 4.5, y - wave / 2, 2.8, wave, 1.5);
+          g.fill();
+        }
+        g.restore();
+      }
+
+      // Draw Realistic Remote Camera Feed Canvas (Speaker Tracking / Auto Framing / Smart Gallery)
+      function drawRemoteCamera() {
+        const dpr = window.devicePixelRatio || 1;
+        const rect = camCanvas.getBoundingClientRect();
+        const w = Math.max(260, rect.width);
+        const h = 196;
+        if (camCanvas.width !== Math.round(w * dpr) || camCanvas.height !== Math.round(h * dpr)) {
+          camCanvas.width = Math.round(w * dpr);
+          camCanvas.height = Math.round(h * dpr);
+        }
+        cCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        // Smooth camera zoom & pan spring
+        state.camZoom += (state.targetZoom - state.camZoom) * 0.09;
+        state.camPanX += (state.targetPanX - state.camPanX) * 0.09;
+        state.switchFlash *= 0.88;
+
+        const t = state.animTime;
+        const activeSeat = state.seats[state.activeSpeaker % Math.max(1, state.seats.length)] || { id: 0, label: IS_EN ? 'Speaker' : '發言者' };
+
+        if (state.mode === 'speaker') {
+          // MODE 1: Optical Zoom Speaker Tracking with smooth zoom animation + face tracking brackets
+          drawRoomBackdrop(cCtx, 0, 0, w, h);
+
+          cCtx.save();
+          // Smooth optical zoom transform around center
+          const z = state.camZoom;
+          cCtx.translate(w * 0.5 - state.camPanX * w * 0.25, h * 0.56);
+          cCtx.scale(z * 0.58, z * 0.58);
+
+          // Blurred / softer neighboring attendees on sides
+          cCtx.globalAlpha = 0.42;
+          drawHalfBody(cCtx, -135, 62, 1.05, (state.activeSpeaker + 1) % AVATAR_STYLES.length, false, t);
+          drawHalfBody(cCtx, 135, 62, 1.05, (state.activeSpeaker + 2) % AVATAR_STYLES.length, false, t);
+
+          // Active speaker crisp center close-up
+          cCtx.globalAlpha = 1;
+          drawHalfBody(cCtx, 0, 68, 1.38, state.activeSpeaker, true, t);
+          cCtx.restore();
+
+          // Live AI Face Tracking Box (Cyan-Lime)
+          const boxW = 68 * Math.min(1.18, state.camZoom * 0.55);
+          const boxH = 74 * Math.min(1.18, state.camZoom * 0.55);
+          const bx = w * 0.5 - boxW / 2 - state.camPanX * w * 0.05;
+          const by = h * 0.40 - boxH / 2;
+          drawTrackingBrackets(cCtx, bx, by, boxW, boxH, '#84CC16', 'AI FACE LOCK');
+
+          // Top HUD bar (4K AI + Zoom factor)
+          cCtx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+          cCtx.beginPath(); cCtx.roundRect(10, 10, 118, 22, 6); cCtx.fill();
+          cCtx.fillStyle = '#38BDF8';
+          cCtx.beginPath(); cCtx.arc(21, 21, 3.5, 0, Math.PI * 2); cCtx.fill();
+          cCtx.fillStyle = '#F1F5F9';
+          cCtx.font = '600 10.5px monospace';
+          cCtx.textAlign = 'left';
+          cCtx.fillText('AI TRACK · ' + state.camZoom.toFixed(1) + 'x', 30, 24.5);
+
+          // Bottom Teams/Zoom speaker nameplate + live waveform
+          cCtx.fillStyle = 'rgba(11, 15, 23, 0.78)';
+          cCtx.beginPath(); cCtx.roundRect(10, h - 34, w - 20, 24, 7); cCtx.fill();
+          cCtx.fillStyle = '#FFFFFF';
+          cCtx.font = '500 11.5px sans-serif';
+          cCtx.fillText(activeSeat.label + (IS_EN ? ' (Speaking)' : '（發言特寫中）'), 20, h - 18.5);
+          drawWaveform(cCtx, w - 58, h - 22, 7, true, t, '#38BDF8');
+
+        } else if (state.mode === 'auto') {
+          // MODE 2: Wide-Angle Auto Framing with live group bounding box & dynamic attendee count
+          drawRoomBackdrop(cCtx, 0, 0, w, h);
+
+          const visCount = Math.min(7, Math.max(3, Math.round(state.people / 2.4)));
+          const spread = Math.min(w * 0.76, visCount * 54);
+          const startX = w * 0.5 - spread * 0.5 + (spread / visCount) * 0.5;
+          const stepX = spread / visCount;
+
+          cCtx.save();
+          const z = state.camZoom;
+          cCtx.translate(w * 0.5, h * 0.56);
+          cCtx.scale(z, z);
+          cCtx.translate(-w * 0.5, -h * 0.56);
+
+          for (let i = 0; i < visCount; i++) {
+            const px = startX + i * stepX;
+            const isSpk = (i === state.activeSpeaker % visCount);
+            const depthScale = 0.82 + (i % 2) * 0.1;
+            drawHalfBody(cCtx, px, h * 0.82, depthScale, i, isSpk, t);
+          }
+          cCtx.restore();
+
+          // Live Auto-Framing Group Crop Box (Cyan)
+          const pad = Math.max(22, (w - spread * state.camZoom) * 0.44);
+          const fx = Math.max(16, pad);
+          const fw = Math.min(w - 32, w - fx * 2);
+          drawTrackingBrackets(cCtx, fx, 34, fw, h - 74, '#38BDF8', 'AUTO FRAME · ' + state.people + 'P');
+
+          // Top HUD
+          cCtx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+          cCtx.beginPath(); cCtx.roundRect(10, 10, 132, 20, 6); cCtx.fill();
+          cCtx.fillStyle = '#38BDF8';
+          cCtx.font = '600 10px monospace';
+          cCtx.textAlign = 'left';
+          cCtx.fillText('GROUP VIEW · ' + state.camZoom.toFixed(1) + 'x', 18, 23);
+
+          // Bottom HUD + Waveform
+          cCtx.fillStyle = 'rgba(11, 15, 23, 0.78)';
+          cCtx.beginPath(); cCtx.roundRect(10, h - 34, w - 20, 24, 7); cCtx.fill();
+          cCtx.fillStyle = '#E2E8F0';
+          cCtx.font = '500 11px sans-serif';
+          cCtx.fillText(IS_EN ? ('All ' + state.people + ' participants auto-centered') : ('自動裁切白牆，完整框選 ' + state.people + ' 位與會者'), 20, h - 18.5);
+          drawWaveform(cCtx, w - 58, h - 22, 7, true, t, '#84CC16');
+
+        } else {
+          // MODE 3: Smart Gallery (3 Equal Multi-Stream Participant Tiles with Active Speaker Glow + Waveforms)
+          cCtx.fillStyle = '#090D14';
+          cCtx.fillRect(0, 0, w, h);
+
+          const gap = 8;
+          const pad = 8;
+          const tileW = (w - pad * 2 - gap * 2) / 3;
+          const tileH = h - pad * 2;
+          const picks = [0, 1, 2].map(off => state.seats[(state.activeSpeaker + off) % Math.max(1, state.seats.length)] || { id: off, label: 'P' + (off + 1) });
+
+          picks.forEach((p, idx) => {
+            const tx = pad + idx * (tileW + gap);
+            const ty = pad;
+            const isActive = idx === 0;
+
+            cCtx.save();
+            cCtx.beginPath();
+            cCtx.roundRect(tx, ty, tileW, tileH, 9);
+            cCtx.clip();
+
+            drawRoomBackdrop(cCtx, tx, ty, tileW, tileH);
+            drawHalfBody(cCtx, tx + tileW * 0.5, ty + tileH * 0.86, Math.min(1.12, tileW / 128), p.id, isActive, t);
+
+            // Mini AI face lock brackets on active tile
+            if (isActive) {
+              const bw = Math.min(54, tileW * 0.48);
+              const bh = Math.min(60, tileH * 0.44);
+              drawTrackingBrackets(cCtx, tx + tileW * 0.5 - bw / 2, ty + tileH * 0.38 - bh / 2, bw, bh, '#84CC16', '');
+            }
+
+            // Tile bottom nameplate + waveform
+            cCtx.fillStyle = 'rgba(11, 15, 23, 0.80)';
+            cCtx.fillRect(tx, ty + tileH - 24, tileW, 24);
+            cCtx.fillStyle = isActive ? '#7DD3FC' : '#CBD5E1';
+            cCtx.font = '500 10.5px sans-serif';
+            cCtx.textAlign = 'left';
+            cCtx.fillText(p.label, tx + 8, ty + tileH - 8.5);
+            drawWaveform(cCtx, tx + tileW - 30, ty + tileH - 12, 5, isActive, t, '#38BDF8');
+
+            cCtx.restore();
+
+            // Tile border (glowing cyan on active speaker)
+            cCtx.save();
+            cCtx.strokeStyle = isActive ? '#38BDF8' : 'rgba(148, 163, 184, 0.25)';
+            cCtx.lineWidth = isActive ? 2 : 1;
+            if (isActive) {
+              cCtx.shadowColor = 'rgba(56, 189, 248, 0.65)';
+              cCtx.shadowBlur = 10;
+            }
+            cCtx.beginPath();
+            cCtx.roundRect(tx, ty, tileW, tileH, 9);
+            cCtx.stroke();
+            cCtx.restore();
+          });
+        }
+
+        // Subtle focus transition lens shimmer
+        if (state.switchFlash > 0.04) {
+          cCtx.fillStyle = 'rgba(56, 189, 248, ' + (state.switchFlash * 0.14).toFixed(3) + ')';
+          cCtx.fillRect(0, 0, w, h);
+        }
+      }
+
+      function drawFloorPlan() {
         const dpr = window.devicePixelRatio || 1;
         const rect = canvas.getBoundingClientRect();
         const w = Math.max(300, rect.width);
-        const h = 360;
+        const h = 330;
         if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
           canvas.width = Math.round(w * dpr);
           canvas.height = Math.round(h * dpr);
@@ -637,7 +997,7 @@
         const camX = layout.wallX + 12;
         const camY = h * 0.54;
 
-        const padX = 28, padY = 28;
+        const padX = 28, padY = 26;
         ctx.strokeStyle = pal.wall;
         ctx.lineWidth = 2;
         ctx.strokeRect(padX, padY, w - padX * 2, h - padY * 2);
@@ -645,7 +1005,7 @@
         ctx.fillStyle = pal.muted;
         ctx.font = '12px sans-serif';
         ctx.textAlign = 'left';
-        ctx.fillText(IS_EN ? 'Glass Corridor (External Ambient Noise Zone)' : '玻璃隔間走道（外部雜音區）', padX + 12, padY - 9);
+        ctx.fillText(IS_EN ? 'Glass Corridor (External Ambient Noise Zone)' : '玻璃隔間走道（外部雜音區）', padX + 12, padY - 8);
 
         if (state.acousticFence) {
           ctx.save();
@@ -716,7 +1076,7 @@
         ctx.restore();
 
         ctx.fillStyle = '#0F172A';
-        ctx.fillRect(layout.wallX - 6, camY - 56, 8, 112);
+        ctx.fillRect(layout.wallX - 6, camY - 52, 8, 104);
         ctx.fillStyle = pal.cyan;
         ctx.fillRect(layout.wallX + 4, camY - 18, 8, 36);
 
@@ -746,7 +1106,7 @@
         if (speaker) {
           const pulse = (state.animTime * 0.0018) % 1;
           ctx.beginPath();
-          ctx.arc(speaker.x, speaker.y, 14 + pulse * 32, 0, Math.PI * 2);
+          ctx.arc(speaker.x, speaker.y, 14 + pulse * 30, 0, Math.PI * 2);
           ctx.strokeStyle = 'rgba(14,165,233,' + (1 - pulse) * 0.78 + ')';
           ctx.lineWidth = 2;
           ctx.stroke();
@@ -781,17 +1141,26 @@
         });
         if (best >= 0) {
           state.activeSpeaker = best;
+          triggerFocusTransition();
           updateUI();
         }
       });
 
-      document.getElementById('slider-people').addEventListener('input', (e) => { state.people = Number(e.target.value); updateUI(); });
-      document.getElementById('slider-depth').addEventListener('input', (e) => { state.depth = Number(e.target.value); updateUI(); });
+      document.getElementById('slider-people').addEventListener('input', (e) => {
+        state.people = Number(e.target.value);
+        triggerFocusTransition();
+        updateUI();
+      });
+      document.getElementById('slider-depth').addEventListener('input', (e) => {
+        state.depth = Number(e.target.value);
+        updateUI();
+      });
 
       document.querySelectorAll('.mode-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.mode = btn.dataset.mode;
           document.querySelectorAll('.mode-btn').forEach((b) => b.classList.toggle('sim-pill-active', b.dataset.mode === state.mode));
+          triggerFocusTransition();
           updateUI();
         });
       });
@@ -819,16 +1188,18 @@
       let lastCycle = 0;
       function loop(ts) {
         state.animTime = ts;
-        if (state.autoDemo && ts - lastCycle > 2600 && state.seats.length > 0) {
+        if (state.autoDemo && ts - lastCycle > 2800 && state.seats.length > 0) {
           lastCycle = ts;
           state.activeSpeaker = (state.activeSpeaker + 1) % state.seats.length;
+          triggerFocusTransition();
           updateUI();
         }
-        draw();
+        drawFloorPlan();
+        drawRemoteCamera();
         requestAnimationFrame(loop);
       }
 
-      window.addEventListener('resize', draw);
+      window.addEventListener('resize', () => { drawFloorPlan(); drawRemoteCamera(); });
       updateUI();
       requestAnimationFrame(loop);
     })();
