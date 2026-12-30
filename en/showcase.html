@@ -278,15 +278,15 @@
             <div class="space-y-3">
               <p class="flex items-center gap-2 text-xs font-medium text-amber-glow">
                 <span class="w-1 h-3.5 rounded-full bg-amber-glow"></span>
-                <span>Global Electronics / Taipei HQ</span>
+                <span>Global Logistics / Lalamove Taiwan HQ</span>
               </p>
-              <h3 class="text-lg font-medium text-matte-charcoal leading-snug">Zero Table Clutter, 30-Second One-Touch Global Calls</h3>
+              <h3 class="text-lg font-medium text-matte-charcoal leading-snug">42U Server Rack Dressing &amp; Multi-Room Zoom VC Turnkey Build</h3>
               <p class="text-xs sm:text-sm text-slate-warm leading-relaxed">
-                Replaced tangled dongles with Poly Studio X52 and concealed cabling so overseas meetings launch cleanly in seconds with glass-wall noise blocking.
+                Delivered symmetrical Cat6 server room cabling and rolling Poly Studio Zoom Rooms workstations across Taipei meeting rooms and the Driver Training Room.
               </p>
             </div>
-            <a href="case-shimadzu-poly-x52.html" class="inline-flex items-center text-xs font-medium text-matte-charcoal hover:text-amber-glow transition-colors">
-              Read Full Case Study →
+            <a href="case-lalamove-vc-server-room.html" class="inline-flex items-center text-xs font-medium text-amber-glow hover:underline transition-colors">
+              Read Lalamove Case Study (5 On-Site Photos) →
             </a>
           </article>
 
@@ -416,7 +416,7 @@
 
           <!-- Filter Pills -->
           <div class="flex flex-wrap items-center gap-2 pb-1" role="tablist" aria-label="Filter case studies by region and type">
-            <button role="tab" type="button" data-filter="all" class="case-filter active whitespace-nowrap px-4 py-2 text-xs font-medium rounded-full bg-matte-charcoal text-white border border-matte-charcoal transition-all">All Cases (6)</button>
+            <button role="tab" type="button" data-filter="all" class="case-filter active whitespace-nowrap px-4 py-2 text-xs font-medium rounded-full bg-matte-charcoal text-white border border-matte-charcoal transition-all">All Cases (7)</button>
             <button role="tab" type="button" data-filter="north" class="case-filter whitespace-nowrap px-4 py-2 text-xs font-normal rounded-full bg-white text-slate-warm border border-aluminum/80 hover:border-matte-charcoal hover:text-matte-charcoal transition-all">Northern Taiwan</button>
             <button role="tab" type="button" data-filter="central" class="case-filter whitespace-nowrap px-4 py-2 text-xs font-normal rounded-full bg-white text-slate-warm border border-aluminum/80 hover:border-matte-charcoal hover:text-matte-charcoal transition-all">Central Taiwan</button>
             <button role="tab" type="button" data-filter="south" class="case-filter whitespace-nowrap px-4 py-2 text-xs font-normal rounded-full bg-white text-slate-warm border border-aluminum/80 hover:border-matte-charcoal hover:text-matte-charcoal transition-all">Southern Taiwan</button>
@@ -746,6 +746,26 @@
     // Visual Case Studies Data
     let casesData = [
       {
+        id: 'c7',
+        region: 'north',
+        regionLabel: 'Taipei | Global On-Demand Logistics Lalamove',
+        scale: '42U Server Room + Multi-Room Zoom VC',
+        title: 'Lalamove Taiwan — Enterprise Server Room & Zoom Rooms Video Deployment',
+        summary: 'Turnkey 42U server cabinet with symmetrical Cat6 Velcro dressing plus mobile Zoom Rooms workstations with Poly Studio bars across meeting rooms and the Driver Training Room.',
+        before: 'Rapid expansion required structured server rack cable management and flexible Zoom video setups for glass-walled and training rooms.',
+        after: 'Spotless 42U rack cabling and standardized rolling Zoom Rooms workstations deliver one-tap global calls across every space.',
+        brands: ['Zoom Rooms', 'Poly Studio', '42U Server Rack'],
+        specs: [
+          '42U high-airflow server cabinet and structured vertical wall trunking',
+          'Symmetrical blue Cat6 patch panel Velcro dressing for airflow & IT tracing',
+          'Native Zoom Rooms one-tap deployment across meeting & Driver Training rooms',
+          'Commercial displays + Poly Studio video bars + heavy-duty mobile stands'
+        ],
+        img: '../assets/cases/lalamove-room-hero.jpg',
+        fallbackImg: '../assets/cases/lalamove-room-hero.jpg',
+        pageUrl: 'case-lalamove-vc-server-room.html'
+      },
+      {
         id: 'c1',
         region: 'north',
         regionLabel: 'Taipei | U.S. Global Electronics Manufacturer',
@@ -894,7 +914,7 @@
 
           <!-- Footer Action -->
           <div class="px-6 py-4 border-t border-aluminum/30 flex items-center justify-between gap-2">
-            <a href="${c.pageUrl || ({c1:'case-shimadzu-poly-x52.html',c2:'case-xinyi-finance-boardroom.html',c3:'case-architect-wireless-studio.html',c4:'case-ctsp-mtr-dual-display.html',c5:'case-kaohsiung-led-auditorium.html',c6:'case-apac-multi-site-standard.html'}[c.id] || 'showcase.html')}" class="inline-flex items-center text-xs font-medium text-amber-glow hover:underline transition-colors">
+            <a href="${c.pageUrl || ({c7:'case-lalamove-vc-server-room.html',c1:'case-shimadzu-poly-x52.html',c2:'case-xinyi-finance-boardroom.html',c3:'case-architect-wireless-studio.html',c4:'case-ctsp-mtr-dual-display.html',c5:'case-kaohsiung-led-auditorium.html',c6:'case-apac-multi-site-standard.html'}[c.id] || 'showcase.html')}" class="inline-flex items-center text-xs font-medium text-amber-glow hover:underline transition-colors">
               Read Full Case Study <span class="ml-1">&rarr;</span>
             </a>
             <button type="button" onclick="openCaseModal('${c.id}')" class="text-[11px] text-slate-warm hover:text-matte-charcoal transition-colors">

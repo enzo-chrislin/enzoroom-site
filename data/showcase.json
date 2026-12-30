@@ -3,6 +3,30 @@
     "updatedAt":  "2026-12-22T00:25:00.000Z",
     "cases":  [
                   {
+                      "id":  "c7",
+                      "region":  "north",
+                      "regionLabel":  "台北 ｜ 國際知名物流平台 Lalamove",
+                      "scale":  "42U 機房建置 ＋ 多間 Zoom Rooms 視訊室",
+                      "title":  "Lalamove 小蜂鳥國際物流 — 企業機房理線與 Zoom 視訊會議建置",
+                      "summary":  "一條龍規劃建置 42U 高散熱機櫃、Cat6 跳線盤對稱理線，並於多間玻璃會議室與司機培訓室導入 Poly Studio ＋ Zoom Rooms 移動視訊工作站。",
+                      "before":  "業務快速擴張面臨機房整線需求，玻璃隔間與培訓場域缺乏統一規格的 Zoom 視訊工作站。",
+                      "after":  "完成 42U 機櫃與魔鬼氈對稱精密理線，多間會議室與司機培訓室皆可一鍵點擊開啟 Zoom 跨國視訊。",
+                      "brands":  [
+                                     "Zoom Rooms",
+                                     "Poly Studio",
+                                     "42U 機房整線"
+                                 ],
+                      "specs":  [
+                                    "42U 網孔散熱企業機櫃與沿牆弱電線槽標準化佈線",
+                                    "Cat6 跳線盤對稱式魔鬼氈精密理線與埠位管理",
+                                    "多間玻璃會議室與司機培訓室 Zoom Rooms 一鍵視訊建置",
+                                    "大尺寸商用顯示器＋Poly Studio 視訊 Bar＋高承重移動式立架"
+                                ],
+                      "img":  "assets/cases/lalamove-room-hero.jpg",
+                      "fallbackImg":  "assets/cases/lalamove-room-hero.jpg",
+                      "pageUrl":  "case-lalamove-vc-server-room.html"
+                  },
+                  {
                       "id":  "c1",
                       "region":  "north",
                       "regionLabel":  "台北 ｜ 美商國際電子大廠",

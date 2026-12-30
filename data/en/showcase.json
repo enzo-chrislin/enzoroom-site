@@ -3,6 +3,30 @@
     "updatedAt":  "2026-12-22T00:25:00.000Z",
     "cases":  [
                   {
+                      "id":  "c7",
+                      "region":  "north",
+                      "regionLabel":  "Taipei | Global On-Demand Logistics Lalamove",
+                      "scale":  "42U Server Room + Multi-Room Zoom VC",
+                      "title":  "Lalamove Taiwan — Enterprise Server Room \u0026 Zoom Rooms Video Deployment",
+                      "summary":  "Turnkey 42U server cabinet with symmetrical Cat6 Velcro dressing plus mobile Zoom Rooms workstations with Poly Studio bars across meeting rooms and the Driver Training Room.",
+                      "before":  "Rapid expansion required structured server rack cable management and flexible Zoom video setups for glass-walled and training rooms.",
+                      "after":  "Spotless 42U rack cabling and standardized rolling Zoom Rooms workstations deliver one-tap global calls across every space.",
+                      "brands":  [
+                                     "Zoom Rooms",
+                                     "Poly Studio",
+                                     "42U Server Rack"
+                                 ],
+                      "specs":  [
+                                    "42U high-airflow server cabinet and structured vertical wall trunking",
+                                    "Symmetrical blue Cat6 patch panel Velcro dressing for airflow \u0026 IT tracing",
+                                    "Native Zoom Rooms one-tap deployment across meeting \u0026 Driver Training rooms",
+                                    "Commercial displays + Poly Studio video bars + heavy-duty mobile stands"
+                                ],
+                      "img":  "../assets/cases/lalamove-room-hero.jpg",
+                      "fallbackImg":  "../assets/cases/lalamove-room-hero.jpg",
+                      "pageUrl":  "case-lalamove-vc-server-room.html"
+                  },
+                  {
                       "id":  "c1",
                       "region":  "north",
                       "regionLabel":  "Taipei | U.S. Global Electronics Manufacturer",
