@@ -232,56 +232,96 @@ html[data-theme="dark"] .lang-switch-btn:hover {
   background-color: #2E2E36;
 }
 
-/* ==================== LIGHT MODE GOLDEN-YELLOW NAV HOVER ==================== */
-html:not([data-theme="dark"]) header nav.hidden > a:not(.bg-matte-charcoal):not(.bg-enzo-dark):not(.lang-switch-btn),
-html:not([data-theme="dark"]) header nav.hidden > .group > button {
-  padding: 0.35rem 0.5rem;
-  border-radius: 0.5rem;
-  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+/* ==================== TECH-GLASS LUMINOUS NAV HOVER (LIGHT & DARK) ==================== */
+header nav.hidden > a:not(.bg-matte-charcoal):not(.bg-enzo-dark):not(.lang-switch-btn),
+header nav.hidden > .group > button {
+  position: relative;
+  padding: 0.36rem 0.54rem;
+  border-radius: 0.625rem;
+  transition: background-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.22s ease,
+              box-shadow 0.26s ease,
+              transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+header nav.hidden > a:not(.bg-matte-charcoal):not(.bg-enzo-dark):not(.lang-switch-btn):not([aria-current="page"])::before,
+header nav.hidden > .group > button::before {
+  content: '';
+  position: absolute;
+  left: 0.55rem;
+  right: 0.55rem;
+  bottom: 0.14rem;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #0EA5E9, #38BDF8 58%, #84CC16);
+  transform: scaleX(0);
+  transform-origin: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+header nav.hidden > a:not(.bg-matte-charcoal):not(.bg-enzo-dark):not(.lang-switch-btn):not([aria-current="page"]):hover::before,
+header nav.hidden > .group:hover > button::before,
+header nav.hidden > .group.is-open > button::before {
+  transform: scaleX(1);
+  opacity: 1;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.68);
 }
 
 @media (min-width: 1024px) and (max-width: 1279px) {
-  html:not([data-theme="dark"]) header nav.has-partner-links > :not([hidden]) ~ :not([hidden]) {
-    margin-left: 0.45rem !important;
+  header nav.has-partner-links > :not([hidden]) ~ :not([hidden]) {
+    margin-left: 0.42rem !important;
   }
 }
 
 @media (min-width: 1280px) {
-  html:not([data-theme="dark"]) header nav.has-utility-tools > :not([hidden]) ~ :not([hidden]) {
-    margin-left: 0.8rem !important;
+  header nav.has-utility-tools > :not([hidden]) ~ :not([hidden]) {
+    margin-left: 0.72rem !important;
   }
 }
 
+/* Light Mode: Frosted Ice-Glass Cyan Tech Hover */
 html:not([data-theme="dark"]) header nav.hidden > a:not(.bg-matte-charcoal):not(.bg-enzo-dark):not(.lang-switch-btn):hover,
 html:not([data-theme="dark"]) header nav.hidden > .group:hover > button,
 html:not([data-theme="dark"]) header nav.hidden > .group.is-open > button {
-  background: linear-gradient(135deg, rgba(254, 243, 199, 0.92), rgba(253, 230, 138, 0.8)) !important;
-  color: #92400E !important;
-  box-shadow: inset 0 0 0 1px rgba(217, 155, 38, 0.45), 0 4px 12px -4px rgba(217, 119, 6, 0.22);
+  background: linear-gradient(135deg, rgba(240, 249, 255, 0.94), rgba(224, 242, 254, 0.72)) !important;
+  color: #0369A1 !important;
+  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.36), 0 6px 16px -6px rgba(14, 165, 233, 0.26);
+  transform: translateY(-1px);
 }
 
 html:not([data-theme="dark"]) header nav.hidden > .group:hover > button svg,
 html:not([data-theme="dark"]) header nav.hidden > .group.is-open > button svg {
-  color: #B45309 !important;
+  color: #0284C7 !important;
+}
+
+header nav.hidden .group a,
+header .partner-link-item,
+header .partner-overview-link {
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.22s ease, padding-left 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html:not([data-theme="dark"]) header nav.hidden .group a:hover,
 html:not([data-theme="dark"]) header .partner-link-item:hover,
 html:not([data-theme="dark"]) header .partner-overview-link:hover {
-  background-color: rgba(254, 243, 199, 0.82) !important;
-  color: #92400E !important;
+  background-color: rgba(224, 242, 254, 0.58) !important;
+  color: #0369A1 !important;
+  box-shadow: inset 3px 0 0 #0EA5E9;
+  padding-left: calc(1.25rem + 3px);
 }
 
 html:not([data-theme="dark"]) header .partner-link-item:hover .partner-link-desc {
-  color: #B45309 !important;
+  color: #0284C7 !important;
 }
 
 html:not([data-theme="dark"]) .lang-switch-btn:hover,
 html:not([data-theme="dark"]) .theme-toggle-btn:hover {
-  background: linear-gradient(135deg, #FEF3C7, #FDE68A) !important;
-  border-color: rgba(217, 155, 38, 0.65) !important;
-  color: #92400E !important;
-  box-shadow: 0 4px 12px -4px rgba(217, 119, 6, 0.24);
+  background: linear-gradient(135deg, rgba(240, 249, 255, 0.96), rgba(224, 242, 254, 0.85)) !important;
+  border-color: #38BDF8 !important;
+  color: #0369A1 !important;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.16), 0 6px 14px -6px rgba(14, 165, 233, 0.28);
+  transform: translateY(-1px);
 }
 
 html:not([data-theme="dark"]) header #mobile-menu a:not(.bg-matte-charcoal):not(.bg-enzo-dark),
@@ -289,29 +329,116 @@ html:not([data-theme="dark"]) header #mobile-menu button {
   border-radius: 0.5rem;
   padding-left: 0.5rem;
   padding-right: 0.5rem;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
 html:not([data-theme="dark"]) header #mobile-menu a:not(.bg-matte-charcoal):not(.bg-enzo-dark):hover,
 html:not([data-theme="dark"]) header #mobile-menu button:hover {
-  background-color: rgba(254, 243, 199, 0.82) !important;
-  color: #92400E !important;
+  background-color: rgba(224, 242, 254, 0.62) !important;
+  color: #0369A1 !important;
+  box-shadow: inset 3px 0 0 #0EA5E9;
 }
 
-/* ==================== LIGHT MODE TECH-BLUE CARD HOVER BORDER ==================== */
-html:not([data-theme="dark"]) #brands-grid > article,
-html:not([data-theme="dark"]) main article.rounded-2xl,
-html:not([data-theme="dark"]) main article.rounded-3xl,
-html:not([data-theme="dark"]) main .brand-card {
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+/* Dark Mode: Smoked Cyan-Glass Tech Hover */
+html[data-theme="dark"] header nav.hidden > a:not(.bg-matte-charcoal):not(.bg-enzo-dark):not(.lang-switch-btn):hover,
+html[data-theme="dark"] header nav.hidden > .group:hover > button,
+html[data-theme="dark"] header nav.hidden > .group.is-open > button {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(14, 165, 233, 0.06)) !important;
+  color: #7DD3FC !important;
+  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.36), 0 8px 20px -8px rgba(56, 189, 248, 0.38);
+  transform: translateY(-1px);
+}
+
+html[data-theme="dark"] header nav.hidden > .group:hover > button span,
+html[data-theme="dark"] header nav.hidden > .group.is-open > button span,
+html[data-theme="dark"] header nav.hidden > .group:hover > button svg,
+html[data-theme="dark"] header nav.hidden > .group.is-open > button svg {
+  color: #7DD3FC !important;
+}
+
+html[data-theme="dark"] header nav.hidden .group a:hover,
+html[data-theme="dark"] header .partner-link-item:hover,
+html[data-theme="dark"] header .partner-overview-link:hover {
+  background-color: rgba(56, 189, 248, 0.12) !important;
+  color: #7DD3FC !important;
+  box-shadow: inset 3px 0 0 #38BDF8;
+  padding-left: calc(1.25rem + 3px);
+}
+
+html[data-theme="dark"] .lang-switch-btn:hover,
+html[data-theme="dark"] .theme-toggle-btn:hover {
+  border-color: #38BDF8 !important;
+  color: #7DD3FC !important;
+  background-color: rgba(56, 189, 248, 0.14) !important;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.16), 0 6px 16px -6px rgba(56, 189, 248, 0.34);
+  transform: translateY(-1px);
+}
+
+html[data-theme="dark"] header #mobile-menu a:not(.bg-matte-charcoal):not(.bg-enzo-dark):hover,
+html[data-theme="dark"] header #mobile-menu button:hover {
+  background-color: rgba(56, 189, 248, 0.12) !important;
+  color: #7DD3FC !important;
+  box-shadow: inset 3px 0 0 #38BDF8;
+}
+
+/* ==================== UNIFIED TECH-BLUE GLOWING CARD HOVER (ALL PAGES, LIGHT & DARK) ==================== */
+#brands-grid > article,
+main article.rounded-xl,
+main article.rounded-2xl,
+main article.rounded-3xl,
+main .brand-card,
+main .partner-card,
+main .client-logo-card,
+main .faq-item,
+main .news-card-trigger,
+main #product-grid > *,
+main [id$="-grid"] > article,
+main [id$="-grid"] > a,
+main .grid > a.border[class*="rounded-"],
+main .grid > div.border.rounded-xl:not(.overflow-x-auto):not(.product-studio-stage):not(.diagram-stage):not(.blueprint-box):not(.bg-matte-charcoal):not(.bg-enzo-dark):not([class*="aspect-"]):not([class*="col-span-5"]):not([class*="col-span-6"]):not([class*="col-span-7"]):not(:has(> form)):not(:has(table)),
+main .grid > div.border.rounded-2xl:not(.overflow-x-auto):not(.product-studio-stage):not(.diagram-stage):not(.blueprint-box):not(.bg-matte-charcoal):not(.bg-enzo-dark):not([class*="aspect-"]):not([class*="col-span-5"]):not([class*="col-span-6"]):not([class*="col-span-7"]):not(:has(> form)):not(:has(table)),
+main .grid > div.border.rounded-3xl:not(.overflow-x-auto):not(.product-studio-stage):not(.diagram-stage):not(.blueprint-box):not(.bg-matte-charcoal):not(.bg-enzo-dark):not([class*="aspect-"]):not([class*="col-span-5"]):not([class*="col-span-6"]):not([class*="col-span-7"]):not(:has(> form)):not(:has(table)) {
+  transition: border-color 0.25s ease, box-shadow 0.28s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html:not([data-theme="dark"]) #brands-grid > article:hover,
+html:not([data-theme="dark"]) main article.rounded-xl:hover,
 html:not([data-theme="dark"]) main article.rounded-2xl:hover,
 html:not([data-theme="dark"]) main article.rounded-3xl:hover,
-html:not([data-theme="dark"]) main .brand-card:hover {
+html:not([data-theme="dark"]) main .brand-card:hover,
+html:not([data-theme="dark"]) main .partner-card:hover,
+html:not([data-theme="dark"]) main .client-logo-card:hover,
+html:not([data-theme="dark"]) main .faq-item:hover,
+html:not([data-theme="dark"]) main .news-card-trigger:hover,
+html:not([data-theme="dark"]) main #product-grid > *:hover,
+html:not([data-theme="dark"]) main [id$="-grid"] > article:hover,
+html:not([data-theme="dark"]) main [id$="-grid"] > a:hover,
+html:not([data-theme="dark"]) main .grid > a.border[class*="rounded-"]:hover,
+html:not([data-theme="dark"]) main .grid > div.border.rounded-xl:not(.overflow-x-auto):not(.product-studio-stage):not(.diagram-stage):not(.blueprint-box):not(.bg-matte-charcoal):not(.bg-enzo-dark):not([class*="aspect-"]):not([class*="col-span-5"]):not([class*="col-span-6"]):not([class*="col-span-7"]):not(:has(> form)):not(:has(table)):hover,
+html:not([data-theme="dark"]) main .grid > div.border.rounded-2xl:not(.overflow-x-auto):not(.product-studio-stage):not(.diagram-stage):not(.blueprint-box):not(.bg-matte-charcoal):not(.bg-enzo-dark):not([class*="aspect-"]):not([class*="col-span-5"]):not([class*="col-span-6"]):not([class*="col-span-7"]):not(:has(> form)):not(:has(table)):hover,
+html:not([data-theme="dark"]) main .grid > div.border.rounded-3xl:not(.overflow-x-auto):not(.product-studio-stage):not(.diagram-stage):not(.blueprint-box):not(.bg-matte-charcoal):not(.bg-enzo-dark):not([class*="aspect-"]):not([class*="col-span-5"]):not([class*="col-span-6"]):not([class*="col-span-7"]):not(:has(> form)):not(:has(table)):hover {
   border-color: #38BDF8 !important;
   box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.28), 0 18px 36px -14px rgba(14, 165, 233, 0.24) !important;
+}
+
+html[data-theme="dark"] #brands-grid > article:hover,
+html[data-theme="dark"] main article.rounded-xl:hover,
+html[data-theme="dark"] main article.rounded-2xl:hover,
+html[data-theme="dark"] main article.rounded-3xl:hover,
+html[data-theme="dark"] main .brand-card:hover,
+html[data-theme="dark"] main .partner-card:hover,
+html[data-theme="dark"] main .client-logo-card:hover,
+html[data-theme="dark"] main .faq-item:hover,
+html[data-theme="dark"] main .news-card-trigger:hover,
+html[data-theme="dark"] main #product-grid > *:hover,
+html[data-theme="dark"] main [id$="-grid"] > article:hover,
+html[data-theme="dark"] main [id$="-grid"] > a:hover,
+html[data-theme="dark"] main .grid > a.border[class*="rounded-"]:hover,
+html[data-theme="dark"] main .grid > div.border.rounded-xl:not(.overflow-x-auto):not(.product-studio-stage):not(.diagram-stage):not(.blueprint-box):not(.bg-matte-charcoal):not(.bg-enzo-dark):not([class*="aspect-"]):not([class*="col-span-5"]):not([class*="col-span-6"]):not([class*="col-span-7"]):not(:has(> form)):not(:has(table)):hover,
+html[data-theme="dark"] main .grid > div.border.rounded-2xl:not(.overflow-x-auto):not(.product-studio-stage):not(.diagram-stage):not(.blueprint-box):not(.bg-matte-charcoal):not(.bg-enzo-dark):not([class*="aspect-"]):not([class*="col-span-5"]):not([class*="col-span-6"]):not([class*="col-span-7"]):not(:has(> form)):not(:has(table)):hover,
+html[data-theme="dark"] main .grid > div.border.rounded-3xl:not(.overflow-x-auto):not(.product-studio-stage):not(.diagram-stage):not(.blueprint-box):not(.bg-matte-charcoal):not(.bg-enzo-dark):not([class*="aspect-"]):not([class*="col-span-5"]):not([class*="col-span-6"]):not([class*="col-span-7"]):not(:has(> form)):not(:has(table)):hover {
+  border-color: rgba(56, 189, 248, 0.78) !important;
+  box-shadow: 0 0 0 1.5px rgba(56, 189, 248, 0.28), 0 18px 38px -14px rgba(14, 165, 233, 0.34) !important;
 }
 
 /* ==================== DARK MODE (NIGHT MODE) OVERRIDES ==================== */
@@ -361,15 +488,23 @@ html[data-theme="dark"] header #mobile-menu svg {
 
 html[data-theme="dark"] header nav a:not(.bg-matte-charcoal):not(.bg-enzo-dark):hover,
 html[data-theme="dark"] header nav button:not(.bg-matte-charcoal):not(.bg-enzo-dark):hover,
+html[data-theme="dark"] header nav .group:hover > button span,
+html[data-theme="dark"] header nav .group:hover > button svg,
+html[data-theme="dark"] header nav .group.is-open > button span,
+html[data-theme="dark"] header nav .group.is-open > button svg,
+html[data-theme="dark"] header nav .lang-switch-btn:hover span,
+html[data-theme="dark"] header nav .lang-switch-btn:hover svg,
+html[data-theme="dark"] header nav .theme-toggle-btn:hover span,
+html[data-theme="dark"] header nav .theme-toggle-btn:hover svg,
 html[data-theme="dark"] header #mobile-menu a:not(.bg-matte-charcoal):not(.bg-enzo-dark):hover,
 html[data-theme="dark"] header #mobile-menu button:not(.bg-matte-charcoal):not(.bg-enzo-dark):hover {
-  color: var(--dark-accent-hover) !important;
+  color: #7DD3FC !important;
 }
 
 html[data-theme="dark"] header .bg-white\/95 a:hover,
 html[data-theme="dark"] header .bg-white a:hover {
-  background-color: rgba(255, 255, 255, 0.08) !important;
-  color: var(--dark-accent-hover) !important;
+  background-color: rgba(56, 189, 248, 0.12) !important;
+  color: #7DD3FC !important;
 }
 
 /* Hide legacy top-level 技術支援 link before DOMContentLoaded relocates it into 解決方案 */
@@ -387,13 +522,13 @@ header nav.has-partner-links {
 }
 @media (min-width: 1024px) and (max-width: 1279px) {
   header nav.has-partner-links > :not([hidden]) ~ :not([hidden]) {
-    margin-left: 0.78rem !important;
+    margin-left: 0.44rem !important;
   }
 }
 
 @media (min-width: 1280px) {
   header nav.has-utility-tools > :not([hidden]) ~ :not([hidden]) {
-    margin-left: 1.25rem !important;
+    margin-left: 0.78rem !important;
   }
 }
 
