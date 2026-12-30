@@ -37,6 +37,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://enzo.com.tw/av-simulator</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/av-simulator" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/av-simulator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/av-simulator" />
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/en/av-simulator</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/av-simulator" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/av-simulator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/av-simulator" />
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://enzo.com.tw/axtel</loc>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/axtel" />
     <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/axtel" />
@@ -87,6 +105,114 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/boxlight" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/boxlight" />
     <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/case-apac-multi-site-standard</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/case-apac-multi-site-standard" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/case-apac-multi-site-standard" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/case-apac-multi-site-standard" />
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/en/case-apac-multi-site-standard</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/case-apac-multi-site-standard" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/case-apac-multi-site-standard" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/case-apac-multi-site-standard" />
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/case-architect-wireless-studio</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/case-architect-wireless-studio" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/case-architect-wireless-studio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/case-architect-wireless-studio" />
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/en/case-architect-wireless-studio</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/case-architect-wireless-studio" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/case-architect-wireless-studio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/case-architect-wireless-studio" />
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/case-ctsp-mtr-dual-display</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/case-ctsp-mtr-dual-display" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/case-ctsp-mtr-dual-display" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/case-ctsp-mtr-dual-display" />
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/en/case-ctsp-mtr-dual-display</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/case-ctsp-mtr-dual-display" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/case-ctsp-mtr-dual-display" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/case-ctsp-mtr-dual-display" />
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/case-kaohsiung-led-auditorium</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/case-kaohsiung-led-auditorium" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/case-kaohsiung-led-auditorium" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/case-kaohsiung-led-auditorium" />
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/en/case-kaohsiung-led-auditorium</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/case-kaohsiung-led-auditorium" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/case-kaohsiung-led-auditorium" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/case-kaohsiung-led-auditorium" />
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/case-shimadzu-poly-x52</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/case-shimadzu-poly-x52" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/case-shimadzu-poly-x52" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/case-shimadzu-poly-x52" />
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/en/case-shimadzu-poly-x52</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/case-shimadzu-poly-x52" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/case-shimadzu-poly-x52" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/case-shimadzu-poly-x52" />
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/case-xinyi-finance-boardroom</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/case-xinyi-finance-boardroom" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/case-xinyi-finance-boardroom" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/case-xinyi-finance-boardroom" />
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://enzo.com.tw/en/case-xinyi-finance-boardroom</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/case-xinyi-finance-boardroom" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/case-xinyi-finance-boardroom" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/case-xinyi-finance-boardroom" />
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

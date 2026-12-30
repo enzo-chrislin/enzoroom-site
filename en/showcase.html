@@ -115,7 +115,7 @@
   </style>
   <link rel="stylesheet" href="../dark-theme.min.css?v=20261230d" />
   <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('enzo-theme')||'dark');}catch(e){}</script>
-  <script src="../theme-toggle.min.js?v=20261230b" defer></script>
+  <script src="../theme-toggle.min.js?v=20261230e" defer></script>
 </head>
 <body class="bg-white text-matte-charcoal font-sans overflow-x-hidden flex flex-col min-h-screen">
 
@@ -257,6 +257,83 @@
       </div>
     </section>
 
+    <!-- ==================== ERPKING-INSPIRED EDITORIAL STORIES & PULL QUOTE ==================== -->
+    <section id="editorial-stories" class="py-16 sm:py-20 bg-white border-b border-aluminum/30">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-12">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="space-y-2.5 max-w-2xl">
+            <div class="inline-flex items-center gap-2 text-xs font-medium text-amber-glow">
+              <span class="w-1 h-4 rounded-full bg-amber-glow"></span>
+              <span>Featured Transformation Stories</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal tracking-tight">How Clients Transform Everyday Meetings</h2>
+          </div>
+          <a href="av-simulator.html" class="inline-flex items-center gap-1.5 text-xs font-medium text-amber-glow hover:underline whitespace-nowrap">
+            Try the Interactive AI Room Simulator →
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <article class="pt-6 border-t border-aluminum/60 rounded-2xl p-6 bg-arch-gray/55 border border-aluminum/45 flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <p class="flex items-center gap-2 text-xs font-medium text-amber-glow">
+                <span class="w-1 h-3.5 rounded-full bg-amber-glow"></span>
+                <span>Global Electronics / Taipei HQ</span>
+              </p>
+              <h3 class="text-lg font-medium text-matte-charcoal leading-snug">Zero Table Clutter, 30-Second One-Touch Global Calls</h3>
+              <p class="text-xs sm:text-sm text-slate-warm leading-relaxed">
+                Replaced tangled dongles with Poly Studio X52 and concealed cabling so overseas meetings launch cleanly in seconds with glass-wall noise blocking.
+              </p>
+            </div>
+            <a href="case-shimadzu-poly-x52.html" class="inline-flex items-center text-xs font-medium text-matte-charcoal hover:text-amber-glow transition-colors">
+              Read Full Case Study →
+            </a>
+          </article>
+
+          <article class="pt-6 border-t border-aluminum/60 rounded-2xl p-6 bg-arch-gray/55 border border-aluminum/45 flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <p class="flex items-center gap-2 text-xs font-medium text-amber-glow">
+                <span class="w-1 h-3.5 rounded-full bg-amber-glow"></span>
+                <span>Financial HQ / 28-Ping Boardroom</span>
+              </p>
+              <h3 class="text-lg font-medium text-matte-charcoal leading-snug">Crystal-Clear 20-Seat Acoustics Inside Stone Architecture</h3>
+              <p class="text-xs sm:text-sm text-slate-warm leading-relaxed">
+                Flush ceiling beamforming arrays and DSP tuning tamed severe marble reverberation while preserving zero cables across the executive boardroom table.
+              </p>
+            </div>
+            <a href="case-xinyi-finance-boardroom.html" class="inline-flex items-center text-xs font-medium text-matte-charcoal hover:text-amber-glow transition-colors">
+              Read Full Case Study →
+            </a>
+          </article>
+
+          <article class="pt-6 border-t border-aluminum/60 rounded-2xl p-6 bg-arch-gray/55 border border-aluminum/45 flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <p class="flex items-center gap-2 text-xs font-medium text-amber-glow">
+                <span class="w-1 h-3.5 rounded-full bg-amber-glow"></span>
+                <span>Precision Tech / Taichung CTSP</span>
+              </p>
+              <h3 class="text-lg font-medium text-matte-charcoal leading-snug">No More Borrowing Laptops—One-Tap Native Dual-Screen MTR</h3>
+              <p class="text-xs sm:text-sm text-slate-warm leading-relaxed">
+                Certified Yealink MVC Microsoft Teams Rooms with dual 75-inch displays and strict VLAN isolation let engineering teams join meetings in one tap.
+              </p>
+            </div>
+            <a href="case-ctsp-mtr-dual-display.html" class="inline-flex items-center text-xs font-medium text-matte-charcoal hover:text-amber-glow transition-colors">
+              Read Full Case Study →
+            </a>
+          </article>
+        </div>
+
+        <figure class="rounded-2xl bg-arch-gray/80 border-l-4 border-amber-glow p-6 sm:p-8 space-y-3">
+          <blockquote class="text-sm sm:text-base text-matte-charcoal leading-relaxed font-medium">
+            "Enzo Technology joined our architectural review early to plan concealed cabling and acoustics. Across Taiwan, Shanghai, and Vietnam, every conference room now operates with the exact same one-touch reliability."
+          </blockquote>
+          <figcaption class="flex flex-wrap items-center gap-4 text-xs text-slate-warm">
+            <span>APAC Manufacturing Group Global IT (12 Standardized Meeting Rooms)</span>
+            <a href="case-apac-multi-site-standard.html" class="font-medium text-amber-glow hover:underline">Read Cross-Border Story →</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
     <!-- ==================== FEATURED REAL INSTALLATION SPOTLIGHT ==================== -->
     <section class="py-16 sm:py-24 bg-white border-b border-aluminum/30">
       <div class="max-w-7xl mx-auto px-6 md:px-10">
@@ -374,7 +451,7 @@
         </div>
 
         <!-- Industry Track Record Cards -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div id="industry-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           <div class="rounded-2xl bg-arch-gray/70 border border-aluminum/45 p-6 space-y-2.5 hover:border-matte-charcoal/40 transition-colors">
             <div class="flex items-center justify-between">
               <span class="text-[11px] uppercase tracking-widest text-amber-glow font-medium">Semiconductor &amp; Tech</span>
@@ -453,7 +530,7 @@
     <!-- ==================== REGIONAL COVERAGE & BOTTOM CTA ==================== -->
     <section class="py-16 sm:py-24 bg-arch-gray">
       <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-14">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div id="industry-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           <div class="bg-white rounded-2xl p-6 border border-aluminum/40 space-y-2">
             <p class="text-[11px] uppercase tracking-widest text-amber-glow font-medium">North Taiwan</p>
             <h3 class="text-base font-medium text-matte-charcoal">Taipei &bull; Neihu &bull; Xinyi</h3>
@@ -476,6 +553,41 @@
           </div>
         </div>
 
+        <div class="rounded-3xl bg-white border border-aluminum/50 p-7 sm:p-9 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Interactive Room Configurator</p>
+            <h2 class="text-xl sm:text-2xl font-medium text-matte-charcoal">Want to Simulate AI Camera Tracking &amp; Room Gear Online?</h2>
+            <p class="text-xs sm:text-sm text-slate-warm leading-relaxed">
+              Launch Enzo’s Interactive AI Video Room Simulator to drag room size and depth, click any seat to test AI tracking, and match Samsung displays with Yealink, Poly, or Logitech gear.
+            </p>
+          </div>
+          <a href="av-simulator.html" class="shrink-0 px-7 py-3.5 bg-matte-charcoal text-white text-xs sm:text-sm font-medium rounded-full hover:bg-neutral-800 transition-colors text-center">
+            Open AI Room Simulator →
+          </a>
+        </div>
+
+        <div id="showcase-faq" class="space-y-4">
+          <div class="space-y-1">
+            <p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Case Study FAQ</p>
+            <h2 class="text-xl sm:text-2xl font-medium text-matte-charcoal">Common Questions Before Booking a Site Survey</h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <details class="faq-item bg-white rounded-2xl border border-aluminum/45 p-5 group">
+              <summary class="cursor-pointer list-none flex items-center justify-between gap-3 text-sm font-medium text-matte-charcoal">
+                <span>How do we find the closest reference for our room layout?</span>
+                <span class="text-amber-glow text-lg leading-none">+</span>
+              </summary>
+              <p class="mt-3 pt-3 border-t border-aluminum/35 text-xs sm:text-sm text-slate-warm leading-relaxed">AV engineering depends on room depth, glass/stone surfaces, seat count, and conferencing platform. Share your floor plan and our consultants will match relevant references.</p>
+            </details>
+            <details class="faq-item bg-white rounded-2xl border border-aluminum/45 p-5 group">
+              <summary class="cursor-pointer list-none flex items-center justify-between gap-3 text-sm font-medium text-matte-charcoal">
+                <span>What info is needed for a free initial proposal?</span>
+                <span class="text-amber-glow text-lg leading-none">+</span>
+              </summary>
+              <p class="mt-3 pt-3 border-t border-aluminum/35 text-xs sm:text-sm text-slate-warm leading-relaxed">Just room dimensions (or a quick photo), typical seat count, and your primary platform (Teams / Zoom / Google Meet) to receive an initial cross-brand recommendation.</p>
+            </details>
+          </div>
+        </div>
         <div class="bg-white rounded-3xl p-8 sm:p-12 border border-aluminum/45 text-center space-y-5">
           <p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Free Site Assessment</p>
           <h2 class="text-2xl sm:text-3xl font-medium text-matte-charcoal tracking-tight">
@@ -781,13 +893,13 @@
           </div>
 
           <!-- Footer Action -->
-          <div class="px-6 py-4 border-t border-aluminum/30 flex items-center justify-between">
-            <button type="button" onclick="openCaseModal('${c.id}')" class="inline-flex items-center text-xs font-medium text-matte-charcoal hover:text-amber-glow transition-colors">
-              View Full Equipment &amp; Highlights <span class="ml-1.5">&rarr;</span>
-            </button>
-            <a href="contact.html?brand=${encodeURIComponent(c.title)}&amp;item=${encodeURIComponent('New Conference Room Planning')}" class="text-[11px] text-slate-warm hover:text-matte-charcoal transition-colors">
-              Inquire
+          <div class="px-6 py-4 border-t border-aluminum/30 flex items-center justify-between gap-2">
+            <a href="${c.pageUrl || ({c1:'case-shimadzu-poly-x52.html',c2:'case-xinyi-finance-boardroom.html',c3:'case-architect-wireless-studio.html',c4:'case-ctsp-mtr-dual-display.html',c5:'case-kaohsiung-led-auditorium.html',c6:'case-apac-multi-site-standard.html'}[c.id] || 'showcase.html')}" class="inline-flex items-center text-xs font-medium text-amber-glow hover:underline transition-colors">
+              Read Full Case Study <span class="ml-1">&rarr;</span>
             </a>
+            <button type="button" onclick="openCaseModal('${c.id}')" class="text-[11px] text-slate-warm hover:text-matte-charcoal transition-colors">
+              Quick Preview
+            </button>
           </div>
         </article>
       `).join('');
@@ -870,6 +982,42 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !caseModal.classList.contains('hidden')) closeCaseModal();
     });
+
+    (function initIndustrySearch() {
+      const searchInput = document.getElementById('industry-search');
+      const grid = document.getElementById('industry-cards-grid');
+      const pills = document.querySelectorAll('.ind-filter');
+      if (!grid) return;
+      const cards = Array.from(grid.children);
+      const cats = ['tech', 'finance', 'finance', 'design', 'design', 'service', 'service', 'service'];
+      cards.forEach((el, idx) => el.setAttribute('data-ind-cat', cats[idx] || 'tech'));
+      let activeInd = 'all';
+      function applyFilter() {
+        const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        cards.forEach((el) => {
+          const catOk = activeInd === 'all' || el.getAttribute('data-ind-cat') === activeInd;
+          const txtOk = !q || el.textContent.toLowerCase().includes(q);
+          el.classList.toggle('hidden', !(catOk && txtOk));
+        });
+      }
+      if (searchInput) searchInput.addEventListener('input', applyFilter);
+      pills.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeInd = btn.dataset.ind;
+          pills.forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle('active', on);
+            b.classList.toggle('bg-matte-charcoal', on);
+            b.classList.toggle('text-white', on);
+            b.classList.toggle('border-matte-charcoal', on);
+            b.classList.toggle('font-medium', on);
+            b.classList.toggle('bg-white', !on);
+            b.classList.toggle('text-slate-warm', !on);
+          });
+          applyFilter();
+        });
+      });
+    })();
   </script>
 </body>
 </html>

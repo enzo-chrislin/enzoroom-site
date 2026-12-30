@@ -507,6 +507,11 @@
         pageLabel: 'Open All AV Planning Tools',
         items: [
           {
+            name: 'AI Video Room Simulator',
+            url: 'av-simulator.html',
+            description: 'Interactive AI speaker tracking, mic coverage & room configurator'
+          },
+          {
             name: 'Display Size & Viewing Distance',
             url: 'tools.html#screen-size',
             description: 'AVIXA 4/6/8 rule & inch-to-cm screen converter'
@@ -539,6 +544,11 @@
         pageUrl: 'tools.html',
         pageLabel: '開啟實用小工具總覽',
         items: [
+          {
+            name: '互動式 AI 會議室模擬器',
+            url: 'av-simulator.html',
+            description: '即時測試 AI 追蹤鏡頭、收音覆蓋與設備預算試算'
+          },
           {
             name: '螢幕尺寸與最佳視距計算機',
             url: 'tools.html#screen-size',
