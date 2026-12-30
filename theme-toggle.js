@@ -517,6 +517,11 @@
             description: '360° interactive 3D hardware rotation & rear I/O port explorer'
           },
           {
+            name: 'Room Acoustics & RT60 Simulator',
+            url: 'acoustics-simulator.html',
+            description: 'Sabine RT60 reverb, glass echo waves & live audio audition'
+          },
+          {
             name: 'Display Size & Viewing Distance',
             url: 'tools.html#screen-size',
             description: 'AVIXA 4/6/8 rule & inch-to-cm screen converter'
@@ -558,6 +563,11 @@
             name: '3D 產品虛擬展間（360°）',
             url: '3d-showroom.html',
             description: '360° 旋轉檢視主力視訊設備與背板接孔熱點'
+          },
+          {
+            name: '會議室聲學與 RT60 模擬器',
+            url: 'acoustics-simulator.html',
+            description: '殘響公式計算、聲波反射動畫與實聽回音對比'
           },
           {
             name: '螢幕尺寸與最佳視距計算機',

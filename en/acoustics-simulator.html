@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1DP50S83RT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-1DP50S83RT');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+  <title>Conference Room Acoustics & RT60 Reverb Simulator | Enzo Technology</title>
+  <meta name="description" content="Calculate meeting room RT60 reverberation time, Speech Transmission Index (STI), and STC glass sound isolation using real Sabine acoustics formulas, visualize bouncing echo rays, and audition live reverb." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://enzo.com.tw/en/acoustics-simulator" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://enzo.com.tw/acoustics-simulator" />
+  <link rel="alternate" hreflang="en" href="https://enzo.com.tw/en/acoustics-simulator" />
+  <link rel="alternate" hreflang="x-default" href="https://enzo.com.tw/acoustics-simulator" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Enzo Technology" />
+  <meta property="og:title" content="Conference Room Acoustics & RT60 Reverb Simulator | Enzo Technology" />
+  <meta property="og:description" content="Calculate meeting room RT60 reverberation time, Speech Transmission Index (STI), and STC glass sound isolation using real Sabine acoustics formulas, visualize bouncing echo rays, and audition live reverb." />
+  <meta property="og:url" content="https://enzo.com.tw/en/acoustics-simulator" />
+  <meta property="og:image" content="https://enzo.com.tw/assets/hero-sun-meeting-room.jpg?v=2" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Conference Room Acoustics & RT60 Reverb Simulator | Enzo Technology" />
+  <meta name="twitter:description" content="Calculate meeting room RT60 reverberation time, Speech Transmission Index (STI), and STC glass sound isolation using real Sabine acoustics formulas, visualize bouncing echo rays, and audition live reverb." />
+  <meta name="twitter:image" content="https://enzo.com.tw/assets/hero-sun-meeting-room.jpg?v=2" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Conference Room Acoustics & RT60 Reverb Simulator | Enzo Technology",
+        "url": "https://enzo.com.tw/en/acoustics-simulator",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "en",
+        "description": "Calculate meeting room RT60 reverberation time, Speech Transmission Index (STI), and STC glass sound isolation using real Sabine acoustics formulas, visualize bouncing echo rays, and audition live reverb."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://enzo.com.tw/en/" },
+          { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://enzo.com.tw/en/tools" },
+          { "@type": "ListItem", "position": 3, "name": "Acoustics Simulator", "item": "https://enzo.com.tw/en/acoustics-simulator" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet" /></noscript>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'arch-gray': '#F6F6F4',
+            'matte-charcoal': '#1C1C1E',
+            'slate-warm': '#6E6E73',
+            'aluminum': '#C7C7CC',
+            'amber-glow': '#B88A5A',
+          },
+          fontFamily: { sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #FFFFFF; color: #1C1C1E; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    .ac-pill-active {
+      background-color: #1C1C1E !important;
+      color: #FFFFFF !important;
+      border-color: #1C1C1E !important;
+    }
+    html[data-theme="dark"] .ac-pill-active {
+      background-color: #38BDF8 !important;
+      color: #0B1120 !important;
+      border-color: #38BDF8 !important;
+      font-weight: 600;
+    }
+  </style>
+  <link rel="stylesheet" href="../dark-theme.min.css?v=20261230d" />
+  <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('enzo-theme')||'dark');}catch(e){}</script>
+  <script src="../theme-toggle.min.js?v=20261230g" defer></script>
+</head>
+<body class="bg-white text-matte-charcoal font-sans overflow-x-hidden flex flex-col min-h-screen">
+
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-40 bg-white/90 backdrop-blur-md border-b border-aluminum/40 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 group" aria-label="Enzo Technology Home">
+        <img src="../assets/brands/enzo-logo.png" alt="Enzo" class="h-8 md:h-9 w-auto object-contain shrink-0 transition-opacity group-hover:opacity-80" />
+      </a>
+      <nav class="hidden lg:flex items-center space-x-5 xl:space-x-7 text-sm text-slate-warm whitespace-nowrap">
+        <a href="about.html" class="hover:text-matte-charcoal transition-colors">About</a>
+        <a href="news.html" class="hover:text-matte-charcoal transition-colors">News</a>
+        <div class="relative group py-2">
+          <button type="button" class="inline-flex items-center gap-1 hover:text-matte-charcoal transition-colors focus:outline-none">
+            <span>Solutions</span>
+            <svg class="w-3.5 h-3.5 text-slate-warm transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+          </button>
+          <div class="absolute left-0 top-full pt-2 w-60 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 z-50">
+            <div class="bg-white/95 backdrop-blur-md border border-aluminum/50 rounded-2xl shadow-[0_18px_40px_-12px_rgba(28,28,30,0.12)] py-2 overflow-hidden">
+              <a href="video-conferencing-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray transition-colors">Video Conferencing Design</a>
+              <a href="mtr-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray transition-colors">Microsoft Teams Rooms (MTR)</a>
+              <a href="display-projection-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray transition-colors">Commercial Displays &amp; Projectors</a>
+              <a href="led-wall-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray transition-colors">LED Video Walls</a>
+              <a href="wifi-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray transition-colors">Enterprise Wi-Fi Planning</a>
+              <a href="ippbx-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray transition-colors">IP-PBX Solutions</a>
+              <a href="erp-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray transition-colors">ERP Integration</a>
+            </div>
+          </div>
+        </div>
+        <a href="products.html" class="hover:text-matte-charcoal transition-colors">Products</a>
+        <a href="showcase.html" class="hover:text-matte-charcoal transition-colors">Showcase</a>
+        <a href="support.html" class="hover:text-matte-charcoal transition-colors">Support</a>
+        <a href="contact.html" class="hover:text-matte-charcoal transition-colors">Contact</a>
+        <a href="contact.html" class="ml-2 px-5 py-2.5 bg-matte-charcoal text-white rounded-full text-xs font-medium tracking-wide hover:bg-neutral-800 transition-colors">Consultation</a>
+      </nav>
+      <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg text-matte-charcoal hover:bg-arch-gray transition-colors" aria-label="Menu" aria-expanded="false">
+        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" /></svg>
+        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+    </div>
+    <div id="mobile-menu" class="lg:hidden hidden bg-white border-b border-aluminum/40 px-6 pb-6 pt-2">
+      <nav class="flex flex-col space-y-4 text-sm text-slate-warm">
+        <a href="about.html" class="mobile-link py-1.5">About</a>
+        <a href="products.html" class="mobile-link py-1.5">Products</a>
+        <a href="av-simulator.html" class="mobile-link py-1.5">AI Room Simulator</a>
+        <a href="3d-showroom.html" class="mobile-link py-1.5">3D Showroom</a>
+        <a href="showcase.html" class="mobile-link py-1.5">Showcase</a>
+        <a href="contact.html" class="mobile-link inline-flex justify-center items-center mt-2 px-5 py-3 bg-matte-charcoal text-white rounded-full text-sm font-medium">Consultation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-grow pt-20">
+    <!-- HERO -->
+    <section class="bg-arch-gray border-b border-aluminum/40 pt-12 pb-12 sm:pt-16 sm:pb-14">
+      <div class="max-w-7xl mx-auto px-6 md:px-10">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="max-w-3xl space-y-4">
+            <div class="inline-flex items-center space-x-2.5 text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">
+              <span class="w-6 h-[1px] bg-amber-glow"></span>
+              <span>Enzo Spatial Acoustics Lab · Sabine RT60 &amp; STC Simulator</span>
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-medium tracking-tight text-matte-charcoal leading-[1.25]">
+              Conference Room Acoustics &amp; RT60 Reverb Simulator
+            </h1>
+            <p class="text-sm sm:text-base text-slate-warm leading-relaxed">
+              Audio makes or breaks video conferencing. Adjust room dimensions, glass ratio, acoustic panels, and Enzo DSP beamforming to visualize reflections and audition live RT60 reverberation.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button id="btn-listen" type="button" class="ac-pill-active px-5 py-2.5 rounded-full text-xs font-medium border border-aluminum transition cursor-pointer">🔊 Audition Room Reverb</button>
+            <button id="btn-preset-glass" type="button" class="px-4 py-2.5 rounded-full text-xs font-medium bg-white text-matte-charcoal border border-aluminum/80 hover:border-matte-charcoal transition cursor-pointer">Preset: Echoey Glass Room</button>
+            <button id="btn-preset-enzo" type="button" class="px-4 py-2.5 rounded-full text-xs font-medium bg-white text-matte-charcoal border border-aluminum/80 hover:border-matte-charcoal transition cursor-pointer">Preset: Enzo Acoustic Tuned</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIMULATOR WORKSPACE -->
+    <section class="py-12 sm:py-16 bg-white border-b border-aluminum/30">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+
+          <!-- Left 8 Cols: Gauges + Wave Canvas + RT60 Meter -->
+          <div class="lg:col-span-8 bg-white rounded-3xl border border-aluminum/50 p-5 sm:p-6 space-y-5 shadow-[0_14px_40px_-20px_rgba(28,28,30,0.08)]">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="p-4 rounded-2xl bg-arch-gray/80 border border-aluminum/45 space-y-1">
+                <div class="flex items-center justify-between text-xs text-slate-warm">
+                  <span>RT60 Reverb Time</span>
+                  <span id="rt60-badge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold"></span>
+                </div>
+                <div class="flex items-baseline gap-2">
+                  <span id="val-rt60" class="text-2xl font-bold font-mono text-matte-charcoal">0.92 s</span>
+                  <span class="text-[11px] text-slate-warm">Target ≤ 0.55 s</span>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-arch-gray/80 border border-aluminum/45 space-y-1">
+                <span class="text-xs text-slate-warm">Speech Clarity (STI)</span>
+                <div class="flex items-baseline gap-2">
+                  <span id="val-sti" class="text-2xl font-bold font-mono text-matte-charcoal">64%</span>
+                  <span id="val-sti-desc" class="text-[11px] text-slate-warm"></span>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-arch-gray/80 border border-aluminum/45 space-y-1">
+                <span class="text-xs text-slate-warm">Glass Isolation (STC)</span>
+                <div class="flex items-baseline gap-2">
+                  <span id="val-stc" class="text-2xl font-bold font-mono text-matte-charcoal">STC 32</span>
+                  <span id="val-stc-desc" class="text-[11px] text-slate-warm"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative w-full rounded-2xl overflow-hidden border border-aluminum/45 bg-arch-gray">
+              <canvas id="acoustic-canvas" class="w-full block" style="height: 330px;"></canvas>
+              <div class="absolute top-3 left-3 flex flex-wrap items-center gap-3 px-3 py-1.5 rounded-lg bg-[#0F172A]/85 border border-white/15 text-[11px] text-white backdrop-blur-sm">
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>Direct Voice</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>Echo Reflections</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-lime-400"></span>Absorbed Energy</span>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-arch-gray/80 border border-aluminum/45 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="font-medium text-matte-charcoal">Video Conferencing Acoustic Standard (Shorter RT60 = Crisper Far-End Audio)</span>
+                <span id="val-vol" class="font-mono text-slate-warm"></span>
+              </div>
+              <div class="relative h-3.5 rounded-full overflow-hidden flex">
+                <div class="h-full bg-emerald-500/85" style="width: 34%;"></div>
+                <div class="h-full bg-amber-500/85" style="width: 24%;"></div>
+                <div class="h-full bg-rose-500/85" style="width: 42%;"></div>
+              </div>
+              <div class="relative h-5">
+                <div id="rt60-pointer" class="absolute top-0 -translate-x-1/2 transition-all duration-300" style="left: 50%;">
+                  <span class="text-xs font-semibold text-amber-glow whitespace-nowrap">▲ Current</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 4 Cols: Controls + Diagnosis -->
+          <div class="lg:col-span-4 space-y-5">
+            <div class="bg-white rounded-3xl border border-aluminum/50 p-5 sm:p-6 space-y-4">
+              <h2 class="text-base font-medium text-matte-charcoal">Step 1 · Room Size &amp; Raw Materials</h2>
+              <div class="grid grid-cols-2 gap-3 text-xs">
+                <div class="space-y-1.5">
+                  <div class="flex justify-between"><label for="in-len" class="text-slate-warm">Length</label><span id="lbl-len" class="font-mono font-semibold text-matte-charcoal">6.0 m</span></div>
+                  <input id="in-len" type="range" min="3.5" max="14" step="0.5" value="6" class="w-full accent-sky-500 cursor-pointer" />
+                </div>
+                <div class="space-y-1.5">
+                  <div class="flex justify-between"><label for="in-wid" class="text-slate-warm">Width</label><span id="lbl-wid" class="font-mono font-semibold text-matte-charcoal">4.2 m</span></div>
+                  <input id="in-wid" type="range" min="3" max="10" step="0.5" value="4.2" class="w-full accent-sky-500 cursor-pointer" />
+                </div>
+              </div>
+              <div class="space-y-1.5 text-xs">
+                <div class="flex justify-between">
+                  <label for="in-glass" class="text-slate-warm">Glass / Stone Hard Surface Ratio</label>
+                  <span id="lbl-glass" class="font-mono font-semibold text-matte-charcoal">60%</span>
+                </div>
+                <input id="in-glass" type="range" min="0" max="90" step="10" value="60" class="w-full accent-sky-500 cursor-pointer" />
+              </div>
+              <div class="space-y-2 text-xs">
+                <span class="block text-slate-warm">Glazing Isolation Structure</span>
+                <div class="grid grid-cols-2 gap-2">
+                  <button data-glazing="single" type="button" class="glaze-btn ac-pill-active px-3 py-2 rounded-xl border border-aluminum/70 font-medium cursor-pointer">Single Glass (STC 32)</button>
+                  <button data-glazing="double" type="button" class="glaze-btn px-3 py-2 rounded-xl bg-arch-gray text-slate-warm border border-aluminum/70 font-medium cursor-pointer">Double Laminated (STC 46)</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-aluminum/50 p-5 sm:p-6 space-y-3">
+              <h2 class="text-base font-medium text-matte-charcoal">Step 2 · Acoustic Treatments &amp; DSP</h2>
+              <div class="space-y-2.5 text-xs">
+                <label class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-arch-gray/80 border border-aluminum/45 cursor-pointer">
+                  <div>
+                    <div class="font-medium text-matte-charcoal">Decorative Acoustic Panels / Wood Slats</div>
+                    <div class="text-slate-warm">NRC 0.75 · Absorbs mid-band speech echo cleanly</div>
+                  </div>
+                  <input id="chk-panels" type="checkbox" class="w-4 h-4 accent-sky-500 shrink-0" />
+                </label>
+                <label class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-arch-gray/80 border border-aluminum/45 cursor-pointer">
+                  <div>
+                    <div class="font-medium text-matte-charcoal">Acoustic Ceiling Tile / Carpet</div>
+                    <div class="text-slate-warm">NRC 0.55 · Cuts vertical flutter echo</div>
+                  </div>
+                  <input id="chk-carpet" type="checkbox" class="w-4 h-4 accent-sky-500 shrink-0" />
+                </label>
+                <label class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-arch-gray/80 border border-aluminum/45 cursor-pointer">
+                  <div>
+                    <div class="font-medium text-matte-charcoal">Enzo Ceiling Beamforming + DSP AEC</div>
+                    <div class="text-slate-warm">Locks onto voices &amp; blocks HVAC/corridor noise</div>
+                  </div>
+                  <input id="chk-dsp" type="checkbox" checked class="w-4 h-4 accent-sky-500 shrink-0" />
+                </label>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-aluminum/50 p-5 sm:p-6 space-y-3.5">
+              <p class="text-[11px] uppercase tracking-[0.18em] text-amber-glow font-medium">Enzo Acoustic Engineering Diagnosis</p>
+              <p id="rec-diagnosis" class="text-xs sm:text-sm text-matte-charcoal leading-relaxed"></p>
+              <div id="rec-gear" class="p-3.5 rounded-2xl bg-arch-gray/80 border border-aluminum/45 text-xs text-slate-warm"></div>
+              <div class="flex flex-wrap gap-2 text-xs pt-1">
+                <a href="product-yealink-cm50.html" class="flex-1 text-center py-2 px-3 rounded-xl bg-arch-gray border border-aluminum/60 text-matte-charcoal hover:border-matte-charcoal transition">CM50 Ceiling Mic →</a>
+                <a href="video-conferencing-solution.html" class="flex-1 text-center py-2 px-3 rounded-xl bg-arch-gray border border-aluminum/60 text-matte-charcoal hover:border-matte-charcoal transition">VC &amp; Acoustics →</a>
+              </div>
+              <a id="btn-book-acoustic" href="contact.html" class="block w-full text-center py-3 px-5 rounded-full text-xs font-medium bg-matte-charcoal text-white hover:bg-neutral-800 transition-colors">Book Free On-Site Acoustic Survey →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cross-link strip -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
+          <a href="av-simulator.html" class="rounded-2xl bg-arch-gray/80 border border-aluminum/45 p-6 space-y-2 transition-all">
+            <p class="text-[11px] uppercase tracking-widest text-amber-glow font-medium">Interactive Suite 01</p>
+            <h3 class="text-sm font-medium text-matte-charcoal">AI Video Room Simulator →</h3>
+            <p class="text-xs text-slate-warm">Simulate optical zoom framing, Smart Gallery, and Samsung display pairing.</p>
+          </a>
+          <a href="3d-showroom.html" class="rounded-2xl bg-arch-gray/80 border border-aluminum/45 p-6 space-y-2 transition-all">
+            <p class="text-[11px] uppercase tracking-widest text-amber-glow font-medium">Interactive Suite 02</p>
+            <h3 class="text-sm font-medium text-matte-charcoal">3D Virtual Product Showroom →</h3>
+            <p class="text-xs text-slate-warm">Spin flagship Yealink, Poly, Logitech, and Cisco bars to inspect rear ports.</p>
+          </a>
+          <a href="showcase.html" class="rounded-2xl bg-arch-gray/80 border border-aluminum/45 p-6 space-y-2 transition-all">
+            <p class="text-[11px] uppercase tracking-widest text-amber-glow font-medium">Real Results</p>
+            <h3 class="text-sm font-medium text-matte-charcoal">Enterprise Case Studies →</h3>
+            <p class="text-xs text-slate-warm">See how Enzo tamed stone &amp; glass boardroom acoustics.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-matte-charcoal text-white py-16 md:py-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <div class="md:col-span-5 space-y-4">
+          <a href="index.html" class="inline-flex items-center gap-2.5"><img src="../assets/brands/enzo-logo.png" alt="Enzo" class="h-7 w-auto object-contain shrink-0" /></a>
+          <p class="text-sm text-white/60 max-w-sm">Enterprise Video Conferencing &amp; Spatial Acoustic Integrator.</p>
+        </div>
+        <div class="md:col-span-4 space-y-3">
+          <p class="text-xs uppercase tracking-widest text-white/40">Quick Links</p>
+          <div class="grid grid-cols-2 gap-y-2.5 text-sm text-white/75">
+            <a href="about.html" class="hover:text-white">About</a>
+            <a href="products.html" class="hover:text-white">Products</a>
+            <a href="av-simulator.html" class="hover:text-white">AI Simulator</a>
+            <a href="3d-showroom.html" class="hover:text-white">3D Showroom</a>
+            <a href="showcase.html" class="hover:text-white">Showcase</a>
+            <a href="contact.html" class="hover:text-white">Contact</a>
+          </div>
+        </div>
+        <div class="md:col-span-3 space-y-3">
+          <p class="text-xs uppercase tracking-widest text-white/40">Contact</p>
+          <p class="text-sm text-white/80"><a href="tel:0227202377" class="hover:underline">02-27202377</a></p>
+          <p class="text-sm text-white/80"><a href="mailto:sales@enzo.com.tw" class="hover:underline">sales@enzo.com.tw</a></p>
+          <p class="text-xs text-white/50">LINE ID：linchris ｜ 統編：83440172</p>
+        </div>
+      </div>
+      <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-white/40">
+        <p>© 2027 恩左科技有限公司 Enzo Technology Co., Ltd. All rights reserved.</p>
+        <p>enzo.com.tw</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const IS_EN = true;
+      const mBtn = document.getElementById('mobile-menu-btn');
+      const mMenu = document.getElementById('mobile-menu');
+      const mOpen = document.getElementById('menu-icon-open');
+      const mClose = document.getElementById('menu-icon-close');
+      if (mBtn && mMenu) {
+        mBtn.addEventListener('click', () => {
+          const h = mMenu.classList.contains('hidden');
+          mMenu.classList.toggle('hidden');
+          mOpen.classList.toggle('hidden', h);
+          mClose.classList.toggle('hidden', !h);
+          mBtn.setAttribute('aria-expanded', String(h));
+        });
+      }
+
+      const state = {
+        len: 6.0, wid: 4.2, hei: 2.9, glassPct: 60, glazing: 'single',
+        panels: false, carpet: false, dsp: true,
+        rt60: 0.92, sti: 64, stc: 32, t: 0
+      };
+      const canvas = document.getElementById('acoustic-canvas');
+      const ctx = canvas.getContext('2d');
+
+      function computeAcoustics() {
+        const L = state.len, W = state.wid, H = state.hei;
+        const vol = L * W * H;
+        const ping = (L * W) / 3.3058;
+        const wallArea = 2 * (L + W) * H;
+        const floorArea = L * W;
+        const ceilArea = L * W;
+
+        const gFrac = state.glassPct / 100;
+        const glassArea = wallArea * gFrac;
+        let solidWallArea = wallArea * (1 - gFrac);
+
+        let panelArea = 0;
+        if (state.panels) {
+          panelArea = Math.min(solidWallArea + glassArea * 0.25, wallArea * 0.34);
+          solidWallArea = Math.max(0, solidWallArea - panelArea * 0.85);
+        }
+
+        const totalA =
+          glassArea * 0.04 +
+          solidWallArea * 0.06 +
+          panelArea * 0.78 +
+          floorArea * (state.carpet ? 0.38 : 0.03) +
+          ceilArea * (state.carpet ? 0.65 : 0.08) +
+          Math.max(3.5, (L * W) * 0.14);
+
+        let rawRt = (0.161 * vol) / Math.max(4, totalA);
+        let effRt = state.dsp ? rawRt * 0.72 : rawRt;
+        effRt = Math.max(0.24, Math.min(1.65, effRt));
+        state.rt60 = effRt;
+        state.sti = Math.round(Math.max(42, Math.min(97, 102 - effRt * 42 + (state.dsp ? 7 : -4))));
+        state.stc = state.glazing === 'double' ? (state.panels ? 48 : 46) : (state.glassPct >= 50 ? 32 : 38);
+
+        document.getElementById('lbl-len').textContent = L.toFixed(1) + ' m';
+        document.getElementById('lbl-wid').textContent = W.toFixed(1) + ' m';
+        document.getElementById('lbl-glass').textContent = state.glassPct + '%' + (IS_EN ? (state.glassPct >= 50 ? ' (High)' : ' (Mod)') : (state.glassPct >= 50 ? '（高反射）' : '（中低反射）'));
+        document.getElementById('val-vol').textContent = IS_EN
+          ? ('Volume ' + Math.round(vol) + ' m³ (' + Math.round(L * W) + ' m²)')
+          : ('空間體積 ' + Math.round(vol) + ' m³（約 ' + ping.toFixed(1) + ' 坪）');
+        document.getElementById('val-rt60').textContent = effRt.toFixed(2) + ' s';
+        document.getElementById('val-sti').textContent = state.sti + '%';
+        document.getElementById('val-stc').textContent = 'STC ' + state.stc;
+        document.getElementById('val-stc-desc').textContent = IS_EN
+          ? (state.stc >= 45 ? 'Executive Privacy' : (state.stc >= 38 ? 'Standard Office' : 'Voice Leak Risk'))
+          : (state.stc >= 45 ? '高機密隔音優良' : (state.stc >= 38 ? '一般辦公隔音' : '單層玻璃易漏音'));
+
+        const badge = document.getElementById('rt60-badge');
+        const stiDesc = document.getElementById('val-sti-desc');
+        const diag = document.getElementById('rec-diagnosis');
+        const gear = document.getElementById('rec-gear');
+
+        if (effRt <= 0.55) {
+          badge.textContent = IS_EN ? 'Gold Standard' : '視訊黃金級';
+          badge.className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-500';
+          stiDesc.textContent = IS_EN ? 'Face-to-face clarity' : '人聲純淨如面談';
+          diag.textContent = IS_EN
+            ? 'Excellent! Your room reverb stays under the 0.55s video conferencing gold standard for fatigue-free global calls.'
+            : '太棒了！您的空間殘響已控制在 0.55 秒以內的視訊黃金標準，遠端與會者聽感自然飽滿、零空洞回音。';
+          gear.textContent = IS_EN
+            ? ('Recommended: ' + (L >= 7.5 ? 'Yealink CM50 Ceiling Array + MeetingBar A50 / Poly G62' : 'Yealink MeetingBar A40 or Poly Studio X52'))
+            : ('建議搭配：' + (L >= 7.5 ? 'Yealink CM50 吸頂陣列麥克風 ＋ MeetingBar A50／Poly G62' : 'Yealink MeetingBar A40 或 Poly Studio X52 一體化視訊系統'));
+        } else if (effRt <= 0.85) {
+          badge.textContent = IS_EN ? 'Mild Reverb' : '尚可・微殘響';
+          badge.className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/20 text-amber-500';
+          stiDesc.textContent = IS_EN ? 'Slight hollow echo' : '略有空曠感';
+          diag.textContent = IS_EN
+            ? ('Noticeable wall reflections detected. Adding ~' + Math.max(4, Math.round(wallArea * 0.18)) + ' m² of decorative acoustic wood slats with beamforming AI mics will sharpen vocal clarity.')
+            : ('空間已有輕微牆面反射殘響，建議於單側實牆補上約 ' + Math.max(4, Math.round(wallArea * 0.18)) + ' m² 木質吸音格柵並啟用 AI 波束降噪。');
+          gear.textContent = IS_EN
+            ? 'Enzo Prescription: Decorative wood slat panels + Poly NoiseBlockAI / Yealink AI mic bar.'
+            : '恩左建議：補貼木質吸音格柵 ＋ 導入具備 AI 降噪波束的視訊設備。';
+        } else {
+          badge.textContent = IS_EN ? 'High Echo Risk' : '回音偏高警示';
+          badge.className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-500/20 text-rose-500';
+          stiDesc.textContent = IS_EN ? 'Muddy far-end speech' : '遠端聽感模糊易疲勞';
+          diag.textContent = IS_EN
+            ? ('High glass/stone ratio drives RT60 to ' + effRt.toFixed(2) + 's—even flagship 4K cameras sound muddy without treatment! Add ~' + Math.max(8, Math.round(wallArea * 0.28)) + ' m² acoustic absorption + DSP AEC.')
+            : ('高比例玻璃／硬牆導致聲波反覆折射（RT60 達 ' + effRt.toFixed(2) + ' 秒），此時再貴的鏡頭遠端依然聽不清！建議配置約 ' + Math.max(8, Math.round(wallArea * 0.28)) + ' m² 吸音材搭配 DSP 迴音消除。');
+          gear.textContent = IS_EN
+            ? 'Enzo Essential Fix: Acoustic wall slats + Ceiling Beamforming Mic (CM50) + On-site DSP AEC tuning.'
+            : '恩左必備處方：牆面吸音格柵 ＋ 吸頂波束陣列麥克風（CM50）＋ 現場 DSP 殘響調校。';
+        }
+
+        const pct = Math.max(4, Math.min(96, ((effRt - 0.2) / 1.35) * 100));
+        document.getElementById('rt60-pointer').style.left = pct + '%';
+
+        const bParam = encodeURIComponent((IS_EN ? 'Acoustic Survey ' : '空間聲學實測 ') + L.toFixed(1) + 'x' + W.toFixed(1) + 'm (RT60 ' + effRt.toFixed(2) + 's)');
+        const iParam = encodeURIComponent((IS_EN ? 'Glass ' : '玻璃比例 ') + state.glassPct + '% / STC ' + state.stc);
+        document.getElementById('btn-book-acoustic').href = 'contact.html?brand=' + bParam + '&item=' + iParam;
+      }
+
+      function playAcousticDemo() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          const ac = new AudioCtx();
+          const now = ac.currentTime;
+          const rt = state.rt60;
+          const irLen = Math.floor(ac.sampleRate * Math.min(2.2, rt + 0.35));
+          const irBuf = ac.createBuffer(2, irLen, ac.sampleRate);
+          for (let ch = 0; ch < 2; ch++) {
+            const data = irBuf.getChannelData(ch);
+            for (let i = 0; i < irLen; i++) {
+              const tSec = i / ac.sampleRate;
+              data[i] = (Math.random() * 2 - 1) * Math.pow(0.001, tSec / rt) * 0.55;
+            }
+          }
+          const convolver = ac.createConvolver();
+          convolver.buffer = irBuf;
+          const dryGain = ac.createGain(); dryGain.gain.value = 0.7;
+          const wetGain = ac.createGain(); wetGain.gain.value = Math.min(0.95, 0.22 + (rt - 0.25) * 0.65);
+          dryGain.connect(ac.destination);
+          convolver.connect(wetGain);
+          wetGain.connect(ac.destination);
+
+          [0, 0.38, 0.76].forEach((offset, idx) => {
+            const osc = ac.createOscillator();
+            const g = ac.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(idx === 0 ? 440 : (idx === 1 ? 554 : 659), now + offset);
+            g.gain.setValueAtTime(0.001, now + offset);
+            g.gain.exponentialRampToValueAtTime(0.32, now + offset + 0.012);
+            g.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.11);
+            osc.connect(g); g.connect(dryGain); g.connect(convolver);
+            osc.start(now + offset); osc.stop(now + offset + 0.13);
+          });
+        } catch (e) {}
+      }
+
+      function drawAcousticRoom() {
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(300, rect.width), h = 330;
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        ctx.fillStyle = isDark ? '#11141C' : '#F8FAFC';
+        ctx.fillRect(0, 0, w, h);
+
+        const padX = 34, padY = 50, rw = w - padX * 2, rh = h - padY - 26;
+        ctx.fillStyle = isDark ? '#171C26' : '#FFFFFF';
+        ctx.fillRect(padX, padY, rw, rh);
+
+        const glassW = rw * (state.glassPct / 100);
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.25)';
+        ctx.fillRect(padX, padY - 4, glassW, 6);
+
+        if (state.panels) {
+          ctx.fillStyle = '#84CC16';
+          ctx.fillRect(padX + rw - 4, padY + 14, 7, rh - 28);
+          ctx.fillRect(padX + glassW + 6, padY - 4, Math.max(0, rw - glassW - 12), 6);
+        }
+        if (state.carpet) {
+          ctx.fillStyle = 'rgba(132, 204, 22, 0.14)';
+          ctx.fillRect(padX + 2, padY + rh - 14, rw - 4, 12);
+        }
+
+        ctx.strokeStyle = isDark ? '#334155' : '#94A3B8';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(padX, padY, rw, rh);
+
+        const spkX = padX + rw * 0.22, spkY = padY + rh * 0.56;
+        const micX = padX + rw * 0.80, micY = state.dsp ? (padY + 26) : (padY + rh * 0.56);
+
+        for (let k = 0; k < 4; k++) {
+          const p = ((state.t * 0.00075) + k * 0.25) % 1;
+          ctx.beginPath();
+          ctx.arc(spkX, spkY, 12 + p * (rw * 0.62), -0.55, 0.55);
+          ctx.strokeStyle = 'rgba(14, 165, 233, ' + ((1 - p) * 0.72).toFixed(3) + ')';
+          ctx.lineWidth = 2.2;
+          ctx.stroke();
+        }
+
+        const echoStrength = Math.max(0.08, Math.min(1, (state.rt60 - 0.30) / 0.85));
+        const rayCount = Math.round(2 + echoStrength * 8);
+        for (let i = 0; i < rayCount; i++) {
+          const bounceX = padX + rw * (0.25 + (i / Math.max(1, rayCount)) * 0.55);
+          const hitTop = (i % 2 === 0);
+          const bounceY = hitTop ? (padY + 2) : (padY + rh - 2);
+          const absorbed = (hitTop && state.panels && bounceX > padX + glassW) || (!hitTop && state.carpet);
+
+          ctx.save();
+          ctx.setLineDash([5, 5]);
+          ctx.lineDashOffset = -state.t * 0.04;
+          ctx.strokeStyle = absorbed
+            ? 'rgba(132, 204, 22, 0.48)'
+            : 'rgba(245, 158, 11, ' + (0.18 + echoStrength * 0.62).toFixed(3) + ')';
+          ctx.lineWidth = absorbed ? 1.3 : (1.2 + echoStrength * 1.4);
+          ctx.beginPath();
+          ctx.moveTo(spkX, spkY);
+          ctx.lineTo(bounceX, bounceY);
+          if (!absorbed) ctx.lineTo(micX, micY);
+          ctx.stroke();
+          ctx.restore();
+
+          if (absorbed) {
+            ctx.beginPath(); ctx.arc(bounceX, bounceY, 4, 0, Math.PI * 2);
+            ctx.fillStyle = '#84CC16'; ctx.fill();
+          }
+        }
+
+        if (state.dsp) {
+          const grad = ctx.createLinearGradient(micX, micY, spkX, spkY);
+          grad.addColorStop(0, 'rgba(56,189,248,0.28)');
+          grad.addColorStop(1, 'rgba(132,204,22,0.03)');
+          ctx.beginPath();
+          ctx.moveTo(micX, micY);
+          ctx.lineTo(spkX - 24, spkY + 18);
+          ctx.lineTo(spkX + 28, spkY - 22);
+          ctx.closePath();
+          ctx.fillStyle = grad;
+          ctx.fill();
+        }
+
+        ctx.beginPath(); ctx.arc(spkX, spkY, 15, 0, Math.PI * 2);
+        ctx.fillStyle = '#0EA5E9'; ctx.fill();
+        ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = '#FFFFFF'; ctx.font = '600 11px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(IS_EN ? 'SPK' : '講者', spkX, spkY + 4);
+
+        ctx.beginPath(); ctx.arc(micX, micY, 14, 0, Math.PI * 2);
+        ctx.fillStyle = state.dsp ? '#84CC16' : '#64748B'; ctx.fill();
+        ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = '#07131F'; ctx.font = '700 10px monospace';
+        ctx.fillText(state.dsp ? 'DSP' : 'MIC', micX, micY + 3.5);
+
+        ctx.fillStyle = isDark ? '#94A3B8' : '#475569';
+        ctx.font = '11px sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText((IS_EN ? 'Glass Wall (' : '玻璃硬牆 (') + state.glassPct + '%)', padX + 6, padY - 10);
+        if (state.panels) {
+          ctx.fillStyle = '#84CC16'; ctx.textAlign = 'right';
+          ctx.fillText(IS_EN ? 'Acoustic Panels Active' : '吸音格柵／吸音板已安裝', padX + rw - 4, padY - 10);
+        }
+      }
+
+      function syncInputs() {
+        document.getElementById('in-len').value = state.len;
+        document.getElementById('in-wid').value = state.wid;
+        document.getElementById('in-glass').value = state.glassPct;
+        document.getElementById('chk-panels').checked = state.panels;
+        document.getElementById('chk-carpet').checked = state.carpet;
+        document.getElementById('chk-dsp').checked = state.dsp;
+        document.querySelectorAll('.glaze-btn').forEach(b => b.classList.toggle('ac-pill-active', b.dataset.glazing === state.glazing));
+      }
+
+      document.getElementById('in-len').addEventListener('input', e => { state.len = Number(e.target.value); computeAcoustics(); });
+      document.getElementById('in-wid').addEventListener('input', e => { state.wid = Number(e.target.value); computeAcoustics(); });
+      document.getElementById('in-glass').addEventListener('input', e => { state.glassPct = Number(e.target.value); computeAcoustics(); });
+      document.getElementById('chk-panels').addEventListener('change', e => { state.panels = e.target.checked; computeAcoustics(); });
+      document.getElementById('chk-carpet').addEventListener('change', e => { state.carpet = e.target.checked; computeAcoustics(); });
+      document.getElementById('chk-dsp').addEventListener('change', e => { state.dsp = e.target.checked; computeAcoustics(); });
+      document.querySelectorAll('.glaze-btn').forEach(btn => btn.addEventListener('click', () => {
+        state.glazing = btn.dataset.glazing;
+        document.querySelectorAll('.glaze-btn').forEach(b => b.classList.toggle('ac-pill-active', b.dataset.glazing === state.glazing));
+        computeAcoustics();
+      }));
+      document.getElementById('btn-listen').addEventListener('click', playAcousticDemo);
+      document.getElementById('btn-preset-glass').addEventListener('click', () => {
+        state.len = 7.5; state.wid = 4.5; state.glassPct = 80; state.glazing = 'single';
+        state.panels = false; state.carpet = false; state.dsp = false;
+        syncInputs(); computeAcoustics();
+      });
+      document.getElementById('btn-preset-enzo').addEventListener('click', () => {
+        state.len = 7.5; state.wid = 4.5; state.glassPct = 50; state.glazing = 'double';
+        state.panels = true; state.carpet = true; state.dsp = true;
+        syncInputs(); computeAcoustics();
+      });
+
+      function loop(ts) { state.t = ts; drawAcousticRoom(); requestAnimationFrame(loop); }
+      window.addEventListener('resize', drawAcousticRoom);
+      computeAcoustics();
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>
