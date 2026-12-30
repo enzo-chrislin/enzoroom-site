@@ -279,7 +279,22 @@ header nav.hidden > .group.is-open > button::before {
   opacity: 1;
 }
 
-/* Light Mode: Clean Text + Bottom Indicator Bar Only */
+/* Light Mode: Crisp Deep Charcoal Nav Text + Clean Bottom Indicator Bar Only */
+html:not([data-theme="dark"]) header nav.hidden > a:not(.bg-matte-charcoal):not(.bg-enzo-dark):not(.lang-switch-btn),
+html:not([data-theme="dark"]) header nav.hidden > .group > button,
+html:not([data-theme="dark"]) header nav.hidden .group a:not(.partner-overview-link),
+html:not([data-theme="dark"]) header .partner-link-item,
+html:not([data-theme="dark"]) header #mobile-menu a:not(.bg-matte-charcoal):not(.bg-enzo-dark):not(.text-amber-glow),
+html:not([data-theme="dark"]) header #mobile-menu button {
+  color: #18181B !important;
+  font-weight: 500;
+}
+
+html:not([data-theme="dark"]) header nav.hidden > .group > button svg,
+html:not([data-theme="dark"]) header #mobile-menu button svg {
+  color: #27272A !important;
+}
+
 html:not([data-theme="dark"]) header nav.hidden > a:not(.bg-matte-charcoal):not(.bg-enzo-dark):not(.lang-switch-btn):hover,
 html:not([data-theme="dark"]) header nav.hidden > .group:hover > button,
 html:not([data-theme="dark"]) header nav.hidden > .group.is-open > button {
