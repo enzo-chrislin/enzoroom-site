@@ -4,7 +4,7 @@ $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 $today = Get-Date -Format 'yyyy-MM-dd'
 
 $htmlFiles = Get-ChildItem -Path $root -File -Filter '*.html' | Where-Object {
-  $_.Name -notin @('admin.html','404.html')
+  $_.Name -notin @('admin.html','404.html','work-whiteboard.html')
 } | Sort-Object Name
 
 $updatedZh = 0

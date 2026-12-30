@@ -1122,44 +1122,44 @@
       "brandColor": "#1E40AF",
       "logo": "assets/brands/maxhub.svg",
       "logoClass": "max-h-7 max-w-[126px]",
-      "shortDesc": "Microsoft Teams Rooms 認證互動白板、XBar 200MP 視訊棒與 XCore/XT20 套件",
-      "fullDesc": "全球領先的智慧協作顯示與視訊會議品牌，全系列通過 Microsoft Teams Rooms 官方認證，涵蓋 Trident 三鏡頭 XBoard V7 互動白板、200MP 四鏡頭 XBar V70／W70、100MP XBar V50，以及模組化 Windows MTR XCore 與 XT20 會議室套件。",
+      "shortDesc": "Microsoft Teams Rooms 認證全系列（XBoard V7、XBar、XCore/XT10/XT20）與 BM/CM 會議麥克風系列",
+      "fullDesc": "全球領先的智慧協作顯示與視訊會議品牌，全系列涵蓋 Microsoft Teams Rooms 官方認證互動白板 XBoard V7、200MP XBar V70／W70、XCore／XT10／XT20 模組化 Windows MTR 套件，以及 UC BM21／BM35／BM45／BM51／CM30 會議室全向與吸頂麥克風系列。",
       "products": [
         {
           "name": "MAXHUB XBoard V7（55/65/75/86 吋）Trident 三鏡頭 Windows 11 IoT 互動白板",
           "url": "product-maxhub-xboard-v7.html"
         },
         {
-          "name": "MAXHUB XBar V50 Kit 100MP 雙鏡頭 MDEP Android 視訊一體機",
-          "url": "product-maxhub-xbar-v50.html"
-        },
-        {
-          "name": "MAXHUB XBar V70 Kit 200MP 四鏡頭 MDEP Android 旗艦視訊棒",
+          "name": "MAXHUB XBar V50 / V70 / W70 Kit 100MP–200MP MDEP Android 與 Windows MTR 視訊棒",
           "url": "product-maxhub-xbar-v70.html"
         },
         {
-          "name": "MAXHUB XBar W70 Kit 200MP Quad Sight Windows MTR 旗艦視訊棒",
-          "url": "product-maxhub-xbar-w70.html"
-        },
-        {
-          "name": "MAXHUB XCore Kit 入門專注室／小型 BYOD Windows MTR 核心套件",
-          "url": "product-maxhub-xcore-kit.html"
-        },
-        {
-          "name": "MAXHUB XCore Kit Pro 12 代 i5 雙螢幕 4K 簡報 Windows MTR 套件",
+          "name": "MAXHUB XCore Kit / XCore Kit Pro 模組化 Windows MTR 核心套件",
           "url": "product-maxhub-xcore-kit-pro.html"
         },
         {
-          "name": "MAXHUB XT20-VB Kit 中小型 100MP 雙鏡頭視訊棒 Windows MTR 套組",
-          "url": "product-maxhub-xt20-vb-kit.html"
+          "name": "MAXHUB XT10-VB / XT10-WS Kit 小型室 Windows MTR 一體機與分體套組",
+          "url": "product-maxhub-xt10-vb-kit.html"
         },
         {
-          "name": "MAXHUB XT20-PS Kit 中大型 12× 光學 PTZ 與 360° 揚聲器 MTR 套組",
+          "name": "MAXHUB XT20-VB / XT20-PS Kit 中大型室雙鏡 12× PTZ 與 360° 揚聲器 MTR 套組",
           "url": "product-maxhub-xt20-ps-kit.html"
+        },
+        {
+          "name": "MAXHUB UC BM21 / UC BM35 藍牙全向會議麥克風（Teams 認證／TWS 雙台無線串聯）",
+          "url": "product-maxhub-bm35.html"
+        },
+        {
+          "name": "MAXHUB UC BM45 / BM51 企業級可級聯會議麥克風（PoE 網路線／AI 降噪最多 8 台串聯）",
+          "url": "product-maxhub-bm45.html"
+        },
+        {
+          "name": "MAXHUB CM30 吸頂陣列麥克風套件（8 單元 ≥8m 拾音／桌面零線材）",
+          "url": "product-maxhub-cm30.html"
         }
       ],
       "hubLink": {
-        "label": "進入 MAXHUB 品牌專館 (8 款 Teams Rooms 認證全系列)",
+        "label": "進入 MAXHUB 品牌專館 (15 款 Teams Rooms 與麥克風全系列)",
         "url": "maxhub.html"
       },
       "spaces": [
