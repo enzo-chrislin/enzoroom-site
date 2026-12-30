@@ -30,24 +30,9 @@
   <meta property="og:image" content="https://enzo.com.tw/assets/products/yealink-a40-product.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            'arch-gray': '#F6F6F4',
-            'matte-charcoal': '#1C1C1E',
-            'slate-warm': '#6E6E73',
-            'aluminum': '#C7C7CC',
-            'amber-glow': '#B88A5A'
-          },
-          fontFamily: { sans: ['"Inter"', 'sans-serif'] }
-        }
-      }
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="../tailwind.min.css?v=20261231a" />
   <style>
     body { background-color: #FFFFFF; color: #1C1C1E; line-height: 1.7; -webkit-font-smoothing: antialiased; }
     .brand-logo-pill { background-color: #FFFFFF; border: 1px solid rgba(199, 199, 204, 0.7); }
@@ -63,15 +48,16 @@
       section { break-inside: avoid; padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; }
     }
   </style>
-  <link rel="stylesheet" href="../dark-theme.css?v=20261230f" />
-  <script src="../theme-toggle.js?v=20261230h"></script>
+  <link rel="stylesheet" href="../dark-theme.min.css?v=20261231a" />
+  <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('enzo-theme')||'dark');}catch(e){}</script>
+  <script src="../theme-toggle.min.js?v=20261231a" defer></script>
 </head>
 <body class="bg-white text-matte-charcoal font-sans overflow-x-hidden flex flex-col min-h-screen">
 
   <header id="site-header" class="fixed top-0 left-0 right-0 z-40 bg-white/90 backdrop-blur-md border-b border-aluminum/40">
     <div class="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
       <a href="index.html" class="flex items-center gap-2.5 group" aria-label="Enzo Technology Home">
-        <img src="../assets/brands/enzo-logo.png" alt="Enzo" class="h-8 md:h-9 w-auto object-contain shrink-0 transition-opacity group-hover:opacity-80" />
+        <img src="../assets/brands/enzo-logo.png" alt="Enzo" class="h-8 md:h-9 w-auto object-contain shrink-0 transition-opacity group-hover:opacity-80" width="240" height="109" decoding="async" />
       </a>
       <nav class="hidden lg:flex items-center space-x-5 xl:space-x-7 text-sm text-slate-warm whitespace-nowrap">
         <a href="about.html" class="hover:text-matte-charcoal">About</a>
@@ -122,7 +108,7 @@
           <div class="lg:col-span-7 space-y-5">
             <div class="flex flex-wrap items-center gap-2.5">
               <div class="brand-logo-pill inline-flex items-center justify-center h-9 px-3.5 rounded-lg">
-                <img src="../assets/brands/yealink.png" alt="Yealink Logo" class="brand-logo-img h-4 w-auto object-contain" />
+                <img src="../assets/brands/yealink.png" alt="Yealink Logo" class="brand-logo-img h-4 w-auto object-contain" width="280" height="59" decoding="async" />
               </div>
               <span class="text-[11px] uppercase tracking-[0.18em] px-3 py-1 rounded-full bg-white border border-aluminum/60 text-amber-glow font-medium">Quick Delivery &amp; Setup Guide</span>
               <span class="text-xs px-3 py-1 rounded-full bg-white border border-aluminum/60 text-slate-warm">Est. Time: 15–20 Mins</span>
@@ -143,7 +129,7 @@
 
           <div class="lg:col-span-5">
             <div class="product-studio-stage rounded-3xl border border-aluminum/50 p-6 sm:p-8 shadow-[0_24px_60px_-24px_rgba(28,28,30,0.12)]">
-              <img src="../assets/products/yealink-a40-product.jpg" alt="Yealink MeetingBar A40 and CTP25 Touch Console" class="brand-logo-img w-full h-auto object-contain mix-blend-multiply" />
+              <img src="../assets/products/yealink-a40-product.jpg" alt="Yealink MeetingBar A40 and CTP25 Touch Console" class="brand-logo-img w-full h-auto object-contain mix-blend-multiply" width="600" height="480" decoding="async" />
               <div class="mt-4 pt-3.5 border-t border-black/10 grid grid-cols-3 gap-2 text-center text-[11px] text-neutral-700">
                 <div class="bg-white/80 rounded-xl py-2 px-1.5"><p class="font-semibold text-neutral-900">Dual 48MP</p><p class="text-[10px] text-neutral-600">120&deg; Stitched</p></div>
                 <div class="bg-white/80 rounded-xl py-2 px-1.5"><p class="font-semibold text-neutral-900">6m Pickup</p><p class="text-[10px] text-neutral-600">8 MEMS Array</p></div>
@@ -203,10 +189,10 @@
             <a href="yealink-accessories.html" class="no-print text-xs text-amber-glow hover:underline">Browse Yealink Accessories &rarr;</a>
           </div>
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="bg-white rounded-2xl border border-aluminum/45 p-4 flex items-center gap-3.5"><img src="../assets/accessories/yealink-ctp25.webp" alt="CTP25" class="w-16 h-14 object-contain shrink-0 rounded-lg bg-arch-gray/60 p-1" /><div class="min-w-0"><p class="text-xs font-semibold text-matte-charcoal truncate">CTP25 Console</p><p class="text-[11px] text-slate-warm">10.1" VCH 1-Cable Touch</p></div></div>
-            <div class="bg-white rounded-2xl border border-aluminum/45 p-4 flex items-center gap-3.5"><img src="../assets/accessories/yealink-wpp30.png" alt="WPP30" class="w-16 h-14 object-contain shrink-0 rounded-lg bg-arch-gray/60 p-1" /><div class="min-w-0"><p class="text-xs font-semibold text-matte-charcoal truncate">WPP30 4K Pod</p><p class="text-[11px] text-slate-warm">Wireless 4K Share &amp; BYOD</p></div></div>
-            <div class="bg-white rounded-2xl border border-aluminum/45 p-4 flex items-center gap-3.5"><img src="../assets/accessories/yealink-vcm36w.png" alt="VCM36-W" class="w-16 h-14 object-contain shrink-0 rounded-lg bg-arch-gray/60 p-1" /><div class="min-w-0"><p class="text-xs font-semibold text-matte-charcoal truncate">VCM36-W Mic</p><p class="text-[11px] text-slate-warm">Wireless Expansion Mic</p></div></div>
-            <div class="bg-white rounded-2xl border border-aluminum/45 p-4 flex items-center gap-3.5"><img src="../assets/accessories/yealink-vch51.webp" alt="VCH51" class="w-16 h-14 object-contain shrink-0 rounded-lg bg-arch-gray/60 p-1" /><div class="min-w-0"><p class="text-xs font-semibold text-matte-charcoal truncate">VCH51 Box</p><p class="text-[11px] text-slate-warm">Wired HDMI / USB-C Share</p></div></div>
+            <div class="bg-white rounded-2xl border border-aluminum/45 p-4 flex items-center gap-3.5"><img src="../assets/accessories/yealink-ctp25.webp" alt="CTP25" class="w-16 h-14 object-contain shrink-0 rounded-lg bg-arch-gray/60 p-1" width="135" height="190" decoding="async" /><div class="min-w-0"><p class="text-xs font-semibold text-matte-charcoal truncate">CTP25 Console</p><p class="text-[11px] text-slate-warm">10.1" VCH 1-Cable Touch</p></div></div>
+            <div class="bg-white rounded-2xl border border-aluminum/45 p-4 flex items-center gap-3.5"><img src="../assets/accessories/yealink-wpp30.png" alt="WPP30" class="w-16 h-14 object-contain shrink-0 rounded-lg bg-arch-gray/60 p-1" width="1033" height="901" decoding="async" /><div class="min-w-0"><p class="text-xs font-semibold text-matte-charcoal truncate">WPP30 4K Pod</p><p class="text-[11px] text-slate-warm">Wireless 4K Share &amp; BYOD</p></div></div>
+            <div class="bg-white rounded-2xl border border-aluminum/45 p-4 flex items-center gap-3.5"><img src="../assets/accessories/yealink-vcm36w.png" alt="VCM36-W" class="w-16 h-14 object-contain shrink-0 rounded-lg bg-arch-gray/60 p-1" width="592" height="408" decoding="async" /><div class="min-w-0"><p class="text-xs font-semibold text-matte-charcoal truncate">VCM36-W Mic</p><p class="text-[11px] text-slate-warm">Wireless Expansion Mic</p></div></div>
+            <div class="bg-white rounded-2xl border border-aluminum/45 p-4 flex items-center gap-3.5"><img src="../assets/accessories/yealink-vch51.webp" alt="VCH51" class="w-16 h-14 object-contain shrink-0 rounded-lg bg-arch-gray/60 p-1" width="56" height="235" decoding="async" /><div class="min-w-0"><p class="text-xs font-semibold text-matte-charcoal truncate">VCH51 Box</p><p class="text-[11px] text-slate-warm">Wired HDMI / USB-C Share</p></div></div>
           </div>
         </div>
       </div>
@@ -288,7 +274,7 @@
           </div>
           <div class="lg:col-span-5 space-y-3">
             <div class="rounded-3xl overflow-hidden border border-aluminum/50 shadow-[0_20px_50px_-24px_rgba(28,28,30,0.16)] bg-arch-gray">
-              <img src="../assets/products/yealink-a40-scene-intellifocus.jpg" alt="Yealink MeetingBar A40 installed below a display" class="w-full h-auto object-cover" loading="lazy" />
+              <img src="../assets/products/yealink-a40-scene-intellifocus.jpg" alt="Yealink MeetingBar A40 installed below a display" class="w-full h-auto object-cover" loading="lazy" width="2000" height="1209" decoding="async" />
             </div>
             <p class="text-xs text-slate-warm text-center">Installed look: A40 flush-mounted beneath the display with zero table clutter.</p>
           </div>

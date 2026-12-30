@@ -87,11 +87,9 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { theme: { extend: { colors: { 'arch-gray': '#F6F6F4', 'matte-charcoal': '#1C1C1E', 'slate-warm': '#6E6E73', 'aluminum': '#C7C7CC', 'amber-glow': '#B88A5A' }, fontFamily: { sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'] }, letterSpacing: { 'logo': '0.18em' } } } };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="../tailwind.min.css?v=20261231a" />
   <style>
     body { background-color: #FFFFFF; color: #1C1C1E; line-height: 1.7; -webkit-font-smoothing: antialiased; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -100,13 +98,14 @@
     .product-thumb-light, .product-studio-stage { background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #EFEFEB 100%); }
     html[data-theme="dark"] .product-thumb-light, html[data-theme="dark"] .product-studio-stage { background: radial-gradient(circle at 50% 45%, #F4F4F0 0%, #E2E2DC 100%) !important; }
   </style>
-  <link rel="stylesheet" href="../dark-theme.css?v=20261230f" />
-  <script src="../theme-toggle.js?v=20261230h"></script>
+  <link rel="stylesheet" href="../dark-theme.min.css?v=20261231a" />
+  <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('enzo-theme')||'dark');}catch(e){}</script>
+  <script src="../theme-toggle.min.js?v=20261231a" defer></script>
 </head>
 <body class="bg-white text-matte-charcoal font-sans overflow-x-hidden flex flex-col min-h-screen">
   <header id="site-header" class="fixed top-0 left-0 right-0 z-40 bg-white/90 backdrop-blur-md border-b border-aluminum/40">
     <div class="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-2.5 group" aria-label="Enzo Technology Home"><img src="../assets/brands/enzo-logo.png" alt="Enzo" class="h-8 md:h-9 w-auto object-contain shrink-0 transition-opacity group-hover:opacity-80" /></a>
+      <a href="index.html" class="flex items-center gap-2.5 group" aria-label="Enzo Technology Home"><img src="../assets/brands/enzo-logo.png" alt="Enzo" class="h-8 md:h-9 w-auto object-contain shrink-0 transition-opacity group-hover:opacity-80" width="240" height="109" decoding="async" /></a>
       <nav class="hidden lg:flex items-center space-x-5 xl:space-x-7 text-sm text-slate-warm whitespace-nowrap">
         <a href="about.html" class="hover:text-matte-charcoal">About Us</a><a href="news.html" class="hover:text-matte-charcoal">Newsroom</a>
         <div class="relative group py-2">
@@ -166,7 +165,7 @@
 
           <div class="lg:col-span-6">
             <div class="product-studio-stage rounded-3xl border border-aluminum/50 p-8 sm:p-12 flex items-center justify-center min-h-[300px] sm:min-h-[380px]">
-              <img src="../assets/products/cisco-room-kit-eq.jpg" alt="Cisco Room Kit EQ" class="max-h-[300px] w-auto object-contain mix-blend-multiply" />
+              <img src="../assets/products/cisco-room-kit-eq.jpg" alt="Cisco Room Kit EQ" class="max-h-[300px] w-auto object-contain mix-blend-multiply" width="851" height="320" decoding="async" />
             </div>
           </div>
         </div>
@@ -239,7 +238,7 @@
           </div>
           <div class="rounded-3xl border border-aluminum/60 bg-arch-gray/40 p-4 sm:p-6 overflow-hidden">
             <a href="../assets/products/cisco-room-kit-eq-dm.jpg" target="_blank" rel="noopener" class="block">
-              <img src="../assets/products/cisco-room-kit-eq-dm.jpg" alt="Cisco Room Kit EQ Official Digital Brochure" class="w-full max-w-4xl mx-auto h-auto rounded-2xl shadow-sm" loading="lazy" />
+              <img src="../assets/products/cisco-room-kit-eq-dm.jpg" alt="Cisco Room Kit EQ Official Digital Brochure" class="w-full max-w-4xl mx-auto h-auto rounded-2xl shadow-sm" loading="lazy" width="1240" height="1754" decoding="async" />
             </a>
           </div>
         </div>
@@ -250,8 +249,8 @@
             <a href="cisco.html" class="text-xs font-medium text-amber-glow hover:underline">Back to Cisco Brand Showcase &rarr;</a>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <a href="product-cisco-room-bar.html" class="group p-5 rounded-2xl border border-aluminum/60 bg-white hover:border-matte-charcoal transition-all flex items-center gap-4"><div class="w-20 h-16 rounded-xl product-thumb-light flex items-center justify-center p-2 shrink-0"><img src="../assets/products/cisco-room-bar.jpg" alt="Cisco Room Bar" class="max-h-12 w-auto object-contain mix-blend-multiply" loading="lazy" /></div><div class="min-w-0"><p class="text-sm font-medium text-matte-charcoal group-hover:text-amber-glow truncate">Cisco Room Bar</p><p class="text-xs text-slate-warm truncate">Small / Focus Room (2–6 people)</p></div></a>
-          <a href="product-cisco-room-bar-pro.html" class="group p-5 rounded-2xl border border-aluminum/60 bg-white hover:border-matte-charcoal transition-all flex items-center gap-4"><div class="w-20 h-16 rounded-xl product-thumb-light flex items-center justify-center p-2 shrink-0"><img src="../assets/products/cisco-room-bar-pro.jpg" alt="Cisco Room Bar Pro" class="max-h-12 w-auto object-contain mix-blend-multiply" loading="lazy" /></div><div class="min-w-0"><p class="text-sm font-medium text-matte-charcoal group-hover:text-amber-glow truncate">Cisco Room Bar Pro</p><p class="text-xs text-slate-warm truncate">Medium Room (6–12 people)</p></div></a>
+            <a href="product-cisco-room-bar.html" class="group p-5 rounded-2xl border border-aluminum/60 bg-white hover:border-matte-charcoal transition-all flex items-center gap-4"><div class="w-20 h-16 rounded-xl product-thumb-light flex items-center justify-center p-2 shrink-0"><img src="../assets/products/cisco-room-bar.jpg" alt="Cisco Room Bar" class="max-h-12 w-auto object-contain mix-blend-multiply" loading="lazy" width="640" height="355" decoding="async" /></div><div class="min-w-0"><p class="text-sm font-medium text-matte-charcoal group-hover:text-amber-glow truncate">Cisco Room Bar</p><p class="text-xs text-slate-warm truncate">Small / Focus Room (2–6 people)</p></div></a>
+          <a href="product-cisco-room-bar-pro.html" class="group p-5 rounded-2xl border border-aluminum/60 bg-white hover:border-matte-charcoal transition-all flex items-center gap-4"><div class="w-20 h-16 rounded-xl product-thumb-light flex items-center justify-center p-2 shrink-0"><img src="../assets/products/cisco-room-bar-pro.jpg" alt="Cisco Room Bar Pro" class="max-h-12 w-auto object-contain mix-blend-multiply" loading="lazy" width="640" height="480" decoding="async" /></div><div class="min-w-0"><p class="text-sm font-medium text-matte-charcoal group-hover:text-amber-glow truncate">Cisco Room Bar Pro</p><p class="text-xs text-slate-warm truncate">Medium Room (6–12 people)</p></div></a>
           <a href="product-cisco-room-kit-eqx.html" class="group p-5 rounded-2xl border border-aluminum/60 bg-white hover:border-matte-charcoal transition-all flex items-center gap-4"><div class="w-20 h-16 rounded-xl product-thumb-light flex items-center justify-center p-2 shrink-0"><img src="../assets/products/cisco-room-kit-eqx.jpg" alt="Cisco Room Kit EQX" class="max-h-12 w-auto object-contain mix-blend-multiply" loading="lazy" /></div><div class="min-w-0"><p class="text-sm font-medium text-matte-charcoal group-hover:text-amber-glow truncate">Cisco Room Kit EQX</p><p class="text-xs text-slate-warm truncate">Flagship Boardroom (14–25+ people)</p></div></a>
           <a href="product-cisco-board-pro.html" class="group p-5 rounded-2xl border border-aluminum/60 bg-white hover:border-matte-charcoal transition-all flex items-center gap-4"><div class="w-20 h-16 rounded-xl product-thumb-light flex items-center justify-center p-2 shrink-0"><img src="../assets/products/cisco-board-pro.jpg" alt="Cisco Board Pro 55 / 75" class="max-h-12 w-auto object-contain mix-blend-multiply" loading="lazy" /></div><div class="min-w-0"><p class="text-sm font-medium text-matte-charcoal group-hover:text-amber-glow truncate">Cisco Board Pro 55 / 75</p><p class="text-xs text-slate-warm truncate">Collaboration / Project Room (4–14 people)</p></div></a>
           </div>
@@ -263,7 +262,7 @@
   <footer class="bg-matte-charcoal text-white py-14 border-t border-white/10">
     <div class="max-w-7xl mx-auto px-6 md:px-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
       <div>
-        <a href="index.html" class="inline-flex items-center" aria-label="Enzo Technology Home"><img src="../assets/brands/enzo-logo.png" alt="Enzo" class="h-7 w-auto object-contain shrink-0" /></a>
+        <a href="index.html" class="inline-flex items-center" aria-label="Enzo Technology Home"><img src="../assets/brands/enzo-logo.png" alt="Enzo" class="h-7 w-auto object-contain shrink-0" width="240" height="109" decoding="async" /></a>
         <p class="text-xs text-white/50 mt-2">Enzo Technology Co., Ltd. &bull; Video Conferencing &amp; Room Acoustics Integrator</p>
       </div>
       <div class="flex flex-wrap gap-6 text-xs text-white/60">

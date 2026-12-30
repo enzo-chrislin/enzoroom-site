@@ -63,26 +63,9 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            'arch-gray': '#F6F6F4',
-            'matte-charcoal': '#1C1C1E',
-            'slate-warm': '#6E6E73',
-            'aluminum': '#C7C7CC',
-            'amber-glow': '#B88A5A'
-          },
-          fontFamily: {
-            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="tailwind.min.css?v=20261231a" />
   <style>
     body { background-color: #FFFFFF; color: #1C1C1E; line-height: 1.7; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
     .brand-logo-pill { background-color: #FFFFFF; border: 1px solid rgba(199, 199, 204, 0.7); }
@@ -99,8 +82,9 @@
       body { background: #FFFFFF !important; color: #1C1C1E !important; }
     }
   </style>
-  <link rel="stylesheet" href="dark-theme.css?v=20261230f" />
-  <script src="theme-toggle.js?v=20261230h"></script>
+  <link rel="stylesheet" href="dark-theme.min.css?v=20261231a" />
+  <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('enzo-theme')||'dark');}catch(e){}</script>
+  <script src="theme-toggle.min.js?v=20261231a" defer></script>
 </head>
 <body class="bg-white text-matte-charcoal font-sans overflow-x-hidden flex flex-col min-h-screen">
 
@@ -108,7 +92,7 @@
   <header id="site-header" class="fixed top-0 left-0 right-0 z-40 bg-white/90 backdrop-blur-md border-b border-aluminum/40 transition-all duration-300">
     <div class="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
       <a href="index.html" class="flex items-center gap-2.5 group" aria-label="恩左科技 首頁">
-        <img src="assets/brands/enzo-logo.png" alt="Enzo" class="h-8 md:h-9 w-auto object-contain shrink-0 transition-opacity group-hover:opacity-80" />
+        <img src="assets/brands/enzo-logo.png" alt="Enzo" class="h-8 md:h-9 w-auto object-contain shrink-0 transition-opacity group-hover:opacity-80" width="240" height="109" decoding="async" />
       </a>
       <nav class="hidden lg:flex items-center space-x-5 xl:space-x-7 text-sm text-slate-warm whitespace-nowrap">
         <a href="about.html" class="hover:text-matte-charcoal transition-colors">關於我們</a>
@@ -182,7 +166,7 @@
           <div class="lg:col-span-7 space-y-5">
             <div class="flex flex-wrap items-center gap-2.5">
               <div class="brand-logo-pill inline-flex items-center justify-center h-9 px-3.5 rounded-lg">
-                <img src="assets/brands/yealink.png" alt="Yealink Logo" class="brand-logo-img h-4 w-auto object-contain" />
+                <img src="assets/brands/yealink.png" alt="Yealink Logo" class="brand-logo-img h-4 w-auto object-contain" width="280" height="59" decoding="async" />
               </div>
               <span class="text-[11px] uppercase tracking-[0.18em] px-3 py-1 rounded-full bg-white border border-aluminum/60 text-amber-glow font-medium">
                 Quick Delivery &amp; Setup Guide
@@ -216,7 +200,7 @@
 
           <div class="lg:col-span-5">
             <div class="product-studio-stage rounded-3xl border border-aluminum/50 p-6 sm:p-8 shadow-[0_24px_60px_-24px_rgba(28,28,30,0.12)]">
-              <img src="assets/products/yealink-a40-product.jpg" alt="Yealink MeetingBar A40 主機與 CTP25 觸控控制面板" class="brand-logo-img w-full h-auto object-contain mix-blend-multiply" />
+              <img src="assets/products/yealink-a40-product.jpg" alt="Yealink MeetingBar A40 主機與 CTP25 觸控控制面板" class="brand-logo-img w-full h-auto object-contain mix-blend-multiply" width="600" height="480" decoding="async" />
               <div class="mt-4 pt-3.5 border-t border-black/10 grid grid-cols-3 gap-2 text-center text-[11px] text-neutral-700">
                 <div class="bg-white/80 rounded-xl py-2 px-1.5">
                   <p class="font-semibold text-neutral-900">雙 48MP</p>
@@ -374,28 +358,28 @@
           </div>
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <div class="bg-white rounded-2xl border border-aluminum/45 p-4 flex items-center gap-3.5">
-              <img src="assets/accessories/yealink-ctp25.webp" alt="Yealink CTP25 觸控面板" class="w-16 h-14 object-contain shrink-0 rounded-lg bg-arch-gray/60 p-1" />
+              <img src="assets/accessories/yealink-ctp25.webp" alt="Yealink CTP25 觸控面板" class="w-16 h-14 object-contain shrink-0 rounded-lg bg-arch-gray/60 p-1" width="135" height="190" decoding="async" />
               <div class="min-w-0">
                 <p class="text-xs font-semibold text-matte-charcoal truncate">CTP25 觸控面板</p>
                 <p class="text-[11px] text-slate-warm">10.1" 一鍵入會／直連 VCH</p>
               </div>
             </div>
             <div class="bg-white rounded-2xl border border-aluminum/45 p-4 flex items-center gap-3.5">
-              <img src="assets/accessories/yealink-wpp30.png" alt="Yealink WPP30 4K 無線簡報器" class="w-16 h-14 object-contain shrink-0 rounded-lg bg-arch-gray/60 p-1" />
+              <img src="assets/accessories/yealink-wpp30.png" alt="Yealink WPP30 4K 無線簡報器" class="w-16 h-14 object-contain shrink-0 rounded-lg bg-arch-gray/60 p-1" width="1033" height="901" decoding="async" />
               <div class="min-w-0">
                 <p class="text-xs font-semibold text-matte-charcoal truncate">WPP30 無線簡報器</p>
                 <p class="text-[11px] text-slate-warm">USB-C 一鍵 4K 投屏／BYOD</p>
               </div>
             </div>
             <div class="bg-white rounded-2xl border border-aluminum/45 p-4 flex items-center gap-3.5">
-              <img src="assets/accessories/yealink-vcm36w.png" alt="Yealink VCM36-W 無線延伸麥克風" class="w-16 h-14 object-contain shrink-0 rounded-lg bg-arch-gray/60 p-1" />
+              <img src="assets/accessories/yealink-vcm36w.png" alt="Yealink VCM36-W 無線延伸麥克風" class="w-16 h-14 object-contain shrink-0 rounded-lg bg-arch-gray/60 p-1" width="592" height="408" decoding="async" />
               <div class="min-w-0">
                 <p class="text-xs font-semibold text-matte-charcoal truncate">VCM36-W 無線麥</p>
                 <p class="text-[11px] text-slate-warm">大桌面延伸 360&deg; 收音</p>
               </div>
             </div>
             <div class="bg-white rounded-2xl border border-aluminum/45 p-4 flex items-center gap-3.5">
-              <img src="assets/accessories/yealink-vch51.webp" alt="Yealink VCH51 有線分享盒" class="w-16 h-14 object-contain shrink-0 rounded-lg bg-arch-gray/60 p-1" />
+              <img src="assets/accessories/yealink-vch51.webp" alt="Yealink VCH51 有線分享盒" class="w-16 h-14 object-contain shrink-0 rounded-lg bg-arch-gray/60 p-1" width="56" height="235" decoding="async" />
               <div class="min-w-0">
                 <p class="text-xs font-semibold text-matte-charcoal truncate">VCH51 有線分享盒</p>
                 <p class="text-[11px] text-slate-warm">桌面 HDMI / USB-C 有線投屏</p>
@@ -540,7 +524,7 @@
 
           <div class="lg:col-span-5 space-y-3">
             <div class="rounded-3xl overflow-hidden border border-aluminum/50 shadow-[0_20px_50px_-24px_rgba(28,28,30,0.16)] bg-arch-gray">
-              <img src="assets/products/yealink-a40-scene-intellifocus.jpg" alt="Yealink MeetingBar A40 安裝於會議室顯示器正下方完工示意" class="w-full h-auto object-cover" loading="lazy" />
+              <img src="assets/products/yealink-a40-scene-intellifocus.jpg" alt="Yealink MeetingBar A40 安裝於會議室顯示器正下方完工示意" class="w-full h-auto object-cover" loading="lazy" width="2000" height="1209" decoding="async" />
             </div>
             <p class="text-xs text-slate-warm text-center">完工參考：A40 安裝於顯示器正下方，搭配單線設計讓桌面零雜線。</p>
           </div>
@@ -908,7 +892,7 @@
   <footer class="bg-matte-charcoal text-white py-14">
     <div class="max-w-7xl mx-auto px-6 md:px-10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-white/50">
       <div class="flex flex-wrap items-center gap-3">
-        <a href="index.html" class="inline-flex items-center" aria-label="恩左科技 首頁"><img src="assets/brands/enzo-logo.png" alt="Enzo" class="h-6 w-auto object-contain shrink-0" /></a>
+        <a href="index.html" class="inline-flex items-center" aria-label="恩左科技 首頁"><img src="assets/brands/enzo-logo.png" alt="Enzo" class="h-6 w-auto object-contain shrink-0" width="240" height="109" decoding="async" /></a>
         <p>&copy; 2027 恩左科技有限公司 Enzo Technology Co., Ltd. All rights reserved.</p>
       </div>
       <div class="flex gap-5">

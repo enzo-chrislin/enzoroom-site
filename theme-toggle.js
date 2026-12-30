@@ -345,14 +345,21 @@
 
     if ((desktopPanel || mobilePanel) && typeof fetch === 'function' && window.location.protocol !== 'file:') {
       const jsonUrl = IS_EN ? '/data/en/partner-links.json' : '/data/partner-links.json';
-      fetch(jsonUrl, { cache: 'no-cache' })
-        .then((res) => (res.ok ? res.json() : null))
-        .then((remote) => {
-          if (!remote || !Array.isArray(remote.links) || !remote.links.length) return;
-          if (desktopPanel) renderDesktopPartnerItems(desktopPanel, remote);
-          if (mobilePanel) renderMobilePartnerItems(mobilePanel, remote);
-        })
-        .catch(() => {});
+      const loadRemotePartners = () => {
+        fetch(jsonUrl, { cache: 'no-cache' })
+          .then((res) => (res.ok ? res.json() : null))
+          .then((remote) => {
+            if (!remote || !Array.isArray(remote.links) || !remote.links.length) return;
+            if (desktopPanel) renderDesktopPartnerItems(desktopPanel, remote);
+            if (mobilePanel) renderMobilePartnerItems(mobilePanel, remote);
+          })
+          .catch(() => {});
+      };
+      if (document.readyState === 'complete') {
+        setTimeout(loadRemotePartners, 1200);
+      } else {
+        window.addEventListener('load', () => setTimeout(loadRemotePartners, 1200), { once: true });
+      }
     }
   }
 

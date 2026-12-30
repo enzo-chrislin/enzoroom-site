@@ -66,40 +66,23 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet" /></noscript>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            'arch-gray': '#F6F6F4',
-            'matte-charcoal': '#1C1C1E',
-            'slate-warm': '#6E6E73',
-            'aluminum': '#C7C7CC',
-            'amber-glow': '#B88A5A',
-          },
-          fontFamily: { sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'] }
-        }
-      }
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="tailwind.min.css?v=20261231a" />
   <style>
     body { background-color: #FFFFFF; color: #1C1C1E; line-height: 1.75; -webkit-font-smoothing: antialiased; }
     details summary::-webkit-details-marker { display: none; }
   </style>
-  <link rel="stylesheet" href="dark-theme.min.css?v=20261230f" />
+  <link rel="stylesheet" href="dark-theme.min.css?v=20261231a" />
   <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('enzo-theme')||'dark');}catch(e){}</script>
-  <script src="theme-toggle.min.js?v=20261230h" defer></script>
+  <script src="theme-toggle.min.js?v=20261231a" defer></script>
 </head>
 <body class="bg-white text-matte-charcoal font-sans overflow-x-hidden flex flex-col min-h-screen">
 
   <header id="site-header" class="fixed top-0 left-0 right-0 z-40 bg-white/90 backdrop-blur-md border-b border-aluminum/40 transition-all duration-300">
     <div class="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
       <a href="index.html" class="flex items-center gap-2.5 group" aria-label="恩左科技 首頁">
-        <img src="assets/brands/enzo-logo.png" alt="Enzo" class="h-8 md:h-9 w-auto object-contain shrink-0 transition-opacity group-hover:opacity-80" />
+        <img src="assets/brands/enzo-logo.png" alt="Enzo" class="h-8 md:h-9 w-auto object-contain shrink-0 transition-opacity group-hover:opacity-80" width="240" height="109" decoding="async" />
       </a>
       <nav class="hidden lg:flex items-center space-x-5 xl:space-x-7 text-sm text-slate-warm whitespace-nowrap">
         <a href="about.html" class="hover:text-matte-charcoal transition-colors">關於我們</a>
@@ -170,7 +153,7 @@
           </div>
           <div class="lg:col-span-5">
             <div class="rounded-3xl overflow-hidden border border-aluminum/50 shadow-[0_20px_50px_-24px_rgba(28,28,30,0.22)] aspect-[16/10] bg-neutral-200">
-              <img src="assets/cases/liangjing-flip-hero.jpg" alt="亮景科技有限公司 — Samsung WM65FX / WM75FX 互動電子白板開機實景" class="w-full h-full object-cover" />
+              <img src="assets/cases/liangjing-flip-hero.jpg" alt="亮景科技有限公司 — Samsung WM65FX / WM75FX 互動電子白板開機實景" class="w-full h-full object-cover" width="1400" height="647" decoding="async" />
             </div>
           </div>
         </div>
@@ -237,25 +220,25 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <figure class="sm:col-span-2 rounded-2xl overflow-hidden bg-arch-gray/70 border border-aluminum/45 flex flex-col justify-between">
                 <div class="bg-neutral-900/5 overflow-hidden aspect-[16/9]">
-                  <img src="assets/cases/liangjing-flip-hero.jpg" alt="Samsung Flip 智慧電子白板開機設定與高畫質 4K 顯示實景" loading="lazy" class="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-500" />
+                  <img src="assets/cases/liangjing-flip-hero.jpg" alt="Samsung Flip 智慧電子白板開機設定與高畫質 4K 顯示實景" loading="lazy" class="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-500" width="1400" height="647" decoding="async" />
                 </div>
                 <figcaption class="px-4 py-3 text-xs text-slate-warm leading-relaxed">Samsung Flip 4K 互動電子白板開機實測｜細膩高亮度 4K 畫質搭配移動式立架，自然融入明亮辦公空間</figcaption>
               </figure>
               <figure class="rounded-2xl overflow-hidden bg-arch-gray/70 border border-aluminum/45 flex flex-col justify-between">
                 <div class="bg-neutral-900/5 overflow-hidden aspect-[16/10]">
-                  <img src="assets/cases/liangjing-room-front.jpg" alt="會議室窗景側 Samsung Flip 電子白板定位實景" loading="lazy" class="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-500" />
+                  <img src="assets/cases/liangjing-room-front.jpg" alt="會議室窗景側 Samsung Flip 電子白板定位實景" loading="lazy" class="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-500" width="1400" height="647" decoding="async" />
                 </div>
                 <figcaption class="px-4 py-3 text-xs text-slate-warm leading-relaxed">高承重移動式立架配置｜無須於落地窗或裝潢牆鑽孔，兼顧穩固安全與空間移動彈性</figcaption>
               </figure>
               <figure class="rounded-2xl overflow-hidden bg-arch-gray/70 border border-aluminum/45 flex flex-col justify-between">
                 <div class="bg-neutral-900/5 overflow-hidden aspect-[16/10]">
-                  <img src="assets/cases/liangjing-room-angle.jpg" alt="玻璃隔間與木質地板會議室結合 Samsung Flip 白板實景" loading="lazy" class="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-500" />
+                  <img src="assets/cases/liangjing-room-angle.jpg" alt="玻璃隔間與木質地板會議室結合 Samsung Flip 白板實景" loading="lazy" class="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-500" width="1400" height="647" decoding="async" />
                 </div>
                 <figcaption class="px-4 py-3 text-xs text-slate-warm leading-relaxed">清爽簡約白色纖細邊框設計｜與亮景科技暖木地板、柔光百葉窗與玻璃隔間質感完美呼應</figcaption>
               </figure>
               <figure class="sm:col-span-2 rounded-2xl overflow-hidden bg-arch-gray/70 border border-aluminum/45 flex flex-col justify-between">
                 <div class="bg-neutral-900/5 overflow-hidden aspect-[21/9]">
-                  <img src="assets/cases/liangjing-table-view.jpg" alt="從胡桃木會議桌視角檢視 Samsung Flip 智慧白板視角與高度" loading="lazy" class="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-500" />
+                  <img src="assets/cases/liangjing-table-view.jpg" alt="從胡桃木會議桌視角檢視 Samsung Flip 智慧白板視角與高度" loading="lazy" class="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-500" width="1400" height="647" decoding="async" />
                 </div>
                 <figcaption class="px-4 py-3 text-xs text-slate-warm leading-relaxed">會議桌視角實拍｜螢幕高度精準對齊坐姿視線，簡報無線投影與起身互動書寫皆輕鬆順手</figcaption>
               </figure>
@@ -365,9 +348,9 @@
               <a href="showcase.html" class="text-xs font-medium text-amber-glow hover:underline">查看全部案例 →</a>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-              <a href="case-lalamove-vc-server-room.html" class="group rounded-2xl bg-white border border-aluminum/45 overflow-hidden flex flex-col justify-between transition-all"><div><div class="aspect-[16/10] bg-arch-gray overflow-hidden"><img src="assets/cases/lalamove-room-hero.jpg" alt="Lalamove" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" /></div><div class="p-5 space-y-2"><p class="text-[11px] text-amber-glow font-medium">Lalamove 小蜂鳥國際物流</p><h3 class="text-base font-medium text-matte-charcoal leading-snug">42U 機房精密整線＋多間 Zoom Rooms 一次到位</h3></div></div><div class="px-5 pb-4 text-xs font-medium text-slate-warm group-hover:text-amber-glow">閱讀完整案例 →</div></a>
-              <a href="case-architect-wireless-studio.html" class="group rounded-2xl bg-white border border-aluminum/45 overflow-hidden flex flex-col justify-between transition-all"><div><div class="aspect-[16/10] bg-arch-gray overflow-hidden"><img src="assets/products/yealink-a40-hero.webp" alt="Wireless Studio" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" /></div><div class="p-5 space-y-2"><p class="text-[11px] text-amber-glow font-medium">建築設計事務所 ／ 清水模協作室</p><h3 class="text-base font-medium text-matte-charcoal leading-snug">自然採光下的防眩光無線簡報體驗</h3></div></div><div class="px-5 pb-4 text-xs font-medium text-slate-warm group-hover:text-amber-glow">閱讀完整案例 →</div></a>
-              <a href="case-shimadzu-poly-x52.html" class="group rounded-2xl bg-white border border-aluminum/45 overflow-hidden flex flex-col justify-between transition-all"><div><div class="aspect-[16/10] bg-arch-gray overflow-hidden"><img src="assets/products/poly-x52-hero.jpg" alt="Poly Studio X52" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" /></div><div class="p-5 space-y-2"><p class="text-[11px] text-amber-glow font-medium">美商電子大廠 ／ 台北總部</p><h3 class="text-base font-medium text-matte-charcoal leading-snug">告別滿桌轉接線，30 秒開啟跨國會議</h3></div></div><div class="px-5 pb-4 text-xs font-medium text-slate-warm group-hover:text-amber-glow">閱讀完整案例 →</div></a>
+              <a href="case-lalamove-vc-server-room.html" class="group rounded-2xl bg-white border border-aluminum/45 overflow-hidden flex flex-col justify-between transition-all"><div><div class="aspect-[16/10] bg-arch-gray overflow-hidden"><img src="assets/cases/lalamove-room-hero.jpg" alt="Lalamove" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" width="1400" height="788" decoding="async" /></div><div class="p-5 space-y-2"><p class="text-[11px] text-amber-glow font-medium">Lalamove 小蜂鳥國際物流</p><h3 class="text-base font-medium text-matte-charcoal leading-snug">42U 機房精密整線＋多間 Zoom Rooms 一次到位</h3></div></div><div class="px-5 pb-4 text-xs font-medium text-slate-warm group-hover:text-amber-glow">閱讀完整案例 →</div></a>
+              <a href="case-architect-wireless-studio.html" class="group rounded-2xl bg-white border border-aluminum/45 overflow-hidden flex flex-col justify-between transition-all"><div><div class="aspect-[16/10] bg-arch-gray overflow-hidden"><img src="assets/products/yealink-a40-hero.webp" alt="Wireless Studio" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" width="1920" height="1162" decoding="async" /></div><div class="p-5 space-y-2"><p class="text-[11px] text-amber-glow font-medium">建築設計事務所 ／ 清水模協作室</p><h3 class="text-base font-medium text-matte-charcoal leading-snug">自然採光下的防眩光無線簡報體驗</h3></div></div><div class="px-5 pb-4 text-xs font-medium text-slate-warm group-hover:text-amber-glow">閱讀完整案例 →</div></a>
+              <a href="case-shimadzu-poly-x52.html" class="group rounded-2xl bg-white border border-aluminum/45 overflow-hidden flex flex-col justify-between transition-all"><div><div class="aspect-[16/10] bg-arch-gray overflow-hidden"><img src="assets/products/poly-x52-hero.jpg" alt="Poly Studio X52" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" width="2000" height="973" decoding="async" /></div><div class="p-5 space-y-2"><p class="text-[11px] text-amber-glow font-medium">美商電子大廠 ／ 台北總部</p><h3 class="text-base font-medium text-matte-charcoal leading-snug">告別滿桌轉接線，30 秒開啟跨國會議</h3></div></div><div class="px-5 pb-4 text-xs font-medium text-slate-warm group-hover:text-amber-glow">閱讀完整案例 →</div></a>
             </div>
           </div>
         </article>
@@ -379,7 +362,7 @@
     <div class="max-w-7xl mx-auto px-6 md:px-10">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
         <div class="md:col-span-5 space-y-4">
-          <a href="index.html" class="inline-flex items-center gap-2.5"><img src="assets/brands/enzo-logo.png" alt="Enzo" class="h-7 w-auto object-contain shrink-0" /></a>
+          <a href="index.html" class="inline-flex items-center gap-2.5"><img src="assets/brands/enzo-logo.png" alt="Enzo" class="h-7 w-auto object-contain shrink-0" width="240" height="109" decoding="async" /></a>
           <p class="text-sm text-white/60 max-w-sm">視訊會議與空間聲學系統整合專家。科技隱身空間，讓對話回歸純粹。</p>
         </div>
         <div class="md:col-span-4 space-y-3">

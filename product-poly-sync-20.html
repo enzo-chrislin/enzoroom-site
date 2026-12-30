@@ -85,24 +85,23 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { theme: { extend: { colors: { 'arch-gray': '#F6F6F4', 'matte-charcoal': '#1C1C1E', 'slate-warm': '#6E6E73', 'aluminum': '#C7C7CC', 'amber-glow': '#B88A5A' }, fontFamily: { sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'] }, letterSpacing: { 'logo': '0.18em' } } } };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="tailwind.min.css?v=20261231a" />
   <style>
     body { background-color: #FFFFFF; color: #1C1C1E; line-height: 1.7; -webkit-font-smoothing: antialiased; }
     .brand-logo-pill { background-color: #FFFFFF; border: 1px solid rgba(199, 199, 204, 0.7); }
     .product-thumb-light, .product-studio-stage { background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #EFEFEB 100%); }
     html[data-theme="dark"] .product-thumb-light, html[data-theme="dark"] .product-studio-stage { background: radial-gradient(circle at 50% 45%, #F4F4F0 0%, #E2E2DC 100%) !important; }
   </style>
-  <link rel="stylesheet" href="dark-theme.css?v=20261230f" />
-  <script src="theme-toggle.js?v=20261230h"></script>
+  <link rel="stylesheet" href="dark-theme.min.css?v=20261231a" />
+  <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('enzo-theme')||'dark');}catch(e){}</script>
+  <script src="theme-toggle.min.js?v=20261231a" defer></script>
 </head>
 <body class="bg-white text-matte-charcoal font-sans overflow-x-hidden flex flex-col min-h-screen">
   <header id="site-header" class="fixed top-0 left-0 right-0 z-40 bg-white/90 backdrop-blur-md border-b border-aluminum/40">
     <div class="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-2.5 group" aria-label="恩左科技 首頁"><img src="assets/brands/enzo-logo.png" alt="Enzo" class="h-8 md:h-9 w-auto object-contain shrink-0 transition-opacity group-hover:opacity-80" /></a>
+      <a href="index.html" class="flex items-center gap-2.5 group" aria-label="恩左科技 首頁"><img src="assets/brands/enzo-logo.png" alt="Enzo" class="h-8 md:h-9 w-auto object-contain shrink-0 transition-opacity group-hover:opacity-80" width="240" height="109" decoding="async" /></a>
       <nav class="hidden lg:flex items-center space-x-5 xl:space-x-7 text-sm text-slate-warm whitespace-nowrap">
         <a href="about.html" class="hover:text-matte-charcoal">關於我們</a><a href="news.html" class="hover:text-matte-charcoal">新聞中心</a>
         <div class="relative group py-2">
@@ -159,7 +158,7 @@
 
           <div class="lg:col-span-6">
             <div class="product-studio-stage rounded-3xl border border-aluminum/50 p-8 sm:p-12 flex items-center justify-center min-h-[300px] sm:min-h-[380px]">
-              <img src="assets/accessories/poly-sync-20.webp" alt="HP Poly Sync 20 可攜式智慧會議揚聲器" class="max-h-[310px] w-auto object-contain rounded-xl mix-blend-multiply" />
+              <img src="assets/accessories/poly-sync-20.webp" alt="HP Poly Sync 20 可攜式智慧會議揚聲器" class="max-h-[310px] w-auto object-contain rounded-xl mix-blend-multiply" width="256" height="256" decoding="async" />
             </div>
           </div>
         </div>
@@ -221,7 +220,7 @@
           </div>
           <div class="rounded-3xl border border-aluminum/60 bg-arch-gray/50 p-4 sm:p-8 flex justify-center">
             <a href="assets/products/poly-sync-20-dm.jpg" target="_blank" rel="noopener" class="block max-w-4xl w-full rounded-2xl overflow-hidden shadow-[0_20px_50px_-24px_rgba(28,28,30,0.22)] border border-aluminum/40 bg-white">
-              <img src="assets/products/poly-sync-20-dm.jpg" alt="Poly Sync 20 恩左科技官方產品電子型錄 DM" loading="lazy" class="w-full h-auto block" />
+              <img src="assets/products/poly-sync-20-dm.jpg" alt="Poly Sync 20 恩左科技官方產品電子型錄 DM" loading="lazy" class="w-full h-auto block" width="1240" height="1754" decoding="async" />
             </a>
           </div>
         </div>
@@ -231,10 +230,10 @@
             <a href="poly.html" class="text-xs font-medium text-amber-glow hover:underline">返回 Poly 品牌專館 &rarr;</a>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <a href="product-poly-sync-40.html" class="group p-5 rounded-2xl border border-aluminum/60 bg-white hover:border-matte-charcoal transition-all flex items-center gap-4"><div class="w-20 h-16 rounded-xl product-thumb-light flex items-center justify-center p-2 shrink-0"><img src="assets/accessories/poly-sync-40.webp" alt="HP Poly Sync 40" class="max-h-12 w-auto object-contain mix-blend-multiply" loading="lazy" /></div><div class="min-w-0"><p class="text-sm font-medium text-matte-charcoal group-hover:text-amber-glow truncate">HP Poly Sync 40</p><p class="text-xs text-slate-warm truncate">中小型會議室／雙台無線串聯</p></div></a>
-            <a href="product-poly-sync-60.html" class="group p-5 rounded-2xl border border-aluminum/60 bg-white hover:border-matte-charcoal transition-all flex items-center gap-4"><div class="w-20 h-16 rounded-xl product-thumb-light flex items-center justify-center p-2 shrink-0"><img src="assets/accessories/poly-sync-60.webp" alt="HP Poly Sync 60" class="max-h-12 w-auto object-contain mix-blend-multiply" loading="lazy" /></div><div class="min-w-0"><p class="text-sm font-medium text-matte-charcoal group-hover:text-amber-glow truncate">HP Poly Sync 60</p><p class="text-xs text-slate-warm truncate">中大型會議室／6 麥克風陣列</p></div></a>
-            <a href="product-poly-r30.html" class="group p-5 rounded-2xl border border-aluminum/60 bg-white hover:border-matte-charcoal transition-all flex items-center gap-4"><div class="w-20 h-16 rounded-xl product-thumb-light flex items-center justify-center p-2 shrink-0"><img src="assets/products/poly-r30-product.webp" alt="Poly Studio R30" class="max-h-12 w-auto object-contain mix-blend-multiply" loading="lazy" /></div><div class="min-w-0"><p class="text-sm font-medium text-matte-charcoal group-hover:text-amber-glow truncate">Poly Studio R30</p><p class="text-xs text-slate-warm truncate">2–5 人 Huddle USB 視訊一體機</p></div></a>
-            <a href="poly-accessories.html" class="group p-5 rounded-2xl border border-aluminum/60 bg-white hover:border-matte-charcoal transition-all flex items-center gap-4"><div class="w-20 h-16 rounded-xl product-thumb-light flex items-center justify-center p-2 shrink-0"><img src="assets/accessories/poly-voyager-focus-2.webp" alt="Poly 配件專館" class="max-h-12 w-auto object-contain mix-blend-multiply" loading="lazy" /></div><div class="min-w-0"><p class="text-sm font-medium text-matte-charcoal group-hover:text-amber-glow truncate">Poly 配件與耳機專館</p><p class="text-xs text-slate-warm truncate">高階鏡頭、觸控面板與耳麥</p></div></a>
+            <a href="product-poly-sync-40.html" class="group p-5 rounded-2xl border border-aluminum/60 bg-white hover:border-matte-charcoal transition-all flex items-center gap-4"><div class="w-20 h-16 rounded-xl product-thumb-light flex items-center justify-center p-2 shrink-0"><img src="assets/accessories/poly-sync-40.webp" alt="HP Poly Sync 40" class="max-h-12 w-auto object-contain mix-blend-multiply" loading="lazy" width="96" height="52" decoding="async" /></div><div class="min-w-0"><p class="text-sm font-medium text-matte-charcoal group-hover:text-amber-glow truncate">HP Poly Sync 40</p><p class="text-xs text-slate-warm truncate">中小型會議室／雙台無線串聯</p></div></a>
+            <a href="product-poly-sync-60.html" class="group p-5 rounded-2xl border border-aluminum/60 bg-white hover:border-matte-charcoal transition-all flex items-center gap-4"><div class="w-20 h-16 rounded-xl product-thumb-light flex items-center justify-center p-2 shrink-0"><img src="assets/accessories/poly-sync-60.webp" alt="HP Poly Sync 60" class="max-h-12 w-auto object-contain mix-blend-multiply" loading="lazy" width="96" height="52" decoding="async" /></div><div class="min-w-0"><p class="text-sm font-medium text-matte-charcoal group-hover:text-amber-glow truncate">HP Poly Sync 60</p><p class="text-xs text-slate-warm truncate">中大型會議室／6 麥克風陣列</p></div></a>
+            <a href="product-poly-r30.html" class="group p-5 rounded-2xl border border-aluminum/60 bg-white hover:border-matte-charcoal transition-all flex items-center gap-4"><div class="w-20 h-16 rounded-xl product-thumb-light flex items-center justify-center p-2 shrink-0"><img src="assets/products/poly-r30-product.webp" alt="Poly Studio R30" class="max-h-12 w-auto object-contain mix-blend-multiply" loading="lazy" width="88" height="88" decoding="async" /></div><div class="min-w-0"><p class="text-sm font-medium text-matte-charcoal group-hover:text-amber-glow truncate">Poly Studio R30</p><p class="text-xs text-slate-warm truncate">2–5 人 Huddle USB 視訊一體機</p></div></a>
+            <a href="poly-accessories.html" class="group p-5 rounded-2xl border border-aluminum/60 bg-white hover:border-matte-charcoal transition-all flex items-center gap-4"><div class="w-20 h-16 rounded-xl product-thumb-light flex items-center justify-center p-2 shrink-0"><img src="assets/accessories/poly-voyager-focus-2.webp" alt="Poly 配件專館" class="max-h-12 w-auto object-contain mix-blend-multiply" loading="lazy" width="32" height="32" decoding="async" /></div><div class="min-w-0"><p class="text-sm font-medium text-matte-charcoal group-hover:text-amber-glow truncate">Poly 配件與耳機專館</p><p class="text-xs text-slate-warm truncate">高階鏡頭、觸控面板與耳麥</p></div></a>
           </div>
         </div>
       </div>
@@ -244,7 +243,7 @@
   <footer class="bg-matte-charcoal text-white py-14 border-t border-white/10">
     <div class="max-w-7xl mx-auto px-6 md:px-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
       <div>
-        <a href="index.html" class="inline-flex items-center" aria-label="恩左科技 首頁"><img src="assets/brands/enzo-logo.png" alt="Enzo" class="h-7 w-auto object-contain shrink-0" /></a>
+        <a href="index.html" class="inline-flex items-center" aria-label="恩左科技 首頁"><img src="assets/brands/enzo-logo.png" alt="Enzo" class="h-7 w-auto object-contain shrink-0" width="240" height="109" decoding="async" /></a>
         <p class="text-xs text-white/50 mt-2">恩左科技有限公司 &bull; 視訊會議與空間聲學系統整合專家</p>
       </div>
       <div class="flex flex-wrap gap-5 text-xs text-white/60">

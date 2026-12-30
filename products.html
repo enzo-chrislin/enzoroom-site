@@ -94,37 +94,14 @@
     }
     </script>
     <!-- 引入 Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="tailwind.min.css?v=20261231a" />
     <!-- 引入 Google Fonts: Inter, Plus Jakarta Sans & Noto Sans TC -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500&display=swap" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet" /></noscript>
     
-    <!-- Tailwind 自訂設計 Token -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        enzo: {
-                            white: '#FFFFFF',
-                            bg: '#F6F6F4',
-                            dark: '#1C1C1E',
-                            slate: '#6E6E73',
-                            silver: '#C7C7CC',
-                            border: '#E5E5E7',
-                            amber: '#B88A5A',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['"Inter"', '"Plus Jakarta Sans"', '"Noto Sans TC"', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- Tailwind 靜態編譯樣式表已於上方載入 -->
 
     <style>
         /* 北歐極簡自訂微調 */
@@ -177,9 +154,9 @@
             -webkit-backdrop-filter: blur(8px);
         }
     </style>
-    <link rel="stylesheet" href="dark-theme.min.css?v=20261230f">
+    <link rel="stylesheet" href="dark-theme.min.css?v=20261231a">
     <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('enzo-theme')||'dark');}catch(e){}</script>
-  <script src="theme-toggle.min.js?v=20261230h" defer></script>
+  <script src="theme-toggle.min.js?v=20261231a" defer></script>
 </head>
 <body class="font-sans selection:bg-enzo-dark selection:text-white flex flex-col min-h-screen">
 
@@ -280,7 +257,7 @@
 
         <!-- 頁面主標題區 (Hero Header) -->
         <section class="relative overflow-hidden bg-[#141416] border-b border-enzo-border/60 pt-16 pb-16 sm:pt-24 sm:pb-24">
-            <img src="assets/products-hero-bg.jpg" alt="" aria-hidden="true" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover object-right md:object-center pointer-events-none select-none" style="filter:none;" />
+            <img src="assets/products-hero-bg.jpg" alt="" aria-hidden="true" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover object-right md:object-center pointer-events-none select-none" style="filter:none;" width="1344" height="756" decoding="async" />
             <div class="absolute inset-0 bg-gradient-to-r from-[#111114]/90 via-[#111114]/65 to-[#111114]/15 pointer-events-none"></div>
             <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
                 <div class="max-w-2xl">

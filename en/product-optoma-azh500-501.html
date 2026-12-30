@@ -84,24 +84,23 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { theme: { extend: { colors: { 'arch-gray': '#F6F6F4', 'matte-charcoal': '#1C1C1E', 'slate-warm': '#6E6E73', 'aluminum': '#C7C7CC', 'amber-glow': '#B88A5A' }, fontFamily: { sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'] }, letterSpacing: { 'logo': '0.18em' } } } };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="../tailwind.min.css?v=20261231a" />
   <style>
     body { background-color: #FFFFFF; color: #1C1C1E; line-height: 1.7; -webkit-font-smoothing: antialiased; }
     .brand-logo-pill { background-color: #FFFFFF; border: 1px solid rgba(199, 199, 204, 0.7); }
     .product-thumb-light, .product-studio-stage { background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #EFEFEB 100%); }
     html[data-theme="dark"] .product-thumb-light, html[data-theme="dark"] .product-studio-stage { background: radial-gradient(circle at 50% 45%, #F4F4F0 0%, #E2E2DC 100%) !important; }
   </style>
-  <link rel="stylesheet" href="../dark-theme.css?v=20261230f" />
-  <script src="../theme-toggle.js?v=20261230h"></script>
+  <link rel="stylesheet" href="../dark-theme.min.css?v=20261231a" />
+  <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('enzo-theme')||'dark');}catch(e){}</script>
+  <script src="../theme-toggle.min.js?v=20261231a" defer></script>
 </head>
 <body class="bg-white text-matte-charcoal font-sans overflow-x-hidden flex flex-col min-h-screen">
   <header id="site-header" class="fixed top-0 left-0 right-0 z-40 bg-white/90 backdrop-blur-md border-b border-aluminum/40">
     <div class="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-2.5 group" aria-label="Enzo Technology Home"><img src="../assets/brands/enzo-logo.png" alt="Enzo" class="h-8 md:h-9 w-auto object-contain shrink-0 transition-opacity group-hover:opacity-80" /></a>
+      <a href="index.html" class="flex items-center gap-2.5 group" aria-label="Enzo Technology Home"><img src="../assets/brands/enzo-logo.png" alt="Enzo" class="h-8 md:h-9 w-auto object-contain shrink-0 transition-opacity group-hover:opacity-80" width="240" height="109" decoding="async" /></a>
       <nav class="hidden lg:flex items-center space-x-5 xl:space-x-7 text-sm text-slate-warm whitespace-nowrap">
         <a href="about.html" class="hover:text-matte-charcoal">About Us</a><a href="news.html" class="hover:text-matte-charcoal">Newsroom</a>
         <div class="relative group py-2">
@@ -156,7 +155,7 @@
 
           <div class="lg:col-span-6">
             <div class="product-studio-stage rounded-3xl border border-aluminum/50 p-8 sm:p-12 flex items-center justify-center min-h-[300px] sm:min-h-[380px]">
-              <img src="../assets/products/optoma-azu517st.jpg" alt="Optoma AZH500 / AZH501 / AZU517ST 5,000–5,500 lm 1080p/WUXGA Business Laser Series" class="max-h-[310px] w-auto object-contain rounded-xl" />
+              <img src="../assets/products/optoma-azu517st.jpg" alt="Optoma AZH500 / AZH501 / AZU517ST 5,000–5,500 lm 1080p/WUXGA Business Laser Series" class="max-h-[310px] w-auto object-contain rounded-xl" width="640" height="480" decoding="async" />
             </div>
           </div>
         </div>
@@ -230,10 +229,10 @@
             <a href="optoma.html" class="text-xs font-medium text-amber-glow hover:underline">Back to Optoma Hub &rarr;</a>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <a href="product-optoma-opz500h-460h.html" class="group p-5 rounded-2xl border border-aluminum/60 bg-white hover:border-matte-charcoal transition-all flex items-center gap-4"><div class="w-20 h-16 rounded-xl product-thumb-light flex items-center justify-center p-2 shrink-0"><img src="../assets/products/optoma-opz500h.jpg" alt="Optoma OPZ500H / OPZ460H / OPZ504W" class="max-h-12 w-auto object-contain" loading="lazy" /></div><div class="min-w-0"><p class="text-sm font-medium text-matte-charcoal group-hover:text-amber-glow truncate">Optoma OPZ500H / OPZ460H / OPZ504W</p><p class="text-xs text-slate-warm truncate">OPZ Business Laser Core Series</p></div></a>
-            <a href="product-optoma-zh521-series.html" class="group p-5 rounded-2xl border border-aluminum/60 bg-white hover:border-matte-charcoal transition-all flex items-center gap-4"><div class="w-20 h-16 rounded-xl product-thumb-light flex items-center justify-center p-2 shrink-0"><img src="../assets/products/optoma-zh451st.jpg" alt="Optoma ZH521 / ZH521ST / ZH421 / ZH451ST / ZW521 / ZH350" class="max-h-12 w-auto object-contain" loading="lazy" /></div><div class="min-w-0"><p class="text-sm font-medium text-matte-charcoal group-hover:text-amber-glow truncate">Optoma ZH521 / ZH521ST / ZH421 / ZH451ST / ZW521 / ZH350</p><p class="text-xs text-slate-warm truncate">ZH / ZW Standard & Short-Throw Laser Series</p></div></a>
-            <a href="product-optoma-azh430ust.html" class="group p-5 rounded-2xl border border-aluminum/60 bg-white hover:border-matte-charcoal transition-all flex items-center gap-4"><div class="w-20 h-16 rounded-xl product-thumb-light flex items-center justify-center p-2 shrink-0"><img src="../assets/products/optoma-azh430ust.jpg" alt="Optoma AZH430UST" class="max-h-12 w-auto object-contain" loading="lazy" /></div><div class="min-w-0"><p class="text-sm font-medium text-matte-charcoal group-hover:text-amber-glow truncate">Optoma AZH430UST</p><p class="text-xs text-slate-warm truncate">1080p Ultra-Short Throw Laser Projector</p></div></a>
-            <a href="product-optoma-zk507-zk521st.html" class="group p-5 rounded-2xl border border-aluminum/60 bg-white hover:border-matte-charcoal transition-all flex items-center gap-4"><div class="w-20 h-16 rounded-xl product-thumb-light flex items-center justify-center p-2 shrink-0"><img src="../assets/products/optoma-zk507.jpg" alt="Optoma ZK507 / ZK521ST" class="max-h-12 w-auto object-contain" loading="lazy" /></div><div class="min-w-0"><p class="text-sm font-medium text-matte-charcoal group-hover:text-amber-glow truncate">Optoma ZK507 / ZK521ST</p><p class="text-xs text-slate-warm truncate">4K Business Standard / Short-Throw Laser Series</p></div></a>
+            <a href="product-optoma-opz500h-460h.html" class="group p-5 rounded-2xl border border-aluminum/60 bg-white hover:border-matte-charcoal transition-all flex items-center gap-4"><div class="w-20 h-16 rounded-xl product-thumb-light flex items-center justify-center p-2 shrink-0"><img src="../assets/products/optoma-opz500h.jpg" alt="Optoma OPZ500H / OPZ460H / OPZ504W" class="max-h-12 w-auto object-contain" loading="lazy" width="640" height="480" decoding="async" /></div><div class="min-w-0"><p class="text-sm font-medium text-matte-charcoal group-hover:text-amber-glow truncate">Optoma OPZ500H / OPZ460H / OPZ504W</p><p class="text-xs text-slate-warm truncate">OPZ Business Laser Core Series</p></div></a>
+            <a href="product-optoma-zh521-series.html" class="group p-5 rounded-2xl border border-aluminum/60 bg-white hover:border-matte-charcoal transition-all flex items-center gap-4"><div class="w-20 h-16 rounded-xl product-thumb-light flex items-center justify-center p-2 shrink-0"><img src="../assets/products/optoma-zh451st.jpg" alt="Optoma ZH521 / ZH521ST / ZH421 / ZH451ST / ZW521 / ZH350" class="max-h-12 w-auto object-contain" loading="lazy" width="640" height="480" decoding="async" /></div><div class="min-w-0"><p class="text-sm font-medium text-matte-charcoal group-hover:text-amber-glow truncate">Optoma ZH521 / ZH521ST / ZH421 / ZH451ST / ZW521 / ZH350</p><p class="text-xs text-slate-warm truncate">ZH / ZW Standard & Short-Throw Laser Series</p></div></a>
+            <a href="product-optoma-azh430ust.html" class="group p-5 rounded-2xl border border-aluminum/60 bg-white hover:border-matte-charcoal transition-all flex items-center gap-4"><div class="w-20 h-16 rounded-xl product-thumb-light flex items-center justify-center p-2 shrink-0"><img src="../assets/products/optoma-azh430ust.jpg" alt="Optoma AZH430UST" class="max-h-12 w-auto object-contain" loading="lazy" width="640" height="480" decoding="async" /></div><div class="min-w-0"><p class="text-sm font-medium text-matte-charcoal group-hover:text-amber-glow truncate">Optoma AZH430UST</p><p class="text-xs text-slate-warm truncate">1080p Ultra-Short Throw Laser Projector</p></div></a>
+            <a href="product-optoma-zk507-zk521st.html" class="group p-5 rounded-2xl border border-aluminum/60 bg-white hover:border-matte-charcoal transition-all flex items-center gap-4"><div class="w-20 h-16 rounded-xl product-thumb-light flex items-center justify-center p-2 shrink-0"><img src="../assets/products/optoma-zk507.jpg" alt="Optoma ZK507 / ZK521ST" class="max-h-12 w-auto object-contain" loading="lazy" width="640" height="480" decoding="async" /></div><div class="min-w-0"><p class="text-sm font-medium text-matte-charcoal group-hover:text-amber-glow truncate">Optoma ZK507 / ZK521ST</p><p class="text-xs text-slate-warm truncate">4K Business Standard / Short-Throw Laser Series</p></div></a>
           </div>
         </div>
       </div>
@@ -243,7 +242,7 @@
   <footer class="bg-matte-charcoal text-white py-14 border-t border-white/10">
     <div class="max-w-7xl mx-auto px-6 md:px-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
       <div>
-        <a href="index.html" class="inline-flex items-center" aria-label="Enzo Technology Home"><img src="../assets/brands/enzo-logo.png" alt="Enzo" class="h-7 w-auto object-contain shrink-0" /></a>
+        <a href="index.html" class="inline-flex items-center" aria-label="Enzo Technology Home"><img src="../assets/brands/enzo-logo.png" alt="Enzo" class="h-7 w-auto object-contain shrink-0" width="240" height="109" decoding="async" /></a>
         <p class="text-xs text-white/50 mt-2">Enzo Technology Co., Ltd. &bull; Video Conferencing &amp; Room Acoustics Integrator</p>
       </div>
       <div class="flex flex-wrap gap-5 text-xs text-white/60">

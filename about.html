@@ -57,32 +57,10 @@
   <!-- Google Fonts: Inter & Noto Sans TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500&display=swap" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet" /></noscript>
   <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            'arch-gray': '#F6F6F4',
-            'matte-charcoal': '#1C1C1E',
-            'slate-warm': '#6E6E73',
-            'aluminum': '#C7C7CC',
-            'amber-glow': '#B88A5A',
-          },
-          fontFamily: {
-            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
-          },
-          letterSpacing: {
-            'logo': '0.18em',
-          }
-        }
-      }
-    };
-  </script>
+  <link rel="stylesheet" href="tailwind.min.css?v=20261231a" />
   <style>
     body {
       background-color: #FFFFFF;
@@ -92,9 +70,9 @@
       -moz-osx-font-smoothing: grayscale;
     }
   </style>
-  <link rel="stylesheet" href="dark-theme.min.css?v=20261230f">
+  <link rel="stylesheet" href="dark-theme.min.css?v=20261231a">
   <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('enzo-theme')||'dark');}catch(e){}</script>
-  <script src="theme-toggle.min.js?v=20261230h" defer></script>
+  <script src="theme-toggle.min.js?v=20261231a" defer></script>
 </head>
 <body class="bg-white text-matte-charcoal font-sans overflow-x-hidden flex flex-col min-h-screen">
 
@@ -103,7 +81,7 @@
     <div class="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
       <!-- Nordic Minimalist Inline SVG Wordmark Logo (Interlocking 'oo') -->
       <a href="index.html" class="flex items-center gap-2.5 group" aria-label="恩左科技 首頁">
-        <img src="assets/brands/enzo-logo.png" alt="Enzo" class="h-8 md:h-9 w-auto object-contain shrink-0 transition-opacity group-hover:opacity-80">
+        <img src="assets/brands/enzo-logo.png" alt="Enzo" class="h-8 md:h-9 w-auto object-contain shrink-0 transition-opacity group-hover:opacity-80" width="240" height="109" decoding="async">
       </a>
 
       <!-- Desktop Navigation -->
@@ -200,61 +178,60 @@
   <main class="flex-grow pt-20">
 
     <!-- ==================== HERO SECTION ==================== -->
-    <section class="bg-arch-gray border-b border-aluminum/40 py-16 sm:py-24 lg:py-28">
-      <div class="max-w-7xl mx-auto px-6 md:px-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+    <section class="relative overflow-hidden bg-[#141416] border-b border-aluminum/40 py-16 sm:py-24 lg:py-28">
+      <img src="assets/about-hero-bg.jpg" alt="" aria-hidden="true" width="1344" height="756" fetchpriority="high" decoding="async" class="absolute inset-0 w-full h-full object-cover object-right md:object-center pointer-events-none select-none" style="filter:none;" />
+      <div class="absolute inset-0 bg-gradient-to-r from-[#111114]/90 via-[#111114]/65 to-[#111114]/15 pointer-events-none"></div>
+      <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
           <div class="lg:col-span-7 space-y-6">
-            <div class="inline-flex items-center space-x-2.5 text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">
-              <span class="w-6 h-[1px] bg-amber-glow"></span>
+            <div class="inline-flex items-center space-x-2.5 text-[11px] uppercase tracking-[0.2em] text-[#E2B57E] font-medium">
+              <span class="w-6 h-[1px] bg-[#E2B57E]"></span>
               <span>About Enzo Technology • 關於恩左科技</span>
             </div>
-            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-matte-charcoal leading-[1.25]">
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-white leading-[1.25] drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)]">
               智慧美學應用，<br>一站式企業視聽整合夥伴。
             </h1>
-            <p class="text-sm sm:text-base text-slate-warm leading-relaxed max-w-2xl">
+            <p class="text-sm sm:text-base text-white/85 leading-relaxed max-w-2xl">
               恩左科技（Enzo Technology）深耕企業視訊會議與商用影音系統整合，秉持「簡約設計、不簡單效果」的理念，將精密視聽科技靜謐地融入當代建築空間，為企業打造穩定、高效且兼顧美學的智慧辦公場域。
             </p>
             <div class="pt-2 flex flex-wrap gap-4">
-              <a href="contact.html" class="px-7 py-3.5 bg-matte-charcoal text-white text-sm font-medium rounded-full hover:bg-neutral-800 transition-colors">
+              <a href="contact.html" class="px-7 py-3.5 bg-[#C99B68] text-[#141416] text-sm font-semibold rounded-full hover:bg-[#D8AE7D] transition-colors">
                 預約免費會議室評估
               </a>
-              <a href="contact.html#locations" class="px-7 py-3.5 bg-white text-matte-charcoal border border-aluminum text-sm font-medium rounded-full hover:border-matte-charcoal transition-colors">
+              <a href="contact.html#locations" class="px-7 py-3.5 bg-white/10 backdrop-blur-md text-white border border-white/25 text-sm font-medium rounded-full hover:bg-white/20 hover:border-white/50 transition-colors">
                 查看 8 大服務據點
               </a>
             </div>
           </div>
 
-          <div class="lg:col-span-5">
-            <div class="relative rounded-2xl overflow-hidden shadow-[0_24px_60px_-20px_rgba(28,28,30,0.14)] aspect-[4/3] bg-neutral-200">
-              <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" onerror="this.src='https://placehold.co/1200x900/F6F6F4/1C1C1E?text=Enzo+Technology'" alt="恩左科技現代企業會議室整合設計" class="w-full h-full object-cover">
-              <div class="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-md rounded-xl p-4 flex items-center justify-between border border-white/60">
-                <div>
-                  <p class="text-[11px] uppercase tracking-widest text-slate-warm">Enzo Philosophy</p>
-                  <p class="text-sm font-medium text-matte-charcoal mt-0.5">科技隱身空間，讓對話回歸純粹</p>
-                </div>
-                <span class="w-2.5 h-2.5 rounded-full bg-amber-glow shrink-0"></span>
+          <div class="lg:col-span-5 flex lg:justify-end">
+            <div class="w-full max-w-sm bg-[#141416]/75 backdrop-blur-md rounded-2xl p-5 flex items-center justify-between border border-white/15 shadow-[0_20px_50px_-16px_rgba(0,0,0,0.55)]">
+              <div>
+                <p class="text-[11px] uppercase tracking-widest text-[#E2B57E]">Enzo Philosophy</p>
+                <p class="text-sm font-medium text-white mt-0.5">科技隱身空間，讓對話回歸純粹</p>
               </div>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#E2B57E] shrink-0"></span>
             </div>
           </div>
         </div>
 
         <!-- 4 Key Highlights -->
-        <div class="mt-16 pt-12 border-t border-aluminum/50 grid grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="mt-16 pt-12 border-t border-white/20 grid grid-cols-2 lg:grid-cols-4 gap-8">
           <div class="space-y-1.5">
-            <p class="text-2xl sm:text-3xl font-medium text-matte-charcoal tracking-tight">1,000+</p>
-            <p class="text-xs sm:text-sm text-slate-warm">企業專案建置經驗</p>
+            <p class="text-2xl sm:text-3xl font-medium text-white tracking-tight">1,000+</p>
+            <p class="text-xs sm:text-sm text-white/75">企業專案建置經驗</p>
           </div>
           <div class="space-y-1.5">
-            <p class="text-2xl sm:text-3xl font-medium text-matte-charcoal tracking-tight">8 大據點</p>
-            <p class="text-xs sm:text-sm text-slate-warm">台灣・越南・香港・上海・深圳</p>
+            <p class="text-2xl sm:text-3xl font-medium text-white tracking-tight">8 大據點</p>
+            <p class="text-xs sm:text-sm text-white/75">台灣・越南・香港・上海・深圳</p>
           </div>
           <div class="space-y-1.5">
-            <p class="text-2xl sm:text-3xl font-medium text-matte-charcoal tracking-tight">13+ 國際品牌</p>
-            <p class="text-xs sm:text-sm text-slate-warm">軟硬體生態系深度整合</p>
+            <p class="text-2xl sm:text-3xl font-medium text-white tracking-tight">13+ 國際品牌</p>
+            <p class="text-xs sm:text-sm text-white/75">軟硬體生態系深度整合</p>
           </div>
           <div class="space-y-1.5">
-            <p class="text-2xl sm:text-3xl font-medium text-matte-charcoal tracking-tight">一站式服務</p>
-            <p class="text-xs sm:text-sm text-slate-warm">場勘・設計・施工・維運</p>
+            <p class="text-2xl sm:text-3xl font-medium text-white tracking-tight">一站式服務</p>
+            <p class="text-xs sm:text-sm text-white/75">場勘・設計・施工・維運</p>
           </div>
         </div>
       </div>
@@ -487,7 +464,7 @@
       <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
         <div class="md:col-span-5 space-y-4">
           <a href="index.html" class="inline-flex items-center gap-2.5" aria-label="恩左科技 首頁">
-            <img src="assets/brands/enzo-logo.png" alt="Enzo" class="h-7 w-auto object-contain shrink-0">
+            <img src="assets/brands/enzo-logo.png" alt="Enzo" class="h-7 w-auto object-contain shrink-0" width="240" height="109" decoding="async">
           </a>
           <p class="text-sm text-white/60 max-w-sm">
             視訊會議與空間聲學系統整合專家。科技隱身空間，讓對話回歸純粹。
