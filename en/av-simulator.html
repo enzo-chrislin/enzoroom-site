@@ -98,9 +98,23 @@
       border-color: #38BDF8 !important;
       font-weight: 600;
     }
+    html.is-embed header#site-header,
+    html.is-embed footer,
+    html.is-embed .sim-hero-section,
+    html.is-embed .sim-bottom-extra {
+      display: none !important;
+    }
+    html.is-embed main {
+      padding-top: 0 !important;
+    }
+    html.is-embed .sim-workspace-section {
+      padding-top: 1.25rem !important;
+      padding-bottom: 1.25rem !important;
+      border-bottom: 0 !important;
+    }
   </style>
   <link rel="stylesheet" href="../dark-theme.min.css?v=20261230d" />
-  <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('enzo-theme')||'dark');}catch(e){}</script>
+  <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('enzo-theme')||'dark');if(/[?&]embed=1/.test(location.search)){document.documentElement.classList.add('is-embed');}}catch(e){}</script>
   <script src="../theme-toggle.min.js?v=20261230e" defer></script>
 </head>
 <body class="bg-white text-matte-charcoal font-sans overflow-x-hidden flex flex-col min-h-screen">
@@ -163,7 +177,7 @@
 
   <main class="flex-grow pt-20">
     <!-- HERO -->
-    <section class="bg-arch-gray border-b border-aluminum/40 pt-12 pb-12 sm:pt-16 sm:pb-14">
+    <section class="sim-hero-section bg-arch-gray border-b border-aluminum/40 pt-12 pb-12 sm:pt-16 sm:pb-14">
       <div class="max-w-7xl mx-auto px-6 md:px-10">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div class="max-w-3xl space-y-4">
@@ -183,7 +197,7 @@
     </section>
 
     <!-- SIMULATOR WORKSPACE -->
-    <section class="py-12 sm:py-16 bg-white border-b border-aluminum/30">
+    <section class="sim-workspace-section py-12 sm:py-16 bg-white border-b border-aluminum/30">
       <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
 
@@ -281,7 +295,7 @@
               </div>
 
               <div class="space-y-3 text-xs">
-                <a id="rec-display-link" href="product-samsung-qm75c.html" class="block p-3.5 rounded-2xl bg-arch-gray/70 border border-aluminum/45 hover:border-sky-400 transition space-y-1">
+                <a id="rec-display-link" target="_top" href="product-samsung-qm75c.html" class="block p-3.5 rounded-2xl bg-arch-gray/70 border border-aluminum/45 hover:border-sky-400 transition space-y-1">
                   <div class="flex items-center justify-between text-slate-warm">
                     <span>Commercial Display (Samsung)</span>
                     <span class="text-amber-glow">Specs →</span>
@@ -294,8 +308,8 @@
                   <div class="flex items-center justify-between text-slate-warm">
                     <span>AI Video Conferencing System</span>
                     <div class="flex items-center gap-2.5">
-                      <a id="rec-vc-link" href="product-yealink-a40.html" class="text-amber-glow hover:underline">Product →</a>
-                      <a id="rec-guide-link" href="guide-yealink-a40.html" class="text-sky-500 hover:underline">Guide →</a>
+                      <a id="rec-vc-link" target="_top" href="product-yealink-a40.html" class="text-amber-glow hover:underline">Product →</a>
+                      <a id="rec-guide-link" target="_top" href="guide-yealink-a40.html" class="text-sky-500 hover:underline">Guide →</a>
                     </div>
                   </div>
                   <div id="rec-vc" class="text-sm font-medium text-matte-charcoal"></div>
@@ -313,13 +327,13 @@
                 <span id="rec-budget" class="text-base font-semibold font-mono text-amber-glow"></span>
               </div>
 
-              <a id="btn-quote" href="contact.html" class="block w-full text-center py-3 px-5 rounded-full text-xs font-medium bg-matte-charcoal text-white hover:bg-neutral-800 transition-colors">Book Free Site Assessment With This Plan →</a>
+              <a id="btn-quote" target="_top" href="contact.html" class="block w-full text-center py-3 px-5 rounded-full text-xs font-medium bg-matte-charcoal text-white hover:bg-neutral-800 transition-colors">Book Free Site Assessment With This Plan →</a>
             </div>
           </div>
         </div>
 
         <!-- Value Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
+        <div class="sim-bottom-extra grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
           <div class="bg-arch-gray/70 rounded-2xl border border-aluminum/45 p-6 space-y-2">
             <h3 class="text-sm font-medium text-matte-charcoal">1. See AI Camera &amp; Mic Differences Clearly</h3>
             <p class="text-xs text-slate-warm leading-relaxed">No guesswork over spec sheets—click any seat to visualize optical zoom framing, multi-stream face tiles, and acoustic noise fencing.</p>
@@ -334,7 +348,7 @@
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-aluminum/40 text-xs">
+        <div class="sim-bottom-extra flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-aluminum/40 text-xs">
           <a href="tools.html" class="font-medium text-amber-glow hover:underline">Open All AV Calculators →</a>
           <a href="showcase.html" class="font-medium text-matte-charcoal hover:text-amber-glow transition-colors">Browse Real Enterprise Case Studies →</a>
         </div>
@@ -821,27 +835,33 @@
           drawRoomBackdrop(cCtx, 0, 0, w, h);
 
           cCtx.save();
-          // Smooth optical zoom transform around center
+          // Smooth optical zoom transform around rule-of-thirds center
           const z = state.camZoom;
-          cCtx.translate(w * 0.5 - state.camPanX * w * 0.25, h * 0.56);
-          cCtx.scale(z * 0.58, z * 0.58);
+          const effScale = z * 0.56;
+          const originX = w * 0.5 - state.camPanX * w * 0.18;
+          const originY = h * 0.50;
+          const spkBaseY = 48;
+          const spkScale = 1.32;
+          cCtx.translate(originX, originY);
+          cCtx.scale(effScale, effScale);
 
-          // Blurred / softer neighboring attendees on sides
-          cCtx.globalAlpha = 0.42;
-          drawHalfBody(cCtx, -135, 62, 1.05, (state.activeSpeaker + 1) % AVATAR_STYLES.length, false, t);
-          drawHalfBody(cCtx, 135, 62, 1.05, (state.activeSpeaker + 2) % AVATAR_STYLES.length, false, t);
+          // Softer neighboring attendees on sides
+          cCtx.globalAlpha = 0.38;
+          drawHalfBody(cCtx, -138, 46, 1.02, (state.activeSpeaker + 1) % AVATAR_STYLES.length, false, t);
+          drawHalfBody(cCtx, 138, 46, 1.02, (state.activeSpeaker + 2) % AVATAR_STYLES.length, false, t);
 
           // Active speaker crisp center close-up
           cCtx.globalAlpha = 1;
-          drawHalfBody(cCtx, 0, 68, 1.38, state.activeSpeaker, true, t);
+          drawHalfBody(cCtx, 0, spkBaseY, spkScale, state.activeSpeaker, true, t);
           cCtx.restore();
 
-          // Live AI Face Tracking Box (Cyan-Lime)
-          const boxW = 68 * Math.min(1.18, state.camZoom * 0.55);
-          const boxH = 74 * Math.min(1.18, state.camZoom * 0.55);
-          const bx = w * 0.5 - boxW / 2 - state.camPanX * w * 0.05;
-          const by = h * 0.40 - boxH / 2;
-          drawTrackingBrackets(cCtx, bx, by, boxW, boxH, '#84CC16', 'AI FACE LOCK');
+          // Compute exact screen-space face center matching drawHalfBody (head center at y = baseY - 45*scale)
+          const spkBob = Math.sin(t * 0.008) * 1.4 * spkScale;
+          const faceScreenX = originX;
+          const faceScreenY = originY + (spkBaseY + spkBob - 47 * spkScale) * effScale;
+          const boxW = 38 * spkScale * effScale;
+          const boxH = 44 * spkScale * effScale;
+          drawTrackingBrackets(cCtx, faceScreenX - boxW / 2, faceScreenY - boxH / 2, boxW, boxH, '#84CC16', 'AI FACE LOCK');
 
           // Top HUD bar (4K AI + Zoom factor)
           cCtx.fillStyle = 'rgba(15, 23, 42, 0.72)';
@@ -928,13 +948,17 @@
             cCtx.clip();
 
             drawRoomBackdrop(cCtx, tx, ty, tileW, tileH);
-            drawHalfBody(cCtx, tx + tileW * 0.5, ty + tileH * 0.86, Math.min(1.12, tileW / 128), p.id, isActive, t);
+            const tScale = Math.min(1.12, tileW / 122);
+            const tBaseY = ty + tileH * 0.84;
+            drawHalfBody(cCtx, tx + tileW * 0.5, tBaseY, tScale, p.id, isActive, t);
 
-            // Mini AI face lock brackets on active tile
+            // Mini AI face lock brackets locked directly to active tile face center
             if (isActive) {
-              const bw = Math.min(54, tileW * 0.48);
-              const bh = Math.min(60, tileH * 0.44);
-              drawTrackingBrackets(cCtx, tx + tileW * 0.5 - bw / 2, ty + tileH * 0.38 - bh / 2, bw, bh, '#84CC16', '');
+              const tBob = Math.sin(t * 0.008) * 1.4 * tScale;
+              const fy = tBaseY + tBob - 47 * tScale;
+              const bw = 38 * tScale;
+              const bh = 44 * tScale;
+              drawTrackingBrackets(cCtx, tx + tileW * 0.5 - bw / 2, fy - bh / 2, bw, bh, '#84CC16', '');
             }
 
             // Tile bottom nameplate + waveform
@@ -1194,12 +1218,14 @@
           triggerFocusTransition();
           updateUI();
         }
+        if (document.documentElement.classList.contains('is-embed')) { try { const pt = window.parent.document.documentElement.getAttribute('data-theme'); if (pt && pt !== document.documentElement.getAttribute('data-theme')) document.documentElement.setAttribute('data-theme', pt); } catch (e) {} }
         drawFloorPlan();
         drawRemoteCamera();
         requestAnimationFrame(loop);
       }
 
       window.addEventListener('resize', () => { drawFloorPlan(); drawRemoteCamera(); });
+      window.addEventListener('storage', (e) => { if (e.key === 'enzo-theme' && e.newValue) document.documentElement.setAttribute('data-theme', e.newValue); });
       updateUI();
       requestAnimationFrame(loop);
     })();
