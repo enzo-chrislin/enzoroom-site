@@ -232,25 +232,23 @@ html[data-theme="dark"] .lang-switch-btn:hover {
   background-color: #2E2E36;
 }
 
-/* ==================== TECH-GLASS LUMINOUS NAV HOVER (LIGHT & DARK) ==================== */
+/* ==================== MINIMALIST LUMINOUS UNDERLINE NAV HOVER (LIGHT & DARK) ==================== */
 header nav.hidden > a:not(.bg-matte-charcoal):not(.bg-enzo-dark):not(.lang-switch-btn),
 header nav.hidden > .group > button {
   position: relative;
-  padding: 0.36rem 0.54rem;
-  border-radius: 0.625rem;
-  transition: background-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-              color 0.22s ease,
-              box-shadow 0.26s ease,
-              transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  padding: 0.35rem 0.2rem;
+  background: transparent !important;
+  box-shadow: none !important;
+  transition: color 0.22s ease;
 }
 
 header nav.hidden > a:not(.bg-matte-charcoal):not(.bg-enzo-dark):not(.lang-switch-btn):not([aria-current="page"])::before,
 header nav.hidden > .group > button::before {
   content: '';
   position: absolute;
-  left: 0.55rem;
-  right: 0.55rem;
-  bottom: 0.14rem;
+  left: 0.15rem;
+  right: 0.15rem;
+  bottom: 0.05rem;
   height: 2px;
   border-radius: 9999px;
   background: linear-gradient(90deg, #0EA5E9, #38BDF8 58%, #84CC16);
@@ -258,7 +256,7 @@ header nav.hidden > .group > button::before {
   transform-origin: center;
   opacity: 0;
   pointer-events: none;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
 }
 
 header nav.hidden > a:not(.bg-matte-charcoal):not(.bg-enzo-dark):not(.lang-switch-btn):not([aria-current="page"]):hover::before,
@@ -266,29 +264,15 @@ header nav.hidden > .group:hover > button::before,
 header nav.hidden > .group.is-open > button::before {
   transform: scaleX(1);
   opacity: 1;
-  box-shadow: 0 0 10px rgba(56, 189, 248, 0.68);
 }
 
-@media (min-width: 1024px) and (max-width: 1279px) {
-  header nav.has-partner-links > :not([hidden]) ~ :not([hidden]) {
-    margin-left: 0.42rem !important;
-  }
-}
-
-@media (min-width: 1280px) {
-  header nav.has-utility-tools > :not([hidden]) ~ :not([hidden]) {
-    margin-left: 0.72rem !important;
-  }
-}
-
-/* Light Mode: Frosted Ice-Glass Cyan Tech Hover */
+/* Light Mode: Clean Text + Bottom Indicator Bar Only */
 html:not([data-theme="dark"]) header nav.hidden > a:not(.bg-matte-charcoal):not(.bg-enzo-dark):not(.lang-switch-btn):hover,
 html:not([data-theme="dark"]) header nav.hidden > .group:hover > button,
 html:not([data-theme="dark"]) header nav.hidden > .group.is-open > button {
-  background: linear-gradient(135deg, rgba(240, 249, 255, 0.94), rgba(224, 242, 254, 0.72)) !important;
-  color: #0369A1 !important;
-  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.36), 0 6px 16px -6px rgba(14, 165, 233, 0.26);
-  transform: translateY(-1px);
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #0284C7 !important;
 }
 
 html:not([data-theme="dark"]) header nav.hidden > .group:hover > button svg,
@@ -299,29 +283,28 @@ html:not([data-theme="dark"]) header nav.hidden > .group.is-open > button svg {
 header nav.hidden .group a,
 header .partner-link-item,
 header .partner-overview-link {
-  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.22s ease, padding-left 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
 }
 
 html:not([data-theme="dark"]) header nav.hidden .group a:hover,
 html:not([data-theme="dark"]) header .partner-link-item:hover,
 html:not([data-theme="dark"]) header .partner-overview-link:hover {
-  background-color: rgba(224, 242, 254, 0.58) !important;
-  color: #0369A1 !important;
-  box-shadow: inset 3px 0 0 #0EA5E9;
+  background-color: rgba(15, 23, 42, 0.04) !important;
+  color: #0284C7 !important;
+  box-shadow: inset 2px 0 0 #0EA5E9;
   padding-left: calc(1.25rem + 3px);
 }
 
 html:not([data-theme="dark"]) header .partner-link-item:hover .partner-link-desc {
-  color: #0284C7 !important;
+  color: #0369A1 !important;
 }
 
 html:not([data-theme="dark"]) .lang-switch-btn:hover,
 html:not([data-theme="dark"]) .theme-toggle-btn:hover {
-  background: linear-gradient(135deg, rgba(240, 249, 255, 0.96), rgba(224, 242, 254, 0.85)) !important;
-  border-color: #38BDF8 !important;
-  color: #0369A1 !important;
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.16), 0 6px 14px -6px rgba(14, 165, 233, 0.28);
-  transform: translateY(-1px);
+  background: #FFFFFF !important;
+  border-color: #1C1C1E !important;
+  color: #1C1C1E !important;
+  box-shadow: none !important;
 }
 
 html:not([data-theme="dark"]) header #mobile-menu a:not(.bg-matte-charcoal):not(.bg-enzo-dark),
@@ -329,56 +312,45 @@ html:not([data-theme="dark"]) header #mobile-menu button {
   border-radius: 0.5rem;
   padding-left: 0.5rem;
   padding-right: 0.5rem;
-  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 html:not([data-theme="dark"]) header #mobile-menu a:not(.bg-matte-charcoal):not(.bg-enzo-dark):hover,
 html:not([data-theme="dark"]) header #mobile-menu button:hover {
-  background-color: rgba(224, 242, 254, 0.62) !important;
-  color: #0369A1 !important;
-  box-shadow: inset 3px 0 0 #0EA5E9;
+  background-color: rgba(15, 23, 42, 0.04) !important;
+  color: #0284C7 !important;
 }
 
-/* Dark Mode: Smoked Cyan-Glass Tech Hover */
+/* Dark Mode: Clean Text + Bottom Indicator Bar Only */
 html[data-theme="dark"] header nav.hidden > a:not(.bg-matte-charcoal):not(.bg-enzo-dark):not(.lang-switch-btn):hover,
 html[data-theme="dark"] header nav.hidden > .group:hover > button,
 html[data-theme="dark"] header nav.hidden > .group.is-open > button {
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(14, 165, 233, 0.06)) !important;
-  color: #7DD3FC !important;
-  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.36), 0 8px 20px -8px rgba(56, 189, 248, 0.38);
-  transform: translateY(-1px);
-}
-
-html[data-theme="dark"] header nav.hidden > .group:hover > button span,
-html[data-theme="dark"] header nav.hidden > .group.is-open > button span,
-html[data-theme="dark"] header nav.hidden > .group:hover > button svg,
-html[data-theme="dark"] header nav.hidden > .group.is-open > button svg {
+  background: transparent !important;
+  box-shadow: none !important;
   color: #7DD3FC !important;
 }
 
 html[data-theme="dark"] header nav.hidden .group a:hover,
 html[data-theme="dark"] header .partner-link-item:hover,
 html[data-theme="dark"] header .partner-overview-link:hover {
-  background-color: rgba(56, 189, 248, 0.12) !important;
+  background-color: rgba(255, 255, 255, 0.06) !important;
   color: #7DD3FC !important;
-  box-shadow: inset 3px 0 0 #38BDF8;
+  box-shadow: inset 2px 0 0 #38BDF8;
   padding-left: calc(1.25rem + 3px);
 }
 
 html[data-theme="dark"] .lang-switch-btn:hover,
 html[data-theme="dark"] .theme-toggle-btn:hover {
-  border-color: #38BDF8 !important;
-  color: #7DD3FC !important;
-  background-color: rgba(56, 189, 248, 0.14) !important;
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.16), 0 6px 16px -6px rgba(56, 189, 248, 0.34);
-  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  color: #FFFFFF !important;
+  background-color: #2E2E36 !important;
+  box-shadow: none !important;
 }
 
 html[data-theme="dark"] header #mobile-menu a:not(.bg-matte-charcoal):not(.bg-enzo-dark):hover,
 html[data-theme="dark"] header #mobile-menu button:hover {
-  background-color: rgba(56, 189, 248, 0.12) !important;
+  background-color: rgba(255, 255, 255, 0.06) !important;
   color: #7DD3FC !important;
-  box-shadow: inset 3px 0 0 #38BDF8;
 }
 
 /* ==================== UNIFIED TECH-BLUE GLOWING CARD HOVER (ALL PAGES, LIGHT & DARK) ==================== */
