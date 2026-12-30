@@ -707,10 +707,11 @@
   }
 
   // Enzo Brand 4-Color 3D Orbital Comet + Wordmark Shimmer (inspired by dual-canvas depth orbit)
-  function initEnzoLogoAnimation(header) {
-    if (!header) return;
-    const img = header.querySelector('a img[src*="enzo-logo"]');
+  function initEnzoLogoAnimation(target, isFooter) {
+    if (!target) return;
+    const img = target.tagName === 'IMG' ? target : target.querySelector('a img[src*="enzo-logo"], img[src*="enzo-logo"]');
     if (!img || img.closest('.enzo-logo-stage')) return;
+    const onFooter = typeof isFooter === 'boolean' ? isFooter : Boolean(img.closest('footer'));
 
     const reduceQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
     if (reduceQuery && reduceQuery.matches) return;
@@ -720,14 +721,16 @@
       const guard = document.createElement('style');
       guard.id = 'enzo-logo-anim-guard';
       guard.textContent =
-        'header a[href="#hero"],header a[href="index.html"],header a:has(img[src*="enzo-logo"]){' +
+        'header a[href="#hero"],header a[href="index.html"],header a:has(img[src*="enzo-logo"]),' +
+        'footer a:has(img[src*="enzo-logo"]),footer div:has(> .enzo-logo-stage),footer div:has(> img[src*="enzo-logo"]){' +
           'position:relative !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;' +
           'padding:2px 4px !important;border-radius:0 !important;background:transparent !important;box-shadow:none !important;' +
           'overflow:visible !important;isolation:isolate !important;' +
         '}' +
         'header a[href="#hero"]::before,header a[href="#hero"]::after,' +
         'header a[href="index.html"]::before,header a[href="index.html"]::after,' +
-        'header a:has(img[src*="enzo-logo"])::before,header a:has(img[src*="enzo-logo"])::after{' +
+        'header a:has(img[src*="enzo-logo"])::before,header a:has(img[src*="enzo-logo"])::after,' +
+        'footer a:has(img[src*="enzo-logo"])::before,footer a:has(img[src*="enzo-logo"])::after{' +
           'content:none !important;display:none !important;' +
         '}' +
         '.enzo-logo-stage{' +
@@ -849,7 +852,7 @@
       }
       if (now - lastTick >= 32) {
         lastTick = now;
-        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const isDark = onFooter || document.documentElement.getAttribute('data-theme') === 'dark';
         const stops = isDark ? TRAIL_STOPS_DARK : TRAIL_STOPS_LIGHT;
         const cycle = (now % PERIOD) / PERIOD;
         const headTheta = cycle * Math.PI * 2;
@@ -969,7 +972,7 @@
     const header = document.querySelector('header');
     if (header) {
       // Animate Enzo brand logo with 3D orbital comet & 4-color shimmer
-      initEnzoLogoAnimation(header);
+      header.querySelectorAll('img[src*="enzo-logo"]').forEach((logoImg) => initEnzoLogoAnimation(logoImg, false));
 
       // Move Technical Support into the bottom of Solutions dropdown (desktop + mobile)
       relocateSupportIntoSolutions(header);
@@ -1003,6 +1006,10 @@
         mobileWrapper.appendChild(mobileMenuBtn);
       }
     }
+
+    document.querySelectorAll('footer img[src*="enzo-logo"]').forEach((logoImg) => {
+      initEnzoLogoAnimation(logoImg, true);
+    });
 
     updateToggleButtons(document.documentElement.getAttribute('data-theme') || initialTheme);
     requestAnimationFrame(() => {

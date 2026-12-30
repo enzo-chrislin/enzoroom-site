@@ -127,13 +127,26 @@ header a:has(img[src*="enzo-logo"]):active {
   transition-duration: 0.12s;
 }
 
-footer img[src*="enzo-logo"] {
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.35s ease;
+footer a:has(img[src*="enzo-logo"]),
+footer div:has(> .enzo-logo-stage),
+footer div:has(> img[src*="enzo-logo"]) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  isolation: isolate;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-footer a:hover img[src*="enzo-logo"] {
-  transform: translateY(-1px) scale(1.04);
-  filter: brightness(1.08) drop-shadow(0 0 10px rgba(216, 174, 125, 0.42));
+footer img[src*="enzo-logo"] {
+  position: relative;
+  z-index: 1;
+  display: block;
+}
+
+footer a:has(img[src*="enzo-logo"]):hover {
+  transform: translateY(-1px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -363,6 +376,7 @@ main .partner-card,
 main .client-logo-card,
 main .faq-item,
 main .news-card-trigger,
+main .overview-calc-card,
 main #product-grid > *,
 main [id$="-grid"] > article,
 main [id$="-grid"] > a,
@@ -382,6 +396,7 @@ html:not([data-theme="dark"]) main .partner-card:hover,
 html:not([data-theme="dark"]) main .client-logo-card:hover,
 html:not([data-theme="dark"]) main .faq-item:hover,
 html:not([data-theme="dark"]) main .news-card-trigger:hover,
+html:not([data-theme="dark"]) main .overview-calc-card:hover,
 html:not([data-theme="dark"]) main #product-grid > *:hover,
 html:not([data-theme="dark"]) main [id$="-grid"] > article:hover,
 html:not([data-theme="dark"]) main [id$="-grid"] > a:hover,
@@ -402,6 +417,7 @@ html[data-theme="dark"] main .partner-card:hover,
 html[data-theme="dark"] main .client-logo-card:hover,
 html[data-theme="dark"] main .faq-item:hover,
 html[data-theme="dark"] main .news-card-trigger:hover,
+html[data-theme="dark"] main .overview-calc-card:hover,
 html[data-theme="dark"] main #product-grid > *:hover,
 html[data-theme="dark"] main [id$="-grid"] > article:hover,
 html[data-theme="dark"] main [id$="-grid"] > a:hover,
