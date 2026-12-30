@@ -882,41 +882,63 @@
           drawWaveform(cCtx, w - 58, h - 22, 7, true, t, '#38BDF8');
 
         } else if (state.mode === 'auto') {
-          // MODE 2: Wide-Angle Auto Framing with live group bounding box & dynamic attendee count
+          // MODE 2: Wide-Angle Auto Framing with realistic staggered group & tight crop brackets (zero HUD overlap)
           drawRoomBackdrop(cCtx, 0, 0, w, h);
 
-          const visCount = Math.min(7, Math.max(3, Math.round(state.people / 2.4)));
-          const spread = Math.min(w * 0.76, visCount * 54);
+          const visCount = Math.min(8, Math.max(4, Math.round(state.people * 0.65)));
+          const spread = Math.min(w * 0.72, visCount * 46);
           const startX = w * 0.5 - spread * 0.5 + (spread / visCount) * 0.5;
           const stepX = spread / visCount;
+          const z = Math.min(1.22, state.camZoom);
+          const pivotY = h * 0.62;
 
           cCtx.save();
-          const z = state.camZoom;
-          cCtx.translate(w * 0.5, h * 0.56);
+          cCtx.translate(w * 0.5, pivotY);
           cCtx.scale(z, z);
-          cCtx.translate(-w * 0.5, -h * 0.56);
+          cCtx.translate(-w * 0.5, -pivotY);
 
-          for (let i = 0; i < visCount; i++) {
+          // Draw slightly further attendees first, then closer row for natural conference depth
+          const order = [];
+          for (let i = 0; i < visCount; i++) order.push(i);
+          order.sort((a, b) => (a % 2) - (b % 2));
+
+          let minScreenX = w, maxScreenX = 0, minScreenY = h, maxScreenY = 0;
+          order.forEach((i) => {
             const px = startX + i * stepX;
+            const isFront = (i % 2 === 1);
+            const depthScale = isFront ? 0.86 : 0.74;
+            const baseY = isFront ? (h * 0.78) : (h * 0.71);
             const isSpk = (i === state.activeSpeaker % visCount);
-            const depthScale = 0.82 + (i % 2) * 0.1;
-            drawHalfBody(cCtx, px, h * 0.82, depthScale, i, isSpk, t);
-          }
+            drawHalfBody(cCtx, px, baseY, depthScale, i, isSpk, t);
+
+            // Track exact screen-space bounds of the whole seated group
+            const sx = w * 0.5 + (px - w * 0.5) * z;
+            const headTopY = pivotY + (baseY - 64 * depthScale - pivotY) * z;
+            const shoulderBotY = pivotY + (baseY - 2 * depthScale - pivotY) * z;
+            const halfW = 30 * depthScale * z;
+            if (sx - halfW < minScreenX) minScreenX = sx - halfW;
+            if (sx + halfW > maxScreenX) maxScreenX = sx + halfW;
+            if (headTopY < minScreenY) minScreenY = headTopY;
+            if (shoulderBotY > maxScreenY) maxScreenY = shoulderBotY;
+          });
           cCtx.restore();
 
-          // Live Auto-Framing Group Crop Box (Cyan)
-          const pad = Math.max(22, (w - spread * state.camZoom) * 0.44);
-          const fx = Math.max(16, pad);
-          const fw = Math.min(w - 32, w - fx * 2);
-          drawTrackingBrackets(cCtx, fx, 34, fw, h - 74, '#38BDF8', 'AUTO FRAME · ' + state.people + 'P');
+          // Tight cyan Auto-Framing brackets hugging the exact participant group, cleanly below top HUD
+          const fx = Math.max(18, minScreenX - 10);
+          const fw = Math.min(w - 36, (maxScreenX - minScreenX) + 20);
+          const fy = Math.max(46, minScreenY - 8);
+          const fh = Math.max(66, Math.min(h - 40 - fy, (maxScreenY - minScreenY) + 12));
+          drawTrackingBrackets(cCtx, fx, fy, fw, fh, '#38BDF8', 'AUTO FRAME · ' + state.people + 'P');
 
-          // Top HUD
-          cCtx.fillStyle = 'rgba(15, 23, 42, 0.72)';
-          cCtx.beginPath(); cCtx.roundRect(10, 10, 132, 20, 6); cCtx.fill();
-          cCtx.fillStyle = '#38BDF8';
+          // Top-right Group View HUD (never collides with top-left AUTO FRAME label!)
+          const hudText = 'GROUP VIEW · ' + z.toFixed(1) + 'x';
           cCtx.font = '600 10px monospace';
+          const hudW = cCtx.measureText(hudText).width + 18;
+          cCtx.fillStyle = 'rgba(15, 23, 42, 0.76)';
+          cCtx.beginPath(); cCtx.roundRect(w - hudW - 10, 10, hudW, 20, 6); cCtx.fill();
+          cCtx.fillStyle = '#38BDF8';
           cCtx.textAlign = 'left';
-          cCtx.fillText('GROUP VIEW · ' + state.camZoom.toFixed(1) + 'x', 18, 23);
+          cCtx.fillText(hudText, w - hudW - 1, 23);
 
           // Bottom HUD + Waveform
           cCtx.fillStyle = 'rgba(11, 15, 23, 0.78)';
