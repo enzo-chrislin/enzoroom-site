@@ -1,7 +1,31 @@
 {
     "version":  1,
-    "updatedAt":  "2026-12-31T01:55:00.000Z",
+    "updatedAt":  "2026-12-31T02:08:00.000Z",
     "cases":  [
+                  {
+                      "id":  "c9",
+                      "region":  "north",
+                      "regionLabel":  "Zhonghe, New Taipei | Global Server Leader Supermicro",
+                      "scale":  "Yealink MVC S40 Teams Rooms + RoomPanel E2",
+                      "title":  "Supermicro Taiwan (Zhonghe Office) — Yealink MVC S40 × VCM36-W × RoomPanel E2 Upgrade",
+                      "summary":  "Replaced legacy VC equipment with native Yealink MVC S40 Microsoft Teams Rooms, VCM36-W wireless microphone, WPP30 4K wireless presentation pod, and RoomPanel E2 door scheduler.",
+                      "before":  "Aging legacy video conferencing hardware required modernization for Teams Rooms reliability and doorway occupancy visibility.",
+                      "after":  "Rock-solid Teams Rooms calls, exceptional VCM36-W wireless voice pickup, effortless WPP30 wireless sharing, and real-time room status via RoomPanel E2.",
+                      "brands":  [
+                                     "Yealink MVC S40",
+                                     "VCM36-W / WPP30",
+                                     "RoomPanel E2"
+                                 ],
+                      "specs":  [
+                                    "Yealink MVC S40 native Microsoft Teams Rooms (SmartVision 40 + MCore + MTouch)",
+                                    "Yealink VCM36-W Wi-Fi wireless microphone for crystal-clear table-wide pickup",
+                                    "Yealink WPP30 4K plug-and-play wireless presentation pod",
+                                    "Yealink RoomPanel E2 doorway scheduler with full-border LED status lighting"
+                                ],
+                      "img":  "../assets/cases/supermicro-vc-bar.jpg",
+                      "fallbackImg":  "../assets/cases/supermicro-vc-bar.jpg",
+                      "pageUrl":  "case-supermicro-yealink-mvc-s40.html"
+                  },
                   {
                       "id":  "c8",
                       "region":  "north",

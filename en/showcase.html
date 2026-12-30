@@ -278,6 +278,22 @@
             <div class="space-y-3">
               <p class="flex items-center gap-2 text-xs font-medium text-amber-glow">
                 <span class="w-1 h-3.5 rounded-full bg-amber-glow"></span>
+                <span>Global Server Leader / Supermicro Taiwan</span>
+              </p>
+              <h3 class="text-lg font-medium text-matte-charcoal leading-snug">Yealink MVC S40 × VCM36-W × RoomPanel E2 MTR Refresh</h3>
+              <p class="text-xs sm:text-sm text-slate-warm leading-relaxed">
+                Replaced legacy VC gear at Supermicro&rsquo;s Zhonghe Office with native Teams Rooms, wireless VCM36-W audio, WPP30 sharing, and RoomPanel E2 door scheduling.
+              </p>
+            </div>
+            <a href="case-supermicro-yealink-mvc-s40.html" class="inline-flex items-center text-xs font-medium text-amber-glow hover:underline transition-colors">
+              Read Supermicro Case Study (4 On-Site Photos) →
+            </a>
+          </article>
+
+          <article class="pt-6 border-t border-aluminum/60 rounded-2xl p-6 bg-arch-gray/55 border border-aluminum/45 flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <p class="flex items-center gap-2 text-xs font-medium text-amber-glow">
+                <span class="w-1 h-3.5 rounded-full bg-amber-glow"></span>
                 <span>Tech Enterprise / Liangjing Technology</span>
               </p>
               <h3 class="text-lg font-medium text-matte-charcoal leading-snug">Beyond Dry-Erase: Samsung WM65FX × WM75FX Wireless Smart Boards</h3>
@@ -306,21 +322,7 @@
             </a>
           </article>
 
-          <article class="pt-6 border-t border-aluminum/60 rounded-2xl p-6 bg-arch-gray/55 border border-aluminum/45 flex flex-col justify-between space-y-5">
-            <div class="space-y-3">
-              <p class="flex items-center gap-2 text-xs font-medium text-amber-glow">
-                <span class="w-1 h-3.5 rounded-full bg-amber-glow"></span>
-                <span>Financial HQ / 28-Ping Boardroom</span>
-              </p>
-              <h3 class="text-lg font-medium text-matte-charcoal leading-snug">Crystal-Clear 20-Seat Acoustics Inside Stone Architecture</h3>
-              <p class="text-xs sm:text-sm text-slate-warm leading-relaxed">
-                Flush ceiling beamforming arrays and DSP tuning tamed severe marble reverberation while preserving zero cables across the executive boardroom table.
-              </p>
-            </div>
-            <a href="case-xinyi-finance-boardroom.html" class="inline-flex items-center text-xs font-medium text-matte-charcoal hover:text-amber-glow transition-colors">
-              Read Full Case Study →
-            </a>
-          </article>
+
 
 
         </div>
@@ -418,7 +420,7 @@
 
           <!-- Filter Pills -->
           <div class="flex flex-wrap items-center gap-2 pb-1" role="tablist" aria-label="Filter case studies by region and type">
-            <button role="tab" type="button" data-filter="all" class="case-filter active whitespace-nowrap px-4 py-2 text-xs font-medium rounded-full bg-matte-charcoal text-white border border-matte-charcoal transition-all">All Cases (8)</button>
+            <button role="tab" type="button" data-filter="all" class="case-filter active whitespace-nowrap px-4 py-2 text-xs font-medium rounded-full bg-matte-charcoal text-white border border-matte-charcoal transition-all">All Cases (9)</button>
             <button role="tab" type="button" data-filter="north" class="case-filter whitespace-nowrap px-4 py-2 text-xs font-normal rounded-full bg-white text-slate-warm border border-aluminum/80 hover:border-matte-charcoal hover:text-matte-charcoal transition-all">Northern Taiwan</button>
             <button role="tab" type="button" data-filter="central" class="case-filter whitespace-nowrap px-4 py-2 text-xs font-normal rounded-full bg-white text-slate-warm border border-aluminum/80 hover:border-matte-charcoal hover:text-matte-charcoal transition-all">Central Taiwan</button>
             <button role="tab" type="button" data-filter="south" class="case-filter whitespace-nowrap px-4 py-2 text-xs font-normal rounded-full bg-white text-slate-warm border border-aluminum/80 hover:border-matte-charcoal hover:text-matte-charcoal transition-all">Southern Taiwan</button>
@@ -747,6 +749,26 @@
 
     // Visual Case Studies Data
     let casesData = [
+      {
+        id: 'c9',
+        region: 'north',
+        regionLabel: 'Zhonghe, New Taipei | Global Server Leader Supermicro',
+        scale: 'Yealink MVC S40 Teams Rooms + RoomPanel E2',
+        title: 'Supermicro Taiwan (Zhonghe Office) — Yealink MVC S40 × VCM36-W × RoomPanel E2 Upgrade',
+        summary: 'Replaced legacy VC equipment with native Yealink MVC S40 Microsoft Teams Rooms, VCM36-W wireless microphone, WPP30 4K wireless presentation pod, and RoomPanel E2 door scheduler.',
+        before: 'Aging legacy video conferencing hardware required modernization for Teams Rooms reliability and doorway occupancy visibility.',
+        after: 'Rock-solid Teams Rooms calls, exceptional VCM36-W wireless voice pickup, effortless WPP30 wireless sharing, and real-time room status via RoomPanel E2.',
+        brands: ['Yealink MVC S40', 'VCM36-W / WPP30', 'RoomPanel E2'],
+        specs: [
+          'Yealink MVC S40 native Microsoft Teams Rooms (SmartVision 40 + MCore + MTouch)',
+          'Yealink VCM36-W Wi-Fi wireless microphone for crystal-clear table-wide pickup',
+          'Yealink WPP30 4K plug-and-play wireless presentation pod',
+          'Yealink RoomPanel E2 doorway scheduler with full-border LED status lighting'
+        ],
+        img: '../assets/cases/supermicro-vc-bar.jpg',
+        fallbackImg: '../assets/cases/supermicro-vc-bar.jpg',
+        pageUrl: 'case-supermicro-yealink-mvc-s40.html'
+      },
       {
         id: 'c8',
         region: 'north',

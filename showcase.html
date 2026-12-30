@@ -278,6 +278,22 @@
             <div class="space-y-3">
               <p class="flex items-center gap-2 text-xs font-medium text-amber-glow">
                 <span class="w-1 h-3.5 rounded-full bg-amber-glow"></span>
+                <span>全球伺服器大廠 ／ 美超微電腦 Supermicro</span>
+              </p>
+              <h3 class="text-lg font-medium text-matte-charcoal leading-snug">Yealink MVC S40 × VCM36-W × RoomPanel E2 汰換升級</h3>
+              <p class="text-xs sm:text-sm text-slate-warm leading-relaxed">
+                中和辦公室會議室汰換舊視訊，導入原生 Teams Rooms、VCM36-W 無線收音、WPP30 無線投屏與門口 RoomPanel E2 預約看板。
+              </p>
+            </div>
+            <a href="case-supermicro-yealink-mvc-s40.html" class="inline-flex items-center text-xs font-medium text-amber-glow hover:underline transition-colors">
+              閱讀美超微實景案例（4 張實拍）→
+            </a>
+          </article>
+
+          <article class="pt-6 border-t border-aluminum/60 rounded-2xl p-6 bg-arch-gray/55 border border-aluminum/45 flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <p class="flex items-center gap-2 text-xs font-medium text-amber-glow">
+                <span class="w-1 h-3.5 rounded-full bg-amber-glow"></span>
                 <span>科技企業 ／ 亮景科技有限公司</span>
               </p>
               <h3 class="text-lg font-medium text-matte-charcoal leading-snug">告別傳統白板：Samsung WM65FX × WM75FX 無線智慧升級</h3>
@@ -306,21 +322,7 @@
             </a>
           </article>
 
-          <article class="pt-6 border-t border-aluminum/60 rounded-2xl p-6 bg-arch-gray/55 border border-aluminum/45 flex flex-col justify-between space-y-5">
-            <div class="space-y-3">
-              <p class="flex items-center gap-2 text-xs font-medium text-amber-glow">
-                <span class="w-1 h-3.5 rounded-full bg-amber-glow"></span>
-                <span>金融控股總部 ／ 28 坪董事會</span>
-              </p>
-              <h3 class="text-lg font-medium text-matte-charcoal leading-snug">石材與木質裝潢零外露線，20 人角落發言如面談</h3>
-              <p class="text-xs sm:text-sm text-slate-warm leading-relaxed">
-                大坪數大理石與玻璃牆容易產生嚴重回音；透過吸頂波束陣列麥克風搭配 DSP 聲學調校，完整保留建築極簡美學並實現 360° 純淨收音。
-              </p>
-            </div>
-            <a href="case-xinyi-finance-boardroom.html" class="inline-flex items-center text-xs font-medium text-matte-charcoal hover:text-amber-glow transition-colors">
-              閱讀客戶導入經驗 →
-            </a>
-          </article>
+
 
 
         </div>
@@ -418,7 +420,7 @@
 
           <!-- Filter Pills -->
           <div class="flex flex-wrap items-center gap-2 pb-1" role="tablist" aria-label="案例區域與類型篩選">
-            <button role="tab" type="button" data-filter="all" class="case-filter active whitespace-nowrap px-4 py-2 text-xs font-medium rounded-full bg-matte-charcoal text-white border border-matte-charcoal transition-all">全部實績 (8)</button>
+            <button role="tab" type="button" data-filter="all" class="case-filter active whitespace-nowrap px-4 py-2 text-xs font-medium rounded-full bg-matte-charcoal text-white border border-matte-charcoal transition-all">全部實績 (9)</button>
             <button role="tab" type="button" data-filter="north" class="case-filter whitespace-nowrap px-4 py-2 text-xs font-normal rounded-full bg-white text-slate-warm border border-aluminum/80 hover:border-matte-charcoal hover:text-matte-charcoal transition-all">台北／北區</button>
             <button role="tab" type="button" data-filter="central" class="case-filter whitespace-nowrap px-4 py-2 text-xs font-normal rounded-full bg-white text-slate-warm border border-aluminum/80 hover:border-matte-charcoal hover:text-matte-charcoal transition-all">台中／中區</button>
             <button role="tab" type="button" data-filter="south" class="case-filter whitespace-nowrap px-4 py-2 text-xs font-normal rounded-full bg-white text-slate-warm border border-aluminum/80 hover:border-matte-charcoal hover:text-matte-charcoal transition-all">台南・高雄／南區</button>
@@ -762,6 +764,26 @@
 
     // Visual Case Studies Data
     let casesData = [
+      {
+        id: 'c9',
+        region: 'north',
+        regionLabel: '新北中和 ｜ 全球伺服器大廠 美超微電腦 Supermicro',
+        scale: 'Yealink MVC S40 Teams Rooms ＋ RoomPanel E2',
+        title: '美超微電腦 Supermicro 中和辦公室 — Yealink MVC S40 × VCM36-W × RoomPanel E2 視訊汰換升級',
+        summary: '汰換舊款視訊系統，導入 Yealink MVC S40 Microsoft Teams Rooms、VCM36-W 無線麥克風、WPP30 無線簡報器與門口 RoomPanel E2 預約看板。',
+        before: '舊款視訊設備老化需全面汰換，缺乏原生 Microsoft Teams Rooms 穩定度與門口即時預約狀態顯示。',
+        after: '穩定使用 Teams Rooms 視訊會議，VCM36-W 收音效果優異、WPP30 無線簡報彈性方便，門口 RoomPanel E2 一眼掌握會議室狀況。',
+        brands: ['Yealink MVC S40', 'VCM36-W / WPP30', 'RoomPanel E2'],
+        specs: [
+          'Yealink MVC S40 原生 Microsoft Teams Rooms（雙 48MP SmartVision 40＋MCore＋MTouch）',
+          'Yealink VCM36-W Wi-Fi 無線陣列麥克風，全桌 360° 清晰收音免拉線',
+          'Yealink WPP30 4K 隨插即用無線簡報器，免驅動彈性共享畫面',
+          '會議室門口建置 Yealink RoomPanel E2 預約看板與三色 LED 狀態燈條'
+        ],
+        img: 'assets/cases/supermicro-vc-bar.jpg',
+        fallbackImg: 'assets/cases/supermicro-vc-bar.jpg',
+        pageUrl: 'case-supermicro-yealink-mvc-s40.html'
+      },
       {
         id: 'c8',
         region: 'north',
