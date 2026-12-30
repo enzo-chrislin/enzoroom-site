@@ -47,9 +47,22 @@ header a:has(img[src*="enzo-logo"]) {
   align-items: center;
   justify-content: center;
   padding: 2px 4px;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   overflow: visible;
   isolation: isolate;
   transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+header a[href="#hero"]::before,
+header a[href="#hero"]::after,
+header a[href="index.html"]::before,
+header a[href="index.html"]::after,
+header a:has(img[src*="enzo-logo"])::before,
+header a:has(img[src*="enzo-logo"])::after {
+  content: none !important;
+  display: none !important;
 }
 
 header a[href="#hero"] img[src*="enzo-logo"],
