@@ -278,6 +278,22 @@
             <div class="space-y-3">
               <p class="flex items-center gap-2 text-xs font-medium text-amber-glow">
                 <span class="w-1 h-3.5 rounded-full bg-amber-glow"></span>
+                <span>Tech Enterprise / Liangjing Technology</span>
+              </p>
+              <h3 class="text-lg font-medium text-matte-charcoal leading-snug">Beyond Dry-Erase: Samsung WM65FX × WM75FX Wireless Smart Boards</h3>
+              <p class="text-xs sm:text-sm text-slate-warm leading-relaxed">
+                Upgraded legacy whiteboards to 65&quot; &amp; 75&quot; Samsung Flip 4K interactive displays on rolling carts for instant wireless laptop projection and rich co-annotation.
+              </p>
+            </div>
+            <a href="case-liangjing-samsung-flip.html" class="inline-flex items-center text-xs font-medium text-amber-glow hover:underline transition-colors">
+              Read Liangjing Case Study (4 On-Site Photos) →
+            </a>
+          </article>
+
+          <article class="pt-6 border-t border-aluminum/60 rounded-2xl p-6 bg-arch-gray/55 border border-aluminum/45 flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <p class="flex items-center gap-2 text-xs font-medium text-amber-glow">
+                <span class="w-1 h-3.5 rounded-full bg-amber-glow"></span>
                 <span>Global Logistics / Lalamove Taiwan HQ</span>
               </p>
               <h3 class="text-lg font-medium text-matte-charcoal leading-snug">42U Server Rack Dressing &amp; Multi-Room Zoom VC Turnkey Build</h3>
@@ -306,21 +322,7 @@
             </a>
           </article>
 
-          <article class="pt-6 border-t border-aluminum/60 rounded-2xl p-6 bg-arch-gray/55 border border-aluminum/45 flex flex-col justify-between space-y-5">
-            <div class="space-y-3">
-              <p class="flex items-center gap-2 text-xs font-medium text-amber-glow">
-                <span class="w-1 h-3.5 rounded-full bg-amber-glow"></span>
-                <span>Precision Tech / Taichung CTSP</span>
-              </p>
-              <h3 class="text-lg font-medium text-matte-charcoal leading-snug">No More Borrowing Laptops—One-Tap Native Dual-Screen MTR</h3>
-              <p class="text-xs sm:text-sm text-slate-warm leading-relaxed">
-                Certified Yealink MVC Microsoft Teams Rooms with dual 75-inch displays and strict VLAN isolation let engineering teams join meetings in one tap.
-              </p>
-            </div>
-            <a href="case-ctsp-mtr-dual-display.html" class="inline-flex items-center text-xs font-medium text-matte-charcoal hover:text-amber-glow transition-colors">
-              Read Full Case Study →
-            </a>
-          </article>
+
         </div>
 
         <figure class="rounded-2xl bg-arch-gray/80 border-l-4 border-amber-glow p-6 sm:p-8 space-y-3">
@@ -416,7 +418,7 @@
 
           <!-- Filter Pills -->
           <div class="flex flex-wrap items-center gap-2 pb-1" role="tablist" aria-label="Filter case studies by region and type">
-            <button role="tab" type="button" data-filter="all" class="case-filter active whitespace-nowrap px-4 py-2 text-xs font-medium rounded-full bg-matte-charcoal text-white border border-matte-charcoal transition-all">All Cases (7)</button>
+            <button role="tab" type="button" data-filter="all" class="case-filter active whitespace-nowrap px-4 py-2 text-xs font-medium rounded-full bg-matte-charcoal text-white border border-matte-charcoal transition-all">All Cases (8)</button>
             <button role="tab" type="button" data-filter="north" class="case-filter whitespace-nowrap px-4 py-2 text-xs font-normal rounded-full bg-white text-slate-warm border border-aluminum/80 hover:border-matte-charcoal hover:text-matte-charcoal transition-all">Northern Taiwan</button>
             <button role="tab" type="button" data-filter="central" class="case-filter whitespace-nowrap px-4 py-2 text-xs font-normal rounded-full bg-white text-slate-warm border border-aluminum/80 hover:border-matte-charcoal hover:text-matte-charcoal transition-all">Central Taiwan</button>
             <button role="tab" type="button" data-filter="south" class="case-filter whitespace-nowrap px-4 py-2 text-xs font-normal rounded-full bg-white text-slate-warm border border-aluminum/80 hover:border-matte-charcoal hover:text-matte-charcoal transition-all">Southern Taiwan</button>
@@ -745,6 +747,26 @@
 
     // Visual Case Studies Data
     let casesData = [
+      {
+        id: 'c8',
+        region: 'north',
+        regionLabel: 'Tech Enterprise | Liangjing Technology Co., Ltd.',
+        scale: 'Samsung WM65FX (65") + WM75FX (75") Smart Whiteboards',
+        title: 'Liangjing Technology — Samsung WM65FX & WM75FX Wireless Interactive Whiteboard Upgrade',
+        summary: 'Replaced legacy dry-erase boards with Samsung WM65FX and WM75FX 4K interactive displays on heavy-duty mobile stands for wireless laptop casting and smart collaborative tools.',
+        before: 'Meeting rooms relied solely on traditional dry-erase whiteboards with no wireless laptop sharing or digital note capture.',
+        after: 'Samsung WM65FX & WM75FX enable cable-free wireless laptop projection directly onto the board alongside multi-user annotation and smart collaboration.',
+        brands: ['Samsung WM65FX', 'Samsung WM75FX', 'Wireless Smart Board'],
+        specs: [
+          'Samsung WM65FX Flip 65-inch 4K interactive whiteboard (450 cd/m²)',
+          'Samsung WM75FX Flip 75-inch 4K interactive whiteboard for larger rooms',
+          'Cable-free wireless laptop projection with 4-user live overlay annotation',
+          'Heavy-duty mobile rolling stands preserving floor-to-ceiling window layouts'
+        ],
+        img: '../assets/cases/liangjing-flip-hero.jpg',
+        fallbackImg: '../assets/cases/liangjing-flip-hero.jpg',
+        pageUrl: 'case-liangjing-samsung-flip.html'
+      },
       {
         id: 'c7',
         region: 'north',

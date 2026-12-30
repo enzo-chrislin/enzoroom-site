@@ -1,7 +1,31 @@
 {
     "version":  1,
-    "updatedAt":  "2026-12-22T00:25:00.000Z",
+    "updatedAt":  "2026-12-31T01:55:00.000Z",
     "cases":  [
+                  {
+                      "id":  "c8",
+                      "region":  "north",
+                      "regionLabel":  "Tech Enterprise | Liangjing Technology Co., Ltd.",
+                      "scale":  "Samsung WM65FX (65\") + WM75FX (75\") Smart Whiteboards",
+                      "title":  "Liangjing Technology — Samsung WM65FX \u0026 WM75FX Wireless Interactive Whiteboard Upgrade",
+                      "summary":  "Replaced legacy dry-erase boards with Samsung WM65FX and WM75FX 4K interactive displays on heavy-duty mobile stands for wireless laptop casting and smart collaborative tools.",
+                      "before":  "Meeting rooms relied solely on traditional dry-erase whiteboards with no wireless laptop sharing or digital note capture.",
+                      "after":  "Samsung WM65FX \u0026 WM75FX enable cable-free wireless laptop projection directly onto the board alongside multi-user annotation and smart collaboration.",
+                      "brands":  [
+                                     "Samsung WM65FX",
+                                     "Samsung WM75FX",
+                                     "Wireless Smart Board"
+                                 ],
+                      "specs":  [
+                                    "Samsung WM65FX Flip 65-inch 4K interactive whiteboard (450 cd/m²)",
+                                    "Samsung WM75FX Flip 75-inch 4K interactive whiteboard for larger rooms",
+                                    "Cable-free wireless laptop projection with 4-user live overlay annotation",
+                                    "Heavy-duty mobile rolling stands preserving floor-to-ceiling window layouts"
+                                ],
+                      "img":  "../assets/cases/liangjing-flip-hero.jpg",
+                      "fallbackImg":  "../assets/cases/liangjing-flip-hero.jpg",
+                      "pageUrl":  "case-liangjing-samsung-flip.html"
+                  },
                   {
                       "id":  "c7",
                       "region":  "north",

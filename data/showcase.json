@@ -1,7 +1,31 @@
 {
     "version":  1,
-    "updatedAt":  "2026-12-22T00:25:00.000Z",
+    "updatedAt":  "2026-12-31T01:55:00.000Z",
     "cases":  [
+                  {
+                      "id":  "c8",
+                      "region":  "north",
+                      "regionLabel":  "科技企業 ｜ 亮景科技有限公司",
+                      "scale":  "Samsung WM65FX (65\") ＋ WM75FX (75\") 智慧電子白板",
+                      "title":  "亮景科技有限公司 — Samsung WM65FX / WM75FX 無線投影智慧電子白板升級",
+                      "summary":  "汰換原有傳統白板，導入 Samsung WM65FX 與 WM75FX 4K 互動電子白板搭配移動式立架，達成筆電免接線無線投影與多元智慧協作。",
+                      "before":  "原有會議室環境僅配置傳統白板，討論紀錄寫滿即擦難以留存，筆電簡報亦無法直接投影批註。",
+                      "after":  "透過 Samsung WM65FX 與 WM75FX 達成筆電無線投影到電子白板，全面發揮多人手寫批註、多頁留存與智慧白板多元應用。",
+                      "brands":  [
+                                     "Samsung WM65FX",
+                                     "Samsung WM75FX",
+                                     "無線投影白板"
+                                 ],
+                      "specs":  [
+                                    "Samsung WM65FX Flip 65 吋 4K 互動電子白板（450 cd/m² 高亮度）",
+                                    "Samsung WM75FX Flip 75 吋 4K 互動電子白板（中大型空間主力）",
+                                    "筆電免接線無線投影＋任意背景即時手寫圈註與 4 人同寫",
+                                    "高承重移動式立架，免破壞落地窗與裝潢牆、彈性調整視角"
+                                ],
+                      "img":  "assets/cases/liangjing-flip-hero.jpg",
+                      "fallbackImg":  "assets/cases/liangjing-flip-hero.jpg",
+                      "pageUrl":  "case-liangjing-samsung-flip.html"
+                  },
                   {
                       "id":  "c7",
                       "region":  "north",
