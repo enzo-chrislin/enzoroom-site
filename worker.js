@@ -13,20 +13,80 @@ const LEGACY_GOTO_REDIRECTS = {
     'https://enzo.com.tw/news#enterprise-teams-rooms-mtr-guide-2026',
 };
 
+// Case-insensitive 301 redirects for legacy URLs discovered in Google Search Console (404 & duplicate reports).
+// Keys must be lowercase without trailing slashes. Query strings on legacy PHP URLs are stripped cleanly.
+const LEGACY_PATH_REDIRECTS = {
+  '/index.php': '/',
+  '/newscontent.php': '/news',
+  '/fqa.php': '/support',
+  '/barco': '/products',
+  // LG legacy displays
+  '/lg-65tr3dq-b': '/product-lg-tr3dq',
+  '/lg-75tr3dq-b': '/product-lg-tr3dq',
+  '/lg-86tr3dq-b': '/product-lg-tr3dq',
+  '/lg55uh5q': '/product-lg-uh5n',
+  '/lg-32ul5q-m-32inch-commercial-display-enzo': '/product-lg-ul5q',
+  '/lg-43ul5q-m-43inch-commercial-display-enzo': '/product-lg-ul5q',
+  '/lg-50ul5q-m-50inch-commercial-display-enzo': '/product-lg-ul5q',
+  // Yealink legacy slugs & case variants
+  '/yealinkmeetingbara40': '/product-yealink-a40',
+  '/yealink-sp92-bluetooth-speakerphone': '/product-yealink-sp92',
+  '/yealink-sp96-bluetooth-speakerphone': '/product-yealink-sp96',
+  '/yealink-ax86r': '/product-yealink-ax86r',
+  '/yealink-t48u': '/product-yealink-t48u',
+  '/yealink-uvc-40': '/yealink-accessories',
+  // Poly legacy slugs
+  '/poly-all-products': '/poly',
+  '/poly-trio8500': '/product-poly-trio-8800',
+  '/poly-trio-8500': '/product-poly-trio-8800',
+  '/polytrio8800': '/product-poly-trio-8800',
+  '/polystudiov12': '/product-poly-v12',
+  '/polystudiov52': '/product-poly-v52',
+  '/poly-studio-r39': '/product-poly-r30',
+  // Jabra / BenQ / Epson legacy slugs
+  '/jabra-scheduler': '/jabra',
+  '/jabra-evolve3-75': '/product-jabra-evolve2-75',
+  '/benq-lu930': '/benq',
+  '/benq-lu935': '/benq',
+  '/epson-eb2065': '/epson',
+  '/epson-eb-l790u': '/product-epson-eb-l790su',
+  // Legacy /upload/<brand> broken relative paths
+  '/upload/epson': '/epson',
+  '/upload/jabra': '/jabra',
+  '/upload/yealink': '/yealink',
+  '/upload/yealink-vc-device': '/yealink',
+  '/upload/yealink-vc-accessories': '/yealink-accessories',
+  '/upload/crestron': '/crestron',
+  '/upload/epos': '/epos',
+  '/upload/lg': '/lg',
+  '/upload/vtech': '/vtech',
+  '/upload/samsung-digital-flipchart': '/samsung',
+  '/upload/news.php': '/news',
+  '/upload/index.php': '/',
+};
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const pathname = url.pathname.replace(/\/+$/, '') || '/';
+    const lowerPath = pathname.toLowerCase();
     const method = request.method.toUpperCase();
 
     if (pathname === '/cdn-cgi/rum' || pathname.startsWith('/cdn-cgi/rum/')) {
       return new Response(null, { status: 204 });
     }
 
-    if (pathname.toLowerCase() === '/goto') {
+    if (lowerPath === '/goto') {
       const gotoKey = (url.searchParams.get('url') || '').trim();
       if (gotoKey && Object.prototype.hasOwnProperty.call(LEGACY_GOTO_REDIRECTS, gotoKey)) {
         return Response.redirect(LEGACY_GOTO_REDIRECTS[gotoKey], 301);
+      }
+    }
+
+    if (Object.prototype.hasOwnProperty.call(LEGACY_PATH_REDIRECTS, lowerPath)) {
+      const target = LEGACY_PATH_REDIRECTS[lowerPath];
+      if (target && target !== pathname) {
+        return Response.redirect(url.origin + target, 301);
       }
     }
 
@@ -85,7 +145,20 @@ export default {
     }
 
     if (env.ASSETS) {
-      return env.ASSETS.fetch(request);
+      const assetRes = await env.ASSETS.fetch(request);
+      if (assetRes.status === 404 && (method === 'GET' || method === 'HEAD') && pathname !== lowerPath) {
+        const lowerUrl = new URL(url.origin + lowerPath + url.search);
+        const lowerRes = await env.ASSETS.fetch(new Request(lowerUrl.toString(), { method: 'HEAD' }));
+        if (lowerRes.status >= 300 && lowerRes.status < 400) {
+          const loc = lowerRes.headers.get('location');
+          if (loc) {
+            return Response.redirect(new URL(loc, url.origin).toString(), 301);
+          }
+        } else if (lowerRes.status === 200) {
+          return Response.redirect(lowerUrl.toString(), 301);
+        }
+      }
+      return assetRes;
     }
     return new Response('Not Found', { status: 404 });
   },
