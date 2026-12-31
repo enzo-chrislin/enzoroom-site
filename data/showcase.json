@@ -1,7 +1,31 @@
 {
     "version":  1,
-    "updatedAt":  "2026-12-31T02:08:00.000Z",
+    "updatedAt":  "2026-12-31T09:28:00.000Z",
     "cases":  [
+                  {
+                      "id":  "c10",
+                      "region":  "north",
+                      "regionLabel":  "日商精密自動化 ｜ 台灣基恩斯股份有限公司",
+                      "scale":  "Yealink A25 / A40 / A50 Teams Rooms ＋ RoomPanel E2",
+                      "title":  "日商 台灣基恩斯股份有限公司 — Cisco H.323 汰換升級 Yealink A25/A40/A50 × RoomPanel E2",
+                      "summary":  "汰換舊款 Cisco 與傳統 H.323 視訊架構，跨坪數導入 Yealink A25、A40、A50 Teams Rooms、VCM36-W 無線麥克風、WPP30 無線簡報器與門口 RoomPanel E2。",
+                      "before":  "舊款 Cisco 設備與傳統 H.323 視訊架構老化，且麥克風收音品質長期未能達標。",
+                      "after":  "穩定使用原生 Teams Rooms 視訊會議、VCM36-W 收音優異、WPP30 無線簡報彈性方便，每間門口 RoomPanel E2 有效掌握使用狀況並改善預約習慣。",
+                      "brands":  [
+                                     "Yealink A25/A40/A50",
+                                     "VCM36-W / WPP30",
+                                     "RoomPanel E2"
+                                 ],
+                      "specs":  [
+                                    "依會議室坪數標準化建置 Yealink MeetingBar A25、A40、A50 原生 Teams Rooms",
+                                    "搭配 Yealink VCM36-W Wi-Fi 無線麥克風，徹底解決長桌收音不達標盲區",
+                                    "配置 Yealink WPP30 4K 隨插即用無線簡報器，免驅動彈性共享畫面",
+                                    "每間會議室門口建置 Yealink RoomPanel E2 預約面板，即時顯示狀態並改善預約習慣"
+                                ],
+                      "img":  "assets/cases/keyence-yealink-mtr-hero.webp",
+                      "fallbackImg":  "assets/cases/keyence-yealink-mtr-hero.webp",
+                      "pageUrl":  "case-keyence-yealink-teams-rooms.html"
+                  },
                   {
                       "id":  "c9",
                       "region":  "north",

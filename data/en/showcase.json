@@ -1,7 +1,31 @@
 {
     "version":  1,
-    "updatedAt":  "2026-12-31T02:08:00.000Z",
+    "updatedAt":  "2026-12-31T09:28:00.000Z",
     "cases":  [
+                  {
+                      "id":  "c10",
+                      "region":  "north",
+                      "regionLabel":  "Precision Automation | KEYENCE Taiwan Co., Ltd.",
+                      "scale":  "Yealink A25 / A40 / A50 Teams Rooms + RoomPanel E2",
+                      "title":  "KEYENCE Taiwan — Legacy Cisco H.323 to Yealink A25/A40/A50 Teams Rooms \u0026 RoomPanel E2 Upgrade",
+                      "summary":  "Retired legacy Cisco H.323 systems and solved chronic audio pickup shortfalls across multi-size rooms with Yealink A25, A40, A50, VCM36-W wireless mics, WPP30 casting, and RoomPanel E2.",
+                      "before":  "Aging Cisco H.323 conferencing infrastructure clashed with cloud workflows and microphone voice pickup consistently missed targets.",
+                      "after":  "Stable native Teams Rooms operation, superior VCM36-W pickup clarity, flexible WPP30 wireless sharing, and real-time room visibility \u0026 improved booking habits via RoomPanel E2.",
+                      "brands":  [
+                                     "Yealink A25/A40/A50",
+                                     "VCM36-W / WPP30",
+                                     "RoomPanel E2"
+                                 ],
+                      "specs":  [
+                                    "Standardized small, medium \u0026 large rooms on Yealink MeetingBar A25, A40 \u0026 A50 Teams Rooms",
+                                    "Yealink VCM36-W Wi-Fi wireless microphones eliminating long-table audio blind spots",
+                                    "Yealink WPP30 4K plug-and-play wireless presentation pods for cable-free sharing",
+                                    "Yealink RoomPanel E2 doorway schedulers improving real-time visibility and booking discipline"
+                                ],
+                      "img":  "../assets/cases/keyence-yealink-mtr-hero.webp",
+                      "fallbackImg":  "../assets/cases/keyence-yealink-mtr-hero.webp",
+                      "pageUrl":  "case-keyence-yealink-teams-rooms.html"
+                  },
                   {
                       "id":  "c9",
                       "region":  "north",
