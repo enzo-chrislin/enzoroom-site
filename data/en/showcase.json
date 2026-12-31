@@ -1,7 +1,31 @@
 {
     "version":  1,
-    "updatedAt":  "2026-12-31T09:35:00.000Z",
+    "updatedAt":  "2027-01-01T01:58:00.000Z",
     "cases":  [
+                  {
+                      "id":  "c11",
+                      "region":  "north",
+                      "regionLabel":  "Smart Fitness Tech | ALATECH Technology Limited",
+                      "scale":  "8-Seat Room · Yealink A40 + WPP30 Wireless BYOD",
+                      "title":  "ALATECH Technology — Yealink MeetingBar A40 × WPP30 Zero-Cable Wireless BYOD Zoom Room",
+                      "summary":  "Upgraded an 8-seat room from a laptop-only setup to Yealink A40 (dual-48MP + 8 MEMS mics) and WPP30 Wireless BYOD for crisp Zoom calls and a completely cable-free table.",
+                      "before":  "Running an 8-seat table off a single laptop left distant voices muffled and cut half the attendees out of frame.",
+                      "after":  "Wireless BYOD via WPP30 delivers rock-solid Zoom calls, A40 8-mic pickup captures every seat clearly, and zero table cables keep the room clean and effortless.",
+                      "brands":  [
+                                     "Yealink A40",
+                                     "WPP30 Wireless BYOD",
+                                     "Zero-Cable Zoom"
+                                 ],
+                      "specs":  [
+                                    "Yealink MeetingBar A40 dual-48MP 120° stitched camera framing all 8 seats naturally",
+                                    "8 built-in MEMS microphones (6m range) + dual 10W stereo speakers for crisp audio",
+                                    "Yealink WPP30 wireless presentation pod enabling cable-free Wireless BYOD Zoom \u0026 4K sharing",
+                                    "Concealed behind-wall \u0026 ceiling cabling leaving zero cords on the conference table"
+                                ],
+                      "img":  "../assets/cases/alatech-a40-installed.jpg",
+                      "fallbackImg":  "../assets/cases/alatech-a40-installed.jpg",
+                      "pageUrl":  "case-alatech-yealink-a40-wpp30.html"
+                  },
                   {
                       "id":  "c10",
                       "region":  "north",

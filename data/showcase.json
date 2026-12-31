@@ -1,7 +1,31 @@
 {
     "version":  1,
-    "updatedAt":  "2026-12-31T09:35:00.000Z",
+    "updatedAt":  "2027-01-01T01:58:00.000Z",
     "cases":  [
+                  {
+                      "id":  "c11",
+                      "region":  "north",
+                      "regionLabel":  "智慧運動科技 ｜ 英達科技有限公司（ALATECH）",
+                      "scale":  "8 人長桌會議室 · Yealink A40 ＋ WPP30 無線 BYOD",
+                      "title":  "英達科技有限公司（ALATECH）— Yealink MeetingBar A40 × WPP30 零線材無線 BYOD 會議室",
+                      "summary":  "取代一般筆電開會收音不清、鏡頭裁切痛點，導入 Yealink A40（8 顆麥克風）搭配 WPP30 無線 BYOD 穩定使用 Zoom，全室免一條桌面線材。",
+                      "before":  "原本直接用一般筆電作為 8 人長桌開會設備，遠端無法有效聽清楚聲音，也看不到完整與會人像。",
+                      "after":  "透過 WPP30 無線 BYOD 模式穩定使用 Zoom 視訊，A40 內建 8 顆麥克風收音優異，整間會議室無須任何一條線即可彈性使用，桌面乾淨整齊令人省心。",
+                      "brands":  [
+                                     "Yealink A40",
+                                     "WPP30 無線 BYOD",
+                                     "Zoom 零雜線"
+                                 ],
+                      "specs":  [
+                                    "Yealink MeetingBar A40 雙 48MP 120° 無縫拼接鏡頭，8 人長桌全員清晰入鏡",
+                                    "內建 8 顆 MEMS 陣列麥克風（6 公尺拾音）＋ 雙 10W 立體聲，人聲清晰均勻",
+                                    "搭配 Yealink WPP30 無線簡報器，支援無線 BYOD 穩定開啟 Zoom 視訊與 4K 投影",
+                                    "螢幕背牆與天花板隱藏暗管佈線，會議室免一條桌面線材、乾淨整齊省心"
+                                ],
+                      "img":  "assets/cases/alatech-a40-installed.jpg",
+                      "fallbackImg":  "assets/cases/alatech-a40-installed.jpg",
+                      "pageUrl":  "case-alatech-yealink-a40-wpp30.html"
+                  },
                   {
                       "id":  "c10",
                       "region":  "north",
