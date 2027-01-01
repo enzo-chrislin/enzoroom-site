@@ -1,7 +1,31 @@
 {
     "version":  1,
-    "updatedAt":  "2027-01-01T01:58:00.000Z",
+    "updatedAt":  "2027-01-01T07:50:00.000Z",
     "cases":  [
+                  {
+                      "id":  "c12",
+                      "region":  "north",
+                      "regionLabel":  "Enterprise Meeting Upgrade | Ruifeng Co., Ltd.",
+                      "scale":  "Poly Studio X52 + Trio C60 + TC10 · Teams Rooms",
+                      "title":  "Ruifeng Co., Ltd. — Poly Studio X52 × Trio C60 × TC10 One-Touch Microsoft Teams Rooms",
+                      "summary":  "Replaced complex, poor-quality generic USB webcams and microphones with native Microsoft Teams Rooms powered by Poly Studio X52, Trio C60 voice pickup, and TC10 one-touch join.",
+                      "before":  "Generic USB cameras and microphones were complicated to use with poor AV quality, triggering constant user complaints and heavy IT support workload.",
+                      "after":  "Effortless operation for every department, rock-solid Microsoft Teams Rooms stability, exceptional Trio C60 voice pickup, and ultra-convenient one-touch join via TC10.",
+                      "brands":  [
+                                     "Poly Studio X52",
+                                     "Poly Trio C60",
+                                     "Poly TC10 / MTR"
+                                 ],
+                      "specs":  [
+                                    "Poly Studio X52 native Microsoft Teams Rooms all-in-one 4K video bar—no laptop required",
+                                    "Poly Trio C60 center-table 360° voice pickup with NoiseBlockAI for crystal-clear audio",
+                                    "Poly TC10 10.1-inch touch controller synced to Teams calendars for one-touch meeting join",
+                                    "Standardized room appliance architecture eliminating user complaints and cutting IT burden"
+                                ],
+                      "img":  "../assets/cases/ruifeng-poly-x52-trio-c60.jpg",
+                      "fallbackImg":  "../assets/cases/ruifeng-poly-x52-trio-c60.jpg",
+                      "pageUrl":  "case-ruifeng-poly-x52-trio-c60.html"
+                  },
                   {
                       "id":  "c11",
                       "region":  "north",
