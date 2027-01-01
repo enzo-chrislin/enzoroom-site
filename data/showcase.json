@@ -1,14 +1,14 @@
 {
     "version":  1,
-    "updatedAt":  "2027-01-01T07:50:00.000Z",
+    "updatedAt":  "2027-01-01T16:40:00.000Z",
     "cases":  [
                   {
                       "id":  "c12",
                       "region":  "north",
-                      "regionLabel":  "企業會議升級 ｜ 銳鋒股份有限公司",
+                      "regionLabel":  "愛爾蘭商無線通訊・IoT 天線大廠 ｜ 銳鋒股份有限公司（Taoglas）",
                       "scale":  "Poly Studio X52 ＋ Trio C60 ＋ TC10 · Teams Rooms",
-                      "title":  "銳鋒股份有限公司 — Poly Studio X52 × Trio C60 × TC10 Microsoft Teams Rooms 一鍵入會升級",
-                      "summary":  "汰換操作複雜且效果差的一般 USB 鏡頭與麥克風，導入原生 Microsoft Teams Rooms，結合 Poly Studio X52、Trio C60 優異收音與 TC10 一鍵入會，減輕 IT 負擔。",
+                      "title":  "銳鋒股份有限公司（Taoglas Limited）— Poly Studio X52 × Trio C60 × TC10 Teams Rooms 升級",
+                      "summary":  "愛爾蘭無線通訊與 IoT 天線大廠在台子公司（負責天線模組研發、測試、製造與銷售）汰換一般 USB 鏡頭麥克風，導入 Poly Studio X52、Trio C60 與 TC10 原生 Teams Rooms，簡單穩定又一鍵入會。",
                       "before":  "使用一般 USB 鏡頭與麥克風，操作複雜、視訊與收音效果差，各單位使用者經常抱怨，IT 管理者維運負擔沉重。",
                       "after":  "各個單位使用者皆能簡單操作，原生 Teams Rooms 視訊會議系統穩定、Trio C60 收音效果優異、TC10 達到一鍵入會超方便。",
                       "brands":  [
