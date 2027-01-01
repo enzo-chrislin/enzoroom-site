@@ -1,7 +1,31 @@
 {
     "version":  1,
-    "updatedAt":  "2027-01-01T01:58:00.000Z",
+    "updatedAt":  "2027-01-01T07:50:00.000Z",
     "cases":  [
+                  {
+                      "id":  "c12",
+                      "region":  "north",
+                      "regionLabel":  "企業會議升級 ｜ 銳鋒股份有限公司",
+                      "scale":  "Poly Studio X52 ＋ Trio C60 ＋ TC10 · Teams Rooms",
+                      "title":  "銳鋒股份有限公司 — Poly Studio X52 × Trio C60 × TC10 Microsoft Teams Rooms 一鍵入會升級",
+                      "summary":  "汰換操作複雜且效果差的一般 USB 鏡頭與麥克風，導入原生 Microsoft Teams Rooms，結合 Poly Studio X52、Trio C60 優異收音與 TC10 一鍵入會，減輕 IT 負擔。",
+                      "before":  "使用一般 USB 鏡頭與麥克風，操作複雜、視訊與收音效果差，各單位使用者經常抱怨，IT 管理者維運負擔沉重。",
+                      "after":  "各個單位使用者皆能簡單操作，原生 Teams Rooms 視訊會議系統穩定、Trio C60 收音效果優異、TC10 達到一鍵入會超方便。",
+                      "brands":  [
+                                     "Poly Studio X52",
+                                     "Poly Trio C60",
+                                     "Poly TC10 / MTR"
+                                 ],
+                      "specs":  [
+                                    "Poly Studio X52 原生 Microsoft Teams Rooms 一體化 4K 視訊系統，免接個人筆電穩定開會",
+                                    "搭配 Poly Trio C60 桌中 360° 全向收音與智慧降噪，各座位發言清晰自然",
+                                    "配置 Poly TC10 10.1 吋桌面觸控控制器，同步行事曆實現一鍵入會零門檻操作",
+                                    "標準化會議室架構大幅減少故障報修與使用者抱怨，顯著減輕 IT 管理者負擔"
+                                ],
+                      "img":  "assets/cases/ruifeng-poly-x52-trio-c60.jpg",
+                      "fallbackImg":  "assets/cases/ruifeng-poly-x52-trio-c60.jpg",
+                      "pageUrl":  "case-ruifeng-poly-x52-trio-c60.html"
+                  },
                   {
                       "id":  "c11",
                       "region":  "north",
