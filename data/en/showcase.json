@@ -1,7 +1,31 @@
 {
     "version":  1,
-    "updatedAt":  "2027-01-01T16:40:00.000Z",
+    "updatedAt":  "2027-01-01T17:55:00.000Z",
     "cases":  [
+                  {
+                      "id":  "c13",
+                      "region":  "central",
+                      "regionLabel":  "Aerospace & Precision Machine Tools | QUASER Machine Tools (百德機械)",
+                      "scale":  "Poly Studio G62 + E60 + Dual Trio C60 + Dual TC10 · Teams Rooms",
+                      "title":  "QUASER Machine Tools (百德機械) — Poly Studio G62 × E60 × Trio C60 × Dual TC10 Teams Rooms",
+                      "summary":  "Publicly listed precision machine tool leader (parent of UK aerospace specialist Winbro Group) upgraded from 3D simulation to 1:1 dual-display Teams Rooms with Poly G62, E60, dual Trio C60, and tabletop + doorway TC10.",
+                      "before":  "Complex AV operation, lengthy pre-meeting setup, unstable sessions, poor audio quality, and no hallway visibility into room booking status.",
+                      "after":  "Simple operation for every department, rock-solid Microsoft Teams Rooms stability, exceptional Trio C60 voice pickup, one-touch tabletop TC10 join, and instant doorway status via TC10.",
+                      "brands":  [
+                                     "Poly Studio G62 / E60",
+                                     "Poly Trio C60",
+                                     "Dual Poly TC10"
+                                 ],
+                      "specs":  [
+                                    "Pre-build 3D multi-angle room simulation delivered 1:1 as a dual-display Microsoft Teams Room",
+                                    "Poly Studio G62 modular host paired with Poly Studio E60 12x optical zoom AI camera",
+                                    "Dual Poly Trio C60 units down the long table ensuring balanced 360° voice pickup",
+                                    "Dual Poly TC10 panels: one-touch tabletop join + doorway LED status & QR booking scheduler"
+                                ],
+                      "img":  "../assets/cases/quaser-poly-room-hero.jpg",
+                      "fallbackImg":  "../assets/cases/quaser-poly-room-hero.jpg",
+                      "pageUrl":  "case-quaser-poly-g62-e60-teams-rooms.html"
+                  },
                   {
                       "id":  "c12",
                       "region":  "north",

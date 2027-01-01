@@ -1,7 +1,31 @@
 {
     "version":  1,
-    "updatedAt":  "2027-01-01T16:40:00.000Z",
+    "updatedAt":  "2027-01-01T17:55:00.000Z",
     "cases":  [
+                  {
+                      "id":  "c13",
+                      "region":  "central",
+                      "regionLabel":  "航太與精密工具機上櫃大廠 ｜ 百德機械股份有限公司（QUASER）",
+                      "scale":  "Poly Studio G62 ＋ E60 ＋ 雙 Trio C60 ＋ 雙 TC10 · Teams Rooms",
+                      "title":  "百德機械股份有限公司（QUASER）— Poly Studio G62 × E60 × Trio C60 × 雙 TC10 雙螢幕 Teams Rooms",
+                      "summary":  "併購英國航太大廠 Winbro 集團的上櫃工具機大廠，從前期 3D 空間模擬到現場 1:1 完工，導入 Poly G62、E60、雙 Trio C60 與桌面＋門口雙 TC10，一鍵入會並即時掌握預約狀況。",
+                      "before":  "使用者操作設備複雜、會前準備時間冗長且系統不穩定，聲音效果差，門外也無法即時了解會議室預約狀況。",
+                      "after":  "各個單位使用者皆操作簡單、原生 Teams Rooms 系統穩定、Trio C60 收音效果優異、桌面 TC10 達到一鍵入會超方便、門口 TC10 一眼掌握會議室狀況。",
+                      "brands":  [
+                                     "Poly Studio G62 / E60",
+                                     "Poly Trio C60",
+                                     "雙 Poly TC10"
+                                 ],
+                      "specs":  [
+                                    "前期 3D 多視角空間模擬校準，1:1 完工交付雙螢幕原生 Microsoft Teams Rooms",
+                                    "Poly Studio G62 模組化主機搭配 Poly Studio E60 12x 光學變焦 AI 追蹤鏡頭",
+                                    "長桌前後配置雙台 Poly Trio C60 桌中全向收音，徹底消除遠距拾音死角",
+                                    "桌面＋門口雙 Poly TC10：室內行事曆同步一鍵入會、門外綠／紅燈條＋QR Code 即時預約"
+                                ],
+                      "img":  "assets/cases/quaser-poly-room-hero.jpg",
+                      "fallbackImg":  "assets/cases/quaser-poly-room-hero.jpg",
+                      "pageUrl":  "case-quaser-poly-g62-e60-teams-rooms.html"
+                  },
                   {
                       "id":  "c12",
                       "region":  "north",
