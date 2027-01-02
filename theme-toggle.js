@@ -1052,6 +1052,30 @@
       initEnzoLogoAnimation(logoImg, true);
     });
 
+    // Inject discreet Enterprise Client Warranty Portal link into sitewide Footer menu
+    const footer = document.querySelector('footer');
+    if (footer && !footer.querySelector('a[href="member.html"], a[href="/member"], a[href="/en/member"]')) {
+      const memberLabel = IS_EN ? 'Client Warranty Portal' : '客戶保固查詢';
+      const isMemberPage = /\/member(?:\.html)?$/i.test(window.location.pathname || '');
+      const quickGrid = footer.querySelector('.grid-cols-2');
+      if (quickGrid) {
+        const a = document.createElement('a');
+        a.href = 'member.html';
+        a.className = isMemberPage ? 'text-white font-medium' : 'hover:text-white transition-colors';
+        a.textContent = memberLabel;
+        quickGrid.appendChild(a);
+      } else {
+        const bottomRow = footer.querySelector('div:last-child');
+        if (bottomRow) {
+          const a = document.createElement('a');
+          a.href = 'member.html';
+          a.className = 'hover:text-white transition-colors underline underline-offset-4';
+          a.textContent = memberLabel;
+          bottomRow.appendChild(a);
+        }
+      }
+    }
+
     updateToggleButtons(document.documentElement.getAttribute('data-theme') || initialTheme);
     requestAnimationFrame(() => {
       document.documentElement.classList.add('theme-ready');
