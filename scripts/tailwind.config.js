@@ -24,7 +24,7 @@ module.exports = {
         }
       },
       fontFamily: {
-        sans: ['"Inter"', '"Noto Sans TC"', 'system-ui', '-apple-system', '"Microsoft JhengHei"', 'sans-serif'],
+        sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', '"PingFang TC"', '"Noto Sans CJK TC"', '"Microsoft JhengHei"', 'Roboto', 'sans-serif'],
       },
       letterSpacing: {
         logo: '0.18em',
