@@ -38,6 +38,7 @@ export async function ensureMemberTables(db) {
           CREATE TABLE IF NOT EXISTS equipment_records (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             member_id INTEGER NOT NULL,
+            order_no TEXT NOT NULL DEFAULT '',
             brand TEXT NOT NULL,
             model TEXT NOT NULL,
             product_url TEXT NOT NULL DEFAULT '',
@@ -57,6 +58,13 @@ export async function ensureMemberTables(db) {
         db.prepare('CREATE INDEX IF NOT EXISTS idx_equipment_member_id ON equipment_records(member_id)'),
         db.prepare('CREATE INDEX IF NOT EXISTS idx_equipment_warranty_end ON equipment_records(warranty_end_date)'),
       ]);
+      // Safe non-destructive auto-migration for existing D1 tables missing order_no
+      const cols = await db.prepare('PRAGMA table_info(equipment_records)').all();
+      const hasOrderNo = (cols?.results || []).some((c) => c.name === 'order_no');
+      if (!hasOrderNo) {
+        await db.prepare("ALTER TABLE equipment_records ADD COLUMN order_no TEXT NOT NULL DEFAULT ''").run();
+      }
+      await db.prepare('CREATE INDEX IF NOT EXISTS idx_equipment_order_no ON equipment_records(member_id, order_no)').run();
     })().catch((err) => {
       schemaInitPromise = null;
       throw err;

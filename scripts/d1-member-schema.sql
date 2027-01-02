@@ -24,6 +24,7 @@ CREATE TABLE IF NOT EXISTS members (
 CREATE TABLE IF NOT EXISTS equipment_records (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   member_id INTEGER NOT NULL,
+  order_no TEXT NOT NULL DEFAULT '',
   brand TEXT NOT NULL,
   model TEXT NOT NULL,
   product_url TEXT NOT NULL DEFAULT '',
@@ -42,3 +43,4 @@ CREATE TABLE IF NOT EXISTS equipment_records (
 CREATE INDEX IF NOT EXISTS idx_members_username ON members(username);
 CREATE INDEX IF NOT EXISTS idx_equipment_member_id ON equipment_records(member_id);
 CREATE INDEX IF NOT EXISTS idx_equipment_warranty_end ON equipment_records(warranty_end_date);
+CREATE INDEX IF NOT EXISTS idx_equipment_order_no ON equipment_records(member_id, order_no);

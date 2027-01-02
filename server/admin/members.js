@@ -268,6 +268,7 @@ function normalizeEquipmentInput(raw) {
   const quantity = Math.max(1, Math.min(9999, Math.round(Number(raw?.quantity) || 1)));
 
   return {
+    orderNo: String(raw?.orderNo || '').trim(),
     brand,
     model,
     productUrl: sanitizeProductUrl(raw?.productUrl),
@@ -297,12 +298,12 @@ export async function onAdminListEquipment({ request, env }) {
   await ensureMemberTables(db);
   const { results } = await db
     .prepare(
-      `SELECT id, member_id, brand, model, product_url, quantity, serial_number,
+      `SELECT id, member_id, order_no, brand, model, product_url, quantity, serial_number,
               location, purchase_date, warranty_months, warranty_end_date, notes,
               created_at, updated_at
        FROM equipment_records
        WHERE member_id = ?
-       ORDER BY purchase_date DESC, id DESC`
+       ORDER BY purchase_date DESC, order_no DESC, id ASC`
     )
     .bind(memberId)
     .all();
@@ -313,6 +314,7 @@ export async function onAdminListEquipment({ request, env }) {
       return {
         id: row.id,
         memberId: row.member_id,
+        orderNo: row.order_no || '',
         brand: row.brand,
         model: row.model,
         productUrl: row.product_url || '',
@@ -368,15 +370,16 @@ export async function onAdminCreateEquipment({ request, env }) {
 
   const stmt = db.prepare(
     `INSERT INTO equipment_records (
-       member_id, brand, model, product_url, quantity, serial_number,
+       member_id, order_no, brand, model, product_url, quantity, serial_number,
        location, purchase_date, warranty_months, warranty_end_date, notes
-     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
   );
 
   await db.batch(
     normalized.map((r) =>
       stmt.bind(
         memberId,
+        r.orderNo,
         r.brand,
         r.model,
         r.productUrl,
@@ -424,12 +427,13 @@ export async function onAdminUpdateEquipment({ request, env }) {
   await db
     .prepare(
       `UPDATE equipment_records
-       SET brand = ?, model = ?, product_url = ?, quantity = ?, serial_number = ?,
+       SET order_no = ?, brand = ?, model = ?, product_url = ?, quantity = ?, serial_number = ?,
            location = ?, purchase_date = ?, warranty_months = ?, warranty_end_date = ?,
            notes = ?, updated_at = datetime('now')
        WHERE id = ?`
     )
     .bind(
+      rec.orderNo,
       rec.brand,
       rec.model,
       rec.productUrl,

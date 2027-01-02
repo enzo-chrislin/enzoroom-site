@@ -108,11 +108,11 @@ export async function onMemberMe({ request, env }) {
   // Strictly tenant-isolated query: ONLY records belonging to the authenticated member.id
   const { results } = await db
     .prepare(
-      `SELECT id, brand, model, product_url, quantity, serial_number, location,
+      `SELECT id, order_no, brand, model, product_url, quantity, serial_number, location,
               purchase_date, warranty_months, warranty_end_date, notes, created_at, updated_at
        FROM equipment_records
        WHERE member_id = ?
-       ORDER BY purchase_date DESC, id DESC`
+       ORDER BY purchase_date DESC, order_no DESC, id ASC`
     )
     .bind(member.id)
     .all();
@@ -132,6 +132,7 @@ export async function onMemberMe({ request, env }) {
 
     return {
       id: row.id,
+      orderNo: row.order_no || '',
       brand: row.brand,
       model: row.model,
       productUrl: row.product_url || '',

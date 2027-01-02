@@ -9,7 +9,7 @@
   <title>Enterprise Client Warranty &amp; Purchase Portal | Enzo Technology</title>
   <meta name="description" content="Dedicated Enzo Technology enterprise client portal to view purchased AV & video conferencing hardware, serial numbers, room locations, and warranty coverage dates." />
   <meta name="robots" content="noindex, nofollow" />
-  <link rel="stylesheet" href="../site.min.css?v=20270102c" />
+  <link rel="stylesheet" href="../site.min.css?v=20270102d" />
   <style>
     body {
       background-color: #FFFFFF;
@@ -453,7 +453,7 @@
         if (portalState.statusFilter !== 'all' && r.warrantyStatus !== portalState.statusFilter) return false;
         if (portalState.locationFilter !== 'all' && (r.location || 'Unspecified') !== portalState.locationFilter) return false;
         if (portalState.search) {
-          const hay = [r.brand, r.model, r.serialNumber, r.location, r.notes, r.purchaseDate, r.warrantyEndDate].join(' ').toLowerCase();
+          const hay = [r.orderNo, r.brand, r.model, r.serialNumber, r.location, r.notes, r.purchaseDate, r.warrantyEndDate].join(' ').toLowerCase();
           if (!hay.includes(portalState.search)) return false;
         }
         return true;
@@ -470,55 +470,92 @@
       }
 
       const compName = portalState.member?.companyName || '';
-      container.innerHTML = list
-        .map((r) => {
-          const rmaSubject = r.warrantyStatus === 'expired' ? 'Warranty Renewal / Out-of-Warranty Service' : 'In-Warranty Support / RMA';
-          const rmaNote = `${compName} | ${r.brand} ${r.model}${r.serialNumber ? ` (S/N: ${r.serialNumber})` : ''}${r.location ? ` | ${r.location}` : ''}`;
-          const contactHref = `contact.html?brand=${encodeURIComponent(r.brand)}&item=${encodeURIComponent(rmaSubject)}&model=${encodeURIComponent(rmaNote)}`;
-          const modelDisplay = r.productUrl
-            ? `<a href="${esc(r.productUrl)}" target="_blank" rel="noopener" class="hover:text-amber-glow underline decoration-aluminum underline-offset-4 transition-colors">${esc(r.model)} &nearr;</a>`
-            : esc(r.model);
+      const groups = [];
+      const gMap = new Map();
+      for (const r of list) {
+        const key = r.orderNo ? `ORD::${r.orderNo}` : `DATE::${r.purchaseDate}`;
+        if (!gMap.has(key)) {
+          const g = { key, orderNo: r.orderNo || '', purchaseDate: r.purchaseDate, items: [] };
+          gMap.set(key, g);
+          groups.push(g);
+        }
+        gMap.get(key).items.push(r);
+      }
+
+      container.innerHTML = groups
+        .map((g) => {
+          const totalQty = g.items.reduce((s, x) => s + (x.quantity || 1), 0);
+          const groupHeader = g.orderNo
+            ? `<span class="font-mono font-semibold text-matte-charcoal">${esc(g.orderNo)}</span>`
+            : `<span class="font-semibold text-matte-charcoal">Order Batch ${esc(g.purchaseDate)}</span>`;
+          const rowsHtml = g.items
+            .map((r) => {
+              const rmaSubject = r.warrantyStatus === 'expired' ? 'Warranty Renewal / Out-of-Warranty Service' : 'In-Warranty Support / RMA';
+              const rmaNote = `${compName}${r.orderNo ? ` (${r.orderNo})` : ''} | ${r.brand} ${r.model}${r.serialNumber ? ` (S/N: ${r.serialNumber})` : ''}${r.location ? ` | ${r.location}` : ''}`;
+              const contactHref = `contact.html?brand=${encodeURIComponent(r.brand)}&item=${encodeURIComponent(rmaSubject)}&model=${encodeURIComponent(rmaNote)}`;
+              const modelDisplay = r.productUrl
+                ? `<a href="${esc(r.productUrl)}" target="_blank" rel="noopener" class="hover:text-amber-glow underline decoration-aluminum underline-offset-4 transition-colors">${esc(r.model)} &nearr;</a>`
+                : esc(r.model);
+
+              return `
+                <article class="p-5 sm:p-6 hover:bg-arch-gray/35 transition-colors">
+                  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="space-y-2.5 flex-1 min-w-0">
+                      <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="px-2.5 py-0.5 rounded-md bg-arch-gray text-matte-charcoal text-xs font-semibold">${esc(r.brand)}</span>
+                        <h3 class="text-base sm:text-lg font-semibold text-matte-charcoal">${modelDisplay}</h3>
+                        <span class="text-xs px-2 py-0.5 rounded-full border border-aluminum/70 text-slate-warm">Qty: ${r.quantity}</span>
+                        ${renderBadge(r.warrantyStatus, r.daysRemaining)}
+                      </div>
+
+                      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1 text-xs">
+                        <div>
+                          <span class="block text-[11px] text-slate-warm">Purchase Date</span>
+                          <span class="font-mono font-medium text-matte-charcoal">${esc(r.purchaseDate)}</span>
+                        </div>
+                        <div>
+                          <span class="block text-[11px] text-slate-warm">Warranty Until (${r.warrantyMonths} mo)</span>
+                          <span class="font-mono font-semibold text-matte-charcoal">${esc(r.warrantyEndDate)}</span>
+                        </div>
+                        <div>
+                          <span class="block text-[11px] text-slate-warm">Serial Number (S/N)</span>
+                          <span class="font-mono text-matte-charcoal break-all">${esc(r.serialNumber || '—')}</span>
+                        </div>
+                        <div>
+                          <span class="block text-[11px] text-slate-warm">Room / Location</span>
+                          <span class="text-matte-charcoal">${esc(r.location || '—')}</span>
+                        </div>
+                      </div>
+
+                      ${r.notes ? `<p class="text-xs text-slate-warm bg-arch-gray/55 rounded-xl px-3.5 py-2 leading-relaxed">Notes: ${esc(r.notes)}</p>` : ''}
+                    </div>
+
+                    <div class="no-print flex flex-row lg:flex-col items-center lg:items-end justify-end gap-2 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-aluminum/40">
+                      <a href="${contactHref}" class="px-4 py-2 rounded-full bg-matte-charcoal text-white text-xs font-medium hover:bg-amber-glow transition-colors whitespace-nowrap">
+                        ${r.warrantyStatus === 'expired' ? 'Renewal / Service' : 'Request RMA / Support'}
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              `;
+            })
+            .join('');
 
           return `
-            <article class="print-card bg-white rounded-2xl border border-aluminum/60 p-5 sm:p-6 hover:border-amber-glow/60 transition-all">
-              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                <div class="space-y-2.5 flex-1 min-w-0">
-                  <div class="flex flex-wrap items-center gap-2.5">
-                    <span class="px-2.5 py-0.5 rounded-md bg-arch-gray text-matte-charcoal text-xs font-semibold">${esc(r.brand)}</span>
-                    <h3 class="text-base sm:text-lg font-semibold text-matte-charcoal">${modelDisplay}</h3>
-                    <span class="text-xs px-2 py-0.5 rounded-full border border-aluminum/70 text-slate-warm">Qty: ${r.quantity}</span>
-                    ${renderBadge(r.warrantyStatus, r.daysRemaining)}
-                  </div>
-
-                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1 text-xs">
-                    <div>
-                      <span class="block text-[11px] text-slate-warm">Purchase Date</span>
-                      <span class="font-mono font-medium text-matte-charcoal">${esc(r.purchaseDate)}</span>
-                    </div>
-                    <div>
-                      <span class="block text-[11px] text-slate-warm">Warranty Until (${r.warrantyMonths} mo)</span>
-                      <span class="font-mono font-semibold text-matte-charcoal">${esc(r.warrantyEndDate)}</span>
-                    </div>
-                    <div>
-                      <span class="block text-[11px] text-slate-warm">Serial Number (S/N)</span>
-                      <span class="font-mono text-matte-charcoal break-all">${esc(r.serialNumber || '—')}</span>
-                    </div>
-                    <div>
-                      <span class="block text-[11px] text-slate-warm">Room / Location</span>
-                      <span class="text-matte-charcoal">${esc(r.location || '—')}</span>
-                    </div>
-                  </div>
-
-                  ${r.notes ? `<p class="text-xs text-slate-warm bg-arch-gray/55 rounded-xl px-3.5 py-2 leading-relaxed">Notes: ${esc(r.notes)}</p>` : ''}
+            <section class="print-card bg-white rounded-3xl border border-aluminum/60 overflow-hidden">
+              <div class="px-5 sm:px-6 py-3.5 bg-arch-gray/65 border-b border-aluminum/45 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm">
+                  <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-glow/15 text-amber-glow font-medium">Purchase Order</span>
+                  ${groupHeader}
                 </div>
-
-                <div class="no-print flex flex-row lg:flex-col items-center lg:items-end justify-end gap-2 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-aluminum/40">
-                  <a href="${contactHref}" class="px-4 py-2 rounded-full bg-matte-charcoal text-white text-xs font-medium hover:bg-amber-glow transition-colors whitespace-nowrap">
-                    ${r.warrantyStatus === 'expired' ? 'Renewal / Service' : 'Request RMA / Support'}
-                  </a>
+                <div class="text-xs text-slate-warm">
+                  Date: <span class="font-mono text-matte-charcoal">${esc(g.purchaseDate)}</span>
+                  <span class="mx-1.5">|</span>
+                  ${g.items.length} line item(s) (${totalQty} units)
                 </div>
               </div>
-            </article>
+              <div class="divide-y divide-aluminum/40">${rowsHtml}</div>
+            </section>
           `;
         })
         .join('');

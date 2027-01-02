@@ -1,8 +1,8 @@
-// Enzo Admin Phase 5 — Enterprise Client Accounts & Equipment Warranty Management (Cloudflare D1)
+// Enzo Admin Phase 5 — Enterprise Client Accounts & Multi-Equipment Purchase Order Warranty Management (Cloudflare D1)
 (() => {
   const Admin = window.EnzoAdmin;
   if (!Admin) return;
-  const { showToast, escapeAttr, registerTab, isLocalMode } = Admin;
+  const { showToast, registerTab, isLocalMode } = Admin;
 
   function esc(s) {
     return String(s ?? '')
@@ -27,6 +27,56 @@
   function todayIso() {
     const d = new Date();
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function defaultOrderNo() {
+    const d = new Date();
+    const ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+    return `PO-${ymd}`;
+  }
+
+  // Pull live brands & product catalog from EnzoAdmin.state.catalog for auto-complete + auto productUrl!
+  function getCatalogBrands() {
+    const brands = Admin.state?.catalog?.brands;
+    if (Array.isArray(brands) && brands.length) return brands;
+    return [
+      { name: 'Yealink', products: [] },
+      { name: 'Poly', products: [] },
+      { name: 'AVer', products: [] },
+      { name: 'Logitech', products: [] },
+      { name: 'Samsung', products: [] },
+      { name: 'LG', products: [] },
+      { name: 'BenQ', products: [] },
+      { name: 'Epson', products: [] },
+      { name: 'Jabra', products: [] },
+      { name: 'EPOS', products: [] },
+      { name: 'Crestron', products: [] },
+      { name: 'Cisco', products: [] },
+      { name: 'MAXHUB', products: [] },
+      { name: 'QSC', products: [] },
+      { name: 'Shure', products: [] },
+      { name: 'Yeastar', products: [] },
+    ];
+  }
+
+  function findCatalogProductsByBrand(brandName) {
+    const key = String(brandName || '').trim().toLowerCase();
+    if (!key) return [];
+    const brands = getCatalogBrands();
+    const matched = brands.find(
+      (b) => (b.name || '').toLowerCase() === key || (b.id || '').toLowerCase() === key
+    );
+    return Array.isArray(matched?.products) ? matched.products : [];
+  }
+
+  function matchProductUrl(brandName, modelName) {
+    const prods = findCatalogProductsByBrand(brandName);
+    const m = String(modelName || '').trim().toLowerCase();
+    if (!m || !prods.length) return '';
+    const exact = prods.find((p) => (p.name || '').trim().toLowerCase() === m);
+    if (exact?.url) return exact.url;
+    const partial = prods.find((p) => (p.name || '').toLowerCase().includes(m));
+    return partial?.url || '';
   }
 
   function parseCsvRows(text) {
@@ -62,29 +112,55 @@
     };
 
     const rows = lines.map(splitLine);
-    // Skip header line if first column looks like a header label
     const first = (rows[0][0] || '').toLowerCase();
-    const startIdx = (first === 'brand' || first === '品牌' || first === '設備品牌') ? 1 : 0;
+    const hasOrderCol = first === '採購單號' || first === 'order_no' || first === 'orderno' || first === 'po';
+    const isHeader = hasOrderCol || first === 'brand' || first === '品牌' || first === '設備品牌';
+    const startIdx = isHeader ? 1 : 0;
 
     const records = [];
     for (let i = startIdx; i < rows.length; i++) {
       const r = rows[i];
-      if (r.length < 2 || (!r[0] && !r[1])) continue;
-      const purchaseDate = (r[5] || todayIso()).replace(/\//g, '-');
-      const warrantyMonths = Number(r[6]) || 12;
-      const warrantyEndDate = (r[7] || '').replace(/\//g, '-') || calcEndDate(purchaseDate, warrantyMonths);
-      records.push({
-        brand: r[0] || '',
-        model: r[1] || '',
-        quantity: Math.max(1, Number(r[2]) || 1),
-        serialNumber: r[3] || '',
-        location: r[4] || '',
-        purchaseDate,
-        warrantyMonths,
-        warrantyEndDate,
-        productUrl: r[8] || '',
-        notes: r[9] || '',
-      });
+      if (hasOrderCol) {
+        if (r.length < 3 || (!r[1] && !r[2])) continue;
+        const purchaseDate = (r[6] || todayIso()).replace(/\//g, '-');
+        const warrantyMonths = Number(r[7]) || 24;
+        const warrantyEndDate = (r[8] || '').replace(/\//g, '-') || calcEndDate(purchaseDate, warrantyMonths);
+        const brand = r[1] || '';
+        const model = r[2] || '';
+        records.push({
+          orderNo: r[0] || '',
+          brand,
+          model,
+          quantity: Math.max(1, Number(r[3]) || 1),
+          serialNumber: r[4] || '',
+          location: r[5] || '',
+          purchaseDate,
+          warrantyMonths,
+          warrantyEndDate,
+          productUrl: r[9] || matchProductUrl(brand, model),
+          notes: r[10] || '',
+        });
+      } else {
+        if (r.length < 2 || (!r[0] && !r[1])) continue;
+        const purchaseDate = (r[5] || todayIso()).replace(/\//g, '-');
+        const warrantyMonths = Number(r[6]) || 24;
+        const warrantyEndDate = (r[7] || '').replace(/\//g, '-') || calcEndDate(purchaseDate, warrantyMonths);
+        const brand = r[0] || '';
+        const model = r[1] || '';
+        records.push({
+          orderNo: '',
+          brand,
+          model,
+          quantity: Math.max(1, Number(r[2]) || 1),
+          serialNumber: r[3] || '',
+          location: r[4] || '',
+          purchaseDate,
+          warrantyMonths,
+          warrantyEndDate,
+          productUrl: r[8] || matchProductUrl(brand, model),
+          notes: r[9] || '',
+        });
+      }
     }
     return records;
   }
@@ -109,7 +185,8 @@
     selectedId: null,
     equipment: [],
     editingEqId: null,
-    lastIssuedCreds: null, // { companyName, username, password }
+    lastIssuedCreds: null,
+    rowSeq: 0,
   };
 
   registerTab({
@@ -118,7 +195,7 @@
     mount(root) {
       root.innerHTML = `
         <div class="space-y-5">
-          <!-- D1 Setup Notice Banner (hidden when MEMBER_DB is bound) -->
+          <!-- D1 Setup Notice Banner -->
           <div id="p5-db-banner" class="hidden rounded-2xl border border-amber-300 bg-amber-50 p-5 text-amber-950 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2 font-semibold text-sm">
@@ -140,7 +217,7 @@
           <div class="bg-white rounded-2xl border border-aluminum/60 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 class="text-base font-semibold text-matte-charcoal">企業客戶會員與設備保固資料庫</h2>
-              <p class="text-xs text-slate-warm mt-0.5">在此建立已採購客戶專屬帳密並維護設備保固紀錄，客戶登入 <a href="member.html" target="_blank" rel="noopener" class="text-amber-glow underline font-medium">/member</a> 即可即時查詢自家設備與保固期限。</p>
+              <p class="text-xs text-slate-warm mt-0.5">建立客戶專屬帳密並維護「單張多設備採購單」與保固紀錄，客戶登入 <a href="member.html" target="_blank" rel="noopener" class="text-amber-glow underline font-medium">/member</a> 即可即時查詢。</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <a href="member.html" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-full border border-aluminum text-xs text-slate-warm hover:text-matte-charcoal">開啟客戶前台 /member &nearr;</a>
@@ -158,16 +235,16 @@
                   <span class="text-xs font-semibold text-matte-charcoal">企業客戶清單（<span id="p5-member-count">0</span>）</span>
                   <span id="p5-total-units-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-arch-gray text-slate-warm">0 台設備</span>
                 </div>
-                <input id="p5-member-search" type="search" placeholder="搜尋公司名稱、帳號、統編、聯絡人..." class="input-base text-xs" />
+                <input id="p5-member-search" type="search" placeholder="搜尋公司名稱、帳號、統編、聯絡人..." class="input-base" />
               </div>
               <div id="p5-member-list" class="divide-y divide-aluminum/30 max-h-[72vh] overflow-y-auto">
                 <div class="p-6 text-center text-xs text-slate-warm">載入中...</div>
               </div>
             </aside>
 
-            <!-- Right Panel: Create Form OR Selected Member + Equipment -->
+            <!-- Right Panel -->
             <section class="lg:col-span-8 space-y-5">
-              <!-- Welcome Credentials Copy Banner (shown after create / password reset) -->
+              <!-- Welcome Credentials Copy Banner -->
               <div id="p5-creds-banner" class="hidden rounded-2xl border border-emerald-300 bg-emerald-50 p-5 space-y-3">
                 <div class="flex items-center justify-between gap-2">
                   <h3 class="text-sm font-semibold text-emerald-900">✅ 客戶帳號密碼已生效（請立即複製交付客戶）</h3>
@@ -194,40 +271,40 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
                     <label class="block text-xs font-medium mb-1">客戶公司名稱 <span class="text-red-500">*</span></label>
-                    <input id="p5-c-company" type="text" required placeholder="例：英達科技有限公司" class="input-base text-xs" />
+                    <input id="p5-c-company" type="text" required placeholder="例：英達科技有限公司" class="input-base" />
                   </div>
                   <div>
                     <label class="block text-xs font-medium mb-1">統一編號</label>
-                    <input id="p5-c-tax" type="text" placeholder="例：83440172" class="input-base text-xs font-mono" />
+                    <input id="p5-c-tax" type="text" placeholder="例：83440172" class="input-base font-mono" />
                   </div>
                   <div>
                     <label class="block text-xs font-medium mb-1">登入帳號（英數字或 Email） <span class="text-red-500">*</span></label>
-                    <input id="p5-c-user" type="text" required placeholder="例：alatech 或 it@company.com" class="input-base text-xs font-mono" />
+                    <input id="p5-c-user" type="text" required placeholder="例：alatech 或 it@company.com" class="input-base font-mono" />
                   </div>
                   <div>
                     <label class="block text-xs font-medium mb-1">初始密碼（留空自動產生 10 碼強密碼）</label>
-                    <input id="p5-c-pass" type="text" placeholder="留空將自動產生安全密碼" class="input-base text-xs font-mono" />
+                    <input id="p5-c-pass" type="text" placeholder="留空將自動產生安全密碼" class="input-base font-mono" />
                   </div>
                   <div>
                     <label class="block text-xs font-medium mb-1">客戶聯絡人</label>
-                    <input id="p5-c-contact" type="text" placeholder="例：林經理" class="input-base text-xs" />
+                    <input id="p5-c-contact" type="text" placeholder="例：林經理" class="input-base" />
                   </div>
                   <div>
                     <label class="block text-xs font-medium mb-1">聯絡電話</label>
-                    <input id="p5-c-phone" type="text" placeholder="例：02-27202377" class="input-base text-xs" />
+                    <input id="p5-c-phone" type="text" placeholder="例：02-27202377" class="input-base" />
                   </div>
                   <div>
                     <label class="block text-xs font-medium mb-1">聯絡 Email</label>
-                    <input id="p5-c-email" type="email" placeholder="name@company.com" class="input-base text-xs" />
+                    <input id="p5-c-email" type="email" placeholder="name@company.com" class="input-base" />
                   </div>
                   <div>
                     <label class="block text-xs font-medium mb-1">恩左負責業務／工程師</label>
-                    <input id="p5-c-mgr" type="text" placeholder="例：Chris Lin" class="input-base text-xs" />
+                    <input id="p5-c-mgr" type="text" placeholder="例：Chris Lin" class="input-base" />
                   </div>
                 </div>
                 <div>
                   <label class="block text-xs font-medium mb-1">內部備註（僅管理員可見）</label>
-                  <input id="p5-c-notes" type="text" placeholder="例：VIP 企業合約客戶、含年度巡檢" class="input-base text-xs" />
+                  <input id="p5-c-notes" type="text" placeholder="例：VIP 企業合約客戶、含年度巡檢" class="input-base" />
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
                   <button type="submit" id="p5-create-submit" class="px-5 py-2.5 rounded-full bg-matte-charcoal text-white text-xs font-medium hover:bg-amber-glow transition-colors">建立客戶帳號並產生開通通知</button>
@@ -260,31 +337,31 @@
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div class="sm:col-span-2">
                         <label class="block text-xs font-medium mb-1">客戶公司名稱</label>
-                        <input id="p5-e-company" type="text" required class="input-base text-xs" />
+                        <input id="p5-e-company" type="text" required class="input-base" />
                       </div>
                       <div>
                         <label class="block text-xs font-medium mb-1">統一編號</label>
-                        <input id="p5-e-tax" type="text" class="input-base text-xs font-mono" />
+                        <input id="p5-e-tax" type="text" class="input-base font-mono" />
                       </div>
                       <div>
                         <label class="block text-xs font-medium mb-1">聯絡人</label>
-                        <input id="p5-e-contact" type="text" class="input-base text-xs" />
+                        <input id="p5-e-contact" type="text" class="input-base" />
                       </div>
                       <div>
                         <label class="block text-xs font-medium mb-1">聯絡電話</label>
-                        <input id="p5-e-phone" type="text" class="input-base text-xs" />
+                        <input id="p5-e-phone" type="text" class="input-base" />
                       </div>
                       <div>
                         <label class="block text-xs font-medium mb-1">聯絡 Email</label>
-                        <input id="p5-e-email" type="email" class="input-base text-xs" />
+                        <input id="p5-e-email" type="email" class="input-base" />
                       </div>
                       <div>
                         <label class="block text-xs font-medium mb-1">負責業務／工程師</label>
-                        <input id="p5-e-mgr" type="text" class="input-base text-xs" />
+                        <input id="p5-e-mgr" type="text" class="input-base" />
                       </div>
                       <div class="sm:col-span-2">
                         <label class="block text-xs font-medium mb-1">內部備註</label>
-                        <input id="p5-e-notes" type="text" class="input-base text-xs" />
+                        <input id="p5-e-notes" type="text" class="input-base" />
                       </div>
                     </div>
                     <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
@@ -297,18 +374,21 @@
                   </form>
                 </div>
 
-                <!-- Equipment & Warranty Card -->
+                <!-- Equipment & Purchase Orders Card -->
                 <div class="bg-white rounded-2xl border border-aluminum/60 p-6 space-y-4">
                   <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-aluminum/40">
                     <div>
-                      <h3 class="text-base font-semibold text-matte-charcoal">採購設備與保固紀錄（<span id="p5-eq-count">0</span> 筆）</h3>
-                      <p class="text-[11px] text-slate-warm mt-0.5">系統會依「採購日期＋保固月數」自動計算到期日與剩餘天數。</p>
+                      <h3 class="text-base font-semibold text-matte-charcoal">採購單與設備保固紀錄（<span id="p5-eq-count">0</span> 項）</h3>
+                      <p class="text-[11px] text-slate-warm mt-0.5">支援「單張採購單一次登錄多種設備」，選取官網型號將自動帶入產品頁連結與保固到期日。</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-1.5">
                       <button id="p5-eq-csv-toggle" type="button" class="px-3 py-1.5 rounded-full border border-aluminum text-xs text-slate-warm hover:text-matte-charcoal">📥 CSV 批次匯入</button>
-                      <button id="p5-eq-add-toggle" type="button" class="px-3.5 py-1.5 rounded-full bg-amber-glow text-white text-xs font-medium hover:opacity-90">＋ 新增設備紀錄</button>
+                      <button id="p5-order-add-toggle" type="button" class="px-4 py-1.5 rounded-full bg-amber-glow text-white text-xs font-medium hover:opacity-90">＋ 新增採購單（多設備）</button>
                     </div>
                   </div>
+
+                  <!-- Shared Brand Datalist (auto-populated from catalog) -->
+                  <datalist id="p5-brand-suggestions"></datalist>
 
                   <!-- CSV Batch Import Drawer -->
                   <div id="p5-csv-box" class="hidden rounded-xl border border-aluminum/60 bg-arch-gray/50 p-4 space-y-3">
@@ -317,12 +397,12 @@
                       <button id="p5-csv-template-btn" type="button" class="text-[11px] text-amber-glow underline font-medium">下載 CSV 範本檔</button>
                     </div>
                     <p class="text-[11px] text-slate-warm leading-relaxed">
-                      欄位順序：<code class="bg-white px-1 rounded">品牌,型號,數量,序號,安裝位置,採購日期(YYYY-MM-DD),保固月數,保固到期日(可留空),產品頁網址(可留空),備註</code>
+                      欄位順序：<code class="bg-white px-1 rounded">採購單號,品牌,型號,數量,序號,安裝位置,採購日期(YYYY-MM-DD),保固月數,保固到期日(可留空),產品頁網址(可留空),備註</code>
                     </p>
                     <div class="flex flex-wrap items-center gap-2">
                       <input id="p5-csv-file" type="file" accept=".csv,text/csv" class="text-xs" />
                     </div>
-                    <textarea id="p5-csv-text" rows="5" placeholder="Yealink,MeetingBar A40,2,YL2026A40001,台北總部 12F 大會議室,2026-03-15,24,,product-yealink-a40.html,含 VCM36-W 與 WPP30" class="input-base text-xs font-mono"></textarea>
+                    <textarea id="p5-csv-text" rows="5" placeholder="PO-20261231,Yealink,MeetingBar A40,1,YL26010001,台中總部會議室,2026-12-31,24,,product-yealink-a40.html,主機含安裝&#10;PO-20261231,Yealink,VCM36-W,2,YL26010002,台中總部會議室,2026-12-31,24,,product-yealink-vcm36-w.html,無線擴充麥克風" class="input-base font-mono text-xs"></textarea>
                     <div class="flex items-center justify-between gap-2">
                       <span id="p5-csv-preview" class="text-[11px] text-slate-warm">可上傳 CSV 檔或直接貼上 Excel 逗號分隔資料</span>
                       <div class="flex gap-2">
@@ -332,58 +412,97 @@
                     </div>
                   </div>
 
-                  <!-- Single Add / Edit Equipment Form -->
-                  <form id="p5-eq-form" class="hidden rounded-xl border border-amber-glow/40 bg-arch-gray/40 p-4 space-y-3">
-                    <div class="flex items-center justify-between">
-                      <span id="p5-eq-form-title" class="text-xs font-semibold text-matte-charcoal">新增單筆設備紀錄</span>
-                      <button id="p5-eq-cancel" type="button" class="text-xs text-slate-warm hover:text-matte-charcoal">取消</button>
+                  <!-- MULTI-EQUIPMENT PURCHASE ORDER FORM -->
+                  <form id="p5-order-form" class="hidden rounded-2xl border border-amber-glow/50 bg-arch-gray/45 p-4 sm:p-5 space-y-4">
+                    <div class="flex items-center justify-between pb-2 border-b border-aluminum/40">
+                      <div>
+                        <span id="p5-order-form-title" class="text-sm font-semibold text-matte-charcoal">新增採購單（一次登錄多項設備）</span>
+                        <p class="text-[11px] text-slate-warm mt-0.5">先填寫共用單號、日期與預設地點，下方可自由新增多列不同品牌／型號的設備。</p>
+                      </div>
+                      <button id="p5-order-cancel" type="button" class="text-xs text-slate-warm hover:text-matte-charcoal">取消</button>
                     </div>
-                    <datalist id="p5-brand-suggestions">
-                      <option value="Yealink"></option>
-                      <option value="Poly"></option>
-                      <option value="AVer"></option>
-                      <option value="Logitech"></option>
-                      <option value="Samsung"></option>
-                      <option value="LG"></option>
-                      <option value="BenQ"></option>
-                      <option value="Epson"></option>
-                      <option value="Jabra"></option>
-                      <option value="EPOS"></option>
-                      <option value="Crestron"></option>
-                      <option value="Cisco"></option>
-                      <option value="MAXHUB"></option>
-                      <option value="QSC"></option>
-                      <option value="Shure"></option>
-                      <option value="Yeastar"></option>
-                    </datalist>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+
+                    <!-- Shared Order Header -->
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-white rounded-xl border border-aluminum/50 p-3.5">
                       <div>
-                        <label class="block text-xs font-medium mb-1">品牌 <span class="text-red-500">*</span></label>
-                        <input id="p5-eq-brand" type="text" list="p5-brand-suggestions" required placeholder="例：Yealink" class="input-base text-xs" />
-                      </div>
-                      <div>
-                        <label class="block text-xs font-medium mb-1">設備型號 <span class="text-red-500">*</span></label>
-                        <input id="p5-eq-model" type="text" required placeholder="例：MeetingBar A40" class="input-base text-xs" />
-                      </div>
-                      <div>
-                        <label class="block text-xs font-medium mb-1">數量</label>
-                        <input id="p5-eq-qty" type="number" min="1" max="9999" value="1" class="input-base text-xs" />
-                      </div>
-                      <div>
-                        <label class="block text-xs font-medium mb-1">設備序號（S/N）</label>
-                        <input id="p5-eq-sn" type="text" placeholder="例：YL260300188" class="input-base text-xs font-mono" />
-                      </div>
-                      <div class="sm:col-span-2">
-                        <label class="block text-xs font-medium mb-1">安裝位置／會議室名稱</label>
-                        <input id="p5-eq-loc" type="text" placeholder="例：台北總部 12F 董事會會議室" class="input-base text-xs" />
+                        <label class="block text-xs font-medium mb-1">採購單號／案件名稱</label>
+                        <input id="p5-ord-no" type="text" placeholder="例：PO-20261231 台中總部" class="input-base font-mono" />
                       </div>
                       <div>
                         <label class="block text-xs font-medium mb-1">採購／交機日期 <span class="text-red-500">*</span></label>
-                        <input id="p5-eq-pdate" type="date" required class="input-base text-xs" />
+                        <input id="p5-ord-date" type="date" required class="input-base" />
+                      </div>
+                      <div>
+                        <label class="block text-xs font-medium mb-1">預設安裝位置</label>
+                        <input id="p5-ord-loc" type="text" placeholder="例：台中總部 / 會議室" class="input-base" />
+                      </div>
+                      <div>
+                        <label class="block text-xs font-medium mb-1">預設保固期（月）</label>
+                        <select id="p5-ord-months" class="input-base">
+                          <option value="12">12 個月（1 年）</option>
+                          <option value="24" selected>24 個月（2 年）</option>
+                          <option value="36">36 個月（3 年）</option>
+                          <option value="60">60 個月（5 年）</option>
+                          <option value="6">6 個月</option>
+                          <option value="18">18 個月</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <!-- Dynamic Line Items -->
+                    <div class="space-y-3">
+                      <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold text-matte-charcoal">本單設備明細（<span id="p5-ord-row-count">1</span> 項）</span>
+                        <button id="p5-ord-add-row" type="button" class="px-3.5 py-1.5 rounded-full bg-white border border-amber-glow text-amber-glow text-xs font-medium hover:bg-amber-glow hover:text-white transition-colors">＋ 再加一項設備</button>
+                      </div>
+                      <div id="p5-ord-rows" class="space-y-3"></div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-aluminum/40">
+                      <button id="p5-ord-add-row-bottom" type="button" class="px-3.5 py-2 rounded-full border border-dashed border-amber-glow/80 text-amber-glow text-xs font-medium hover:bg-white transition-colors">＋ 繼續加入下一台設備</button>
+                      <button type="submit" id="p5-ord-submit" class="px-5 py-2.5 rounded-full bg-matte-charcoal text-white text-xs font-medium hover:bg-amber-glow transition-colors">一次儲存整張採購單</button>
+                    </div>
+                  </form>
+
+                  <!-- SINGLE RECORD EDIT FORM -->
+                  <form id="p5-eq-form" class="hidden rounded-2xl border border-amber-glow/40 bg-arch-gray/40 p-4 sm:p-5 space-y-3">
+                    <div class="flex items-center justify-between pb-2 border-b border-aluminum/40">
+                      <span id="p5-eq-form-title" class="text-sm font-semibold text-matte-charcoal">編輯設備與保固紀錄</span>
+                      <button id="p5-eq-cancel" type="button" class="text-xs text-slate-warm hover:text-matte-charcoal">取消</button>
+                    </div>
+                    <datalist id="p5-edit-model-list"></datalist>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      <div>
+                        <label class="block text-xs font-medium mb-1">採購單號／案件名稱</label>
+                        <input id="p5-eq-orderno" type="text" placeholder="例：PO-20261231" class="input-base font-mono" />
+                      </div>
+                      <div>
+                        <label class="block text-xs font-medium mb-1">品牌 <span class="text-red-500">*</span></label>
+                        <input id="p5-eq-brand" type="text" list="p5-brand-suggestions" required placeholder="例：Yealink" class="input-base" />
+                      </div>
+                      <div>
+                        <label class="block text-xs font-medium mb-1">設備型號 <span class="text-red-500">*</span></label>
+                        <input id="p5-eq-model" type="text" list="p5-edit-model-list" required placeholder="可搜尋官網機型或手動輸入" class="input-base" />
+                      </div>
+                      <div>
+                        <label class="block text-xs font-medium mb-1">數量</label>
+                        <input id="p5-eq-qty" type="number" min="1" max="9999" value="1" class="input-base" />
+                      </div>
+                      <div>
+                        <label class="block text-xs font-medium mb-1">設備序號（S/N）</label>
+                        <input id="p5-eq-sn" type="text" placeholder="例：YL260300188" class="input-base font-mono" />
+                      </div>
+                      <div>
+                        <label class="block text-xs font-medium mb-1">安裝位置／會議室名稱</label>
+                        <input id="p5-eq-loc" type="text" placeholder="例：台中總部 / 會議室" class="input-base" />
+                      </div>
+                      <div>
+                        <label class="block text-xs font-medium mb-1">採購／交機日期 <span class="text-red-500">*</span></label>
+                        <input id="p5-eq-pdate" type="date" required class="input-base" />
                       </div>
                       <div>
                         <label class="block text-xs font-medium mb-1">保固期（月）</label>
-                        <select id="p5-eq-months" class="input-base text-xs">
+                        <select id="p5-eq-months" class="input-base">
                           <option value="12">12 個月（1 年）</option>
                           <option value="24" selected>24 個月（2 年）</option>
                           <option value="36">36 個月（3 年）</option>
@@ -394,24 +513,24 @@
                       </div>
                       <div>
                         <label class="block text-xs font-medium mb-1">保固到期日 <span class="text-red-500">*</span></label>
-                        <input id="p5-eq-edate" type="date" required class="input-base text-xs" />
+                        <input id="p5-eq-edate" type="date" required class="input-base" />
                       </div>
                       <div>
-                        <label class="block text-xs font-medium mb-1">官網產品頁路徑（選填）</label>
-                        <input id="p5-eq-url" type="text" placeholder="例：product-yealink-a40.html" class="input-base text-xs font-mono" />
+                        <label class="block text-xs font-medium mb-1">官網產品頁路徑（選填，選型號自動帶入）</label>
+                        <input id="p5-eq-url" type="text" placeholder="例：product-yealink-a40.html" class="input-base font-mono" />
                       </div>
                       <div class="sm:col-span-2">
                         <label class="block text-xs font-medium mb-1">保固條款／備註（客戶可見）</label>
-                        <input id="p5-eq-notes" type="text" placeholder="例：原廠兩年保固，含 WPP30 無線簡報器與現場安裝驗收" class="input-base text-xs" />
+                        <input id="p5-eq-notes" type="text" placeholder="例：原廠兩年保固，含 WPP30 無線簡報器與現場安裝驗收" class="input-base" />
                       </div>
                     </div>
                     <div class="flex justify-end gap-2 pt-1">
-                      <button type="submit" id="p5-eq-submit" class="px-4 py-2 rounded-full bg-matte-charcoal text-white text-xs font-medium hover:bg-amber-glow transition-colors">儲存設備紀錄</button>
+                      <button type="submit" id="p5-eq-submit" class="px-5 py-2 rounded-full bg-matte-charcoal text-white text-xs font-medium hover:bg-amber-glow transition-colors">儲存變更</button>
                     </div>
                   </form>
 
-                  <!-- Equipment List -->
-                  <div id="p5-eq-list" class="space-y-2.5"></div>
+                  <!-- Order-Grouped Equipment List -->
+                  <div id="p5-eq-list" class="space-y-4"></div>
                 </div>
               </div>
             </section>
@@ -421,6 +540,270 @@
 
       const q = (id) => root.querySelector(`#${id}`);
 
+      function populateBrandSuggestions() {
+        const dl = q('p5-brand-suggestions');
+        if (!dl) return;
+        const brands = getCatalogBrands();
+        dl.innerHTML = brands.map((b) => `<option value="${esc(b.name)}"></option>`).join('');
+      }
+
+      function populateModelDatalist(datalistEl, brandName) {
+        if (!datalistEl) return;
+        const prods = findCatalogProductsByBrand(brandName);
+        datalistEl.innerHTML = prods
+          .map((p) => `<option value="${esc(p.name)}"></option>`)
+          .join('');
+      }
+
+      // ==================== MULTI-EQUIPMENT ORDER ROW BUILDER ====================
+      function updateOrderRowCount() {
+        const rows = q('p5-ord-rows').querySelectorAll('.p5-ord-row');
+        q('p5-ord-row-count').textContent = rows.length;
+        q('p5-ord-submit').textContent = `一次儲存整張採購單（共 ${rows.length} 項設備）`;
+        rows.forEach((row, idx) => {
+          const numEl = row.querySelector('.p5-row-num');
+          if (numEl) numEl.textContent = `設備 #${idx + 1}`;
+          const delBtn = row.querySelector('.p5-row-remove');
+          if (delBtn) delBtn.classList.toggle('hidden', rows.length <= 1);
+        });
+      }
+
+      function addOrderRow(preset = {}) {
+        state.rowSeq += 1;
+        const dlId = `p5-row-models-${state.rowSeq}`;
+        const defaultDate = q('p5-ord-date').value || todayIso();
+        const defaultMonths = Number(q('p5-ord-months').value) || 24;
+        const defaultLoc = q('p5-ord-loc').value.trim();
+
+        const rowMonths = preset.warrantyMonths ?? defaultMonths;
+        const rowEnd = preset.warrantyEndDate || calcEndDate(defaultDate, rowMonths);
+
+        const row = document.createElement('div');
+        row.className = 'p5-ord-row bg-white rounded-xl border border-aluminum/60 p-3.5 space-y-2.5';
+        row.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="p5-row-num text-xs font-semibold text-amber-glow">設備</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" class="p5-row-dup px-2 py-0.5 rounded border border-aluminum text-[11px] text-slate-warm hover:text-matte-charcoal">複製此列</button>
+              <button type="button" class="p5-row-remove px-2 py-0.5 rounded border border-red-200 text-[11px] text-red-600 hover:bg-red-50">移除</button>
+            </div>
+          </div>
+          <datalist id="${dlId}"></datalist>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <div class="sm:col-span-3">
+              <label class="block text-[11px] text-slate-warm mb-1">品牌 <span class="text-red-500">*</span></label>
+              <input type="text" list="p5-brand-suggestions" required value="${esc(preset.brand || '')}" placeholder="例：Yealink" class="p5-r-brand input-base" />
+            </div>
+            <div class="sm:col-span-4">
+              <label class="block text-[11px] text-slate-warm mb-1">設備型號（可選官網型號） <span class="text-red-500">*</span></label>
+              <input type="text" list="${dlId}" required value="${esc(preset.model || '')}" placeholder="例：MeetingBar A40" class="p5-r-model input-base" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] text-slate-warm mb-1">數量</label>
+              <input type="number" min="1" max="9999" value="${esc(preset.quantity || 1)}" class="p5-r-qty input-base" />
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block text-[11px] text-slate-warm mb-1">設備序號（S/N）</label>
+              <input type="text" value="${esc(preset.serialNumber || '')}" placeholder="選填，可空白" class="p5-r-sn input-base font-mono" />
+            </div>
+
+            <div class="sm:col-span-3">
+              <label class="block text-[11px] text-slate-warm mb-1">保固月數</label>
+              <select class="p5-r-months input-base">
+                <option value="12" ${rowMonths == 12 ? 'selected' : ''}>12 個月（1 年）</option>
+                <option value="24" ${rowMonths == 24 ? 'selected' : ''}>24 個月（2 年）</option>
+                <option value="36" ${rowMonths == 36 ? 'selected' : ''}>36 個月（3 年）</option>
+                <option value="60" ${rowMonths == 60 ? 'selected' : ''}>60 個月（5 年）</option>
+                <option value="6" ${rowMonths == 6 ? 'selected' : ''}>6 個月</option>
+                <option value="18" ${rowMonths == 18 ? 'selected' : ''}>18 個月</option>
+              </select>
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block text-[11px] text-slate-warm mb-1">保固到期日 <span class="text-red-500">*</span></label>
+              <input type="date" required value="${esc(rowEnd)}" class="p5-r-edate input-base" />
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block text-[11px] text-slate-warm mb-1">安裝位置（留空用預設）</label>
+              <input type="text" value="${esc(preset.location ?? defaultLoc)}" placeholder="${esc(defaultLoc || '例：12F 會議室')}" class="p5-r-loc input-base" />
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block text-[11px] text-slate-warm mb-1">官網產品頁（自動帶入）</label>
+              <input type="text" value="${esc(preset.productUrl || '')}" placeholder="選型號自動填入" class="p5-r-url input-base font-mono" />
+            </div>
+            <div class="sm:col-span-12">
+              <input type="text" value="${esc(preset.notes || '')}" placeholder="單品備註（選填，客戶可見，例：原廠保固、含壁掛架）" class="p5-r-notes input-base" />
+            </div>
+          </div>
+        `;
+
+        const brandInput = row.querySelector('.p5-r-brand');
+        const modelInput = row.querySelector('.p5-r-model');
+        const urlInput = row.querySelector('.p5-r-url');
+        const monthsSel = row.querySelector('.p5-r-months');
+        const edateInput = row.querySelector('.p5-r-edate');
+        const locInput = row.querySelector('.p5-r-loc');
+        const dl = row.querySelector(`#${dlId}`);
+
+        if (preset.brand) populateModelDatalist(dl, preset.brand);
+
+        brandInput.addEventListener('input', () => {
+          populateModelDatalist(dl, brandInput.value);
+          const autoUrl = matchProductUrl(brandInput.value, modelInput.value);
+          if (autoUrl) urlInput.value = autoUrl;
+        });
+
+        modelInput.addEventListener('input', () => {
+          const autoUrl = matchProductUrl(brandInput.value, modelInput.value);
+          if (autoUrl) urlInput.value = autoUrl;
+        });
+
+        monthsSel.addEventListener('change', () => {
+          row.dataset.customMonths = '1';
+          const ed = calcEndDate(q('p5-ord-date').value, monthsSel.value);
+          if (ed) edateInput.value = ed;
+        });
+
+        locInput.addEventListener('input', () => {
+          row.dataset.customLoc = '1';
+        });
+
+        row.querySelector('.p5-row-dup').addEventListener('click', () => {
+          addOrderRow({
+            brand: brandInput.value,
+            model: modelInput.value,
+            quantity: row.querySelector('.p5-r-qty').value,
+            serialNumber: '',
+            warrantyMonths: Number(monthsSel.value),
+            warrantyEndDate: edateInput.value,
+            location: locInput.value,
+            productUrl: urlInput.value,
+            notes: row.querySelector('.p5-r-notes').value,
+          });
+        });
+
+        row.querySelector('.p5-row-remove').addEventListener('click', () => {
+          row.remove();
+          updateOrderRowCount();
+        });
+
+        q('p5-ord-rows').appendChild(row);
+        updateOrderRowCount();
+        return row;
+      }
+
+      function openOrderForm(prefill = {}) {
+        populateBrandSuggestions();
+        q('p5-eq-form').classList.add('hidden');
+        q('p5-csv-box').classList.add('hidden');
+        q('p5-ord-no').value = prefill.orderNo ?? defaultOrderNo();
+        q('p5-ord-date').value = prefill.purchaseDate || todayIso();
+        q('p5-ord-loc').value = prefill.location || '';
+        q('p5-ord-months').value = String(prefill.warrantyMonths || 24);
+        q('p5-order-form-title').textContent = prefill.orderNo
+          ? `補登設備至採購單「${prefill.orderNo}」`
+          : '新增採購單（一次登錄多項設備）';
+        q('p5-ord-rows').innerHTML = '';
+        const firstRow = addOrderRow({
+          brand: prefill.brand || '',
+          location: prefill.location || '',
+          warrantyMonths: prefill.warrantyMonths || 24,
+        });
+        q('p5-order-form').classList.remove('hidden');
+        firstRow.querySelector('.p5-r-brand').focus();
+      }
+
+      // Sync shared order defaults into non-customized rows
+      q('p5-ord-date').addEventListener('change', () => {
+        const d = q('p5-ord-date').value;
+        q('p5-ord-rows').querySelectorAll('.p5-ord-row').forEach((row) => {
+          const m = row.querySelector('.p5-r-months').value;
+          const ed = calcEndDate(d, m);
+          if (ed) row.querySelector('.p5-r-edate').value = ed;
+        });
+      });
+
+      q('p5-ord-months').addEventListener('change', () => {
+        const m = q('p5-ord-months').value;
+        const d = q('p5-ord-date').value;
+        q('p5-ord-rows').querySelectorAll('.p5-ord-row').forEach((row) => {
+          if (row.dataset.customMonths === '1') return;
+          row.querySelector('.p5-r-months').value = m;
+          const ed = calcEndDate(d, m);
+          if (ed) row.querySelector('.p5-r-edate').value = ed;
+        });
+      });
+
+      q('p5-ord-loc').addEventListener('input', () => {
+        const loc = q('p5-ord-loc').value;
+        q('p5-ord-rows').querySelectorAll('.p5-ord-row').forEach((row) => {
+          if (row.dataset.customLoc === '1') return;
+          row.querySelector('.p5-r-loc').value = loc;
+        });
+      });
+
+      q('p5-ord-add-row').addEventListener('click', () => {
+        const r = addOrderRow();
+        r.querySelector('.p5-r-brand').focus();
+      });
+      q('p5-ord-add-row-bottom').addEventListener('click', () => {
+        const r = addOrderRow();
+        r.querySelector('.p5-r-brand').focus();
+      });
+      q('p5-order-add-toggle').addEventListener('click', () => openOrderForm());
+      q('p5-order-cancel').addEventListener('click', () => q('p5-order-form').classList.add('hidden'));
+
+      q('p5-order-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!state.selectedId) return;
+        const orderNo = q('p5-ord-no').value.trim();
+        const purchaseDate = q('p5-ord-date').value;
+        const defaultLoc = q('p5-ord-loc').value.trim();
+        const rowEls = [...q('p5-ord-rows').querySelectorAll('.p5-ord-row')];
+        if (!rowEls.length) {
+          showToast('請至少新增一項設備', 'error');
+          return;
+        }
+        const records = rowEls.map((row) => {
+          const brand = row.querySelector('.p5-r-brand').value.trim();
+          const model = row.querySelector('.p5-r-model').value.trim();
+          const warrantyMonths = Number(row.querySelector('.p5-r-months').value) || 24;
+          const warrantyEndDate = row.querySelector('.p5-r-edate').value || calcEndDate(purchaseDate, warrantyMonths);
+          return {
+            orderNo,
+            brand,
+            model,
+            quantity: Math.max(1, Number(row.querySelector('.p5-r-qty').value) || 1),
+            serialNumber: row.querySelector('.p5-r-sn').value.trim(),
+            location: row.querySelector('.p5-r-loc').value.trim() || defaultLoc,
+            purchaseDate,
+            warrantyMonths,
+            warrantyEndDate,
+            productUrl: row.querySelector('.p5-r-url').value.trim() || matchProductUrl(brand, model),
+            notes: row.querySelector('.p5-r-notes').value.trim(),
+          };
+        });
+
+        const btn = q('p5-ord-submit');
+        btn.disabled = true;
+        try {
+          const res = await fetch('/api/admin/member-equipment', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ memberId: state.selectedId, records }),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || '儲存採購單失敗');
+          showToast(`成功登錄採購單！共新增 ${data.inserted} 項設備保固紀錄。`);
+          q('p5-order-form').classList.add('hidden');
+          await loadMembers(true);
+        } catch (err) {
+          showToast(err.message, 'error');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      // ==================== CREDENTIALS BANNER ====================
       function showCredsBanner(companyName, username, password, isReset = false) {
         const portalUrl = `${location.origin}/member`;
         const msg =
@@ -446,6 +829,7 @@
         }
       });
 
+      // ==================== MEMBER LIST & SELECTION ====================
       function renderMemberList() {
         const term = (q('p5-member-search').value || '').trim().toLowerCase();
         const list = state.members.filter((m) => {
@@ -476,7 +860,7 @@
                 </div>
                 <div class="flex items-center justify-between gap-2 mt-1 text-[11px] text-slate-warm">
                   <span class="font-mono truncate">${esc(m.username)}</span>
-                  <span class="shrink-0">${m.recordCount} 筆 / ${m.unitCount} 台${m.expiringCount > 0 ? ` · <strong class="text-amber-700">${m.expiringCount} 即將到期</strong>` : ''}</span>
+                  <span class="shrink-0">${m.recordCount} 項 / ${m.unitCount} 台${m.expiringCount > 0 ? ` · <strong class="text-amber-700">${m.expiringCount} 即將到期</strong>` : ''}</span>
                 </div>
               </button>
             `;
@@ -489,6 +873,7 @@
       }
 
       async function loadMembers(preserveSelected = true) {
+        populateBrandSuggestions();
         if (isLocalMode()) {
           q('p5-db-banner').classList.remove('hidden');
           q('p5-member-list').innerHTML = `<div class="p-6 text-center text-xs text-slate-warm">本機預覽模式無法連線 Cloudflare D1，請於線上 /admin 後台操作。</div>`;
@@ -528,6 +913,7 @@
         q('p5-create-form').classList.add('hidden');
         q('p5-detail').classList.remove('hidden');
         q('p5-eq-form').classList.add('hidden');
+        q('p5-order-form').classList.add('hidden');
         q('p5-csv-box').classList.add('hidden');
 
         q('p5-d-title').textContent = m.companyName;
@@ -563,84 +949,195 @@
         }
       }
 
+      // Group equipment by Purchase Order (orderNo + purchaseDate) so multi-device orders show together cleanly!
       function renderEquipmentList() {
         q('p5-eq-count').textContent = state.equipment.length;
         if (!state.equipment.length) {
           q('p5-eq-list').innerHTML = `
             <div class="rounded-xl border border-dashed border-aluminum/80 p-8 text-center text-xs text-slate-warm">
-              此客戶尚無採購設備紀錄。請點右上方「＋ 新增設備紀錄」或「📥 CSV 批次匯入」。
+              此客戶尚無採購設備紀錄。請點右上方「＋ 新增採購單（多設備）」或「📥 CSV 批次匯入」。
             </div>`;
           return;
         }
-        q('p5-eq-list').innerHTML = state.equipment
-          .map((r) => `
-            <div class="rounded-xl border border-aluminum/60 p-4 hover:border-matte-charcoal/40 transition-colors">
-              <div class="flex flex-wrap items-start justify-between gap-2">
-                <div class="space-y-1">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="text-xs font-semibold px-2 py-0.5 rounded bg-arch-gray text-matte-charcoal">${esc(r.brand)}</span>
-                    <span class="text-sm font-semibold text-matte-charcoal">${esc(r.model)}</span>
-                    <span class="text-xs text-slate-warm">× ${r.quantity}</span>
-                    ${statusBadge(r.warrantyStatus, r.daysRemaining)}
+
+        const groups = [];
+        const map = new Map();
+        for (const r of state.equipment) {
+          const key = r.orderNo ? `ORD::${r.orderNo}` : `DATE::${r.purchaseDate}`;
+          if (!map.has(key)) {
+            const g = {
+              key,
+              orderNo: r.orderNo || '',
+              purchaseDate: r.purchaseDate,
+              defaultLocation: r.location || '',
+              defaultMonths: r.warrantyMonths || 24,
+              items: [],
+            };
+            map.set(key, g);
+            groups.push(g);
+          }
+          map.get(key).items.push(r);
+        }
+
+        q('p5-eq-list').innerHTML = groups
+          .map((g, gi) => {
+            const totalQty = g.items.reduce((s, x) => s + (x.quantity || 1), 0);
+            const heading = g.orderNo
+              ? `<span class="font-mono font-semibold text-matte-charcoal">${esc(g.orderNo)}</span>`
+              : `<span class="font-semibold text-matte-charcoal">${esc(g.purchaseDate)} 採購批次</span>`;
+            const itemsHtml = g.items
+              .map((r) => `
+                <div class="p-3.5 hover:bg-arch-gray/40 transition-colors">
+                  <div class="flex flex-wrap items-start justify-between gap-2">
+                    <div class="space-y-1">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-semibold px-2 py-0.5 rounded bg-arch-gray text-matte-charcoal">${esc(r.brand)}</span>
+                        <span class="text-sm font-semibold text-matte-charcoal">${esc(r.model)}</span>
+                        <span class="text-xs text-slate-warm">× ${r.quantity}</span>
+                        ${statusBadge(r.warrantyStatus, r.daysRemaining)}
+                      </div>
+                      <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-warm">
+                        <span>採購日：<strong class="text-matte-charcoal font-mono">${esc(r.purchaseDate)}</strong></span>
+                        <span>保固：${r.warrantyMonths} 個月（至 <strong class="text-matte-charcoal font-mono">${esc(r.warrantyEndDate)}</strong>）</span>
+                        ${r.serialNumber ? `<span>S/N：<code class="font-mono bg-arch-gray px-1.5 py-0.5 rounded text-matte-charcoal">${esc(r.serialNumber)}</code></span>` : ''}
+                        ${r.location ? `<span>位置：${esc(r.location)}</span>` : ''}
+                      </div>
+                      ${r.notes ? `<p class="text-[11px] text-slate-warm pt-0.5">備註：${esc(r.notes)}</p>` : ''}
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button type="button" data-eq-edit="${r.id}" class="px-2.5 py-1 rounded-lg border border-aluminum text-[11px] hover:bg-white">編輯</button>
+                      <button type="button" data-eq-del="${r.id}" class="px-2.5 py-1 rounded-lg border border-red-200 text-red-600 text-[11px] hover:bg-red-50">刪除</button>
+                    </div>
                   </div>
-                  <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-warm">
-                    <span>採購日：<strong class="text-matte-charcoal font-mono">${esc(r.purchaseDate)}</strong></span>
-                    <span>保固期：${r.warrantyMonths} 個月</span>
-                    <span>保固到期：<strong class="text-matte-charcoal font-mono">${esc(r.warrantyEndDate)}</strong></span>
-                    ${r.serialNumber ? `<span>S/N：<code class="font-mono bg-arch-gray px-1.5 py-0.5 rounded text-matte-charcoal">${esc(r.serialNumber)}</code></span>` : ''}
-                    ${r.location ? `<span>位置：${esc(r.location)}</span>` : ''}
+                </div>
+              `)
+              .join('');
+
+            return `
+              <div class="rounded-2xl border border-aluminum/60 overflow-hidden bg-white">
+                <div class="px-4 py-2.5 bg-arch-gray/70 border-b border-aluminum/40 flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-2 text-xs">
+                    <span class="px-2 py-0.5 rounded-full bg-amber-glow/15 text-amber-glow font-medium text-[11px]">採購單</span>
+                    ${heading}
+                    <span class="text-slate-warm">· ${esc(g.purchaseDate)} · 共 ${g.items.length} 種設備 / ${totalQty} 台</span>
                   </div>
-                  ${r.notes ? `<p class="text-[11px] text-slate-warm pt-0.5">備註：${esc(r.notes)}</p>` : ''}
+                  <button type="button" data-add-to-group="${gi}" class="px-3 py-1 rounded-full bg-white border border-amber-glow/60 text-amber-glow text-[11px] font-medium hover:bg-amber-glow hover:text-white transition-colors">＋ 補登設備到此單</button>
                 </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" data-eq-edit="${r.id}" class="px-2.5 py-1 rounded-lg border border-aluminum text-[11px] hover:bg-arch-gray">編輯</button>
-                  <button type="button" data-eq-dup="${r.id}" class="px-2.5 py-1 rounded-lg border border-aluminum text-[11px] hover:bg-arch-gray">複製新增</button>
-                  <button type="button" data-eq-del="${r.id}" class="px-2.5 py-1 rounded-lg border border-red-200 text-red-600 text-[11px] hover:bg-red-50">刪除</button>
-                </div>
+                <div class="divide-y divide-aluminum/35">${itemsHtml}</div>
               </div>
-            </div>
-          `)
+            `;
+          })
           .join('');
 
-        q('p5-eq-list').querySelectorAll('[data-eq-edit]').forEach((btn) => {
-          btn.addEventListener('click', () => openEqForm(state.equipment.find((x) => x.id === Number(btn.dataset.eqEdit)), false));
+        q('p5-eq-list').querySelectorAll('[data-add-to-group]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const g = groups[Number(btn.dataset.addToGroup)];
+            if (!g) return;
+            openOrderForm({
+              orderNo: g.orderNo || `PO-${g.purchaseDate.replace(/-/g, '')}`,
+              purchaseDate: g.purchaseDate,
+              location: g.defaultLocation,
+              warrantyMonths: g.defaultMonths,
+            });
+          });
         });
-        q('p5-eq-list').querySelectorAll('[data-eq-dup]').forEach((btn) => {
-          btn.addEventListener('click', () => openEqForm(state.equipment.find((x) => x.id === Number(btn.dataset.eqDup)), true));
+
+        q('p5-eq-list').querySelectorAll('[data-eq-edit]').forEach((btn) => {
+          btn.addEventListener('click', () => openSingleEditForm(state.equipment.find((x) => x.id === Number(btn.dataset.eqEdit))));
         });
         q('p5-eq-list').querySelectorAll('[data-eq-del]').forEach((btn) => {
           btn.addEventListener('click', () => deleteEquipment(Number(btn.dataset.eqDel)));
         });
       }
 
-      function openEqForm(record = null, isDuplicate = false) {
-        state.editingEqId = record && !isDuplicate ? record.id : null;
-        q('p5-eq-form-title').textContent = state.editingEqId ? '編輯設備與保固紀錄' : isDuplicate ? '複製並新增設備紀錄' : '新增單筆設備紀錄';
-        const pDate = record?.purchaseDate || todayIso();
-        const months = String(record?.warrantyMonths || 24);
-        q('p5-eq-brand').value = record?.brand || '';
-        q('p5-eq-model').value = record?.model || '';
-        q('p5-eq-qty').value = record?.quantity || 1;
-        q('p5-eq-sn').value = isDuplicate ? '' : (record?.serialNumber || '');
-        q('p5-eq-loc').value = record?.location || '';
-        q('p5-eq-pdate').value = pDate;
+      // ==================== SINGLE EDIT FORM ====================
+      function openSingleEditForm(record) {
+        if (!record) return;
+        populateBrandSuggestions();
+        state.editingEqId = record.id;
+        q('p5-order-form').classList.add('hidden');
+        q('p5-csv-box').classList.add('hidden');
+        q('p5-eq-orderno').value = record.orderNo || '';
+        q('p5-eq-brand').value = record.brand || '';
+        populateModelDatalist(q('p5-edit-model-list'), record.brand || '');
+        q('p5-eq-model').value = record.model || '';
+        q('p5-eq-qty').value = record.quantity || 1;
+        q('p5-eq-sn').value = record.serialNumber || '';
+        q('p5-eq-loc').value = record.location || '';
+        q('p5-eq-pdate').value = record.purchaseDate || todayIso();
+        const months = String(record.warrantyMonths || 24);
         const mSel = q('p5-eq-months');
-        if ([...mSel.options].some((o) => o.value === months)) {
-          mSel.value = months;
-        } else {
+        if (![...mSel.options].some((o) => o.value === months)) {
           const opt = document.createElement('option');
           opt.value = months;
           opt.textContent = `${months} 個月`;
           mSel.appendChild(opt);
-          mSel.value = months;
         }
-        q('p5-eq-edate').value = record?.warrantyEndDate || calcEndDate(pDate, Number(months));
-        q('p5-eq-url').value = record?.productUrl || '';
-        q('p5-eq-notes').value = record?.notes || '';
-        q('p5-csv-box').classList.add('hidden');
+        mSel.value = months;
+        q('p5-eq-edate').value = record.warrantyEndDate || calcEndDate(record.purchaseDate, Number(months));
+        q('p5-eq-url').value = record.productUrl || '';
+        q('p5-eq-notes').value = record.notes || '';
         q('p5-eq-form').classList.remove('hidden');
-        q('p5-eq-brand').focus();
+        q('p5-eq-model').focus();
       }
+
+      q('p5-eq-brand').addEventListener('input', () => {
+        populateModelDatalist(q('p5-edit-model-list'), q('p5-eq-brand').value);
+        const autoUrl = matchProductUrl(q('p5-eq-brand').value, q('p5-eq-model').value);
+        if (autoUrl) q('p5-eq-url').value = autoUrl;
+      });
+      q('p5-eq-model').addEventListener('input', () => {
+        const autoUrl = matchProductUrl(q('p5-eq-brand').value, q('p5-eq-model').value);
+        if (autoUrl) q('p5-eq-url').value = autoUrl;
+      });
+
+      const syncEditEndDate = () => {
+        const ed = calcEndDate(q('p5-eq-pdate').value, q('p5-eq-months').value);
+        if (ed) q('p5-eq-edate').value = ed;
+      };
+      q('p5-eq-pdate').addEventListener('change', syncEditEndDate);
+      q('p5-eq-months').addEventListener('change', syncEditEndDate);
+      q('p5-eq-cancel').addEventListener('click', () => q('p5-eq-form').classList.add('hidden'));
+
+      q('p5-eq-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!state.editingEqId) return;
+        const btn = q('p5-eq-submit');
+        btn.disabled = true;
+        try {
+          const brand = q('p5-eq-brand').value.trim();
+          const model = q('p5-eq-model').value.trim();
+          const payload = {
+            id: state.editingEqId,
+            memberId: state.selectedId,
+            orderNo: q('p5-eq-orderno').value.trim(),
+            brand,
+            model,
+            quantity: Number(q('p5-eq-qty').value) || 1,
+            serialNumber: q('p5-eq-sn').value.trim(),
+            location: q('p5-eq-loc').value.trim(),
+            purchaseDate: q('p5-eq-pdate').value,
+            warrantyMonths: Number(q('p5-eq-months').value) || 24,
+            warrantyEndDate: q('p5-eq-edate').value,
+            productUrl: q('p5-eq-url').value.trim() || matchProductUrl(brand, model),
+            notes: q('p5-eq-notes').value.trim(),
+          };
+          const res = await fetch('/api/admin/member-equipment', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || '更新設備失敗');
+          showToast('設備紀錄已更新');
+          q('p5-eq-form').classList.add('hidden');
+          await loadMembers(true);
+        } catch (err) {
+          showToast(err.message, 'error');
+        } finally {
+          btn.disabled = false;
+        }
+      });
 
       async function deleteEquipment(eqId) {
         if (!confirm('確定要刪除此筆設備保固紀錄嗎？')) return;
@@ -655,7 +1152,7 @@
         }
       }
 
-      // Wire events
+      // ==================== OTHER EVENTS ====================
       q('p5-member-search').addEventListener('input', renderMemberList);
       q('p5-refresh-btn').addEventListener('click', () => loadMembers(true));
       q('p5-retry-btn').addEventListener('click', () => loadMembers(true));
@@ -768,7 +1265,7 @@
       q('p5-delete-member-btn').addEventListener('click', async () => {
         const m = state.members.find((x) => x.id === state.selectedId);
         if (!m) return;
-        if (!confirm(`警告：確定要永久刪除「${m.companyName}」及其全部 ${m.recordCount} 筆設備保固紀錄嗎？此動作無法復原。`)) return;
+        if (!confirm(`警告：確定要永久刪除「${m.companyName}」及其全部 ${m.recordCount} 項設備保固紀錄嗎？此動作無法復原。`)) return;
         try {
           const res = await fetch(`/api/admin/members?id=${m.id}`, { method: 'DELETE' });
           const data = await res.json();
@@ -783,66 +1280,20 @@
         }
       });
 
-      // Auto-recompute warranty end date when purchase date or months change
-      const syncEndDate = () => {
-        const ed = calcEndDate(q('p5-eq-pdate').value, q('p5-eq-months').value);
-        if (ed) q('p5-eq-edate').value = ed;
-      };
-      q('p5-eq-pdate').addEventListener('change', syncEndDate);
-      q('p5-eq-months').addEventListener('change', syncEndDate);
-
-      q('p5-eq-add-toggle').addEventListener('click', () => openEqForm(null, false));
-      q('p5-eq-cancel').addEventListener('click', () => q('p5-eq-form').classList.add('hidden'));
-
-      q('p5-eq-form').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        if (!state.selectedId) return;
-        const btn = q('p5-eq-submit');
-        btn.disabled = true;
-        try {
-          const payload = {
-            id: state.editingEqId || undefined,
-            memberId: state.selectedId,
-            brand: q('p5-eq-brand').value.trim(),
-            model: q('p5-eq-model').value.trim(),
-            quantity: Number(q('p5-eq-qty').value) || 1,
-            serialNumber: q('p5-eq-sn').value.trim(),
-            location: q('p5-eq-loc').value.trim(),
-            purchaseDate: q('p5-eq-pdate').value,
-            warrantyMonths: Number(q('p5-eq-months').value) || 12,
-            warrantyEndDate: q('p5-eq-edate').value,
-            productUrl: q('p5-eq-url').value.trim(),
-            notes: q('p5-eq-notes').value.trim(),
-          };
-          const res = await fetch('/api/admin/member-equipment', {
-            method: state.editingEqId ? 'PUT' : 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload),
-          });
-          const data = await res.json();
-          if (!res.ok) throw new Error(data.error || '儲存設備失敗');
-          showToast(state.editingEqId ? '設備紀錄已更新' : '設備紀錄已新增');
-          q('p5-eq-form').classList.add('hidden');
-          await loadMembers(true);
-        } catch (err) {
-          showToast(err.message, 'error');
-        } finally {
-          btn.disabled = false;
-        }
-      });
-
       // CSV Batch Import
       q('p5-eq-csv-toggle').addEventListener('click', () => {
         q('p5-eq-form').classList.add('hidden');
+        q('p5-order-form').classList.add('hidden');
         q('p5-csv-box').classList.toggle('hidden');
       });
       q('p5-csv-cancel').addEventListener('click', () => q('p5-csv-box').classList.add('hidden'));
 
       q('p5-csv-template-btn').addEventListener('click', () => {
         const csv =
-          '\uFEFF品牌,型號,數量,序號,安裝位置,採購日期,保固月數,保固到期日,產品頁網址,備註\n' +
-          'Yealink,MeetingBar A40,1,YL26010001,台北總部 12F 大會議室,2026-03-15,24,,product-yealink-a40.html,含 VCM36-W 與 WPP30 無線簡報器\n' +
-          'Yealink,RoomPanel E2,1,YL26010002,台北總部 12F 門口,2026-03-15,24,,product-yealink-roompanel-e2.html,會議室預約面板\n';
+          '\uFEFF採購單號,品牌,型號,數量,序號,安裝位置,採購日期,保固月數,保固到期日,產品頁網址,備註\n' +
+          'PO-20261231,Yealink,MeetingBar A40,1,YL26010001,台中總部會議室,2026-12-31,24,,product-yealink-a40.html,視訊主機含現場安裝\n' +
+          'PO-20261231,Yealink,VCM36-W,2,YL26010002,台中總部會議室,2026-12-31,24,,product-yealink-vcm36-w.html,無線擴充麥克風\n' +
+          'PO-20261231,Yealink,WPP30,1,YL26010003,台中總部會議室,2026-12-31,24,,product-yealink-wpp30.html,無線簡報器\n';
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
