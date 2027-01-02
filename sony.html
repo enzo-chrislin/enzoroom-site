@@ -230,7 +230,7 @@
                 <span class="px-2.5 py-0.5 rounded-full bg-arch-gray text-amber-glow font-medium">${p.seriesLabel}</span>
                 <span class="text-slate-warm">${p.roomLabel}</span>
               </div>
-              <h3 class="text-lg font-medium text-matte-charcoal group-hover:text-amber-glow transition-colors"><a href="${p.url}">${p.name}</a></h3>
+              <h2 class="text-lg font-medium text-matte-charcoal group-hover:text-amber-glow transition-colors"><a href="${p.url}">${p.name}</a></h2>
               <p class="text-xs text-slate-warm leading-relaxed">${p.summary}</p>
               <div class="flex flex-wrap gap-1.5 pt-1">
                 ${(p.tags || []).slice(0, 3).map((t) => `<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-arch-gray/80 text-matte-charcoal/80 border border-aluminum/40">${t}</span>`).join('')}
