@@ -252,7 +252,29 @@ header nav.hidden > .group > button {
   padding: 0.35rem 0.2rem;
   background: transparent !important;
   box-shadow: none !important;
+  font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-weight: 600 !important;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  -webkit-font-smoothing: antialiased;
   transition: color 0.22s ease;
+}
+
+@media (min-width: 1280px) {
+  header nav.hidden > a:not(.bg-matte-charcoal):not(.bg-enzo-dark):not(.lang-switch-btn),
+  header nav.hidden > .group > button {
+    font-size: 0.9375rem;
+  }
+}
+
+header nav.hidden .group a,
+header .partner-link-item,
+header .partner-overview-link,
+header #mobile-menu a:not(.bg-matte-charcoal):not(.bg-enzo-dark),
+header #mobile-menu button {
+  font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.035em;
 }
 
 header nav.hidden > a:not(.bg-matte-charcoal):not(.bg-enzo-dark):not(.lang-switch-btn):not([aria-current="page"])::before,
@@ -279,7 +301,7 @@ header nav.hidden > .group.is-open > button::before {
   opacity: 1;
 }
 
-/* Light Mode: Crisp Deep Charcoal Nav Text + Clean Bottom Indicator Bar Only */
+/* Light Mode: Crisp Deep Charcoal Bold Nav Text + Clean Bottom Indicator Bar Only */
 html:not([data-theme="dark"]) header nav.hidden > a:not(.bg-matte-charcoal):not(.bg-enzo-dark):not(.lang-switch-btn),
 html:not([data-theme="dark"]) header nav.hidden > .group > button,
 html:not([data-theme="dark"]) header nav.hidden .group a:not(.partner-overview-link),
@@ -287,7 +309,28 @@ html:not([data-theme="dark"]) header .partner-link-item,
 html:not([data-theme="dark"]) header #mobile-menu a:not(.bg-matte-charcoal):not(.bg-enzo-dark):not(.text-amber-glow),
 html:not([data-theme="dark"]) header #mobile-menu button {
   color: #18181B !important;
-  font-weight: 500;
+  font-weight: 600 !important;
+}
+
+html:not([data-theme="dark"]) header nav.hidden > a[aria-current="page"],
+html:not([data-theme="dark"]) header nav.hidden > .group > button[aria-current="page"] {
+  color: #9A6B38 !important;
+  font-weight: 700 !important;
+}
+
+/* Dark Mode: Refined Warm Off-White Bold Nav Text + Champagne Gold Active State */
+html[data-theme="dark"] header nav.hidden > a:not(.bg-matte-charcoal):not(.bg-enzo-dark):not(.lang-switch-btn),
+html[data-theme="dark"] header nav.hidden > .group > button,
+html[data-theme="dark"] header #mobile-menu a:not(.bg-matte-charcoal):not(.bg-enzo-dark):not(.text-amber-glow),
+html[data-theme="dark"] header #mobile-menu button {
+  color: #EAE6DF !important;
+  font-weight: 600 !important;
+}
+
+html[data-theme="dark"] header nav.hidden > a[aria-current="page"],
+html[data-theme="dark"] header nav.hidden > .group > button[aria-current="page"] {
+  color: #E2B57E !important;
+  font-weight: 700 !important;
 }
 
 html:not([data-theme="dark"]) header nav.hidden > .group > button svg,
