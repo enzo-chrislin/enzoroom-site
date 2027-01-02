@@ -445,6 +445,20 @@
         solutionPanel.appendChild(supLink);
       }
 
+      if (solutionPanel && !solutionPanel.querySelector('a[href="member.html"]')) {
+        const isMemberPage = /\/member(?:\.html)?$/i.test(window.location.pathname || '');
+        const memLink = document.createElement('a');
+        memLink.href = 'member.html';
+        memLink.className =
+          'solution-member-item block px-5 py-3 text-sm transition-colors ' +
+          (isMemberPage
+            ? 'text-matte-charcoal font-medium bg-arch-gray/70'
+            : 'text-amber-glow font-medium hover:text-matte-charcoal hover:bg-arch-gray');
+        memLink.textContent = IS_EN ? 'Client Warranty Portal' : '客戶保固查詢（會員）';
+        if (isMemberPage) memLink.setAttribute('aria-current', 'page');
+        solutionPanel.appendChild(memLink);
+      }
+
       if (isSupportPage && solutionGroup) {
         const solBtn = solutionGroup.querySelector('button');
         if (solBtn && !solBtn.hasAttribute('aria-current')) {
@@ -504,6 +518,18 @@
         mSup.textContent = supportLabel;
         if (isSupportPage) mSup.setAttribute('aria-current', 'page');
         mobileSolMenu.appendChild(mSup);
+      }
+
+      if (mobileSolMenu && !mobileSolMenu.querySelector('a[href="member.html"]')) {
+        const isMemberPage = /\/member(?:\.html)?$/i.test(window.location.pathname || '');
+        const mMem = document.createElement('a');
+        mMem.href = 'member.html';
+        mMem.className =
+          'mobile-link solution-member-item block py-1 transition-colors ' +
+          (isMemberPage ? 'text-matte-charcoal font-medium' : 'text-amber-glow font-medium hover:text-matte-charcoal');
+        mMem.textContent = IS_EN ? 'Client Warranty Portal' : '客戶保固查詢（會員）';
+        if (isMemberPage) mMem.setAttribute('aria-current', 'page');
+        mobileSolMenu.appendChild(mMem);
       }
 
       Array.from(mobileNav.children).forEach((child) => {

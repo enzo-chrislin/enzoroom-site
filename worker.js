@@ -7,6 +7,22 @@ import { onRequestListPages, onRequestGetPage, onRequestPutPage, onRequestDelete
 import { onRequestGetHistory, onRequestRollback } from './server/admin/history.js';
 import { onRequestPost as uploadPost } from './server/admin/upload.js';
 import { onRequestPost as createPagePost } from './server/admin/create-page.js';
+import {
+  onAdminListMembers,
+  onAdminCreateMember,
+  onAdminUpdateMember,
+  onAdminDeleteMember,
+  onAdminListEquipment,
+  onAdminCreateEquipment,
+  onAdminUpdateEquipment,
+  onAdminDeleteEquipment,
+} from './server/admin/members.js';
+import {
+  onMemberLogin,
+  onMemberLogout,
+  onMemberMe,
+  onMemberChangePassword,
+} from './server/member/api.js';
 
 const LEGACY_GOTO_REDIRECTS = {
   'CAESiQEBxCJF1xWSRZkUDCZ82RUFZuYXkFiJWPGnY3jIqfFihJVNYy69sGPSQ_w_F9JMkHFXK7hTd-VcaXRvWDEhqYRBgHvJ8k_OLiZZeDcKmkaD_FcgzWXzinfH7lziDx1huE8UvUsXLQJg-uJWbnRgxJb4Qg7E8LyvhxLUgms2YqzXfz5cRjblAqBIvQ':
@@ -157,7 +173,46 @@ export default {
           if (method === 'POST') return await createPagePost(context);
           return jsonResponse({ error: '不支援的請求方法' }, 405);
         }
+        if (pathname === '/api/admin/members') {
+          if (method === 'GET') return await onAdminListMembers(context);
+          if (method === 'POST') return await onAdminCreateMember(context);
+          if (method === 'PUT') return await onAdminUpdateMember(context);
+          if (method === 'DELETE') return await onAdminDeleteMember(context);
+          return jsonResponse({ error: '不支援的請求方法' }, 405);
+        }
+        if (pathname === '/api/admin/member-equipment') {
+          if (method === 'GET') return await onAdminListEquipment(context);
+          if (method === 'POST') return await onAdminCreateEquipment(context);
+          if (method === 'PUT') return await onAdminUpdateEquipment(context);
+          if (method === 'DELETE') return await onAdminDeleteEquipment(context);
+          return jsonResponse({ error: '不支援的請求方法' }, 405);
+        }
         return jsonResponse({ error: '找不到此 API 端點' }, 404);
+      } catch (err) {
+        return jsonResponse({ error: err?.message || '伺服器內部錯誤' }, 500);
+      }
+    }
+
+    if (pathname.startsWith('/api/member/')) {
+      const context = { request, env, ctx };
+      try {
+        if (pathname === '/api/member/login') {
+          if (method === 'POST') return await onMemberLogin(context);
+          return jsonResponse({ error: '不支援的請求方法' }, 405);
+        }
+        if (pathname === '/api/member/logout') {
+          if (method === 'POST') return await onMemberLogout(context);
+          return jsonResponse({ error: '不支援的請求方法' }, 405);
+        }
+        if (pathname === '/api/member/me') {
+          if (method === 'GET') return await onMemberMe(context);
+          return jsonResponse({ error: '不支援的請求方法' }, 405);
+        }
+        if (pathname === '/api/member/change-password') {
+          if (method === 'POST') return await onMemberChangePassword(context);
+          return jsonResponse({ error: '不支援的請求方法' }, 405);
+        }
+        return jsonResponse({ error: '找不到此會員 API 端點' }, 404);
       } catch (err) {
         return jsonResponse({ error: err?.message || '伺服器內部錯誤' }, 500);
       }

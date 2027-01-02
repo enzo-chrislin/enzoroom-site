@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico?v=20270101" sizes="48x48" />
+  <link rel="icon" type="image/png" href="/favicon-96x96.png?v=20270101" sizes="96x96" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20270101" sizes="180x180" />
+  <title>企業客戶保固與採購查詢專區 | 恩左科技</title>
+  <meta name="description" content="恩左科技企業客戶專屬會員系統，登入即可查詢貴司歷年採購視訊與視聽設備清單、序號、安裝位置、保固到期日與一鍵報修服務。" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="stylesheet" href="site.min.css?v=20270102c" />
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #1C1C1E;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .member-input {
+      width: 100%;
+      border-radius: 0.85rem;
+      border: 1px solid rgba(199, 199, 204, 0.75);
+      background-color: #FFFFFF;
+      color: #1C1C1E;
+      padding: 0.75rem 1rem;
+      font-size: 0.875rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .member-input:focus {
+      outline: none;
+      border-color: #B88A5A;
+      box-shadow: 0 0 0 3px rgba(184, 138, 90, 0.16);
+    }
+    html[data-theme="dark"] .member-input {
+      background-color: #15171E !important;
+      color: #F3F4F6 !important;
+      border-color: rgba(148, 163, 184, 0.28) !important;
+    }
+    html[data-theme="dark"] .member-input::placeholder {
+      color: #8E95A5 !important;
+    }
+    html[data-theme="dark"] .member-input:focus {
+      border-color: #E2B57E !important;
+      box-shadow: 0 0 0 3px rgba(226, 181, 126, 0.18) !important;
+    }
+    .member-badge-active {
+      background: rgba(16, 185, 129, 0.12);
+      color: #047857;
+      border: 1px solid rgba(16, 185, 129, 0.32);
+    }
+    .member-badge-expiring {
+      background: rgba(245, 158, 11, 0.14);
+      color: #B45309;
+      border: 1px solid rgba(245, 158, 11, 0.38);
+    }
+    .member-badge-expired {
+      background: rgba(239, 68, 68, 0.11);
+      color: #B91C1C;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+    html[data-theme="dark"] .member-badge-active {
+      background: rgba(16, 185, 129, 0.16) !important;
+      color: #6EE7B7 !important;
+      border-color: rgba(52, 211, 153, 0.35) !important;
+    }
+    html[data-theme="dark"] .member-badge-expiring {
+      background: rgba(245, 158, 11, 0.18) !important;
+      color: #FCD34D !important;
+      border-color: rgba(251, 191, 36, 0.4) !important;
+    }
+    html[data-theme="dark"] .member-badge-expired {
+      background: rgba(239, 68, 68, 0.16) !important;
+      color: #FCA5A5 !important;
+      border-color: rgba(248, 113, 113, 0.35) !important;
+    }
+    @media print {
+      header, footer, .no-print { display: none !important; }
+      main { padding-top: 0 !important; }
+      body, html { background: #FFFFFF !important; color: #111111 !important; }
+      .print-card { break-inside: avoid; border: 1px solid #D4D4D8 !important; box-shadow: none !important; }
+    }
+  </style>
+  <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('enzo-theme')||'dark');}catch(e){}</script>
+  <script src="theme-toggle.min.js?v=20270102c" defer></script>
+</head>
+<body class="bg-white text-matte-charcoal font-sans overflow-x-hidden flex flex-col min-h-screen">
+
+  <!-- ==================== HEADER ==================== -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-40 bg-white/90 backdrop-blur-md border-b border-aluminum/40 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 group" aria-label="恩左科技 首頁">
+        <img src="assets/brands/enzo-logo.png" alt="Enzo" class="h-8 md:h-9 w-auto object-contain shrink-0 transition-opacity group-hover:opacity-80" width="240" height="109" decoding="async" />
+      </a>
+
+      <nav class="hidden lg:flex items-center space-x-5 xl:space-x-7 text-sm text-slate-warm whitespace-nowrap">
+        <a href="about.html" class="hover:text-matte-charcoal transition-colors">關於我們</a>
+        <a href="news.html" class="hover:text-matte-charcoal transition-colors">新聞中心</a>
+
+        <div class="relative group py-2">
+          <button type="button" class="inline-flex items-center gap-1 hover:text-matte-charcoal transition-colors focus:outline-none">
+            <span>解決方案</span>
+            <svg class="w-3.5 h-3.5 text-slate-warm transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="absolute left-0 top-full pt-2 w-60 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 z-50">
+            <div class="bg-white/95 backdrop-blur-md border border-aluminum/50 rounded-2xl shadow-[0_18px_40px_-12px_rgba(28,28,30,0.12)] py-2 overflow-hidden">
+              <a href="video-conferencing-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray transition-colors">視訊會議規劃設計</a>
+              <a href="mtr-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray transition-colors">MTR視訊會議解決方案</a>
+              <a href="display-projection-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray transition-colors">商用顯示器投影機</a>
+              <a href="led-wall-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray transition-colors">LED電視牆</a>
+              <a href="wifi-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray transition-colors">無線網路規劃</a>
+              <a href="ippbx-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray transition-colors">IPPBX解決方案</a>
+              <a href="erp-solution.html" class="block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray transition-colors">ERP解決方案</a>
+              <a href="support.html" class="solution-support-item block px-5 py-3 text-sm text-slate-warm hover:text-matte-charcoal hover:bg-arch-gray border-t border-aluminum/40 mt-1 pt-3 transition-colors">技術支援</a>
+            </div>
+          </div>
+        </div>
+
+        <a href="products.html" class="hover:text-matte-charcoal transition-colors">產品介紹</a>
+        <a href="showcase.html" class="hover:text-matte-charcoal transition-colors">成功案例</a>
+        <a href="contact.html" class="hover:text-matte-charcoal transition-colors">聯絡我們</a>
+        <a href="contact.html" class="ml-2 px-5 py-2.5 bg-matte-charcoal text-white rounded-full text-xs font-medium tracking-wide hover:bg-neutral-800 transition-colors">
+          線上諮詢
+        </a>
+      </nav>
+
+      <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg text-matte-charcoal hover:bg-arch-gray transition-colors" aria-label="開啟選單" aria-expanded="false">
+        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="lg:hidden hidden bg-white border-b border-aluminum/40 px-6 pb-6 pt-2">
+      <nav class="flex flex-col space-y-4 text-sm text-slate-warm">
+        <a href="about.html" class="mobile-link py-1.5 hover:text-matte-charcoal transition-colors">關於我們</a>
+        <a href="news.html" class="mobile-link py-1.5 hover:text-matte-charcoal transition-colors">新聞中心</a>
+        <div>
+          <button id="mobile-solutions-btn" type="button" class="w-full flex items-center justify-between py-1.5 hover:text-matte-charcoal transition-colors" aria-expanded="false">
+            <span>解決方案</span>
+            <svg id="mobile-solutions-arrow" class="w-4 h-4 text-slate-warm transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="mobile-solutions-menu" class="hidden flex-col pl-4 mt-1 space-y-2.5 border-l border-aluminum/50 text-[13px]">
+            <a href="video-conferencing-solution.html" class="mobile-link block py-1 hover:text-matte-charcoal transition-colors">視訊會議規劃設計</a>
+            <a href="mtr-solution.html" class="mobile-link block py-1 hover:text-matte-charcoal transition-colors">MTR視訊會議解決方案</a>
+            <a href="display-projection-solution.html" class="mobile-link block py-1 hover:text-matte-charcoal transition-colors">商用顯示器投影機</a>
+            <a href="led-wall-solution.html" class="mobile-link block py-1 hover:text-matte-charcoal transition-colors">LED電視牆</a>
+            <a href="wifi-solution.html" class="mobile-link block py-1 hover:text-matte-charcoal transition-colors">無線網路規劃</a>
+            <a href="ippbx-solution.html" class="mobile-link block py-1 hover:text-matte-charcoal transition-colors">IPPBX解決方案</a>
+            <a href="erp-solution.html" class="mobile-link block py-1 hover:text-matte-charcoal transition-colors">ERP解決方案</a>
+            <a href="support.html" class="mobile-link solution-support-item block py-1 border-t border-aluminum/40 mt-1 pt-2 hover:text-matte-charcoal transition-colors">技術支援</a>
+          </div>
+        </div>
+        <a href="products.html" class="mobile-link py-1.5 hover:text-matte-charcoal transition-colors">產品介紹</a>
+        <a href="showcase.html" class="mobile-link py-1.5 hover:text-matte-charcoal transition-colors">成功案例</a>
+        <a href="contact.html" class="mobile-link py-1.5 hover:text-matte-charcoal transition-colors">聯絡我們</a>
+        <a href="contact.html" class="mobile-link inline-flex justify-center items-center mt-2 px-5 py-3 bg-matte-charcoal text-white rounded-full text-sm font-medium hover:bg-neutral-800 transition-colors">
+          線上諮詢
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN ==================== -->
+  <main class="flex-grow pt-20">
+    <!-- Hero Strip -->
+    <section class="no-print border-b border-aluminum/40 bg-arch-gray/50 py-10 sm:py-14">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="space-y-2.5 max-w-2xl">
+          <div class="inline-flex items-center gap-2.5 text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">
+            <span class="w-6 h-[1px] bg-amber-glow"></span>
+            <span>Enterprise Client Portal &bull; 企業客戶保固專區</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-medium tracking-tight text-matte-charcoal">
+            採購設備與原廠保固查詢系統
+          </h1>
+          <p class="text-sm text-slate-warm leading-relaxed">
+            專為恩左科技簽約與採購企業客戶打造。登入專屬帳號即可即時檢視各會議室設備清單、序號（S/N）、保固到期日，並支援一鍵報修與保固清冊列印。
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 text-xs text-slate-warm">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-aluminum/60">
+            <svg class="w-3.5 h-3.5 text-amber-glow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            企業資料獨立加密隔離
+          </span>
+          <a href="support.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white border border-aluminum/60 hover:border-amber-glow transition-colors">
+            技術支援與安裝手冊 &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Loading Skeleton -->
+    <section id="view-loading" class="py-20">
+      <div class="max-w-md mx-auto px-6 text-center space-y-3">
+        <div class="w-9 h-9 mx-auto rounded-full border-2 border-amber-glow border-t-transparent animate-spin"></div>
+        <p class="text-sm text-slate-warm">正在驗證登入狀態...</p>
+      </div>
+    </section>
+
+    <!-- ==================== LOGIN VIEW ==================== -->
+    <section id="view-login" class="hidden py-14 sm:py-20">
+      <div class="max-w-md mx-auto px-6">
+        <div class="bg-white rounded-3xl border border-aluminum/60 p-7 sm:p-9 shadow-[0_24px_60px_-24px_rgba(28,28,30,0.12)] space-y-6">
+          <div class="space-y-1.5 text-center">
+            <p class="text-[11px] uppercase tracking-[0.2em] text-amber-glow font-medium">Client Sign In</p>
+            <h2 class="text-xl font-semibold text-matte-charcoal">企業會員登入</h2>
+            <p class="text-xs text-slate-warm">請輸入恩左科技提供予貴司的專屬查詢帳號與密碼</p>
+          </div>
+
+          <div id="db-unconfigured-note" class="hidden rounded-2xl border border-amber-300/70 bg-amber-50 p-4 text-xs text-amber-900 leading-relaxed">
+            系統資料庫正在啟用設定中，若您急需查詢貴司設備保固期或報修，歡迎直接致電 <a href="tel:0227202377" class="underline font-semibold">02-27202377</a> 或聯繫 LINE：<span class="font-mono font-semibold">linchris</span>。
+          </div>
+
+          <form id="member-login-form" class="space-y-4">
+            <div>
+              <label for="m-username" class="block text-xs font-medium text-matte-charcoal mb-1.5">企業登入帳號</label>
+              <input id="m-username" type="text" autocomplete="username" required placeholder="請輸入您的專屬帳號" class="member-input" />
+            </div>
+            <div>
+              <label for="m-password" class="block text-xs font-medium text-matte-charcoal mb-1.5">密碼</label>
+              <div class="relative">
+                <input id="m-password" type="password" autocomplete="current-password" required placeholder="請輸入密碼" class="member-input pr-12" />
+                <button id="toggle-pwd-btn" type="button" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-warm hover:text-matte-charcoal px-1.5 py-1" aria-label="顯示或隱藏密碼">顯示</button>
+              </div>
+            </div>
+            <p id="login-error-msg" class="hidden text-xs text-red-600 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5"></p>
+            <button id="login-submit-btn" type="submit" class="w-full py-3 rounded-full bg-matte-charcoal text-white text-sm font-medium hover:bg-amber-glow transition-colors">
+              登入查詢設備保固
+            </button>
+          </form>
+
+          <div class="pt-4 border-t border-aluminum/40 text-center space-y-2 text-xs text-slate-warm">
+            <p>尚未取得查詢帳號，或忘記密碼？</p>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <a href="contact.html?item=%E7%94%B3%E8%AB%8B%E4%BC%81%E6%A5%AD%E5%AE%A2%E6%88%B6%E4%BF%9D%E5%9B%BA%E6%9F%A5%E8%A9%A2%E5%B8%B3%E8%99%9F" class="text-amber-glow font-medium hover:underline">聯繫客服開通帳號 &rarr;</a>
+              <span class="text-aluminum">|</span>
+              <a href="tel:0227202377" class="hover:text-matte-charcoal">02-27202377</a>
+              <span class="text-aluminum">|</span>
+              <span>LINE：linchris</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== AUTHENTICATED DASHBOARD VIEW ==================== -->
+    <section id="view-dashboard" class="hidden py-10 sm:py-14">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-8">
+
+        <!-- Company Header Card -->
+        <div class="print-card bg-white rounded-3xl border border-aluminum/60 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="text-[11px] uppercase tracking-[0.18em] px-2.5 py-0.5 rounded-full bg-amber-glow/15 text-amber-glow font-medium">Enterprise Account</span>
+              <span id="dash-tax-id" class="hidden text-xs text-slate-warm font-mono"></span>
+            </div>
+            <h2 id="dash-company-name" class="text-2xl sm:text-3xl font-semibold text-matte-charcoal"></h2>
+            <div id="dash-meta-line" class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-warm"></div>
+          </div>
+          <div class="no-print flex flex-wrap items-center gap-2.5">
+            <button id="btn-print-report" type="button" class="px-4 py-2 rounded-full border border-aluminum text-xs font-medium text-matte-charcoal hover:border-amber-glow transition-colors">
+              列印 / 另存保固清冊 PDF
+            </button>
+            <button id="btn-open-pwd-modal" type="button" class="px-4 py-2 rounded-full border border-aluminum text-xs font-medium text-matte-charcoal hover:border-amber-glow transition-colors">
+              變更密碼
+            </button>
+            <button id="btn-logout" type="button" class="px-4 py-2 rounded-full bg-matte-charcoal text-white text-xs font-medium hover:bg-neutral-800 transition-colors">
+              安全登出
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Summary Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="print-card bg-white rounded-2xl border border-aluminum/60 p-5 space-y-1.5">
+            <p class="text-xs text-slate-warm">建檔設備總數</p>
+            <p class="text-2xl sm:text-3xl font-semibold text-matte-charcoal"><span id="kpi-units">0</span> <span class="text-xs font-normal text-slate-warm">台（<span id="kpi-records">0</span> 筆）</span></p>
+          </div>
+          <div class="print-card bg-white rounded-2xl border border-aluminum/60 p-5 space-y-1.5">
+            <p class="text-xs text-slate-warm">保固期內</p>
+            <p id="kpi-active" class="text-2xl sm:text-3xl font-semibold text-emerald-600">0</p>
+          </div>
+          <div class="print-card bg-white rounded-2xl border border-aluminum/60 p-5 space-y-1.5">
+            <p class="text-xs text-slate-warm">90 天內即將到期</p>
+            <p id="kpi-expiring" class="text-2xl sm:text-3xl font-semibold text-amber-600">0</p>
+          </div>
+          <div class="print-card bg-white rounded-2xl border border-aluminum/60 p-5 space-y-1.5">
+            <p class="text-xs text-slate-warm">已過保固期</p>
+            <p id="kpi-expired" class="text-2xl sm:text-3xl font-semibold text-slate-warm">0</p>
+          </div>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div class="no-print bg-arch-gray/55 rounded-2xl border border-aluminum/50 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-status-filter="all" class="status-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-matte-charcoal text-white">全部設備</button>
+            <button type="button" data-status-filter="active" class="status-pill px-3.5 py-1.5 rounded-full text-xs border border-aluminum bg-white text-slate-warm hover:text-matte-charcoal">保固中</button>
+            <button type="button" data-status-filter="expiring" class="status-pill px-3.5 py-1.5 rounded-full text-xs border border-aluminum bg-white text-slate-warm hover:text-matte-charcoal">90 天內到期</button>
+            <button type="button" data-status-filter="expired" class="status-pill px-3.5 py-1.5 rounded-full text-xs border border-aluminum bg-white text-slate-warm hover:text-matte-charcoal">已過保</button>
+          </div>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <select id="filter-location" class="member-input sm:w-48 !py-2 text-xs">
+              <option value="all">全部安裝位置</option>
+            </select>
+            <input id="filter-search" type="search" placeholder="搜尋品牌、型號、序號 S/N、會議室..." class="member-input sm:w-64 !py-2 text-xs" />
+          </div>
+        </div>
+
+        <!-- Equipment Records List -->
+        <div id="equipment-list" class="space-y-3.5"></div>
+
+        <!-- After-Sales Support Strip -->
+        <div class="no-print bg-arch-gray/60 rounded-3xl border border-aluminum/50 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div class="space-y-1">
+            <p class="text-xs uppercase tracking-[0.18em] text-amber-glow font-medium">After-Sales &amp; Maintenance</p>
+            <h3 class="text-lg font-medium text-matte-charcoal">需要設備檢修、韌體更新或延長保固服務？</h3>
+            <p class="text-xs sm:text-sm text-slate-warm">恩左科技台北、台中、台南、高雄及海外工程團隊提供優先遠端診斷與現場維護支援。</p>
+          </div>
+          <div class="flex flex-wrap gap-2.5 shrink-0">
+            <a href="tel:0227202377" class="px-5 py-2.5 rounded-full border border-aluminum bg-white text-xs font-medium text-matte-charcoal hover:border-amber-glow transition-colors">撥打 02-27202377</a>
+            <a href="contact.html?item=%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE%E8%88%87%E4%BF%9D%E5%9B%BA%E7%B6%AD%E9%81%8B" class="px-5 py-2.5 rounded-full bg-matte-charcoal text-white text-xs font-medium hover:bg-amber-glow transition-colors">線上提交報修需求</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== CHANGE PASSWORD MODAL ==================== -->
+  <div id="pwd-modal" class="no-print hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-aluminum/60 max-w-md w-full p-6 sm:p-7 space-y-5 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-semibold text-matte-charcoal">變更企業會員密碼</h3>
+        <button id="pwd-modal-close" type="button" class="text-sm text-slate-warm hover:text-matte-charcoal px-2 py-1">&times;</button>
+      </div>
+      <form id="pwd-change-form" class="space-y-4">
+        <div>
+          <label for="pwd-current" class="block text-xs font-medium mb-1">目前密碼</label>
+          <input id="pwd-current" type="password" required autocomplete="current-password" class="member-input" />
+        </div>
+        <div>
+          <label for="pwd-new" class="block text-xs font-medium mb-1">新密碼（至少 6 個字元）</label>
+          <input id="pwd-new" type="password" required minlength="6" maxlength="72" autocomplete="new-password" class="member-input" />
+        </div>
+        <div>
+          <label for="pwd-confirm" class="block text-xs font-medium mb-1">再次確認新密碼</label>
+          <input id="pwd-confirm" type="password" required minlength="6" maxlength="72" autocomplete="new-password" class="member-input" />
+        </div>
+        <p id="pwd-feedback" class="hidden text-xs rounded-xl px-3.5 py-2.5"></p>
+        <div class="flex justify-end gap-2 pt-1">
+          <button id="pwd-cancel-btn" type="button" class="px-4 py-2 rounded-full border border-aluminum text-xs">取消</button>
+          <button id="pwd-submit-btn" type="submit" class="px-5 py-2 rounded-full bg-matte-charcoal text-white text-xs font-medium hover:bg-amber-glow transition-colors">確認更新密碼</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-matte-charcoal text-white py-16 md:py-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <div class="md:col-span-5 space-y-4">
+          <a href="index.html" class="inline-flex items-center gap-2.5" aria-label="恩左科技 首頁">
+            <img src="assets/brands/enzo-logo.png" alt="Enzo" class="h-7 w-auto object-contain shrink-0" width="240" height="109" decoding="async" />
+          </a>
+          <p class="text-sm text-white/60 max-w-sm">
+            視訊會議與空間聲學系統整合專家。科技隱身空間，讓對話回歸純粹。
+          </p>
+        </div>
+        <div class="md:col-span-4 space-y-3">
+          <p class="text-xs uppercase tracking-widest text-white/75">Quick Links</p>
+          <div class="grid grid-cols-2 gap-y-2.5 text-sm text-white/75">
+            <a href="about.html" class="hover:text-white transition-colors">關於我們</a>
+            <a href="news.html" class="hover:text-white transition-colors">新聞中心</a>
+            <a href="index.html#solutions" class="hover:text-white transition-colors">解決方案</a>
+            <a href="products.html" class="hover:text-white transition-colors">產品介紹</a>
+            <a href="showcase.html" class="hover:text-white transition-colors">成功案例</a>
+            <a href="support.html" class="hover:text-white transition-colors">技術支援</a>
+            <a href="member.html" class="text-white font-medium">客戶保固查詢</a>
+            <a href="contact.html" class="hover:text-white transition-colors">聯絡我們</a>
+          </div>
+        </div>
+        <div class="md:col-span-3 space-y-3">
+          <p class="text-xs uppercase tracking-widest text-white/75">Contact</p>
+          <p class="text-sm text-white/80"><a href="tel:0227202377" class="hover:underline">02-27202377</a></p>
+          <p class="text-sm text-white/80"><a href="mailto:sales@enzo.com.tw" class="hover:underline">sales@enzo.com.tw</a></p>
+          <p class="text-xs text-white/75">LINE ID：linchris ｜ 統編：83440172</p>
+        </div>
+      </div>
+      <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-white/75">
+        <p>© 2027 恩左科技有限公司 Enzo Technology Co., Ltd. All rights reserved.</p>
+        <p>enzo.com.tw</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PORTAL SCRIPT ==================== -->
+  <script>
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+    mobileMenuBtn?.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', isHidden);
+      iconClose.classList.toggle('hidden', !isHidden);
+      mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+    });
+    const mobileSolBtn = document.getElementById('mobile-solutions-btn');
+    const mobileSolMenu = document.getElementById('mobile-solutions-menu');
+    const mobileSolArrow = document.getElementById('mobile-solutions-arrow');
+    mobileSolBtn?.addEventListener('click', () => {
+      const isHidden = mobileSolMenu.classList.contains('hidden');
+      mobileSolMenu.classList.toggle('hidden');
+      mobileSolMenu.classList.toggle('flex', isHidden);
+      mobileSolArrow.classList.toggle('rotate-180', isHidden);
+      mobileSolBtn.setAttribute('aria-expanded', String(isHidden));
+    });
+
+    const $ = (id) => document.getElementById(id);
+    const portalState = {
+      member: null,
+      records: [],
+      statusFilter: 'all',
+      locationFilter: 'all',
+      search: '',
+    };
+
+    function esc(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderBadge(status, days) {
+      if (status === 'active') {
+        return `<span class="member-badge-active inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium">● 保固期內（剩餘 ${days} 天）</span>`;
+      }
+      if (status === 'expiring') {
+        return `<span class="member-badge-expiring inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium">▲ 即將到期（剩餘 ${days} 天）</span>`;
+      }
+      if (status === 'expired') {
+        return `<span class="member-badge-expired inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium">已過保（逾 ${Math.abs(days)} 天）</span>`;
+      }
+      return '';
+    }
+
+    function renderEquipment() {
+      const list = portalState.records.filter((r) => {
+        if (portalState.statusFilter !== 'all' && r.warrantyStatus !== portalState.statusFilter) return false;
+        if (portalState.locationFilter !== 'all' && (r.location || '未標註位置') !== portalState.locationFilter) return false;
+        if (portalState.search) {
+          const hay = [r.brand, r.model, r.serialNumber, r.location, r.notes, r.purchaseDate, r.warrantyEndDate].join(' ').toLowerCase();
+          if (!hay.includes(portalState.search)) return false;
+        }
+        return true;
+      });
+
+      const container = $('equipment-list');
+      if (!list.length) {
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl border border-dashed border-aluminum/80 p-12 text-center space-y-2">
+            <p class="text-sm font-medium text-matte-charcoal">${portalState.records.length ? '沒有符合篩選條件的設備紀錄' : '目前尚無建檔的設備保固紀錄'}</p>
+            <p class="text-xs text-slate-warm">${portalState.records.length ? '請嘗試清除搜尋關鍵字或切換狀態篩選。' : '若您剛完成交機驗收，恩左工程團隊將於 1–2 個工作天內完成序號建檔。'}</p>
+          </div>`;
+        return;
+      }
+
+      const compName = portalState.member?.companyName || '';
+      container.innerHTML = list
+        .map((r) => {
+          const rmaSubject = r.warrantyStatus === 'expired' ? '設備續保／過保檢修諮詢' : '保固內設備技術支援／報修';
+          const rmaNote = `${compName}｜${r.brand} ${r.model}${r.serialNumber ? ` (S/N: ${r.serialNumber})` : ''}${r.location ? `｜${r.location}` : ''}`;
+          const contactHref = `contact.html?brand=${encodeURIComponent(r.brand)}&item=${encodeURIComponent(rmaSubject)}&model=${encodeURIComponent(rmaNote)}`;
+          const modelDisplay = r.productUrl
+            ? `<a href="${esc(r.productUrl)}" target="_blank" rel="noopener" class="hover:text-amber-glow underline decoration-aluminum underline-offset-4 transition-colors">${esc(r.model)} &nearr;</a>`
+            : esc(r.model);
+
+          return `
+            <article class="print-card bg-white rounded-2xl border border-aluminum/60 p-5 sm:p-6 hover:border-amber-glow/60 transition-all">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="space-y-2.5 flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="px-2.5 py-0.5 rounded-md bg-arch-gray text-matte-charcoal text-xs font-semibold">${esc(r.brand)}</span>
+                    <h3 class="text-base sm:text-lg font-semibold text-matte-charcoal">${modelDisplay}</h3>
+                    <span class="text-xs px-2 py-0.5 rounded-full border border-aluminum/70 text-slate-warm">數量：${r.quantity}</span>
+                    ${renderBadge(r.warrantyStatus, r.daysRemaining)}
+                  </div>
+
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1 text-xs">
+                    <div>
+                      <span class="block text-[11px] text-slate-warm">採購／交機日期</span>
+                      <span class="font-mono font-medium text-matte-charcoal">${esc(r.purchaseDate)}</span>
+                    </div>
+                    <div>
+                      <span class="block text-[11px] text-slate-warm">保固到期日（${r.warrantyMonths} 個月）</span>
+                      <span class="font-mono font-semibold text-matte-charcoal">${esc(r.warrantyEndDate)}</span>
+                    </div>
+                    <div>
+                      <span class="block text-[11px] text-slate-warm">設備序號（S/N）</span>
+                      <span class="font-mono text-matte-charcoal break-all">${esc(r.serialNumber || '—')}</span>
+                    </div>
+                    <div>
+                      <span class="block text-[11px] text-slate-warm">安裝位置／會議室</span>
+                      <span class="text-matte-charcoal">${esc(r.location || '—')}</span>
+                    </div>
+                  </div>
+
+                  ${r.notes ? `<p class="text-xs text-slate-warm bg-arch-gray/55 rounded-xl px-3.5 py-2 leading-relaxed">備註：${esc(r.notes)}</p>` : ''}
+                </div>
+
+                <div class="no-print flex flex-row lg:flex-col items-center lg:items-end justify-end gap-2 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-aluminum/40">
+                  <a href="${contactHref}" class="px-4 py-2 rounded-full bg-matte-charcoal text-white text-xs font-medium hover:bg-amber-glow transition-colors whitespace-nowrap">
+                    ${r.warrantyStatus === 'expired' ? '諮詢續保 / 報修' : '一鍵報修 / 支援'}
+                  </a>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function showDashboard(data) {
+      portalState.member = data.member;
+      portalState.records = data.records || [];
+      $('view-loading').classList.add('hidden');
+      $('view-login').classList.add('hidden');
+      $('view-dashboard').classList.remove('hidden');
+
+      $('dash-company-name').textContent = data.member.companyName;
+      if (data.member.taxId) {
+        $('dash-tax-id').textContent = `統編：${data.member.taxId}`;
+        $('dash-tax-id').classList.remove('hidden');
+      } else {
+        $('dash-tax-id').classList.add('hidden');
+      }
+
+      const metaParts = [`帳號：${data.member.username}`];
+      if (data.member.contactName) metaParts.push(`聯絡人：${data.member.contactName}`);
+      if (data.member.accountManager) metaParts.push(`恩左專屬顧問：${data.member.accountManager}`);
+      $('dash-meta-line').innerHTML = metaParts.map((p) => `<span>${esc(p)}</span>`).join('<span class="text-aluminum">|</span>');
+
+      $('kpi-units').textContent = data.summary?.totalUnits ?? 0;
+      $('kpi-records').textContent = data.summary?.totalRecords ?? 0;
+      $('kpi-active').textContent = data.summary?.active ?? 0;
+      $('kpi-expiring').textContent = data.summary?.expiring ?? 0;
+      $('kpi-expired').textContent = data.summary?.expired ?? 0;
+
+      // Populate locations dropdown
+      const locSet = new Set(portalState.records.map((r) => r.location || '未標註位置'));
+      const locSelect = $('filter-location');
+      locSelect.innerHTML = '<option value="all">全部安裝位置</option>' +
+        [...locSet].sort().map((loc) => `<option value="${esc(loc)}">${esc(loc)}</option>`).join('');
+
+      renderEquipment();
+    }
+
+    async function loadSession() {
+      try {
+        const res = await fetch('/api/member/me', { cache: 'no-store' });
+        const data = await res.json();
+        if (data.authenticated) {
+          showDashboard(data);
+          return;
+        }
+        $('view-loading').classList.add('hidden');
+        $('view-login').classList.remove('hidden');
+        if (data.dbConfigured === false) {
+          $('db-unconfigured-note').classList.remove('hidden');
+        }
+      } catch {
+        $('view-loading').classList.add('hidden');
+        $('view-login').classList.remove('hidden');
+        $('db-unconfigured-note').classList.remove('hidden');
+      }
+    }
+
+    $('toggle-pwd-btn').addEventListener('click', () => {
+      const inp = $('m-password');
+      const showing = inp.type === 'text';
+      inp.type = showing ? 'password' : 'text';
+      $('toggle-pwd-btn').textContent = showing ? '顯示' : '隱藏';
+    });
+
+    $('member-login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      $('login-error-msg').classList.add('hidden');
+      const btn = $('login-submit-btn');
+      btn.disabled = true;
+      btn.textContent = '驗證登入中...';
+      try {
+        const res = await fetch('/api/member/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: $('m-username').value.trim(),
+            password: $('m-password').value,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          $('login-error-msg').textContent = data.error || '登入失敗，請稍後再試';
+          $('login-error-msg').classList.remove('hidden');
+          return;
+        }
+        $('m-password').value = '';
+        await loadSession();
+      } catch {
+        $('login-error-msg').textContent = '網路連線異常，請稍後再試或聯繫恩左科技客服。';
+        $('login-error-msg').classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '登入查詢設備保固';
+      }
+    });
+
+    $('btn-logout').addEventListener('click', async () => {
+      await fetch('/api/member/logout', { method: 'POST' }).catch(() => {});
+      location.reload();
+    });
+
+    $('btn-print-report').addEventListener('click', () => window.print());
+
+    document.querySelectorAll('.status-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        portalState.statusFilter = btn.dataset.statusFilter;
+        document.querySelectorAll('.status-pill').forEach((b) => {
+          const active = b === btn;
+          b.className = active
+            ? 'status-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-matte-charcoal text-white'
+            : 'status-pill px-3.5 py-1.5 rounded-full text-xs border border-aluminum bg-white text-slate-warm hover:text-matte-charcoal';
+        });
+        renderEquipment();
+      });
+    });
+
+    $('filter-location').addEventListener('change', (e) => {
+      portalState.locationFilter = e.target.value;
+      renderEquipment();
+    });
+
+    $('filter-search').addEventListener('input', (e) => {
+      portalState.search = e.target.value.trim().toLowerCase();
+      renderEquipment();
+    });
+
+    // Change Password Modal
+    const closePwdModal = () => {
+      $('pwd-modal').classList.add('hidden');
+      $('pwd-change-form').reset();
+      $('pwd-feedback').classList.add('hidden');
+    };
+    $('btn-open-pwd-modal').addEventListener('click', () => $('pwd-modal').classList.remove('hidden'));
+    $('pwd-modal-close').addEventListener('click', closePwdModal);
+    $('pwd-cancel-btn').addEventListener('click', closePwdModal);
+
+    $('pwd-change-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fb = $('pwd-feedback');
+      fb.classList.add('hidden');
+      const cur = $('pwd-current').value;
+      const nw = $('pwd-new').value;
+      const cf = $('pwd-confirm').value;
+      if (nw !== cf) {
+        fb.textContent = '兩次輸入的新密碼不一致，請重新確認。';
+        fb.className = 'text-xs rounded-xl px-3.5 py-2.5 bg-red-50 text-red-700 border border-red-200';
+        return;
+      }
+      const btn = $('pwd-submit-btn');
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/member/change-password', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ currentPassword: cur, newPassword: nw }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || '密碼更新失敗');
+        fb.textContent = '密碼已成功更新！下次登入請使用新密碼。';
+        fb.className = 'text-xs rounded-xl px-3.5 py-2.5 bg-emerald-50 text-emerald-700 border border-emerald-200';
+        setTimeout(closePwdModal, 1400);
+      } catch (err) {
+        fb.textContent = err.message;
+        fb.className = 'text-xs rounded-xl px-3.5 py-2.5 bg-red-50 text-red-700 border border-red-200';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    loadSession();
+  </script>
+</body>
+</html>

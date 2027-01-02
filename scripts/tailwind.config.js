@@ -3,7 +3,8 @@ module.exports = {
   content: [
     "./*.html",
     "./en/*.html",
-    "./theme-toggle.js"
+    "./theme-toggle.js",
+    "./admin-modules/*.js"
   ],
   theme: {
     extend: {
