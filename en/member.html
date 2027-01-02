@@ -9,7 +9,7 @@
   <title>Enterprise Client Warranty &amp; Purchase Portal | Enzo Technology</title>
   <meta name="description" content="Dedicated Enzo Technology enterprise client portal to view purchased AV & video conferencing hardware, serial numbers, room locations, and warranty coverage dates." />
   <meta name="robots" content="noindex, nofollow" />
-  <link rel="stylesheet" href="../site.min.css?v=20270102d" />
+  <link rel="stylesheet" href="../site.min.css?v=20270102e" />
   <style>
     body {
       background-color: #FFFFFF;
@@ -305,11 +305,19 @@
             <select id="filter-location" class="member-input sm:w-48 !py-2 text-xs">
               <option value="all">All Locations</option>
             </select>
-            <input id="filter-search" type="search" placeholder="Search brand, model, S/N, room..." class="member-input sm:w-64 !py-2 text-xs" />
+            <input id="filter-search" type="search" placeholder="Search PO, invoice, brand, model, S/N, room..." class="member-input sm:w-72 !py-2 text-xs" />
           </div>
         </div>
 
         <div id="equipment-list" class="space-y-3.5"></div>
+
+        <div id="tickets-section" class="no-print hidden space-y-3.5">
+          <div>
+            <h3 class="text-lg font-medium text-matte-charcoal">Submitted Support &amp; RMA Requests (<span id="tickets-count">0</span>)</h3>
+            <p class="text-xs text-slate-warm">Track live status and engineer replies for tickets submitted by your company.</p>
+          </div>
+          <div id="tickets-list" class="space-y-3"></div>
+        </div>
 
         <div class="no-print bg-arch-gray/60 rounded-3xl border border-aluminum/50 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div class="space-y-1">
@@ -319,12 +327,83 @@
           </div>
           <div class="flex flex-wrap gap-2.5 shrink-0">
             <a href="tel:+886227202377" class="px-5 py-2.5 rounded-full border border-aluminum bg-white text-xs font-medium text-matte-charcoal hover:border-amber-glow transition-colors">Call +886-2-2720-2377</a>
-            <a href="contact.html?item=Warranty%20%26%20RMA%20Support" class="px-5 py-2.5 rounded-full bg-matte-charcoal text-white text-xs font-medium hover:bg-amber-glow transition-colors">Submit RMA Request</a>
+            <button id="btn-general-rma" type="button" class="px-5 py-2.5 rounded-full bg-matte-charcoal text-white text-xs font-medium hover:bg-amber-glow transition-colors">Submit Dedicated RMA Form</button>
           </div>
         </div>
       </div>
     </section>
   </main>
+
+  <!-- ==================== DEDICATED CLIENT RMA MODAL ==================== -->
+  <div id="rma-modal" class="no-print hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl border border-aluminum/60 max-w-xl w-full p-6 sm:p-7 space-y-5 shadow-2xl my-auto">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.18em] text-amber-glow font-medium">Dedicated Support Form</p>
+          <h3 class="text-lg sm:text-xl font-semibold text-matte-charcoal mt-0.5">Enterprise Online RMA &amp; Support Request</h3>
+        </div>
+        <button id="rma-modal-close" type="button" class="text-lg text-slate-warm hover:text-matte-charcoal px-2 py-0.5" aria-label="Close">&times;</button>
+      </div>
+
+      <div id="rma-context-card" class="rounded-2xl border border-amber-glow/40 bg-arch-gray/65 p-4 space-y-2 text-xs"></div>
+
+      <form id="rma-form" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="rma-issue-type" class="block text-xs font-medium mb-1">Request Type <span class="text-amber-glow">*</span></label>
+            <select id="rma-issue-type" class="member-input">
+              <option value="Hardware RMA / Repair">Hardware RMA / Repair</option>
+              <option value="Firmware / Connectivity Support">Firmware / Connectivity Support</option>
+              <option value="On-site Setup & Operation Guidance">On-site Setup &amp; Operation Guidance</option>
+              <option value="Warranty Extension / Renewal">Warranty Extension / Renewal</option>
+              <option value="Hardware Expansion Inquiry">Hardware Expansion Inquiry</option>
+            </select>
+          </div>
+          <div>
+            <label for="rma-urgency" class="block text-xs font-medium mb-1">Priority</label>
+            <select id="rma-urgency" class="member-input">
+              <option value="Normal">Normal (within 1 business day)</option>
+              <option value="Urgent">Urgent (impacts active meetings)</option>
+            </select>
+          </div>
+          <div>
+            <label for="rma-contact-name" class="block text-xs font-medium mb-1">Contact Name <span class="text-amber-glow">*</span></label>
+            <input id="rma-contact-name" type="text" required placeholder="Your name" class="member-input" />
+          </div>
+          <div>
+            <label for="rma-contact-phone" class="block text-xs font-medium mb-1">Phone <span class="text-amber-glow">*</span></label>
+            <input id="rma-contact-phone" type="tel" required placeholder="Direct phone or mobile" class="member-input" />
+          </div>
+        </div>
+        <div>
+          <label for="rma-contact-email" class="block text-xs font-medium mb-1">Email</label>
+          <input id="rma-contact-email" type="email" placeholder="name@company.com (optional)" class="member-input" />
+        </div>
+        <div>
+          <label for="rma-desc" class="block text-xs font-medium mb-1">Issue Description <span class="text-amber-glow">*</span></label>
+          <textarea id="rma-desc" rows="4" required maxlength="2000" placeholder="Please describe the symptom, when it started, and preferred callback hours..." class="member-input"></textarea>
+        </div>
+        <p id="rma-feedback" class="hidden text-xs rounded-xl px-3.5 py-2.5"></p>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <span class="text-[11px] text-slate-warm">Saved to your account &amp; instantly dispatched to Enzo engineers</span>
+          <div class="flex gap-2">
+            <button id="rma-cancel-btn" type="button" class="px-4 py-2 rounded-full border border-aluminum text-xs">Cancel</button>
+            <button id="rma-submit-btn" type="submit" class="px-5 py-2.5 rounded-full bg-matte-charcoal text-white text-xs font-medium hover:bg-amber-glow transition-colors">Submit RMA Ticket</button>
+          </div>
+        </div>
+      </form>
+
+      <div id="rma-success-box" class="hidden text-center py-4 space-y-4">
+        <div class="w-12 h-12 mx-auto rounded-full bg-emerald-500/15 text-emerald-600 flex items-center justify-center text-xl font-bold">✓</div>
+        <div class="space-y-1.5">
+          <h4 class="text-base font-semibold text-matte-charcoal">Support Ticket Submitted!</h4>
+          <p class="text-xs text-slate-warm">Ticket ID: <code id="rma-success-no" class="font-mono font-semibold text-amber-glow px-2 py-0.5 rounded bg-arch-gray"></code></p>
+          <p class="text-xs text-slate-warm leading-relaxed">Our engineering team has received your hardware serial number and warranty details and will contact you shortly.</p>
+        </div>
+        <button id="rma-done-btn" type="button" class="px-6 py-2.5 rounded-full bg-matte-charcoal text-white text-xs font-medium hover:bg-amber-glow transition-colors">Done</button>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== CHANGE PASSWORD MODAL ==================== -->
   <div id="pwd-modal" class="no-print hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
@@ -422,6 +501,8 @@
     const portalState = {
       member: null,
       records: [],
+      tickets: [],
+      activeRmaRecord: null,
       statusFilter: 'all',
       locationFilter: 'all',
       search: '',
@@ -453,7 +534,7 @@
         if (portalState.statusFilter !== 'all' && r.warrantyStatus !== portalState.statusFilter) return false;
         if (portalState.locationFilter !== 'all' && (r.location || 'Unspecified') !== portalState.locationFilter) return false;
         if (portalState.search) {
-          const hay = [r.orderNo, r.brand, r.model, r.serialNumber, r.location, r.notes, r.purchaseDate, r.warrantyEndDate].join(' ').toLowerCase();
+          const hay = [r.orderNo, r.customerPo, r.invoiceNo, r.orderNotes, r.brand, r.model, r.serialNumber, r.location, r.notes, r.purchaseDate, r.warrantyEndDate].join(' ').toLowerCase();
           if (!hay.includes(portalState.search)) return false;
         }
         return true;
@@ -475,11 +556,23 @@
       for (const r of list) {
         const key = r.orderNo ? `ORD::${r.orderNo}` : `DATE::${r.purchaseDate}`;
         if (!gMap.has(key)) {
-          const g = { key, orderNo: r.orderNo || '', purchaseDate: r.purchaseDate, items: [] };
+          const g = {
+            key,
+            orderNo: r.orderNo || '',
+            customerPo: r.customerPo || '',
+            invoiceNo: r.invoiceNo || '',
+            orderNotes: r.orderNotes || '',
+            purchaseDate: r.purchaseDate,
+            items: [],
+          };
           gMap.set(key, g);
           groups.push(g);
         }
-        gMap.get(key).items.push(r);
+        const grp = gMap.get(key);
+        if (!grp.customerPo && r.customerPo) grp.customerPo = r.customerPo;
+        if (!grp.invoiceNo && r.invoiceNo) grp.invoiceNo = r.invoiceNo;
+        if (!grp.orderNotes && r.orderNotes) grp.orderNotes = r.orderNotes;
+        grp.items.push(r);
       }
 
       container.innerHTML = groups
@@ -531,9 +624,9 @@
                     </div>
 
                     <div class="no-print flex flex-row lg:flex-col items-center lg:items-end justify-end gap-2 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-aluminum/40">
-                      <a href="${contactHref}" class="px-4 py-2 rounded-full bg-matte-charcoal text-white text-xs font-medium hover:bg-amber-glow transition-colors whitespace-nowrap">
-                        ${r.warrantyStatus === 'expired' ? 'Renewal / Service' : 'Request RMA / Support'}
-                      </a>
+                      <button type="button" data-rma-eq-id="${r.id}" class="btn-open-rma px-4 py-2 rounded-full bg-matte-charcoal text-white text-xs font-medium hover:bg-amber-glow transition-colors whitespace-nowrap">
+                        ${r.warrantyStatus === 'expired' ? 'Renewal / RMA' : 'One-Click RMA / Support'}
+                      </button>
                     </div>
                   </div>
                 </article>
@@ -544,9 +637,11 @@
           return `
             <section class="print-card bg-white rounded-3xl border border-aluminum/60 overflow-hidden">
               <div class="px-5 sm:px-6 py-3.5 bg-arch-gray/65 border-b border-aluminum/45 flex flex-wrap items-center justify-between gap-2">
-                <div class="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm">
+                <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
                   <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-glow/15 text-amber-glow font-medium">Purchase Order</span>
                   ${groupHeader}
+                  ${g.customerPo ? `<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white border border-aluminum/70 text-matte-charcoal">Client PO: <strong class="font-mono">${esc(g.customerPo)}</strong></span>` : ''}
+                  ${g.invoiceNo ? `<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white border border-aluminum/70 text-matte-charcoal">Invoice: <strong class="font-mono">${esc(g.invoiceNo)}</strong></span>` : ''}
                 </div>
                 <div class="text-xs text-slate-warm">
                   Date: <span class="font-mono text-matte-charcoal">${esc(g.purchaseDate)}</span>
@@ -554,16 +649,171 @@
                   ${g.items.length} line item(s) (${totalQty} units)
                 </div>
               </div>
+              ${g.orderNotes ? `<div class="px-5 sm:px-6 py-2.5 bg-arch-gray/35 border-b border-aluminum/35 text-xs text-slate-warm whitespace-pre-wrap"><strong class="text-amber-glow">Order Notes:</strong> ${esc(g.orderNotes)}</div>` : ''}
               <div class="divide-y divide-aluminum/40">${rowsHtml}</div>
             </section>
           `;
         })
         .join('');
+
+      container.querySelectorAll('.btn-open-rma').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const rec = portalState.records.find((x) => x.id === Number(btn.dataset.rmaEqId)) || null;
+          openRmaModal(rec);
+        });
+      });
     }
+
+    function ticketStatusPill(status) {
+      if (status === 'resolved') return '<span class="member-badge-active px-2.5 py-0.5 rounded-full text-[11px] font-medium">✓ Resolved</span>';
+      if (status === 'in_progress') return '<span class="member-badge-expiring px-2.5 py-0.5 rounded-full text-[11px] font-medium">● In Progress</span>';
+      return '<span class="member-badge-expired px-2.5 py-0.5 rounded-full text-[11px] font-medium">● Open</span>';
+    }
+
+    function renderTickets() {
+      const sec = $('tickets-section');
+      const listEl = $('tickets-list');
+      const tickets = portalState.tickets || [];
+      $('tickets-count').textContent = tickets.length;
+      if (!tickets.length) {
+        sec.classList.add('hidden');
+        return;
+      }
+      sec.classList.remove('hidden');
+      listEl.innerHTML = tickets
+        .map((t) => `
+          <div class="bg-white rounded-2xl border border-aluminum/60 p-4 sm:p-5 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <code class="font-mono font-semibold text-amber-glow">${esc(t.ticketNo)}</code>
+                <span class="px-2 py-0.5 rounded bg-arch-gray text-matte-charcoal font-medium">${esc(t.issueType)}</span>
+                ${t.urgency === 'Urgent' || t.urgency === '急件' ? '<span class="member-badge-expired px-2 py-0.5 rounded-full text-[10px] font-semibold">Urgent</span>' : ''}
+                ${ticketStatusPill(t.status)}
+              </div>
+              <span class="text-[11px] text-slate-warm font-mono">${esc((t.createdAt || '').slice(0, 16))}</span>
+            </div>
+            ${t.brand || t.model ? `<p class="text-xs text-matte-charcoal font-medium">Hardware: ${esc(t.brand)} ${esc(t.model)}${t.serialNumber ? ` (S/N: <span class="font-mono">${esc(t.serialNumber)}</span>)` : ''}${t.location ? ` · ${esc(t.location)}` : ''}</p>` : ''}
+            <p class="text-xs text-slate-warm whitespace-pre-wrap leading-relaxed">${esc(t.description)}</p>
+            ${t.adminReply ? `<div class="rounded-xl bg-arch-gray/65 border border-amber-glow/35 px-3.5 py-2.5 text-xs text-matte-charcoal whitespace-pre-wrap"><strong class="text-amber-glow">Engineer Reply:</strong> ${esc(t.adminReply)}</div>` : ''}
+          </div>
+        `)
+        .join('');
+    }
+
+    function openRmaModal(record) {
+      portalState.activeRmaRecord = record || null;
+      const m = portalState.member || {};
+      const ctxLines = [
+        `<div class="flex flex-wrap items-center justify-between gap-2"><span class="font-semibold text-matte-charcoal">${esc(m.companyName || '')}${m.taxId ? ` (Tax ID: ${esc(m.taxId)})` : ''}</span><span class="text-[11px] text-amber-glow font-medium">Auto-verified Account</span></div>`,
+      ];
+      if (record) {
+        const wLabel = record.warrantyStatus === 'expired' ? `Expired (${record.warrantyEndDate})` : `Active (until ${record.warrantyEndDate})`;
+        ctxLines.push(
+          `<div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1 text-slate-warm">` +
+            `<div>Hardware: <strong class="text-matte-charcoal">${esc(record.brand)} ${esc(record.model)}</strong></div>` +
+            `<div>S/N: <code class="font-mono text-matte-charcoal">${esc(record.serialNumber || '—')}</code></div>` +
+            `<div>Location: <span class="text-matte-charcoal">${esc(record.location || '—')}</span></div>` +
+            `<div>Warranty: <span class="text-matte-charcoal">${esc(wLabel)}</span></div>` +
+            (record.orderNo || record.customerPo || record.invoiceNo
+              ? `<div class="sm:col-span-2">Docs: <span class="font-mono text-matte-charcoal">${[record.orderNo && `Enzo PO ${record.orderNo}`, record.customerPo && `Client PO ${record.customerPo}`, record.invoiceNo && `Invoice ${record.invoiceNo}`].filter(Boolean).join(' | ')}</span></div>`
+              : '') +
+          `</div>`
+        );
+        $('rma-issue-type').value = record.warrantyStatus === 'expired' ? 'Warranty Extension / Renewal' : 'Hardware RMA / Repair';
+      } else {
+        ctxLines.push(`<p class="text-slate-warm">General after-sales engineering &amp; support inquiry</p>`);
+        $('rma-issue-type').value = 'Hardware RMA / Repair';
+      }
+      $('rma-context-card').innerHTML = ctxLines.join('');
+      $('rma-contact-name').value = m.contactName || '';
+      $('rma-contact-phone').value = m.contactPhone || '';
+      $('rma-contact-email').value = m.contactEmail || '';
+      $('rma-desc').value = '';
+      $('rma-urgency').value = 'Normal';
+      $('rma-feedback').classList.add('hidden');
+      $('rma-form').classList.remove('hidden');
+      $('rma-success-box').classList.add('hidden');
+      $('rma-modal').classList.remove('hidden');
+      setTimeout(() => $('rma-desc').focus(), 80);
+    }
+
+    function closeRmaModal() {
+      $('rma-modal').classList.add('hidden');
+    }
+
+    $('btn-general-rma')?.addEventListener('click', () => openRmaModal(null));
+    $('rma-modal-close')?.addEventListener('click', closeRmaModal);
+    $('rma-cancel-btn')?.addEventListener('click', closeRmaModal);
+    $('rma-done-btn')?.addEventListener('click', closeRmaModal);
+
+    $('rma-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fb = $('rma-feedback');
+      fb.classList.add('hidden');
+      const btn = $('rma-submit-btn');
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+      try {
+        const rec = portalState.activeRmaRecord;
+        const payload = {
+          equipmentId: rec?.id || null,
+          issueType: $('rma-issue-type').value,
+          urgency: $('rma-urgency').value,
+          contactName: $('rma-contact-name').value.trim(),
+          contactPhone: $('rma-contact-phone').value.trim(),
+          contactEmail: $('rma-contact-email').value.trim(),
+          description: $('rma-desc').value.trim(),
+        };
+        const res = await fetch('/api/member/ticket', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Submission failed');
+
+        const tk = data.ticket;
+        try {
+          const emailForm = new FormData();
+          emailForm.append('access_key', '4ea356a5-685e-480f-a100-680d63f36c83');
+          emailForm.append('from_name', 'enzo.com.tw Enterprise Warranty Portal');
+          emailForm.append(
+            'subject',
+            `[Client RMA ${tk.urgency === 'Urgent' ? 'URGENT ' : ''}${tk.ticketNo}] ${tk.companyName}${tk.model ? ` | ${tk.brand} ${tk.model}` : ''}`
+          );
+          emailForm.append('Ticket No', tk.ticketNo);
+          emailForm.append('Company', `${tk.companyName}${tk.taxId ? ` (Tax ID: ${tk.taxId})` : ''}`);
+          emailForm.append('Account', tk.username);
+          emailForm.append('Contact', tk.contactName);
+          emailForm.append('Phone', tk.contactPhone);
+          emailForm.append('Email', tk.contactEmail || 'N/A');
+          emailForm.append('Type', `${tk.issueType} (${tk.urgency})`);
+          if (tk.brand || tk.model) {
+            emailForm.append('Hardware', `${tk.brand} ${tk.model} | S/N: ${tk.serialNumber || 'N/A'} | Room: ${tk.location || 'N/A'}`);
+            emailForm.append('Warranty', `${tk.warrantyStatus} (Until: ${tk.warrantyEndDate || '—'})`);
+            emailForm.append('Docs', [tk.orderNo && `Enzo PO:${tk.orderNo}`, tk.customerPo && `Client PO:${tk.customerPo}`, tk.invoiceNo && `Invoice:${tk.invoiceNo}`].filter(Boolean).join(' / ') || 'None');
+          }
+          emailForm.append('Description', tk.description);
+          await fetch('https://api.web3forms.com/submit', { method: 'POST', body: emailForm });
+        } catch {}
+
+        $('rma-success-no').textContent = tk.ticketNo;
+        $('rma-form').classList.add('hidden');
+        $('rma-success-box').classList.remove('hidden');
+        await loadSession();
+      } catch (err) {
+        fb.textContent = err.message;
+        fb.className = 'text-xs rounded-xl px-3.5 py-2.5 bg-red-50 text-red-700 border border-red-200';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Submit RMA Ticket';
+      }
+    });
 
     function showDashboard(data) {
       portalState.member = data.member;
       portalState.records = data.records || [];
+      portalState.tickets = data.tickets || [];
       $('view-loading').classList.add('hidden');
       $('view-login').classList.add('hidden');
       $('view-dashboard').classList.remove('hidden');
@@ -593,6 +843,7 @@
         [...locSet].sort().map((loc) => `<option value="${esc(loc)}">${esc(loc)}</option>`).join('');
 
       renderEquipment();
+      renderTickets();
     }
 
     async function loadSession() {
@@ -677,11 +928,13 @@
     $('filter-location').addEventListener('change', (e) => {
       portalState.locationFilter = e.target.value;
       renderEquipment();
+      renderTickets();
     });
 
     $('filter-search').addEventListener('input', (e) => {
       portalState.search = e.target.value.trim().toLowerCase();
       renderEquipment();
+      renderTickets();
     });
 
     const closePwdModal = () => {

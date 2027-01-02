@@ -113,14 +113,40 @@
 
     const rows = lines.map(splitLine);
     const first = (rows[0][0] || '').toLowerCase();
-    const hasOrderCol = first === '採購單號' || first === 'order_no' || first === 'orderno' || first === 'po';
-    const isHeader = hasOrderCol || first === 'brand' || first === '品牌' || first === '設備品牌';
+    const hasExtendedOrderCols = first === '恩左單號' || first === '採購單號' || first === 'order_no' || first === 'orderno' || first === 'po';
+    const second = (rows[0][1] || '').toLowerCase();
+    const hasCustomerPoCol = hasExtendedOrderCols && (second.includes('客戶') || second.includes('customer_po') || second.includes('cpo'));
+    const isHeader = hasExtendedOrderCols || first === 'brand' || first === '品牌' || first === '設備品牌';
     const startIdx = isHeader ? 1 : 0;
 
     const records = [];
     for (let i = startIdx; i < rows.length; i++) {
       const r = rows[i];
-      if (hasOrderCol) {
+      if (hasCustomerPoCol) {
+        // 恩左單號,客戶採購單號,電子發票號碼,整單備註,品牌,型號,數量,序號,安裝位置,採購日期,保固月數,保固到期日,產品頁網址,單品備註
+        if (r.length < 6 || (!r[4] && !r[5])) continue;
+        const purchaseDate = (r[9] || todayIso()).replace(/\//g, '-');
+        const warrantyMonths = Number(r[10]) || 24;
+        const warrantyEndDate = (r[11] || '').replace(/\//g, '-') || calcEndDate(purchaseDate, warrantyMonths);
+        const brand = r[4] || '';
+        const model = r[5] || '';
+        records.push({
+          orderNo: r[0] || '',
+          customerPo: r[1] || '',
+          invoiceNo: r[2] || '',
+          orderNotes: r[3] || '',
+          brand,
+          model,
+          quantity: Math.max(1, Number(r[6]) || 1),
+          serialNumber: r[7] || '',
+          location: r[8] || '',
+          purchaseDate,
+          warrantyMonths,
+          warrantyEndDate,
+          productUrl: r[12] || matchProductUrl(brand, model),
+          notes: r[13] || '',
+        });
+      } else if (hasExtendedOrderCols) {
         if (r.length < 3 || (!r[1] && !r[2])) continue;
         const purchaseDate = (r[6] || todayIso()).replace(/\//g, '-');
         const warrantyMonths = Number(r[7]) || 24;
@@ -129,6 +155,9 @@
         const model = r[2] || '';
         records.push({
           orderNo: r[0] || '',
+          customerPo: '',
+          invoiceNo: '',
+          orderNotes: '',
           brand,
           model,
           quantity: Math.max(1, Number(r[3]) || 1),
@@ -149,6 +178,9 @@
         const model = r[1] || '';
         records.push({
           orderNo: '',
+          customerPo: '',
+          invoiceNo: '',
+          orderNotes: '',
           brand,
           model,
           quantity: Math.max(1, Number(r[2]) || 1),
@@ -182,6 +214,7 @@
     loaded: false,
     dbConfigured: true,
     members: [],
+    tickets: [],
     selectedId: null,
     equipment: [],
     editingEqId: null,
@@ -220,10 +253,25 @@
               <p class="text-xs text-slate-warm mt-0.5">建立客戶專屬帳密並維護「單張多設備採購單」與保固紀錄，客戶登入 <a href="member.html" target="_blank" rel="noopener" class="text-amber-glow underline font-medium">/member</a> 即可即時查詢。</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
+              <button id="p5-tickets-toggle" type="button" class="px-3.5 py-2 rounded-full border border-amber-300 bg-amber-50 text-amber-900 text-xs font-medium hover:bg-amber-100">
+                🛠️ 客戶報修單收件匣（<span id="p5-open-tickets-count">0</span>）
+              </button>
               <a href="member.html" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-full border border-aluminum text-xs text-slate-warm hover:text-matte-charcoal">開啟客戶前台 /member &nearr;</a>
               <button id="p5-refresh-btn" type="button" class="px-3.5 py-2 rounded-full border border-aluminum text-xs text-slate-warm hover:text-matte-charcoal">重新整理</button>
               <button id="p5-new-member-btn" type="button" class="px-4 py-2 rounded-full bg-matte-charcoal text-white text-xs font-medium hover:bg-amber-glow transition-colors">＋ 新增客戶帳號</button>
             </div>
+          </div>
+
+          <!-- Repair Tickets Inbox Drawer (collapsible) -->
+          <div id="p5-tickets-panel" class="hidden bg-white rounded-2xl border border-amber-300/80 p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-aluminum/40">
+              <div>
+                <h3 class="text-sm font-semibold text-matte-charcoal">企業客戶線上報修單收件匣（共 <span id="p5-all-tickets-count">0</span> 件）</h3>
+                <p class="text-[11px] text-slate-warm mt-0.5">更新處理狀態並填寫工程師回覆後，客戶登入 /member 會即時看到最新進度。</p>
+              </div>
+              <button id="p5-tickets-close" type="button" class="text-xs text-slate-warm hover:text-matte-charcoal">收合收件匣</button>
+            </div>
+            <div id="p5-tickets-list" class="space-y-3 max-h-[55vh] overflow-y-auto"></div>
           </div>
 
           <!-- Main Split Workspace -->
@@ -397,12 +445,12 @@
                       <button id="p5-csv-template-btn" type="button" class="text-[11px] text-amber-glow underline font-medium">下載 CSV 範本檔</button>
                     </div>
                     <p class="text-[11px] text-slate-warm leading-relaxed">
-                      欄位順序：<code class="bg-white px-1 rounded">採購單號,品牌,型號,數量,序號,安裝位置,採購日期(YYYY-MM-DD),保固月數,保固到期日(可留空),產品頁網址(可留空),備註</code>
+                      欄位順序：<code class="bg-white px-1 rounded">恩左單號,客戶採購單號,電子發票號碼,整單備註,品牌,型號,數量,序號,安裝位置,採購日期(YYYY-MM-DD),保固月數,保固到期日(可留空),產品頁網址(可留空),單品備註</code>
                     </p>
                     <div class="flex flex-wrap items-center gap-2">
                       <input id="p5-csv-file" type="file" accept=".csv,text/csv" class="text-xs" />
                     </div>
-                    <textarea id="p5-csv-text" rows="5" placeholder="PO-20261231,Yealink,MeetingBar A40,1,YL26010001,台中總部會議室,2026-12-31,24,,product-yealink-a40.html,主機含安裝&#10;PO-20261231,Yealink,VCM36-W,2,YL26010002,台中總部會議室,2026-12-31,24,,product-yealink-vcm36-w.html,無線擴充麥克風" class="input-base font-mono text-xs"></textarea>
+                    <textarea id="p5-csv-text" rows="5" placeholder="PO-20261231,CPO-2026-0088,AB-12345678,含現場安裝與教育訓練,Yealink,MeetingBar A40,1,YL26010001,台中總部會議室,2026-12-31,24,,product-yealink-a40.html,主機&#10;PO-20261231,CPO-2026-0088,AB-12345678,含現場安裝與教育訓練,Yealink,VCM36-W,2,YL26010002,台中總部會議室,2026-12-31,24,,product-yealink-vcm36-w.html,無線麥克風" class="input-base font-mono text-xs"></textarea>
                     <div class="flex items-center justify-between gap-2">
                       <span id="p5-csv-preview" class="text-[11px] text-slate-warm">可上傳 CSV 檔或直接貼上 Excel 逗號分隔資料</span>
                       <div class="flex gap-2">
@@ -423,29 +471,45 @@
                     </div>
 
                     <!-- Shared Order Header -->
-                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-white rounded-xl border border-aluminum/50 p-3.5">
-                      <div>
-                        <label class="block text-xs font-medium mb-1">採購單號／案件名稱</label>
-                        <input id="p5-ord-no" type="text" placeholder="例：PO-20261231 台中總部" class="input-base font-mono" />
+                    <div class="bg-white rounded-xl border border-aluminum/50 p-3.5 space-y-3">
+                      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                          <label class="block text-xs font-medium mb-1">恩左單號／案件名稱</label>
+                          <input id="p5-ord-no" type="text" placeholder="例：PO-20261231 台中總部" class="input-base font-mono" />
+                        </div>
+                        <div>
+                          <label class="block text-xs font-medium mb-1">客戶採購單號（Customer PO）</label>
+                          <input id="p5-ord-cpo" type="text" placeholder="例：CPO-2026-0088（選填）" class="input-base font-mono" />
+                        </div>
+                        <div>
+                          <label class="block text-xs font-medium mb-1">電子發票號碼</label>
+                          <input id="p5-ord-inv" type="text" placeholder="例：AB-12345678（選填）" class="input-base font-mono uppercase" />
+                        </div>
+                      </div>
+                      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                          <label class="block text-xs font-medium mb-1">採購／交機日期 <span class="text-red-500">*</span></label>
+                          <input id="p5-ord-date" type="date" required class="input-base" />
+                        </div>
+                        <div>
+                          <label class="block text-xs font-medium mb-1">預設安裝位置</label>
+                          <input id="p5-ord-loc" type="text" placeholder="例：台中總部 / 會議室" class="input-base" />
+                        </div>
+                        <div>
+                          <label class="block text-xs font-medium mb-1">預設保固期（月）</label>
+                          <select id="p5-ord-months" class="input-base">
+                            <option value="12">12 個月（1 年）</option>
+                            <option value="24" selected>24 個月（2 年）</option>
+                            <option value="36">36 個月（3 年）</option>
+                            <option value="60">60 個月（5 年）</option>
+                            <option value="6">6 個月</option>
+                            <option value="18">18 個月</option>
+                          </select>
+                        </div>
                       </div>
                       <div>
-                        <label class="block text-xs font-medium mb-1">採購／交機日期 <span class="text-red-500">*</span></label>
-                        <input id="p5-ord-date" type="date" required class="input-base" />
-                      </div>
-                      <div>
-                        <label class="block text-xs font-medium mb-1">預設安裝位置</label>
-                        <input id="p5-ord-loc" type="text" placeholder="例：台中總部 / 會議室" class="input-base" />
-                      </div>
-                      <div>
-                        <label class="block text-xs font-medium mb-1">預設保固期（月）</label>
-                        <select id="p5-ord-months" class="input-base">
-                          <option value="12">12 個月（1 年）</option>
-                          <option value="24" selected>24 個月（2 年）</option>
-                          <option value="36">36 個月（3 年）</option>
-                          <option value="60">60 個月（5 年）</option>
-                          <option value="6">6 個月</option>
-                          <option value="18">18 個月</option>
-                        </select>
+                        <label class="block text-xs font-medium mb-1">整單備註／補充說明（空白自由填寫，客戶可見）</label>
+                        <textarea id="p5-ord-notes" rows="2" placeholder="可自由填寫本案補充說明、保固特約、驗收事項或聯絡備忘（選填）" class="input-base"></textarea>
                       </div>
                     </div>
 
@@ -473,8 +537,16 @@
                     <datalist id="p5-edit-model-list"></datalist>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div>
-                        <label class="block text-xs font-medium mb-1">採購單號／案件名稱</label>
+                        <label class="block text-xs font-medium mb-1">恩左單號／案件名稱</label>
                         <input id="p5-eq-orderno" type="text" placeholder="例：PO-20261231" class="input-base font-mono" />
+                      </div>
+                      <div>
+                        <label class="block text-xs font-medium mb-1">客戶採購單號（Customer PO）</label>
+                        <input id="p5-eq-cpo" type="text" placeholder="例：CPO-2026-0088" class="input-base font-mono" />
+                      </div>
+                      <div>
+                        <label class="block text-xs font-medium mb-1">電子發票號碼</label>
+                        <input id="p5-eq-inv" type="text" placeholder="例：AB-12345678" class="input-base font-mono uppercase" />
                       </div>
                       <div>
                         <label class="block text-xs font-medium mb-1">品牌 <span class="text-red-500">*</span></label>
@@ -492,7 +564,7 @@
                         <label class="block text-xs font-medium mb-1">設備序號（S/N）</label>
                         <input id="p5-eq-sn" type="text" placeholder="例：YL260300188" class="input-base font-mono" />
                       </div>
-                      <div>
+                      <div class="sm:col-span-2">
                         <label class="block text-xs font-medium mb-1">安裝位置／會議室名稱</label>
                         <input id="p5-eq-loc" type="text" placeholder="例：台中總部 / 會議室" class="input-base" />
                       </div>
@@ -520,8 +592,12 @@
                         <input id="p5-eq-url" type="text" placeholder="例：product-yealink-a40.html" class="input-base font-mono" />
                       </div>
                       <div class="sm:col-span-2">
-                        <label class="block text-xs font-medium mb-1">保固條款／備註（客戶可見）</label>
+                        <label class="block text-xs font-medium mb-1">單品保固條款／備註（客戶可見）</label>
                         <input id="p5-eq-notes" type="text" placeholder="例：原廠兩年保固，含 WPP30 無線簡報器與現場安裝驗收" class="input-base" />
+                      </div>
+                      <div class="sm:col-span-3">
+                        <label class="block text-xs font-medium mb-1">整單備註／補充說明（空白自由填寫，客戶可見）</label>
+                        <textarea id="p5-eq-ordernotes" rows="2" placeholder="可自由填寫本張採購單的補充說明（選填）" class="input-base"></textarea>
                       </div>
                     </div>
                     <div class="flex justify-end gap-2 pt-1">
@@ -696,6 +772,9 @@
         q('p5-eq-form').classList.add('hidden');
         q('p5-csv-box').classList.add('hidden');
         q('p5-ord-no').value = prefill.orderNo ?? defaultOrderNo();
+        q('p5-ord-cpo').value = prefill.customerPo || '';
+        q('p5-ord-inv').value = prefill.invoiceNo || '';
+        q('p5-ord-notes').value = prefill.orderNotes || '';
         q('p5-ord-date').value = prefill.purchaseDate || todayIso();
         q('p5-ord-loc').value = prefill.location || '';
         q('p5-ord-months').value = String(prefill.warrantyMonths || 24);
@@ -756,6 +835,9 @@
         e.preventDefault();
         if (!state.selectedId) return;
         const orderNo = q('p5-ord-no').value.trim();
+        const customerPo = q('p5-ord-cpo').value.trim();
+        const invoiceNo = q('p5-ord-inv').value.trim().toUpperCase();
+        const orderNotes = q('p5-ord-notes').value.trim();
         const purchaseDate = q('p5-ord-date').value;
         const defaultLoc = q('p5-ord-loc').value.trim();
         const rowEls = [...q('p5-ord-rows').querySelectorAll('.p5-ord-row')];
@@ -770,6 +852,9 @@
           const warrantyEndDate = row.querySelector('.p5-r-edate').value || calcEndDate(purchaseDate, warrantyMonths);
           return {
             orderNo,
+            customerPo,
+            invoiceNo,
+            orderNotes,
             brand,
             model,
             quantity: Math.max(1, Number(row.querySelector('.p5-r-qty').value) || 1),
@@ -888,6 +973,9 @@
           state.members = Array.isArray(data.members) ? data.members : [];
           state.loaded = true;
           renderMemberList();
+          if (state.dbConfigured) {
+            loadTickets();
+          }
           if (preserveSelected && state.selectedId) {
             const exists = state.members.some((m) => m.id === state.selectedId);
             if (exists) {
@@ -968,6 +1056,9 @@
             const g = {
               key,
               orderNo: r.orderNo || '',
+              customerPo: r.customerPo || '',
+              invoiceNo: r.invoiceNo || '',
+              orderNotes: r.orderNotes || '',
               purchaseDate: r.purchaseDate,
               defaultLocation: r.location || '',
               defaultMonths: r.warrantyMonths || 24,
@@ -976,7 +1067,11 @@
             map.set(key, g);
             groups.push(g);
           }
-          map.get(key).items.push(r);
+          const grp = map.get(key);
+          if (!grp.customerPo && r.customerPo) grp.customerPo = r.customerPo;
+          if (!grp.invoiceNo && r.invoiceNo) grp.invoiceNo = r.invoiceNo;
+          if (!grp.orderNotes && r.orderNotes) grp.orderNotes = r.orderNotes;
+          grp.items.push(r);
         }
 
         q('p5-eq-list').innerHTML = groups
@@ -1019,10 +1114,13 @@
                   <div class="flex flex-wrap items-center gap-2 text-xs">
                     <span class="px-2 py-0.5 rounded-full bg-amber-glow/15 text-amber-glow font-medium text-[11px]">採購單</span>
                     ${heading}
+                    ${g.customerPo ? `<span class="px-2 py-0.5 rounded bg-white border border-aluminum/70 text-[11px] text-matte-charcoal">客戶單號：<code class="font-mono">${esc(g.customerPo)}</code></span>` : ''}
+                    ${g.invoiceNo ? `<span class="px-2 py-0.5 rounded bg-white border border-aluminum/70 text-[11px] text-matte-charcoal">發票：<code class="font-mono">${esc(g.invoiceNo)}</code></span>` : ''}
                     <span class="text-slate-warm">· ${esc(g.purchaseDate)} · 共 ${g.items.length} 種設備 / ${totalQty} 台</span>
                   </div>
                   <button type="button" data-add-to-group="${gi}" class="px-3 py-1 rounded-full bg-white border border-amber-glow/60 text-amber-glow text-[11px] font-medium hover:bg-amber-glow hover:text-white transition-colors">＋ 補登設備到此單</button>
                 </div>
+                ${g.orderNotes ? `<div class="px-4 py-2 bg-amber-50/60 border-b border-aluminum/30 text-[11px] text-matte-charcoal whitespace-pre-wrap"><strong class="text-amber-glow">整單備註：</strong>${esc(g.orderNotes)}</div>` : ''}
                 <div class="divide-y divide-aluminum/35">${itemsHtml}</div>
               </div>
             `;
@@ -1035,6 +1133,9 @@
             if (!g) return;
             openOrderForm({
               orderNo: g.orderNo || `PO-${g.purchaseDate.replace(/-/g, '')}`,
+              customerPo: g.customerPo || '',
+              invoiceNo: g.invoiceNo || '',
+              orderNotes: g.orderNotes || '',
               purchaseDate: g.purchaseDate,
               location: g.defaultLocation,
               warrantyMonths: g.defaultMonths,
@@ -1058,6 +1159,9 @@
         q('p5-order-form').classList.add('hidden');
         q('p5-csv-box').classList.add('hidden');
         q('p5-eq-orderno').value = record.orderNo || '';
+        q('p5-eq-cpo').value = record.customerPo || '';
+        q('p5-eq-inv').value = record.invoiceNo || '';
+        q('p5-eq-ordernotes').value = record.orderNotes || '';
         q('p5-eq-brand').value = record.brand || '';
         populateModelDatalist(q('p5-edit-model-list'), record.brand || '');
         q('p5-eq-model').value = record.model || '';
@@ -1111,6 +1215,9 @@
             id: state.editingEqId,
             memberId: state.selectedId,
             orderNo: q('p5-eq-orderno').value.trim(),
+            customerPo: q('p5-eq-cpo').value.trim(),
+            invoiceNo: q('p5-eq-inv').value.trim().toUpperCase(),
+            orderNotes: q('p5-eq-ordernotes').value.trim(),
             brand,
             model,
             quantity: Number(q('p5-eq-qty').value) || 1,
@@ -1151,6 +1258,128 @@
           showToast(err.message, 'error');
         }
       }
+
+      // ==================== REPAIR TICKETS INBOX ====================
+      async function loadTickets() {
+        try {
+          const res = await fetch('/api/admin/member-tickets', { cache: 'no-store' });
+          const data = await res.json();
+          if (!res.ok) return;
+          state.tickets = Array.isArray(data.tickets) ? data.tickets : [];
+          renderTicketsInbox();
+        } catch {}
+      }
+
+      function renderTicketsInbox() {
+        const openCount = state.tickets.filter((t) => t.status !== 'resolved').length;
+        q('p5-open-tickets-count').textContent = openCount;
+        q('p5-all-tickets-count').textContent = state.tickets.length;
+        const container = q('p5-tickets-list');
+        if (!state.tickets.length) {
+          container.innerHTML = '<div class="p-6 text-center text-xs text-slate-warm">目前尚無客戶提交線上報修單。</div>';
+          return;
+        }
+        container.innerHTML = state.tickets
+          .map((t) => {
+            const stBadge =
+              t.status === 'resolved'
+                ? '<span class="px-2 py-0.5 rounded-full text-[11px] bg-emerald-50 text-emerald-700 border border-emerald-200">✓ 已結案</span>'
+                : t.status === 'in_progress'
+                ? '<span class="px-2 py-0.5 rounded-full text-[11px] bg-amber-50 text-amber-800 border border-amber-300">● 處理中</span>'
+                : '<span class="px-2 py-0.5 rounded-full text-[11px] bg-red-50 text-red-700 border border-red-200">● 待處理</span>';
+            return `
+              <div class="rounded-xl border border-aluminum/60 p-4 space-y-2.5 bg-arch-gray/25" data-ticket-card="${t.id}">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-2 text-xs">
+                    <code class="font-mono font-semibold text-amber-glow">${esc(t.ticketNo)}</code>
+                    <strong class="text-matte-charcoal">${esc(t.companyName)}</strong>
+                    <span class="px-2 py-0.5 rounded bg-white border border-aluminum/60">${esc(t.issueType)}</span>
+                    ${t.urgency === '急件' || t.urgency === 'Urgent' ? '<span class="px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-semibold">急件</span>' : ''}
+                    ${stBadge}
+                  </div>
+                  <span class="text-[11px] text-slate-warm font-mono">${esc((t.createdAt || '').slice(0, 16))} UTC</span>
+                </div>
+                <div class="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-slate-warm">
+                  <span>聯絡人：<strong class="text-matte-charcoal">${esc(t.contactName)}</strong></span>
+                  <span>電話：<strong class="text-matte-charcoal">${esc(t.contactPhone || '—')}</strong></span>
+                  ${t.contactEmail ? `<span>Email：${esc(t.contactEmail)}</span>` : ''}
+                  ${t.brand || t.model ? `<span>設備：<strong class="text-matte-charcoal">${esc(t.brand)} ${esc(t.model)}</strong>${t.serialNumber ? ` (S/N: ${esc(t.serialNumber)})` : ''}</span>` : ''}
+                  ${t.location ? `<span>位置：${esc(t.location)}</span>` : ''}
+                  ${t.orderNo ? `<span>單號：${esc(t.orderNo)}</span>` : ''}
+                  ${t.invoiceNo ? `<span>發票：${esc(t.invoiceNo)}</span>` : ''}
+                </div>
+                <div class="rounded-lg bg-white border border-aluminum/45 p-3 text-xs text-matte-charcoal whitespace-pre-wrap">${esc(t.description)}</div>
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-end pt-1">
+                  <div class="sm:col-span-3">
+                    <label class="block text-[11px] text-slate-warm mb-1">處理狀態</label>
+                    <select class="p5-tk-status input-base">
+                      <option value="open" ${t.status === 'open' ? 'selected' : ''}>待處理</option>
+                      <option value="in_progress" ${t.status === 'in_progress' ? 'selected' : ''}>處理中</option>
+                      <option value="resolved" ${t.status === 'resolved' ? 'selected' : ''}>已結案</option>
+                    </select>
+                  </div>
+                  <div class="sm:col-span-7">
+                    <label class="block text-[11px] text-slate-warm mb-1">工程師回覆（客戶可見）</label>
+                    <input type="text" class="p5-tk-reply input-base" value="${esc(t.adminReply || '')}" placeholder="例：已安排工程師 1/5 上午 10:00 到場檢測" />
+                  </div>
+                  <div class="sm:col-span-2 flex gap-1.5">
+                    <button type="button" data-tk-save="${t.id}" class="flex-1 py-2 rounded-lg bg-matte-charcoal text-white text-xs font-medium hover:bg-amber-glow">更新</button>
+                    <button type="button" data-tk-del="${t.id}" class="px-2.5 py-2 rounded-lg border border-red-200 text-red-600 text-xs hover:bg-red-50" title="刪除">✕</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        container.querySelectorAll('[data-tk-save]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const id = Number(btn.dataset.tkSave);
+            const card = btn.closest('[data-ticket-card]');
+            const status = card.querySelector('.p5-tk-status').value;
+            const adminReply = card.querySelector('.p5-tk-reply').value.trim();
+            btn.disabled = true;
+            try {
+              const res = await fetch('/api/admin/member-tickets', {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id, status, adminReply }),
+              });
+              const data = await res.json();
+              if (!res.ok) throw new Error(data.error || '更新失敗');
+              showToast('報修單狀態與回覆已更新！');
+              await loadTickets();
+            } catch (err) {
+              showToast(err.message, 'error');
+            } finally {
+              btn.disabled = false;
+            }
+          });
+        });
+
+        container.querySelectorAll('[data-tk-del]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            if (!confirm('確定要刪除此筆報修紀錄嗎？')) return;
+            const id = Number(btn.dataset.tkDel);
+            try {
+              const res = await fetch(`/api/admin/member-tickets?id=${id}`, { method: 'DELETE' });
+              const data = await res.json();
+              if (!res.ok) throw new Error(data.error || '刪除失敗');
+              showToast('已刪除報修單');
+              await loadTickets();
+            } catch (err) {
+              showToast(err.message, 'error');
+            }
+          });
+        });
+      }
+
+      q('p5-tickets-toggle').addEventListener('click', () => {
+        q('p5-tickets-panel').classList.toggle('hidden');
+      });
+      q('p5-tickets-close').addEventListener('click', () => {
+        q('p5-tickets-panel').classList.add('hidden');
+      });
 
       // ==================== OTHER EVENTS ====================
       q('p5-member-search').addEventListener('input', renderMemberList);
@@ -1290,10 +1519,10 @@
 
       q('p5-csv-template-btn').addEventListener('click', () => {
         const csv =
-          '\uFEFF採購單號,品牌,型號,數量,序號,安裝位置,採購日期,保固月數,保固到期日,產品頁網址,備註\n' +
-          'PO-20261231,Yealink,MeetingBar A40,1,YL26010001,台中總部會議室,2026-12-31,24,,product-yealink-a40.html,視訊主機含現場安裝\n' +
-          'PO-20261231,Yealink,VCM36-W,2,YL26010002,台中總部會議室,2026-12-31,24,,product-yealink-vcm36-w.html,無線擴充麥克風\n' +
-          'PO-20261231,Yealink,WPP30,1,YL26010003,台中總部會議室,2026-12-31,24,,product-yealink-wpp30.html,無線簡報器\n';
+          '\uFEFF恩左單號,客戶採購單號,電子發票號碼,整單備註,品牌,型號,數量,序號,安裝位置,採購日期,保固月數,保固到期日,產品頁網址,單品備註\n' +
+          'PO-20261231,CPO-2026-0088,AB-12345678,含現場安裝與教育訓練,Yealink,MeetingBar A40,1,YL26010001,台中總部會議室,2026-12-31,24,,product-yealink-a40.html,視訊主機\n' +
+          'PO-20261231,CPO-2026-0088,AB-12345678,含現場安裝與教育訓練,Yealink,VCM36-W,2,YL26010002,台中總部會議室,2026-12-31,24,,product-yealink-vcm36-w.html,無線擴充麥克風\n' +
+          'PO-20261231,CPO-2026-0088,AB-12345678,含現場安裝與教育訓練,Yealink,WPP30,1,YL26010003,台中總部會議室,2026-12-31,24,,product-yealink-wpp30.html,無線簡報器\n';
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);

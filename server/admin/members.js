@@ -269,6 +269,9 @@ function normalizeEquipmentInput(raw) {
 
   return {
     orderNo: String(raw?.orderNo || '').trim(),
+    customerPo: String(raw?.customerPo || '').trim(),
+    invoiceNo: String(raw?.invoiceNo || '').trim().toUpperCase(),
+    orderNotes: String(raw?.orderNotes || '').trim(),
     brand,
     model,
     productUrl: sanitizeProductUrl(raw?.productUrl),
@@ -298,7 +301,7 @@ export async function onAdminListEquipment({ request, env }) {
   await ensureMemberTables(db);
   const { results } = await db
     .prepare(
-      `SELECT id, member_id, order_no, brand, model, product_url, quantity, serial_number,
+      `SELECT id, member_id, order_no, customer_po, invoice_no, order_notes, brand, model, product_url, quantity, serial_number,
               location, purchase_date, warranty_months, warranty_end_date, notes,
               created_at, updated_at
        FROM equipment_records
@@ -315,6 +318,9 @@ export async function onAdminListEquipment({ request, env }) {
         id: row.id,
         memberId: row.member_id,
         orderNo: row.order_no || '',
+        customerPo: row.customer_po || '',
+        invoiceNo: row.invoice_no || '',
+        orderNotes: row.order_notes || '',
         brand: row.brand,
         model: row.model,
         productUrl: row.product_url || '',
@@ -370,9 +376,9 @@ export async function onAdminCreateEquipment({ request, env }) {
 
   const stmt = db.prepare(
     `INSERT INTO equipment_records (
-       member_id, order_no, brand, model, product_url, quantity, serial_number,
+       member_id, order_no, customer_po, invoice_no, order_notes, brand, model, product_url, quantity, serial_number,
        location, purchase_date, warranty_months, warranty_end_date, notes
-     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
   );
 
   await db.batch(
@@ -380,6 +386,9 @@ export async function onAdminCreateEquipment({ request, env }) {
       stmt.bind(
         memberId,
         r.orderNo,
+        r.customerPo,
+        r.invoiceNo,
+        r.orderNotes,
         r.brand,
         r.model,
         r.productUrl,
@@ -427,13 +436,16 @@ export async function onAdminUpdateEquipment({ request, env }) {
   await db
     .prepare(
       `UPDATE equipment_records
-       SET order_no = ?, brand = ?, model = ?, product_url = ?, quantity = ?, serial_number = ?,
+       SET order_no = ?, customer_po = ?, invoice_no = ?, order_notes = ?, brand = ?, model = ?, product_url = ?, quantity = ?, serial_number = ?,
            location = ?, purchase_date = ?, warranty_months = ?, warranty_end_date = ?,
            notes = ?, updated_at = datetime('now')
        WHERE id = ?`
     )
     .bind(
       rec.orderNo,
+      rec.customerPo,
+      rec.invoiceNo,
+      rec.orderNotes,
       rec.brand,
       rec.model,
       rec.productUrl,
@@ -466,5 +478,124 @@ export async function onAdminDeleteEquipment({ request, env }) {
 
   await ensureMemberTables(db);
   await db.prepare('DELETE FROM equipment_records WHERE id = ?').bind(id).run();
+  return jsonResponse({ ok: true, deletedId: id });
+}
+
+// ==================== REPAIR / SUPPORT TICKETS MANAGEMENT ====================
+
+export async function onAdminListTickets({ request, env }) {
+  const unauth = await requireAdmin(request, env);
+  if (unauth) return unauth;
+
+  const db = getMemberDb(env);
+  if (!db) return jsonResponse({ dbConfigured: false, tickets: [] });
+
+  await ensureMemberTables(db);
+  const url = new URL(request.url);
+  const memberIdParam = Number(url.searchParams.get('member_id'));
+
+  let stmt;
+  if (Number.isInteger(memberIdParam) && memberIdParam > 0) {
+    stmt = db
+      .prepare(
+        `SELECT t.*, m.company_name, m.username, m.tax_id
+         FROM repair_tickets t
+         JOIN members m ON m.id = t.member_id
+         WHERE t.member_id = ?
+         ORDER BY CASE t.status WHEN 'open' THEN 0 WHEN 'in_progress' THEN 1 ELSE 2 END, t.id DESC
+         LIMIT 100`
+      )
+      .bind(memberIdParam);
+  } else {
+    stmt = db.prepare(
+      `SELECT t.*, m.company_name, m.username, m.tax_id
+       FROM repair_tickets t
+       JOIN members m ON m.id = t.member_id
+       ORDER BY CASE t.status WHEN 'open' THEN 0 WHEN 'in_progress' THEN 1 ELSE 2 END, t.id DESC
+       LIMIT 100`
+    );
+  }
+
+  const { results } = await stmt.all();
+  return jsonResponse({
+    dbConfigured: true,
+    tickets: (results || []).map((t) => ({
+      id: t.id,
+      ticketNo: t.ticket_no,
+      memberId: t.member_id,
+      companyName: t.company_name || '',
+      username: t.username || '',
+      taxId: t.tax_id || '',
+      equipmentId: t.equipment_id,
+      orderNo: t.order_no || '',
+      customerPo: t.customer_po || '',
+      invoiceNo: t.invoice_no || '',
+      brand: t.brand || '',
+      model: t.model || '',
+      serialNumber: t.serial_number || '',
+      location: t.location || '',
+      warrantyStatus: t.warranty_status || '',
+      warrantyEndDate: t.warranty_end_date || '',
+      issueType: t.issue_type || '',
+      urgency: t.urgency || '一般',
+      contactName: t.contact_name || '',
+      contactPhone: t.contact_phone || '',
+      contactEmail: t.contact_email || '',
+      description: t.description || '',
+      status: t.status || 'open',
+      adminReply: t.admin_reply || '',
+      createdAt: t.created_at,
+      updatedAt: t.updated_at,
+    })),
+  });
+}
+
+export async function onAdminUpdateTicket({ request, env }) {
+  const unauth = await requireAdmin(request, env);
+  if (unauth) return unauth;
+
+  const db = getMemberDb(env);
+  if (!db) return dbMissingResponse();
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResponse({ error: '請求格式錯誤' }, 400);
+  }
+
+  const id = Number(body?.id);
+  if (!Number.isInteger(id) || id <= 0) {
+    return jsonResponse({ error: '缺少有效的報修單 ID' }, 400);
+  }
+
+  const allowedStatuses = new Set(['open', 'in_progress', 'resolved']);
+  const status = allowedStatuses.has(body?.status) ? body.status : 'open';
+  const adminReply = String(body?.adminReply || '').trim().slice(0, 2000);
+
+  await ensureMemberTables(db);
+  await db
+    .prepare(`UPDATE repair_tickets SET status = ?, admin_reply = ?, updated_at = datetime('now') WHERE id = ?`)
+    .bind(status, adminReply, id)
+    .run();
+
+  return jsonResponse({ ok: true, id, status });
+}
+
+export async function onAdminDeleteTicket({ request, env }) {
+  const unauth = await requireAdmin(request, env);
+  if (unauth) return unauth;
+
+  const db = getMemberDb(env);
+  if (!db) return dbMissingResponse();
+
+  const url = new URL(request.url);
+  const id = Number(url.searchParams.get('id'));
+  if (!Number.isInteger(id) || id <= 0) {
+    return jsonResponse({ error: '缺少有效的報修單 ID' }, 400);
+  }
+
+  await ensureMemberTables(db);
+  await db.prepare('DELETE FROM repair_tickets WHERE id = ?').bind(id).run();
   return jsonResponse({ ok: true, deletedId: id });
 }

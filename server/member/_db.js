@@ -39,6 +39,9 @@ export async function ensureMemberTables(db) {
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             member_id INTEGER NOT NULL,
             order_no TEXT NOT NULL DEFAULT '',
+            customer_po TEXT NOT NULL DEFAULT '',
+            invoice_no TEXT NOT NULL DEFAULT '',
+            order_notes TEXT NOT NULL DEFAULT '',
             brand TEXT NOT NULL,
             model TEXT NOT NULL,
             product_url TEXT NOT NULL DEFAULT '',
@@ -58,13 +61,54 @@ export async function ensureMemberTables(db) {
         db.prepare('CREATE INDEX IF NOT EXISTS idx_equipment_member_id ON equipment_records(member_id)'),
         db.prepare('CREATE INDEX IF NOT EXISTS idx_equipment_warranty_end ON equipment_records(warranty_end_date)'),
       ]);
-      // Safe non-destructive auto-migration for existing D1 tables missing order_no
+      // Safe non-destructive auto-migration for existing D1 tables
       const cols = await db.prepare('PRAGMA table_info(equipment_records)').all();
-      const hasOrderNo = (cols?.results || []).some((c) => c.name === 'order_no');
-      if (!hasOrderNo) {
+      const colNames = new Set((cols?.results || []).map((c) => c.name));
+      if (!colNames.has('order_no')) {
         await db.prepare("ALTER TABLE equipment_records ADD COLUMN order_no TEXT NOT NULL DEFAULT ''").run();
       }
+      if (!colNames.has('customer_po')) {
+        await db.prepare("ALTER TABLE equipment_records ADD COLUMN customer_po TEXT NOT NULL DEFAULT ''").run();
+      }
+      if (!colNames.has('invoice_no')) {
+        await db.prepare("ALTER TABLE equipment_records ADD COLUMN invoice_no TEXT NOT NULL DEFAULT ''").run();
+      }
+      if (!colNames.has('order_notes')) {
+        await db.prepare("ALTER TABLE equipment_records ADD COLUMN order_notes TEXT NOT NULL DEFAULT ''").run();
+      }
       await db.prepare('CREATE INDEX IF NOT EXISTS idx_equipment_order_no ON equipment_records(member_id, order_no)').run();
+      await db.batch([
+        db.prepare(`
+          CREATE TABLE IF NOT EXISTS repair_tickets (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            ticket_no TEXT NOT NULL UNIQUE,
+            member_id INTEGER NOT NULL,
+            equipment_id INTEGER DEFAULT NULL,
+            order_no TEXT NOT NULL DEFAULT '',
+            customer_po TEXT NOT NULL DEFAULT '',
+            invoice_no TEXT NOT NULL DEFAULT '',
+            brand TEXT NOT NULL DEFAULT '',
+            model TEXT NOT NULL DEFAULT '',
+            serial_number TEXT NOT NULL DEFAULT '',
+            location TEXT NOT NULL DEFAULT '',
+            warranty_status TEXT NOT NULL DEFAULT '',
+            warranty_end_date TEXT NOT NULL DEFAULT '',
+            issue_type TEXT NOT NULL DEFAULT '設備故障報修',
+            urgency TEXT NOT NULL DEFAULT '一般',
+            contact_name TEXT NOT NULL DEFAULT '',
+            contact_phone TEXT NOT NULL DEFAULT '',
+            contact_email TEXT NOT NULL DEFAULT '',
+            description TEXT NOT NULL,
+            status TEXT NOT NULL DEFAULT 'open',
+            admin_reply TEXT NOT NULL DEFAULT '',
+            created_at TEXT NOT NULL DEFAULT (datetime('now')),
+            updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+            FOREIGN KEY (member_id) REFERENCES members(id) ON DELETE CASCADE
+          )
+        `),
+        db.prepare('CREATE INDEX IF NOT EXISTS idx_tickets_member_id ON repair_tickets(member_id)'),
+        db.prepare('CREATE INDEX IF NOT EXISTS idx_tickets_status ON repair_tickets(status)'),
+      ]);
     })().catch((err) => {
       schemaInitPromise = null;
       throw err;

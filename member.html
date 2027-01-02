@@ -9,7 +9,7 @@
   <title>企業客戶保固與採購查詢專區 | 恩左科技</title>
   <meta name="description" content="恩左科技企業客戶專屬會員系統，登入即可查詢貴司歷年採購視訊與視聽設備清單、序號、安裝位置、保固到期日與一鍵報修服務。" />
   <meta name="robots" content="noindex, nofollow" />
-  <link rel="stylesheet" href="site.min.css?v=20270102d" />
+  <link rel="stylesheet" href="site.min.css?v=20270102e" />
   <style>
     body {
       background-color: #FFFFFF;
@@ -311,12 +311,23 @@
             <select id="filter-location" class="member-input sm:w-48 !py-2 text-xs">
               <option value="all">全部安裝位置</option>
             </select>
-            <input id="filter-search" type="search" placeholder="搜尋品牌、型號、序號 S/N、會議室..." class="member-input sm:w-64 !py-2 text-xs" />
+            <input id="filter-search" type="search" placeholder="搜尋單號、發票號碼、品牌、型號、S/N、會議室..." class="member-input sm:w-72 !py-2 text-xs" />
           </div>
         </div>
 
         <!-- Equipment Records List -->
         <div id="equipment-list" class="space-y-3.5"></div>
+
+        <!-- Client's Own Repair / Support Tickets History -->
+        <div id="tickets-section" class="no-print hidden space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-medium text-matte-charcoal">本司報修與支援進度紀錄（<span id="tickets-count">0</span>）</h3>
+              <p class="text-xs text-slate-warm">您送出的專屬線上報修單會即時記錄於此，恩左工程師更新進度與回覆後可隨時檢視。</p>
+            </div>
+          </div>
+          <div id="tickets-list" class="space-y-3"></div>
+        </div>
 
         <!-- After-Sales Support Strip -->
         <div class="no-print bg-arch-gray/60 rounded-3xl border border-aluminum/50 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
@@ -327,13 +338,89 @@
           </div>
           <div class="flex flex-wrap gap-2.5 shrink-0">
             <a href="tel:0227202377" class="px-5 py-2.5 rounded-full border border-aluminum bg-white text-xs font-medium text-matte-charcoal hover:border-amber-glow transition-colors">撥打 02-27202377</a>
-            <a href="contact.html?item=%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE%E8%88%87%E4%BF%9D%E5%9B%BA%E7%B6%AD%E9%81%8B" class="px-5 py-2.5 rounded-full bg-matte-charcoal text-white text-xs font-medium hover:bg-amber-glow transition-colors">線上提交報修需求</a>
+            <button id="btn-general-rma" type="button" class="px-5 py-2.5 rounded-full bg-matte-charcoal text-white text-xs font-medium hover:bg-amber-glow transition-colors">填寫專屬線上報修單</button>
           </div>
         </div>
 
       </div>
     </section>
   </main>
+
+  <!-- ==================== DEDICATED CLIENT RMA / SUPPORT MODAL ==================== -->
+  <div id="rma-modal" class="no-print hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl border border-aluminum/60 max-w-xl w-full p-6 sm:p-7 space-y-5 shadow-2xl my-auto">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.18em] text-amber-glow font-medium">Dedicated Support Form</p>
+          <h3 class="text-lg sm:text-xl font-semibold text-matte-charcoal mt-0.5">企業專屬線上報修／技術支援表單</h3>
+        </div>
+        <button id="rma-modal-close" type="button" class="text-lg text-slate-warm hover:text-matte-charcoal px-2 py-0.5" aria-label="關閉">&times;</button>
+      </div>
+
+      <!-- Auto-bound Client & Equipment Context Summary -->
+      <div id="rma-context-card" class="rounded-2xl border border-amber-glow/40 bg-arch-gray/65 p-4 space-y-2 text-xs"></div>
+
+      <!-- Form -->
+      <form id="rma-form" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="rma-issue-type" class="block text-xs font-medium mb-1">支援項目 <span class="text-amber-glow">*</span></label>
+            <select id="rma-issue-type" class="member-input">
+              <option value="設備故障報修">設備故障報修</option>
+              <option value="軟體／韌體與連線問題">軟體／韌體與連線問題</option>
+              <option value="現場操作與設定協助">現場操作與設定協助</option>
+              <option value="延長保固／過保檢修諮詢">延長保固／過保檢修諮詢</option>
+              <option value="設備擴充／加購諮詢">設備擴充／加購諮詢</option>
+            </select>
+          </div>
+          <div>
+            <label for="rma-urgency" class="block text-xs font-medium mb-1">緊急程度</label>
+            <select id="rma-urgency" class="member-input">
+              <option value="一般">一般（1 個工作天內聯繫）</option>
+              <option value="急件">急件（影響重要會議，優先處理）</option>
+            </select>
+          </div>
+          <div>
+            <label for="rma-contact-name" class="block text-xs font-medium mb-1">現場聯絡人 <span class="text-amber-glow">*</span></label>
+            <input id="rma-contact-name" type="text" required placeholder="請輸入聯絡人姓名" class="member-input" />
+          </div>
+          <div>
+            <label for="rma-contact-phone" class="block text-xs font-medium mb-1">聯絡電話 <span class="text-amber-glow">*</span></label>
+            <input id="rma-contact-phone" type="tel" required placeholder="手機或公司分機" class="member-input" />
+          </div>
+        </div>
+        <div>
+          <label for="rma-contact-email" class="block text-xs font-medium mb-1">聯絡 Email</label>
+          <input id="rma-contact-email" type="email" placeholder="name@company.com（選填）" class="member-input" />
+        </div>
+        <div>
+          <label for="rma-desc" class="block text-xs font-medium mb-1">問題現象或需求說明 <span class="text-amber-glow">*</span></label>
+          <textarea id="rma-desc" rows="4" required maxlength="2000" placeholder="請簡述異常狀況（例如：開機無畫面、麥克風無聲、無線簡報器無法配對）、發生時間及方便聯繫的時段..." class="member-input"></textarea>
+        </div>
+
+        <p id="rma-feedback" class="hidden text-xs rounded-xl px-3.5 py-2.5"></p>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <span class="text-[11px] text-slate-warm">送出後將同步建檔並即時通知恩左工程師團隊</span>
+          <div class="flex gap-2">
+            <button id="rma-cancel-btn" type="button" class="px-4 py-2 rounded-full border border-aluminum text-xs">取消</button>
+            <button id="rma-submit-btn" type="submit" class="px-5 py-2.5 rounded-full bg-matte-charcoal text-white text-xs font-medium hover:bg-amber-glow transition-colors">送出專屬報修單</button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Success State -->
+      <div id="rma-success-box" class="hidden text-center py-4 space-y-4">
+        <div class="w-12 h-12 mx-auto rounded-full bg-emerald-500/15 text-emerald-600 flex items-center justify-center text-xl font-bold">✓</div>
+        <div class="space-y-1.5">
+          <h4 class="text-base font-semibold text-matte-charcoal">專屬報修單已成功送出！</h4>
+          <p class="text-xs text-slate-warm">案件編號：<code id="rma-success-no" class="font-mono font-semibold text-amber-glow px-2 py-0.5 rounded bg-arch-gray"></code></p>
+          <p class="text-xs text-slate-warm leading-relaxed">恩左工程團隊已收到貴司完整的設備序號與保固紀錄，將盡速與您聯繫。您可隨時於本頁下方「本司報修與支援進度紀錄」追蹤處理狀態。</p>
+        </div>
+        <button id="rma-done-btn" type="button" class="px-6 py-2.5 rounded-full bg-matte-charcoal text-white text-xs font-medium hover:bg-amber-glow transition-colors">完成並返回查詢頁</button>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== CHANGE PASSWORD MODAL ==================== -->
   <div id="pwd-modal" class="no-print hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
@@ -432,6 +519,8 @@
     const portalState = {
       member: null,
       records: [],
+      tickets: [],
+      activeRmaRecord: null,
       statusFilter: 'all',
       locationFilter: 'all',
       search: '',
@@ -463,7 +552,7 @@
         if (portalState.statusFilter !== 'all' && r.warrantyStatus !== portalState.statusFilter) return false;
         if (portalState.locationFilter !== 'all' && (r.location || '未標註位置') !== portalState.locationFilter) return false;
         if (portalState.search) {
-          const hay = [r.orderNo, r.brand, r.model, r.serialNumber, r.location, r.notes, r.purchaseDate, r.warrantyEndDate].join(' ').toLowerCase();
+          const hay = [r.orderNo, r.customerPo, r.invoiceNo, r.orderNotes, r.brand, r.model, r.serialNumber, r.location, r.notes, r.purchaseDate, r.warrantyEndDate].join(' ').toLowerCase();
           if (!hay.includes(portalState.search)) return false;
         }
         return true;
@@ -485,11 +574,23 @@
       for (const r of list) {
         const key = r.orderNo ? `ORD::${r.orderNo}` : `DATE::${r.purchaseDate}`;
         if (!gMap.has(key)) {
-          const g = { key, orderNo: r.orderNo || '', purchaseDate: r.purchaseDate, items: [] };
+          const g = {
+            key,
+            orderNo: r.orderNo || '',
+            customerPo: r.customerPo || '',
+            invoiceNo: r.invoiceNo || '',
+            orderNotes: r.orderNotes || '',
+            purchaseDate: r.purchaseDate,
+            items: [],
+          };
           gMap.set(key, g);
           groups.push(g);
         }
-        gMap.get(key).items.push(r);
+        const grp = gMap.get(key);
+        if (!grp.customerPo && r.customerPo) grp.customerPo = r.customerPo;
+        if (!grp.invoiceNo && r.invoiceNo) grp.invoiceNo = r.invoiceNo;
+        if (!grp.orderNotes && r.orderNotes) grp.orderNotes = r.orderNotes;
+        grp.items.push(r);
       }
 
       container.innerHTML = groups
@@ -541,9 +642,9 @@
                     </div>
 
                     <div class="no-print flex flex-row lg:flex-col items-center lg:items-end justify-end gap-2 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-aluminum/40">
-                      <a href="${contactHref}" class="px-4 py-2 rounded-full bg-matte-charcoal text-white text-xs font-medium hover:bg-amber-glow transition-colors whitespace-nowrap">
-                        ${r.warrantyStatus === 'expired' ? '諮詢續保 / 報修' : '一鍵報修 / 支援'}
-                      </a>
+                      <button type="button" data-rma-eq-id="${r.id}" class="btn-open-rma px-4 py-2 rounded-full bg-matte-charcoal text-white text-xs font-medium hover:bg-amber-glow transition-colors whitespace-nowrap">
+                        ${r.warrantyStatus === 'expired' ? '線上續保 / 報修' : '一鍵報修 / 支援'}
+                      </button>
                     </div>
                   </div>
                 </article>
@@ -554,9 +655,11 @@
           return `
             <section class="print-card bg-white rounded-3xl border border-aluminum/60 overflow-hidden">
               <div class="px-5 sm:px-6 py-3.5 bg-arch-gray/65 border-b border-aluminum/45 flex flex-wrap items-center justify-between gap-2">
-                <div class="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm">
+                <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
                   <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-glow/15 text-amber-glow font-medium">採購單</span>
                   ${groupHeader}
+                  ${g.customerPo ? `<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white border border-aluminum/70 text-matte-charcoal">客戶採購單號：<strong class="font-mono">${esc(g.customerPo)}</strong></span>` : ''}
+                  ${g.invoiceNo ? `<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white border border-aluminum/70 text-matte-charcoal">電子發票：<strong class="font-mono">${esc(g.invoiceNo)}</strong></span>` : ''}
                 </div>
                 <div class="text-xs text-slate-warm">
                   交機日：<span class="font-mono text-matte-charcoal">${esc(g.purchaseDate)}</span>
@@ -564,16 +667,172 @@
                   共 ${g.items.length} 種設備（${totalQty} 台）
                 </div>
               </div>
+              ${g.orderNotes ? `<div class="px-5 sm:px-6 py-2.5 bg-arch-gray/35 border-b border-aluminum/35 text-xs text-slate-warm whitespace-pre-wrap"><strong class="text-amber-glow">補充說明：</strong>${esc(g.orderNotes)}</div>` : ''}
               <div class="divide-y divide-aluminum/40">${rowsHtml}</div>
             </section>
           `;
         })
         .join('');
+
+      container.querySelectorAll('.btn-open-rma').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const rec = portalState.records.find((x) => x.id === Number(btn.dataset.rmaEqId)) || null;
+          openRmaModal(rec);
+        });
+      });
     }
+
+    function ticketStatusPill(status) {
+      if (status === 'resolved') return '<span class="member-badge-active px-2.5 py-0.5 rounded-full text-[11px] font-medium">✓ 已結案</span>';
+      if (status === 'in_progress') return '<span class="member-badge-expiring px-2.5 py-0.5 rounded-full text-[11px] font-medium">● 工程師處理中</span>';
+      return '<span class="member-badge-expired px-2.5 py-0.5 rounded-full text-[11px] font-medium">● 已收件待處理</span>';
+    }
+
+    function renderTickets() {
+      const sec = $('tickets-section');
+      const listEl = $('tickets-list');
+      const tickets = portalState.tickets || [];
+      $('tickets-count').textContent = tickets.length;
+      if (!tickets.length) {
+        sec.classList.add('hidden');
+        return;
+      }
+      sec.classList.remove('hidden');
+      listEl.innerHTML = tickets
+        .map((t) => `
+          <div class="bg-white rounded-2xl border border-aluminum/60 p-4 sm:p-5 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <code class="font-mono font-semibold text-amber-glow">${esc(t.ticketNo)}</code>
+                <span class="px-2 py-0.5 rounded bg-arch-gray text-matte-charcoal font-medium">${esc(t.issueType)}</span>
+                ${t.urgency === '急件' ? '<span class="member-badge-expired px-2 py-0.5 rounded-full text-[10px] font-semibold">急件</span>' : ''}
+                ${ticketStatusPill(t.status)}
+              </div>
+              <span class="text-[11px] text-slate-warm font-mono">${esc((t.createdAt || '').slice(0, 16))}</span>
+            </div>
+            ${t.brand || t.model ? `<p class="text-xs text-matte-charcoal font-medium">設備：${esc(t.brand)} ${esc(t.model)}${t.serialNumber ? `（S/N: <span class="font-mono">${esc(t.serialNumber)}</span>）` : ''}${t.location ? ` · ${esc(t.location)}` : ''}</p>` : ''}
+            <p class="text-xs text-slate-warm whitespace-pre-wrap leading-relaxed">${esc(t.description)}</p>
+            ${t.adminReply ? `<div class="rounded-xl bg-arch-gray/65 border border-amber-glow/35 px-3.5 py-2.5 text-xs text-matte-charcoal whitespace-pre-wrap"><strong class="text-amber-glow">恩左工程師回覆：</strong>${esc(t.adminReply)}</div>` : ''}
+          </div>
+        `)
+        .join('');
+    }
+
+    function openRmaModal(record) {
+      portalState.activeRmaRecord = record || null;
+      const m = portalState.member || {};
+      const ctxLines = [
+        `<div class="flex flex-wrap items-center justify-between gap-2"><span class="font-semibold text-matte-charcoal">${esc(m.companyName || '')}${m.taxId ? `（統編：${esc(m.taxId)}）` : ''}</span><span class="text-[11px] text-amber-glow font-medium">已自動帶入客戶身分</span></div>`,
+      ];
+      if (record) {
+        const wLabel = record.warrantyStatus === 'expired' ? `已過保（${record.warrantyEndDate}）` : `保固期內（至 ${record.warrantyEndDate}）`;
+        ctxLines.push(
+          `<div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1 text-slate-warm">` +
+            `<div>報修設備：<strong class="text-matte-charcoal">${esc(record.brand)} ${esc(record.model)}</strong></div>` +
+            `<div>設備序號：<code class="font-mono text-matte-charcoal">${esc(record.serialNumber || '—')}</code></div>` +
+            `<div>安裝位置：<span class="text-matte-charcoal">${esc(record.location || '—')}</span></div>` +
+            `<div>保固狀態：<span class="text-matte-charcoal">${esc(wLabel)}</span></div>` +
+            (record.orderNo || record.customerPo || record.invoiceNo
+              ? `<div class="sm:col-span-2">單據資訊：<span class="font-mono text-matte-charcoal">${[record.orderNo && `恩左單號 ${record.orderNo}`, record.customerPo && `客戶PO ${record.customerPo}`, record.invoiceNo && `發票 ${record.invoiceNo}`].filter(Boolean).join(' ｜ ')}</span></div>`
+              : '') +
+          `</div>`
+        );
+        $('rma-issue-type').value = record.warrantyStatus === 'expired' ? '延長保固／過保檢修諮詢' : '設備故障報修';
+      } else {
+        ctxLines.push(`<p class="text-slate-warm">一般售後技術支援／設備檢修需求（不限單一設備）</p>`);
+        $('rma-issue-type').value = '設備故障報修';
+      }
+      $('rma-context-card').innerHTML = ctxLines.join('');
+      $('rma-contact-name').value = m.contactName || '';
+      $('rma-contact-phone').value = m.contactPhone || '';
+      $('rma-contact-email').value = m.contactEmail || '';
+      $('rma-desc').value = '';
+      $('rma-urgency').value = '一般';
+      $('rma-feedback').classList.add('hidden');
+      $('rma-form').classList.remove('hidden');
+      $('rma-success-box').classList.add('hidden');
+      $('rma-modal').classList.remove('hidden');
+      setTimeout(() => $('rma-desc').focus(), 80);
+    }
+
+    function closeRmaModal() {
+      $('rma-modal').classList.add('hidden');
+    }
+
+    $('btn-general-rma')?.addEventListener('click', () => openRmaModal(null));
+    $('rma-modal-close')?.addEventListener('click', closeRmaModal);
+    $('rma-cancel-btn')?.addEventListener('click', closeRmaModal);
+    $('rma-done-btn')?.addEventListener('click', closeRmaModal);
+
+    $('rma-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fb = $('rma-feedback');
+      fb.classList.add('hidden');
+      const btn = $('rma-submit-btn');
+      btn.disabled = true;
+      btn.textContent = '傳送中...';
+      try {
+        const rec = portalState.activeRmaRecord;
+        const payload = {
+          equipmentId: rec?.id || null,
+          issueType: $('rma-issue-type').value,
+          urgency: $('rma-urgency').value,
+          contactName: $('rma-contact-name').value.trim(),
+          contactPhone: $('rma-contact-phone').value.trim(),
+          contactEmail: $('rma-contact-email').value.trim(),
+          description: $('rma-desc').value.trim(),
+        };
+        const res = await fetch('/api/member/ticket', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || '送出失敗，請稍後再試');
+
+        const tk = data.ticket;
+        // Fire instant email notification via Web3Forms to sales@enzo.com.tw (non-blocking if offline)
+        try {
+          const emailForm = new FormData();
+          emailForm.append('access_key', '4ea356a5-685e-480f-a100-680d63f36c83');
+          emailForm.append('from_name', 'enzo.com.tw 企業保固報修系統');
+          emailForm.append(
+            'subject',
+            `【企業專屬報修 ${tk.urgency === '急件' ? '🔥急件 ' : ''}${tk.ticketNo}】${tk.companyName}${tk.model ? `｜${tk.brand} ${tk.model}` : ''}`
+          );
+          emailForm.append('報修單號', tk.ticketNo);
+          emailForm.append('客戶公司', `${tk.companyName}${tk.taxId ? `（統編：${tk.taxId}）` : ''}`);
+          emailForm.append('登入帳號', tk.username);
+          emailForm.append('現場聯絡人', tk.contactName);
+          emailForm.append('聯絡電話', tk.contactPhone);
+          emailForm.append('聯絡Email', tk.contactEmail || '未填寫');
+          emailForm.append('支援項目', `${tk.issueType}（${tk.urgency}）`);
+          if (tk.brand || tk.model) {
+            emailForm.append('報修設備', `${tk.brand} ${tk.model}｜S/N: ${tk.serialNumber || '未填'}｜位置: ${tk.location || '未填'}`);
+            emailForm.append('保固狀態', `${tk.warrantyStatus === 'expired' ? '已過保' : '保固期內'}（到期日：${tk.warrantyEndDate || '—'}）`);
+            emailForm.append('關聯單據', [tk.orderNo && `恩左單號:${tk.orderNo}`, tk.customerPo && `客戶PO:${tk.customerPo}`, tk.invoiceNo && `發票:${tk.invoiceNo}`].filter(Boolean).join(' / ') || '無');
+          }
+          emailForm.append('問題說明', tk.description);
+          await fetch('https://api.web3forms.com/submit', { method: 'POST', body: emailForm });
+        } catch {}
+
+        $('rma-success-no').textContent = tk.ticketNo;
+        $('rma-form').classList.add('hidden');
+        $('rma-success-box').classList.remove('hidden');
+        await loadSession();
+      } catch (err) {
+        fb.textContent = err.message;
+        fb.className = 'text-xs rounded-xl px-3.5 py-2.5 bg-red-50 text-red-700 border border-red-200';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '送出專屬報修單';
+      }
+    });
 
     function showDashboard(data) {
       portalState.member = data.member;
       portalState.records = data.records || [];
+      portalState.tickets = data.tickets || [];
       $('view-loading').classList.add('hidden');
       $('view-login').classList.add('hidden');
       $('view-dashboard').classList.remove('hidden');
@@ -604,6 +863,7 @@
         [...locSet].sort().map((loc) => `<option value="${esc(loc)}">${esc(loc)}</option>`).join('');
 
       renderEquipment();
+      renderTickets();
     }
 
     async function loadSession() {
@@ -688,11 +948,13 @@
     $('filter-location').addEventListener('change', (e) => {
       portalState.locationFilter = e.target.value;
       renderEquipment();
+      renderTickets();
     });
 
     $('filter-search').addEventListener('input', (e) => {
       portalState.search = e.target.value.trim().toLowerCase();
       renderEquipment();
+      renderTickets();
     });
 
     // Change Password Modal

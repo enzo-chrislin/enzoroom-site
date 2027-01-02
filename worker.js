@@ -16,12 +16,16 @@ import {
   onAdminCreateEquipment,
   onAdminUpdateEquipment,
   onAdminDeleteEquipment,
+  onAdminListTickets,
+  onAdminUpdateTicket,
+  onAdminDeleteTicket,
 } from './server/admin/members.js';
 import {
   onMemberLogin,
   onMemberLogout,
   onMemberMe,
   onMemberChangePassword,
+  onMemberCreateTicket,
 } from './server/member/api.js';
 
 const LEGACY_GOTO_REDIRECTS = {
@@ -187,6 +191,12 @@ export default {
           if (method === 'DELETE') return await onAdminDeleteEquipment(context);
           return jsonResponse({ error: '不支援的請求方法' }, 405);
         }
+        if (pathname === '/api/admin/member-tickets') {
+          if (method === 'GET') return await onAdminListTickets(context);
+          if (method === 'PUT') return await onAdminUpdateTicket(context);
+          if (method === 'DELETE') return await onAdminDeleteTicket(context);
+          return jsonResponse({ error: '不支援的請求方法' }, 405);
+        }
         return jsonResponse({ error: '找不到此 API 端點' }, 404);
       } catch (err) {
         return jsonResponse({ error: err?.message || '伺服器內部錯誤' }, 500);
@@ -210,6 +220,10 @@ export default {
         }
         if (pathname === '/api/member/change-password') {
           if (method === 'POST') return await onMemberChangePassword(context);
+          return jsonResponse({ error: '不支援的請求方法' }, 405);
+        }
+        if (pathname === '/api/member/ticket') {
+          if (method === 'POST') return await onMemberCreateTicket(context);
           return jsonResponse({ error: '不支援的請求方法' }, 405);
         }
         return jsonResponse({ error: '找不到此會員 API 端點' }, 404);
