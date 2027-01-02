@@ -216,11 +216,11 @@
         grid.innerHTML = '<div class="col-span-full text-center py-16 text-sm text-slate-warm bg-white border border-dashed border-aluminum rounded-2xl">找不到符合條件的機型，請調整搜尋關鍵字或分類。</div>';
         return;
       }
-      grid.innerHTML = items.map((p) => `
+      grid.innerHTML = items.map((p, idx) => `
         <article class="group bg-white rounded-2xl border border-aluminum/45 overflow-hidden flex flex-col justify-between hover:border-matte-charcoal/50 hover:shadow-[0_18px_40px_-18px_rgba(28,28,30,0.12)] transition-all duration-300">
           <div>
             <a href="${p.url}" class="block aspect-[16/10] product-thumb-light p-5 flex items-center justify-center overflow-hidden border-b border-aluminum/35">
-              <img src="${p.img}" alt="${p.name}" loading="lazy" class="brand-logo-img max-h-full max-w-full object-contain rounded-lg group-hover:scale-[1.04] transition-transform duration-500" />
+              <img src="${p.img}" alt="${p.name}" ${idx < 3 ? 'loading="eager"' : 'loading="lazy"'}${idx === 0 ? ' fetchpriority="high"' : ''} decoding="async" class="brand-logo-img max-h-full max-w-full object-contain rounded-lg group-hover:scale-[1.04] transition-transform duration-500" />
             </a>
             <div class="p-6 space-y-3.5">
               <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">

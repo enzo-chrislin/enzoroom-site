@@ -1110,7 +1110,7 @@
       }
 
       emptyEl.classList.add('hidden');
-      gridEl.innerHTML = filtered.map((p) => `
+      gridEl.innerHTML = filtered.map((p, idx) => `
         <article id="${p.id}" class="group bg-white rounded-2xl border ${p.featured ? 'border-amber-glow/70 ring-1 ring-amber-glow/20' : 'border-aluminum/45'} overflow-hidden flex flex-col justify-between hover:border-matte-charcoal/50 hover:shadow-[0_18px_40px_-18px_rgba(28,28,30,0.12)] transition-all duration-300 scroll-mt-36">
           <div>
             <a href="${p.url}" class="block relative aspect-[16/10] overflow-hidden border-b border-aluminum/35 ${p.lightStage ? 'product-thumb-light p-5 flex items-center justify-center' : 'bg-arch-gray'}">
@@ -1118,7 +1118,7 @@
               <img
                 src="${p.img}"
                 alt="${p.name} ${p.subtitle}"
-                loading="lazy"
+                ${idx < 3 ? 'loading="eager"' : 'loading="lazy"'}${idx === 0 ? ' fetchpriority="high"' : ''} decoding="async"
                 class="${p.lightStage ? 'brand-logo-img max-h-full max-w-full object-contain mix-blend-multiply group-hover:scale-[1.04]' : 'w-full h-full object-cover group-hover:scale-[1.03]'} transition-transform duration-500"
               />
             </a>
