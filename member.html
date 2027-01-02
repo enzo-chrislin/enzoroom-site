@@ -75,6 +75,29 @@
       color: #FCA5A5 !important;
       border-color: rgba(248, 113, 113, 0.35) !important;
     }
+    html[data-theme="dark"] .member-modal-panel {
+      background-color: #161820 !important;
+      color: #F3F4F6 !important;
+      border-color: rgba(226, 181, 126, 0.28) !important;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65) !important;
+    }
+    html[data-theme="dark"] .member-modal-card {
+      background-color: #1F222D !important;
+      border-color: rgba(226, 181, 126, 0.35) !important;
+      color: #E5E7EB !important;
+    }
+    html[data-theme="dark"] .member-modal-panel label {
+      color: #E5E7EB !important;
+    }
+    html[data-theme="dark"] .member-modal-cancel {
+      background-color: #232734 !important;
+      color: #E5E7EB !important;
+      border-color: rgba(148, 163, 184, 0.35) !important;
+    }
+    html[data-theme="dark"] .member-modal-cancel:hover {
+      border-color: #E2B57E !important;
+      color: #FFFFFF !important;
+    }
     @media print {
       header, footer, .no-print { display: none !important; }
       main { padding-top: 0 !important; }
@@ -348,7 +371,7 @@
 
   <!-- ==================== DEDICATED CLIENT RMA / SUPPORT MODAL ==================== -->
   <div id="rma-modal" class="no-print hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-3xl border border-aluminum/60 max-w-xl w-full p-6 sm:p-7 space-y-5 shadow-2xl my-auto">
+    <div class="member-modal-panel bg-white rounded-3xl border border-aluminum/60 max-w-xl w-full p-6 sm:p-7 space-y-5 shadow-2xl my-auto">
       <div class="flex items-start justify-between gap-3">
         <div>
           <p class="text-[11px] uppercase tracking-[0.18em] text-amber-glow font-medium">Dedicated Support Form</p>
@@ -358,7 +381,7 @@
       </div>
 
       <!-- Auto-bound Client & Equipment Context Summary -->
-      <div id="rma-context-card" class="rounded-2xl border border-amber-glow/40 bg-arch-gray/65 p-4 space-y-2 text-xs"></div>
+      <div id="rma-context-card" class="member-modal-card rounded-2xl border border-amber-glow/40 bg-arch-gray/65 p-4 space-y-2 text-xs"></div>
 
       <!-- Form -->
       <form id="rma-form" class="space-y-4">
@@ -403,7 +426,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
           <span class="text-[11px] text-slate-warm">送出後將同步建檔並即時通知恩左工程師團隊</span>
           <div class="flex gap-2">
-            <button id="rma-cancel-btn" type="button" class="px-4 py-2 rounded-full border border-aluminum text-xs">取消</button>
+            <button id="rma-cancel-btn" type="button" class="member-modal-cancel px-4 py-2 rounded-full border border-aluminum text-xs">取消</button>
             <button id="rma-submit-btn" type="submit" class="px-5 py-2.5 rounded-full bg-matte-charcoal text-white text-xs font-medium hover:bg-amber-glow transition-colors">送出專屬報修單</button>
           </div>
         </div>
@@ -424,7 +447,7 @@
 
   <!-- ==================== CHANGE PASSWORD MODAL ==================== -->
   <div id="pwd-modal" class="no-print hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl border border-aluminum/60 max-w-md w-full p-6 sm:p-7 space-y-5 shadow-2xl">
+    <div class="member-modal-panel bg-white rounded-3xl border border-aluminum/60 max-w-md w-full p-6 sm:p-7 space-y-5 shadow-2xl">
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-semibold text-matte-charcoal">變更企業會員密碼</h3>
         <button id="pwd-modal-close" type="button" class="text-sm text-slate-warm hover:text-matte-charcoal px-2 py-1">&times;</button>
@@ -444,7 +467,7 @@
         </div>
         <p id="pwd-feedback" class="hidden text-xs rounded-xl px-3.5 py-2.5"></p>
         <div class="flex justify-end gap-2 pt-1">
-          <button id="pwd-cancel-btn" type="button" class="px-4 py-2 rounded-full border border-aluminum text-xs">取消</button>
+          <button id="pwd-cancel-btn" type="button" class="member-modal-cancel px-4 py-2 rounded-full border border-aluminum text-xs">取消</button>
           <button id="pwd-submit-btn" type="submit" class="px-5 py-2 rounded-full bg-matte-charcoal text-white text-xs font-medium hover:bg-amber-glow transition-colors">確認更新密碼</button>
         </div>
       </form>
