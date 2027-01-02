@@ -897,7 +897,7 @@
           `專屬查詢網址：${portalUrl}\n` +
           `登入帳號：${username}\n` +
           `${isReset ? '新設密碼' : '初始密碼'}：${password}\n\n` +
-          `登入後可隨時查詢貴司歷年採購設備明細、序號、安裝位置與保固到期日，亦可於頁面上方自行修改密碼。如有報修或擴充需求，歡迎隨時聯繫恩左科技（02-27202377 / LINE: linchris）。`;
+          `登入後可隨時查詢貴司歷年採購設備明細、序號、安裝位置與保固到期日，亦可於頁面上方自行修改密碼。如有報修或擴充需求，歡迎隨時聯繫恩左科技技術支援（support@enzo.com.tw / 02-27202377 / LINE: linchris）。`;
         state.lastIssuedCreds = msg;
         q('p5-creds-preview').textContent = msg;
         q('p5-creds-banner').classList.remove('hidden');
